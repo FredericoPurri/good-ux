@@ -1,0 +1,94 @@
+/* ============================================================
+   04 · Tap pill glide
+   Escopo: [data-pattern="tap-pill-glide"]
+
+   Markup:
+     div.glide
+       div.glide__tabs[role="tablist"]
+         span.glide__pill[aria-hidden]
+         button[role="tab"][aria-selected]
+       p#glide-panel[role="tabpanel"]
+
+   A pílula é irmã dos tabs, position absolute.
+   O JS mede offsetLeft e offsetWidth do tab ativo e grava
+   `width` e `translate` na pílula. Os dois transitam juntos.
+   .is-gliding estica a pílula no meio do caminho via `scale`,
+   que não compete com o `translate`.
+   ============================================================ */
+
+[data-pattern="tap-pill-glide"] {
+  --glide-track: #e3dbcf;
+  --glide-pill: var(--white, #fffcf7);
+  --glide-ink: var(--ink, #1c1714);
+  --glide-soft: var(--ink-soft, #5e564e);
+}
+
+[data-pattern="tap-pill-glide"] .glide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 420px);
+}
+
+[data-pattern="tap-pill-glide"] .glide__tabs {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glide-track);
+}
+
+[data-pattern="tap-pill-glide"] .glide__tabs button {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--glide-soft);
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+
+[data-pattern="tap-pill-glide"] .glide__tabs button[aria-selected="true"] {
+  color: var(--glide-ink);
+}
+
+[data-pattern="tap-pill-glide"] .glide__pill {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 4px;
+  height: calc(100% - 8px);
+  width: 0;
+  border-radius: 999px;
+  background: var(--glide-pill);
+  box-shadow: 0 6px 16px rgba(28, 23, 20, 0.08);
+  translate: 0 0;
+  transition:
+    translate 480ms cubic-bezier(0.22, 1.15, 0.36, 1),
+    width 480ms cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+[data-pattern="tap-pill-glide"] .glide__pill.is-gliding {
+  animation: glide-squash 480ms linear;
+}
+
+@keyframes glide-squash {
+  0% { scale: 1 1; }
+  40% { scale: 1.14 0.9; }
+  100% { scale: 1 1; }
+}
+
+[data-pattern="tap-pill-glide"] .glide__panel {
+  margin: 0;
+  min-height: 1.4em;
+  font-family: var(--serif, Georgia, serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="tap-pill-glide"] .glide__pill { transition: none; animation: none; }
+}

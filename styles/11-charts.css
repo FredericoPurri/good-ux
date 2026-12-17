@@ -1,0 +1,173 @@
+/* ============================================================
+   11 · Charts
+   Escopo: [data-pattern="charts"]
+
+   Um cartão, uma série, duas leituras. Linha e barras dividem
+   o mesmo eixo. Trocar o tipo não muda o lugar da escala.
+   O SVG é desenhado pelo JS a partir de SERIES. Sem biblioteca.
+
+   .is-line / .is-bar   qual grupo está visível
+   .is-drawn            a linha corre e as barras crescem
+   .is-hot              o ponto sob o ponteiro ou o teclado
+
+   A pílula que desliza mora no gesto 04. Aqui o miolo é o gráfico.
+   ============================================================ */
+
+[data-pattern="charts"] {
+  --ch-ink: var(--ink, #1c1714);
+  --ch-soft: var(--ink-soft, #5e564e);
+  --ch-muted: var(--muted, #8a8178);
+  --ch-line: var(--pine, #1e4a42);
+  --ch-bar: var(--terracotta, #c24b32);
+  --ch-paper: var(--white, #fffcf7);
+  --ch-grid: rgba(28, 23, 20, 0.1);
+}
+
+[data-pattern="charts"] .ch {
+  width: min(100%, 400px);
+  padding: 16px 16px 12px;
+  border-radius: 22px;
+  background: var(--ch-paper);
+  box-shadow: 0 18px 44px rgba(28, 23, 20, 0.08);
+}
+
+[data-pattern="charts"] .ch__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 8px;
+}
+
+[data-pattern="charts"] .ch__title {
+  margin: 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+[data-pattern="charts"] .ch__title span {
+  display: block;
+  margin-top: 2px;
+  color: var(--ch-soft);
+  font-family: var(--sans, "Segoe UI", sans-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-pattern="charts"] .ch__switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #efe7db;
+}
+
+[data-pattern="charts"] .ch__switch button {
+  border: 0;
+  background: transparent;
+  color: var(--ch-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+[data-pattern="charts"] .ch__switch button[aria-selected="true"] {
+  background: var(--ch-paper);
+  color: var(--ch-ink);
+  box-shadow: 0 4px 10px rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="charts"] .ch__plot {
+  position: relative;
+}
+
+[data-pattern="charts"] .ch__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-pattern="charts"] .ch__grid line { stroke: var(--ch-grid); }
+[data-pattern="charts"] .ch__grid text {
+  fill: var(--ch-muted);
+  font-size: 11px;
+  font-family: var(--sans, "Segoe UI", sans-serif);
+}
+
+[data-pattern="charts"] .ch__bar { fill: var(--ch-bar); opacity: 0.88; }
+[data-pattern="charts"] .ch__bar.is-hot { opacity: 1; }
+
+[data-pattern="charts"] .ch__bars path {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  scale: 1 0;
+}
+
+[data-pattern="charts"] .ch.is-drawn .ch__bars path {
+  scale: 1 1;
+  transition: scale 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(2) { transition-delay: 40ms; }
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(3) { transition-delay: 80ms; }
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(4) { transition-delay: 120ms; }
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(5) { transition-delay: 160ms; }
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(6) { transition-delay: 200ms; }
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(7) { transition-delay: 240ms; }
+
+[data-pattern="charts"] .ch__area { fill: var(--ch-line); opacity: 0.12; }
+[data-pattern="charts"] .ch__stroke {
+  fill: none;
+  stroke: var(--ch-line);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-pattern="charts"] .ch.is-drawn .ch__stroke {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 800ms ease;
+}
+[data-pattern="charts"] .ch__dot {
+  fill: var(--ch-paper);
+  stroke: var(--ch-line);
+  stroke-width: 2;
+}
+[data-pattern="charts"] .ch__dot.is-hot { fill: var(--ch-line); }
+
+[data-pattern="charts"] .ch.is-bar .ch__line,
+[data-pattern="charts"] .ch.is-line .ch__bars {
+  opacity: 0;
+}
+[data-pattern="charts"] .ch__line,
+[data-pattern="charts"] .ch__bars {
+  transition: opacity 200ms ease;
+}
+
+[data-pattern="charts"] .ch__tip {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--ch-ink);
+  color: var(--ch-paper);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% -130%;
+}
+
+[data-pattern="charts"] .ch__tip[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="charts"] .ch__bars path,
+  [data-pattern="charts"] .ch__stroke,
+  [data-pattern="charts"] .ch__line,
+  [data-pattern="charts"] .ch__bars {
+    transition: none;
+    scale: 1 1;
+    stroke-dashoffset: 0;
+  }
+}

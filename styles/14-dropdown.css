@@ -1,0 +1,123 @@
+/* ============================================================
+   14 · Dropdown
+   Escopo: [data-pattern="dropdown"]
+
+   Campo que mostra o valor escolhido. A lista tem a mesma
+   largura do campo e abre embaixo. Não é um menu de ações:
+   menu de verbo mora no gesto 07 e nasce no clique.
+   Aqui a escolha substitui o texto do campo.
+
+   .is-open no .dd
+   aria-expanded no botão
+   aria-selected na opção corrente
+   ============================================================ */
+
+[data-pattern="dropdown"] .pattern__stage {
+  justify-content: flex-start;
+  padding-top: 96px;
+}
+
+[data-pattern="dropdown"]:has(.dd.is-open) {
+  position: relative;
+  z-index: 4;
+}
+
+[data-pattern="dropdown"] {
+  --dd-ink: var(--ink, #1c1714);
+  --dd-soft: var(--ink-soft, #5e564e);
+  --dd-muted: var(--muted, #8a8178);
+  --dd-paper: var(--white, #fffcf7);
+}
+
+[data-pattern="dropdown"] .dd {
+  position: relative;
+  width: min(100%, 280px);
+}
+
+[data-pattern="dropdown"] .dd__label {
+  margin: 0 0 8px 4px;
+  color: var(--dd-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-pattern="dropdown"] .dd__button {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 16px;
+  background: var(--dd-paper);
+  color: var(--dd-ink);
+  box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.1), 0 12px 28px rgba(28, 23, 20, 0.05);
+  font-weight: 500;
+}
+
+[data-pattern="dropdown"] .dd__chev {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate 180ms ease, translate 180ms ease;
+}
+
+[data-pattern="dropdown"] .dd.is-open .dd__chev {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+[data-pattern="dropdown"] .dd__list {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--dd-paper);
+  box-shadow: 0 18px 40px rgba(28, 23, 20, 0.12), 0 0 0 1px rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="dropdown"] .dd__list[hidden] { display: none; }
+
+[data-pattern="dropdown"] .dd__list button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--dd-ink);
+  text-align: left;
+}
+
+[data-pattern="dropdown"] .dd__list button:hover,
+[data-pattern="dropdown"] .dd__list button:focus-visible,
+[data-pattern="dropdown"] .dd__list button[aria-selected="true"] {
+  background: #f3eee6;
+}
+
+[data-pattern="dropdown"] .dd__list button[aria-selected="true"]::after {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-left: 1.6px solid var(--terracotta, #c24b32);
+  border-bottom: 1.6px solid var(--terracotta, #c24b32);
+  rotate: -45deg;
+  translate: 0 -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="dropdown"] .dd__chev { transition: none; }
+}

@@ -1,0 +1,155 @@
+/* ============================================================
+   05 · Skeleton handoff
+   Escopo: [data-pattern="skeleton-handoff"]
+
+   Markup: cada .sk-slot é um grid de uma célula.
+   O osso (.sk-bone) e o conteúdo (.sk-real) ocupam a MESMA
+   célula (grid-area: 1 / 1). O texto, mesmo invisível,
+   segura o tamanho. O osso estica até esse tamanho.
+   Quando .is-ready entra, o osso apaga e o texto acende
+   sem o card pular.
+
+   .is-ready no article.sk-card
+   aria-busy espelha o contrário de .is-ready
+   ============================================================ */
+
+[data-pattern="skeleton-handoff"] {
+  --sk-card: var(--white, #fffcf7);
+  --sk-bone: #e5ddd1;
+  --sk-shine: #f8f3eb;
+  --sk-pine: var(--pine, #1e4a42);
+  --sk-ink: var(--ink, #1c1714);
+  --sk-soft: var(--ink-soft, #5e564e);
+}
+
+[data-pattern="skeleton-handoff"] .sk-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 380px);
+}
+
+[data-pattern="skeleton-handoff"] .sk-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-areas:
+    "avatar name"
+    "avatar role"
+    "body body";
+  gap: 2px 14px;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--sk-card);
+  box-shadow: 0 18px 44px rgba(28, 23, 20, 0.08);
+}
+
+[data-pattern="skeleton-handoff"] .sk-slot { display: grid; }
+[data-pattern="skeleton-handoff"] .sk-slot > * { grid-area: 1 / 1; }
+[data-pattern="skeleton-handoff"] .sk-slot--avatar { grid-area: avatar; align-self: center; }
+[data-pattern="skeleton-handoff"] .sk-slot--name { grid-area: name; align-self: end; }
+[data-pattern="skeleton-handoff"] .sk-slot--role { grid-area: role; align-self: start; }
+[data-pattern="skeleton-handoff"] .sk-slot--body { grid-area: body; margin-top: 12px; }
+
+[data-pattern="skeleton-handoff"] .sk-bone {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0.9em;
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--sk-bone) 30%, var(--sk-shine) 48%, var(--sk-bone) 62%);
+  background-size: 220% 100%;
+  animation: sk-shimmer 1.35s ease-in-out infinite;
+  transition: opacity 320ms ease;
+}
+
+[data-pattern="skeleton-handoff"] .sk-bone--avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+[data-pattern="skeleton-handoff"] .sk-slot--body .sk-bone {
+  border-radius: 14px;
+  min-height: 2.8em;
+}
+
+[data-pattern="skeleton-handoff"] .sk-real {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 8px;
+  transition:
+    opacity 280ms ease,
+    translate 280ms ease,
+    visibility 0s linear 280ms;
+}
+
+[data-pattern="skeleton-handoff"] .sk-card.is-ready .sk-real {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    opacity 420ms ease,
+    translate 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0s;
+}
+
+[data-pattern="skeleton-handoff"] .sk-card.is-ready .sk-bone {
+  opacity: 0;
+  animation: none;
+}
+
+[data-pattern="skeleton-handoff"] .sk-card.is-ready .sk-slot:nth-child(2) .sk-real { transition-delay: 50ms; }
+[data-pattern="skeleton-handoff"] .sk-card.is-ready .sk-slot:nth-child(3) .sk-real { transition-delay: 100ms; }
+[data-pattern="skeleton-handoff"] .sk-card.is-ready .sk-slot:nth-child(4) .sk-real { transition-delay: 150ms; }
+
+[data-pattern="skeleton-handoff"] .sk-avatar {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sk-pine);
+  color: var(--white, #fffcf7);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+[data-pattern="skeleton-handoff"] .sk-slot--name .sk-real {
+  font-weight: 600;
+  color: var(--sk-ink);
+}
+
+[data-pattern="skeleton-handoff"] .sk-slot--role .sk-real {
+  color: var(--sk-soft);
+  font-size: 0.92rem;
+}
+
+[data-pattern="skeleton-handoff"] .sk-slot--body .sk-real {
+  margin: 0;
+  color: var(--sk-ink);
+  font-size: 0.95rem;
+}
+
+[data-pattern="skeleton-handoff"] .sk-replay {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px;
+}
+
+@keyframes sk-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="skeleton-handoff"] .sk-bone,
+  [data-pattern="skeleton-handoff"] .sk-real,
+  [data-pattern="skeleton-handoff"] .sk-card.is-ready .sk-real {
+    animation: none;
+    transition: none;
+  }
+}

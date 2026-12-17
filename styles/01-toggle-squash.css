@@ -1,0 +1,93 @@
+/* ============================================================
+   01 · Toggle squash
+   Escopo: [data-pattern="toggle-squash"]
+   Não estiliza nada fora desse container.
+
+   Markup:
+     button.sq[role="switch"][aria-checked]
+       span.sq__track
+         span.sq__knob
+     p.cue[data-sq-state]
+
+   Estados:
+     .is-on         ligado (aria-checked="true")
+     .is-squashing  um ciclo da animação sq-squash, posto pelo JS
+
+   O knob NÃO tem scale próprio. Ele herda o esmagamento do trilho
+   e só anima `translate`. `scale` e `translate` são propriedades
+   separadas, então uma não apaga a outra.
+   ============================================================ */
+
+[data-pattern="toggle-squash"] {
+  --sq-off: #e4dcd0;
+  --sq-on: var(--pine, #1e4a42);
+  --sq-knob: var(--white, #fffcf7);
+  --sq-ink: var(--ink, #1c1714);
+}
+
+[data-pattern="toggle-squash"] .sq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+[data-pattern="toggle-squash"] .sq__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sq-ink);
+}
+
+[data-pattern="toggle-squash"] .sq__name {
+  font-size: 1.05rem;
+}
+
+[data-pattern="toggle-squash"] .sq__track {
+  width: 96px;
+  height: 52px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--sq-off);
+  box-shadow: inset 0 0 0 1px rgba(28, 23, 20, 0.06);
+  transition: background-color 280ms ease;
+}
+
+[data-pattern="toggle-squash"] .sq__knob {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sq-knob);
+  box-shadow: 0 6px 14px rgba(28, 23, 20, 0.16);
+  translate: 0 0;
+  transition: translate 520ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+[data-pattern="toggle-squash"] .sq__button.is-on .sq__track {
+  background: var(--sq-on);
+}
+
+/* 96 de largura − 6 − 6 de padding − 40 do knob = 44 */
+[data-pattern="toggle-squash"] .sq__button.is-on .sq__knob {
+  translate: 44px 0;
+}
+
+[data-pattern="toggle-squash"] .sq__button.is-squashing .sq__track {
+  animation: sq-squash 560ms linear;
+}
+
+@keyframes sq-squash {
+  0% { scale: 1 1; }
+  26% { scale: 1.14 0.78; }
+  58% { scale: 0.97 1.07; }
+  100% { scale: 1 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="toggle-squash"] .sq__knob { transition: none; }
+  [data-pattern="toggle-squash"] .sq__button.is-squashing .sq__track { animation: none; }
+}

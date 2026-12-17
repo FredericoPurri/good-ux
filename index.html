@@ -1,0 +1,932 @@
+<!--
+  ATELIER — referência de 15 gestos de interface.
+
+  Como ler, se você é um agente implementando outra tela:
+  1. Escolha o gesto pelo data-pattern da <section>.
+  2. Abra o CSS e o JS com o mesmo número. Eles não tocam o resto.
+  3. Copie o miolo do .pattern__stage mais esses dois arquivos.
+  4. Deixe o trilho, o hero e a ficha. Isso é chrome
+     (styles/00-base.css e scripts/00-shell.js).
+
+  Não há util compartilhado. Cada script se basta e procura
+  um único [data-pattern]. Abrir este arquivo no navegador
+  já roda: não tem build.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier — 15 gestos de interface</title>
+  <meta name="description" content="Quinze gestos de interface, cada um no próprio CSS e no próprio JS, com o contrato de uso ao lado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- O NN do CSS casa com o NN do JS. -->
+  <link rel="stylesheet" href="styles/00-base.css">
+  <link rel="stylesheet" href="styles/01-toggle-squash.css">
+  <link rel="stylesheet" href="styles/02-hold-to-confirm.css">
+  <link rel="stylesheet" href="styles/03-magnetic-button.css">
+  <link rel="stylesheet" href="styles/04-tap-pill-glide.css">
+  <link rel="stylesheet" href="styles/05-skeleton-handoff.css">
+  <link rel="stylesheet" href="styles/06-button-to-progress.css">
+  <link rel="stylesheet" href="styles/07-origin-aware-menu.css">
+  <link rel="stylesheet" href="styles/08-search-expand.css">
+  <link rel="stylesheet" href="styles/09-velocity-tilt.css">
+  <link rel="stylesheet" href="styles/10-liquid-heart.css">
+  <link rel="stylesheet" href="styles/11-charts.css">
+  <link rel="stylesheet" href="styles/12-date-range.css">
+  <link rel="stylesheet" href="styles/13-modal-open.css">
+  <link rel="stylesheet" href="styles/14-dropdown.css">
+  <link rel="stylesheet" href="styles/15-loading-screen.css">
+
+  <script defer src="scripts/00-shell.js"></script>
+  <script defer src="scripts/01-toggle-squash.js"></script>
+  <script defer src="scripts/02-hold-to-confirm.js"></script>
+  <script defer src="scripts/03-magnetic-button.js"></script>
+  <script defer src="scripts/04-tap-pill-glide.js"></script>
+  <script defer src="scripts/05-skeleton-handoff.js"></script>
+  <script defer src="scripts/06-button-to-progress.js"></script>
+  <script defer src="scripts/07-origin-aware-menu.js"></script>
+  <script defer src="scripts/08-search-expand.js"></script>
+  <script defer src="scripts/09-velocity-tilt.js"></script>
+  <script defer src="scripts/10-liquid-heart.js"></script>
+  <script defer src="scripts/11-charts.js"></script>
+  <script defer src="scripts/12-date-range.js"></script>
+  <script defer src="scripts/13-modal-open.js"></script>
+  <script defer src="scripts/14-dropdown.js"></script>
+  <script defer src="scripts/15-loading-screen.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para os gestos</a>
+
+  <div class="app">
+    <nav class="rail" aria-label="Gestos">
+      <a class="brand" href="#topo">
+        <span class="brand__mark">Atelier</span>
+        <span class="brand__sub">15 gestos</span>
+      </a>
+      <ol>
+        <li><a href="#toggle-squash"><span>01</span> Toggle squash</a></li>
+        <li><a href="#hold-to-confirm"><span>02</span> Hold to confirm</a></li>
+        <li><a href="#magnetic-button"><span>03</span> Magnetic button</a></li>
+        <li><a href="#tap-pill-glide"><span>04</span> Tap pill glide</a></li>
+        <li><a href="#skeleton-handoff"><span>05</span> Skeleton handoff</a></li>
+        <li><a href="#button-to-progress"><span>06</span> Button to progress</a></li>
+        <li><a href="#origin-aware-menu"><span>07</span> Origin aware menu</a></li>
+        <li><a href="#search-expand"><span>08</span> Search expand</a></li>
+        <li><a href="#velocity-tilt"><span>09</span> Velocity tilt</a></li>
+        <li><a href="#liquid-heart"><span>10</span> Liquid heart</a></li>
+        <li><a href="#charts"><span>11</span> Charts</a></li>
+        <li><a href="#date-range"><span>12</span> Date range</a></li>
+        <li><a href="#modal-open"><span>13</span> Modal open</a></li>
+        <li><a href="#dropdown"><span>14</span> Dropdown</a></li>
+        <li><a href="#loading-screen"><span>15</span> Loading screen</a></li>
+      </ol>
+      <p class="rail__foot">Cada número é um CSS e um JS. O resto é capa.</p>
+    </nav>
+
+    <main class="main" id="conteudo">
+      <header class="hero" id="topo">
+        <p class="eyebrow">Referência viva</p>
+        <h1>Gestos pequenos, prontos para <em>copiar.</em></h1>
+        <p class="lede">Quinze interações, cada uma cercada pelo próprio container. A ficha ao lado diz quando usar, o que o corpo faz e o contrato que o script cumpre.</p>
+        <ul class="how">
+          <li><span>01</span> O <code>data-pattern</code> é a cerca. O script não sai de dentro dela.</li>
+          <li><span>02</span> CSS e JS têm o mesmo número. Não há função compartilhada.</li>
+          <li><span>03</span> Copie o palco e os dois arquivos. Deixe o trilho e a ficha.</li>
+        </ul>
+      </header>
+
+      <section class="pattern" id="toggle-squash" data-pattern="toggle-squash">
+        <p class="pattern__index">01</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Toggle squash</h2>
+            <p>O interruptor esmaga no clique e o knob viaja como borracha, sem sair do trilho.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="sq">
+                <button type="button" class="sq__button" data-sq-toggle role="switch" aria-checked="false">
+                  <span class="sq__track">
+                    <span class="sq__knob"></span>
+                  </span>
+                  <span class="sq__name">Notificações</span>
+                </button>
+              </div>
+              <p class="cue" data-sq-state>Desligadas. Clique e o trilho esmaga.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/01-toggle-squash.css</code>
+                <code>scripts/01-toggle-squash.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Um sim ou não que a pessoa usa o tempo todo. O esmagamento confirma o clique com o corpo.</p>
+              <h3>Gesto</h3>
+              <p>O trilho achata e estica num ciclo de 560&nbsp;ms. O knob só anda no <code>translate</code> e herda o squash do pai. <code>scale</code> e <code>translate</code> não se apagam.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="toggle-squash"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-on</code> junto com <code>aria-checked</code></dd>
+                <dt>Teclado</dt>
+                <dd>Space e Enter no botão</dd>
+                <dt>Movimento</dt>
+                <dd>Troca o estado e não esmaga</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Ação difícil de desfazer. Isso é o gesto 02.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="hold-to-confirm" data-pattern="hold-to-confirm">
+        <p class="pattern__index">02</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Hold to confirm</h2>
+            <p>Segurar até encher confirma. Soltar antes devolve o botão e não faz nada.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <button type="button" class="hc" data-hc>
+                <span class="hc__fill" data-hc-fill></span>
+                <span class="hc__label" data-hc-label>Segure para apagar</span>
+              </button>
+              <p class="cue" data-hc-status aria-live="polite">Segure até encher. Soltar antes cancela.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/02-hold-to-confirm.css</code>
+                <code>scripts/02-hold-to-confirm.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Apagar, enviar, pagar. Coisa que um clique seco erra fácil.</p>
+              <h3>Gesto</h3>
+              <p>Cerca de 0,9&nbsp;s com o ponteiro em cima, ou com Space preso. Sair do botão esvazia. O preenchimento é <code>scaleX</code> escrito direto no fill.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="hold-to-confirm"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-holding</code> enquanto segura, <code>.is-done</code> ao completar</dd>
+                <dt>Teclado</dt>
+                <dd>Segurar Space. Soltar antes cancela</dd>
+                <dt>Movimento</dt>
+                <dd>Confirma na hora, sem encher</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p><code>touch-action: none</code> está no botão para o scroll não roubar o dedo. Não use este gesto num controle que também arrasta.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="magnetic-button" data-pattern="magnetic-button">
+        <p class="pattern__index">03</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Magnetic button</h2>
+            <p>O botão anda uma fração do caminho até o ponteiro e volta com mola quando o ponteiro sai.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="mag-field" data-mag-field>
+                <button type="button" class="mag" data-mag>
+                  <span class="mag__label">Chegue perto</span>
+                </button>
+              </div>
+              <p class="cue" data-mag-cue>O tracejado é o alcance. O rótulo anda um pouco menos.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/03-magnetic-button.css</code>
+                <code>scripts/03-magnetic-button.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Um único convite numa área com folga. Hero, vazio, capa. Não numa fileira de botões.</p>
+              <h3>Gesto</h3>
+              <p>A conta usa o centro do campo, que não se move. Medir o botão já deslocado faz ele fugir. O rAF para quando assenta.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="magnetic-button"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>translate</code> no botão, um translate menor no rótulo</dd>
+                <dt>Teclado</dt>
+                <dd>Enter e Space clicam. Não há ímã</dd>
+                <dt>Movimento</dt>
+                <dd>Botão quieto. Toque também não puxa</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Rotate. A área de clique deixa de parecer onde o botão está.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="tap-pill-glide" data-pattern="tap-pill-glide">
+        <p class="pattern__index">04</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Tap pill glide</h2>
+            <p>Uma pílula só desliza até o período escolhido e estica um pouco no meio do caminho.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="glide">
+                <div class="glide__tabs" role="tablist" aria-label="Período">
+                  <span class="glide__pill" data-glide-pill aria-hidden="true"></span>
+                  <button type="button" id="glide-tab-dia" data-glide-tab role="tab" aria-selected="true" aria-controls="glide-panel" data-value="dia">Dia</button>
+                  <button type="button" id="glide-tab-semana" data-glide-tab role="tab" aria-selected="false" aria-controls="glide-panel" data-value="semana" tabindex="-1">Semana</button>
+                  <button type="button" id="glide-tab-mes" data-glide-tab role="tab" aria-selected="false" aria-controls="glide-panel" data-value="mes" tabindex="-1">Mês</button>
+                  <button type="button" id="glide-tab-ano" data-glide-tab role="tab" aria-selected="false" aria-controls="glide-panel" data-value="ano" tabindex="-1">Ano</button>
+                </div>
+                <p class="glide__panel" id="glide-panel" data-glide-panel role="tabpanel" aria-labelledby="glide-tab-dia">Hoje, até agora.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/04-tap-pill-glide.css</code>
+                <code>scripts/04-tap-pill-glide.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Dois a cinco filtros exclusivos. A pílula é o indicador. Não pinte o texto de outra cor e ainda por cima desenhe outra marca.</p>
+              <h3>Gesto</h3>
+              <p>O JS mede <code>offsetLeft</code> e <code>offsetWidth</code> do tab e grava <code>translate</code> e <code>width</code> na pílula. O esticar é <code>scale</code>, à parte.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="tap-pill-glide"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>aria-selected</code> no tab. A pílula não é um tab</dd>
+                <dt>Teclado</dt>
+                <dd>Setas, Home e End. Só o ativo entra no Tab</dd>
+                <dt>Movimento</dt>
+                <dd>A pílula troca de lugar sem deslizar</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Mais de cinco itens. Aí já é menu, não pílula.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="skeleton-handoff" data-pattern="skeleton-handoff">
+        <p class="pattern__index">05</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Skeleton handoff</h2>
+            <p>O osso e o texto dividem a mesma célula. Um apaga onde o outro acende, e o card não pula.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="sk-demo">
+                <article class="sk-card" data-sk-card aria-busy="true">
+                  <div class="sk-slot sk-slot--avatar">
+                    <span class="sk-bone sk-bone--avatar" aria-hidden="true"></span>
+                    <span class="sk-real sk-avatar" aria-hidden="true">AM</span>
+                  </div>
+                  <div class="sk-slot sk-slot--name">
+                    <span class="sk-bone sk-bone--name" aria-hidden="true"></span>
+                    <strong class="sk-real">Ana Martins</strong>
+                  </div>
+                  <div class="sk-slot sk-slot--role">
+                    <span class="sk-bone sk-bone--role" aria-hidden="true"></span>
+                    <span class="sk-real">Revisão de movimento</span>
+                  </div>
+                  <div class="sk-slot sk-slot--body">
+                    <span class="sk-bone sk-bone--body" aria-hidden="true"></span>
+                    <p class="sk-real">O texto nasce no mesmo retângulo do osso.</p>
+                  </div>
+                </article>
+                <button type="button" class="sk-replay" data-sk-replay>Carregar de novo</button>
+              </div>
+              <p class="cue">A primeira troca espera o bloco entrar na tela.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/05-skeleton-handoff.css</code>
+                <code>scripts/05-skeleton-handoff.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>A primeira pintura de um card cujo tamanho você já conhece. O osso copia o miolo, não um retângulo genérico.</p>
+              <h3>Gesto</h3>
+              <p>Cada slot é um grid de uma célula. Osso e conteúdo ocupam <code>1 / 1</code>. O texto invisível segura a altura. 1,1&nbsp;s depois entra <code>.is-ready</code>.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="skeleton-handoff"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-ready</code> no card. <code>aria-busy</code> no contrário</dd>
+                <dt>Teclado</dt>
+                <dd>Enter em “Carregar de novo”</dd>
+                <dt>Movimento</dt>
+                <dd>O conteúdo aparece direto, sem shimmer</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Esconder o texto com <code>display: none</code>. A célula perde a altura e o card pula na troca.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="button-to-progress" data-pattern="button-to-progress">
+        <p class="pattern__index">06</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Button to progress</h2>
+            <p>O mesmo botão encolhe até um círculo, o arco anda, vira confirmação e volta a ser botão.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="b2p-demo">
+                <button type="button" class="b2p" data-b2p>
+                  <span class="b2p__label" data-b2p-label>Publicar</span>
+                  <svg class="b2p__ring" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle data-b2p-ring cx="18" cy="18" r="15"></circle>
+                  </svg>
+                  <svg class="b2p__check" viewBox="0 0 36 36" aria-hidden="true">
+                    <path d="M10 18.5 L16 24.5 L26 12.5"></path>
+                  </svg>
+                </button>
+                <p class="cue" data-b2p-status aria-live="polite">Clique. Ele encolhe, o arco anda, depois confirma.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/06-button-to-progress.css</code>
+                <code>scripts/06-button-to-progress.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Uma ação com duração de verdade: publicar, enviar, gerar. O botão não some para dar lugar a um spinner solto.</p>
+              <h3>Gesto</h3>
+              <p>Fases: encolher, arco (1,3&nbsp;s), confirmação, voltar. O arco só começa no <code>transitionend</code> da largura. Um timeout de 700&nbsp;ms segura se a transição não disparar.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="button-to-progress"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-loading</code> e depois <code>.is-done</code>, no mesmo botão</dd>
+                <dt>Teclado</dt>
+                <dd>Enter e Space disparam. <code>aria-busy</code> enquanto anda</dd>
+                <dt>Movimento</dt>
+                <dd>Não encolhe. Troca o texto e o fundo</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Dois elementos, um botão e um loader, se a pessoa precisa reconhecer que é a mesma ação.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="origin-aware-menu" data-pattern="origin-aware-menu">
+        <p class="pattern__index">07</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Origin aware menu</h2>
+            <p>O menu cresce a partir do clique. Pelo teclado, cresce a partir do centro do gatilho.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="oa" data-oa>
+                <button type="button" class="oa__trigger" data-oa-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="oa-menu">
+                  Opções
+                  <span class="oa__chev" aria-hidden="true"></span>
+                </button>
+                <div class="oa__pop" id="oa-menu" data-oa-pop role="menu" aria-label="Opções do cartão" aria-hidden="true">
+                  <button type="button" class="oa__item" role="menuitem">Duplicar</button>
+                  <button type="button" class="oa__item" role="menuitem">Renomear</button>
+                  <button type="button" class="oa__item" role="menuitem">Mover</button>
+                  <button type="button" class="oa__item oa__item--quiet" role="menuitem">Arquivar</button>
+                </div>
+              </div>
+              <p class="cue" data-oa-status aria-live="polite">O menu cresce a partir do ponto do clique.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/07-origin-aware-menu.css</code>
+                <code>scripts/07-origin-aware-menu.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Um menu que nasce de um botão. A origem faz ele parecer continuação do clique, não um painel que caiu do céu.</p>
+              <h3>Gesto</h3>
+              <p><code>transform-origin</code> em pixels, medido com <code>scale: 1</code>. Com a escala fechada, o retângulo visual mente. Clique fora, Escape ou uma escolha fecham. <code>inert</code> tira o menu fechado do Tab.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="origin-aware-menu"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-open</code> no menu, <code>aria-expanded</code> no gatilho</dd>
+                <dt>Teclado</dt>
+                <dd>Enter abre. Seta para baixo entra. Escape fecha</dd>
+                <dt>Movimento</dt>
+                <dd>Abre sem escala, no mesmo lugar</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Centralizar o menu com <code>translate: -50%</code>. A origem do clique passa a empurrar o menu para o lado.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="search-expand" data-pattern="search-expand">
+        <p class="pattern__index">08</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Search expand</h2>
+            <p>O campo cresce a partir do ícone, para a direita. A lista filtra os gestos daqui.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="sx-demo">
+                <form class="sx" data-sx role="search" autocomplete="off">
+                  <button type="button" class="sx__icon" data-sx-open aria-expanded="false" aria-label="Abrir busca">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                      <path d="M16 16.5 L20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                    </svg>
+                  </button>
+                  <input class="sx__input" data-sx-input type="search" placeholder="Buscar um gesto" aria-label="Buscar um gesto" tabindex="-1">
+                </form>
+                <ul class="sx__list" data-sx-list role="listbox" aria-label="Gestos" hidden>
+                  <li><button type="button" role="option" data-label="Toggle squash">Toggle squash</button></li>
+                  <li><button type="button" role="option" data-label="Hold to confirm">Hold to confirm</button></li>
+                  <li><button type="button" role="option" data-label="Magnetic button">Magnetic button</button></li>
+                  <li><button type="button" role="option" data-label="Tap pill glide">Tap pill glide</button></li>
+                  <li><button type="button" role="option" data-label="Skeleton handoff">Skeleton handoff</button></li>
+                  <li><button type="button" role="option" data-label="Button to progress">Button to progress</button></li>
+                  <li><button type="button" role="option" data-label="Origin aware menu">Origin aware menu</button></li>
+                  <li><button type="button" role="option" data-label="Search expand">Search expand</button></li>
+                  <li><button type="button" role="option" data-label="Velocity tilt">Velocity tilt</button></li>
+                  <li><button type="button" role="option" data-label="Liquid heart">Liquid heart</button></li>
+                  <li><button type="button" role="option" data-label="Charts">Charts</button></li>
+                  <li><button type="button" role="option" data-label="Date range">Date range</button></li>
+                  <li><button type="button" role="option" data-label="Modal open">Modal open</button></li>
+                  <li><button type="button" role="option" data-label="Dropdown">Dropdown</button></li>
+                  <li><button type="button" role="option" data-label="Loading screen">Loading screen</button></li>
+                  <li class="sx__empty" data-sx-empty hidden>Nenhum gesto com esse nome.</li>
+                </ul>
+              </div>
+              <p class="cue" data-sx-status>A busca está recolhida.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/08-search-expand.css</code>
+                <code>scripts/08-search-expand.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>A busca não pode ocupar a barra o tempo todo. O ícone fechado é a largura de repouso. O bloco em volta já tem a largura final, então o crescimento não empurra os vizinhos para o lado.</p>
+              <h3>Gesto</h3>
+              <p>A form vai de 52&nbsp;px até 100% do demo. Escape limpa; Escape de novo recolhe. Clique fora só recolhe se o campo estiver vazio. O <code>&lt;mark&gt;</code> é feito com nós de texto.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="search-expand"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-open</code> na form, <code>aria-expanded</code> no ícone</dd>
+                <dt>Teclado</dt>
+                <dd>Enter abre ou escolhe. Setas andam na lista. Escape limpa e recolhe</dd>
+                <dt>Movimento</dt>
+                <dd>O campo aparece já na largura final</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Input abaixo de 16&nbsp;px. No iOS o foco dá zoom. Num produto, ligue também <code>aria-activedescendant</code>.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="velocity-tilt" data-pattern="velocity-tilt">
+        <p class="pattern__index">09</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Velocity tilt</h2>
+            <p>A inclinação segue o ponteiro, e a velocidade dá um tranco por cima. Parar não é a mesma coisa que passar rápido.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="vt" data-vt>
+                <article class="vt__card" data-vt-card>
+                  <div class="vt__glare" data-vt-glare aria-hidden="true"></div>
+                  <p class="vt__kicker">Passe</p>
+                  <h3>Atelier 10</h3>
+                  <p>Um cartão com espessura.</p>
+                  <span class="vt__chip">Gestos</span>
+                </article>
+              </div>
+              <p class="cue" data-vt-cue>Devagar encosta. Rápido dá um tranco.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/09-velocity-tilt.css</code>
+                <code>scripts/09-velocity-tilt.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Um objeto só, com cara de matéria: passe, capa, cartão. Não em parágrafo, não em lista.</p>
+              <h3>Gesto</h3>
+              <p>A perspectiva mora no pai, que não gira. Posição dá até uns 11°. Velocidade, em px/ms, soma no máximo 16°. Ao sair, o que sobrou de velocidade ainda peteleca, e a mola assenta.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="velocity-tilt"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>rotateX</code> e <code>rotateY</code> no cartão. <code>--gx</code> e <code>--gy</code> no brilho</dd>
+                <dt>Teclado</dt>
+                <dd>Não se aplica. É gesto de ponteiro</dd>
+                <dt>Movimento</dt>
+                <dd>Cartão de frente. Toque também não inclina</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Ler o retângulo do cartão já rotacionado. A leitura oscila. Use o pai sem transform.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="liquid-heart" data-pattern="liquid-heart">
+        <p class="pattern__index">10</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Liquid heart</h2>
+            <p>O coração esmaga, o líquido sobe dentro do contorno e três gotas saltam. Clicar de novo esvazia.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="lh-demo">
+                <button type="button" class="lh" data-lh aria-pressed="false" aria-label="Guardar. 128 pessoas guardaram">
+                  <span class="lh__drops" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <svg class="lh__svg" viewBox="0 0 64 64" aria-hidden="true">
+                    <defs>
+                      <clipPath id="liquid-heart-clip" clipPathUnits="userSpaceOnUse">
+                        <path d="M32.2 54.8C18.2 45.4 8 36.2 8 25.4 8 17.6 13.9 12 21.2 12 25.6 12 29.2 14.3 32.2 18.4 35.2 14.3 38.8 12 43.2 12 50.5 12 56.2 17.6 56.2 25.4 56.2 36.2 46.2 45.4 32.2 54.8Z"></path>
+                      </clipPath>
+                    </defs>
+                    <g clip-path="url(#liquid-heart-clip)">
+                      <g data-lh-fill transform="translate(0 50)">
+                        <path data-lh-wave></path>
+                      </g>
+                    </g>
+                    <path class="lh__outline" d="M32.2 54.8C18.2 45.4 8 36.2 8 25.4 8 17.6 13.9 12 21.2 12 25.6 12 29.2 14.3 32.2 18.4 35.2 14.3 38.8 12 43.2 12 50.5 12 56.2 17.6 56.2 25.4 56.2 36.2 46.2 45.4 32.2 54.8Z"></path>
+                  </svg>
+                </button>
+                <p class="lh__count"><span data-lh-count>128</span> guardaram</p>
+              </div>
+              <p class="cue">Clique para encher. Clique de novo para esvaziar.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/10-liquid-heart.css</code>
+                <code>scripts/10-liquid-heart.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Guardar, curtir, favoritar. Uma ação que a pessoa gosta de repetir e que merece um corpo, não só uma troca de ícone.</p>
+              <h3>Gesto</h3>
+              <p>O clip é o próprio coração. O grupo do líquido sobe de <code>translateY 50</code> até <code>-8</code>. A crista é um seno refeito no rAF, e o rAF para fora da tela. As gotas são a classe <code>.is-pop</code>, só ao guardar.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="liquid-heart"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-liked</code> e <code>aria-pressed</code>. O número usa algarismos tabulares</dd>
+                <dt>Teclado</dt>
+                <dd>Enter e Space</dd>
+                <dt>Movimento</dt>
+                <dd>Enche ou esvazia na hora, sem gotas e sem onda</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Repetir <code>id="liquid-heart-clip"</code>. O segundo coração seria cortado pelo primeiro. Um id por instância.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="charts" data-pattern="charts">
+        <p class="pattern__index">11</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Charts</h2>
+            <p>Uma série, dois jeitos de ler. Linha para a tendência, barras para o tamanho de cada dia. O eixo não se mexe.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="ch is-line" data-ch>
+                <header class="ch__top">
+                  <h3 class="ch__title">Visitas <span>nesta semana</span></h3>
+                  <div class="ch__switch" role="tablist" aria-label="Tipo do gráfico">
+                    <button type="button" role="tab" data-ch-kind="line" aria-selected="true">Linha</button>
+                    <button type="button" role="tab" data-ch-kind="bar" aria-selected="false" tabindex="-1">Barras</button>
+                  </div>
+                </header>
+                <div class="ch__plot">
+                  <svg class="ch__svg" data-ch-svg viewBox="0 0 320 168"></svg>
+                  <p class="ch__tip" data-ch-tip hidden></p>
+                </div>
+              </div>
+              <p class="cue" data-ch-cue>Passe o ponteiro ou use as setas no gráfico.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/11-charts.css</code>
+                <code>scripts/11-charts.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Uma série curta que a pessoa compara no tempo. Trocar o tipo muda a leitura, não o dado e não o eixo.</p>
+              <h3>Gesto</h3>
+              <p>O SVG nasce do script. A linha desenha com <code>pathLength="1"</code> e <code>stroke-dashoffset</code> de 1 a 0. As barras crescem de baixo com <code>scale</code>. O interruptor é um fundo selecionado. A pílula que desliza mora no gesto 04.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="charts"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-line</code> ou <code>.is-bar</code>, <code>.is-drawn</code> na entrada, <code>.is-hot</code> no ponto</dd>
+                <dt>Teclado</dt>
+                <dd>Setas no gráfico andam o dia. Setas no interruptor trocam linha e barras</dd>
+                <dt>Movimento</dt>
+                <dd>O quadro final, sem desenhar</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Uma biblioteca para sete pontos. A série e o teto do eixo moram no começo do JS. Mude lá.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="date-range" data-pattern="date-range">
+        <p class="pattern__index">12</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Date range</h2>
+            <p>Um campo partido em De e Até. Um calendário, da mesma largura, abre embaixo.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="dr" data-dr>
+                <div class="dr__fields">
+                  <button type="button" class="dr__field" data-dr-open="start" aria-expanded="false">
+                    <span>De</span>
+                    <strong data-dr-start>Escolher</strong>
+                  </button>
+                  <button type="button" class="dr__field" data-dr-open="end" aria-expanded="false">
+                    <span>Até</span>
+                    <strong data-dr-end>Escolher</strong>
+                  </button>
+                </div>
+                <div class="dr__pop" data-dr-pop hidden>
+                  <div class="dr__nav">
+                    <button type="button" data-dr-prev aria-label="Mês anterior"><span class="dr__chev dr__chev--prev"></span></button>
+                    <p data-dr-label></p>
+                    <button type="button" data-dr-next aria-label="Próximo mês"><span class="dr__chev dr__chev--next"></span></button>
+                  </div>
+                  <div class="dr__week" data-dr-week></div>
+                  <div class="dr__grid" data-dr-grid></div>
+                  <div class="dr__foot">
+                    <button type="button" class="dr__clear" data-dr-clear>Limpar</button>
+                  </div>
+                </div>
+              </div>
+              <p class="cue" data-dr-status>Escolha o de, depois o até.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/12-date-range.css</code>
+                <code>scripts/12-date-range.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Um intervalo com começo e fim. Filtro, período, estadia. Um controle só, não dois campos soltos.</p>
+              <h3>Gesto</h3>
+              <p>O primeiro clique marca o início e limpa o fim. O segundo marca o fim e troca se vier antes. Com o fim vazio, o ponteiro pinta a prévia. A semana começa no domingo. <code>WEEK_START</code> no JS vira isso para segunda. Clique fora, Escape ou Limpar resolvem.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="date-range"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-open</code>, <code>.is-active</code> no campo, <code>.is-start</code> <code>.is-end</code> <code>.is-between</code> <code>.is-preview</code></dd>
+                <dt>Teclado</dt>
+                <dd>Setas andam os 42 dias. Escape fecha</dd>
+                <dt>Movimento</dt>
+                <dd>O calendário aparece no lugar</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p><code>input type="date"</code>, que muda de cara em cada sistema. Compare as datas na meia-noite local, nunca com <code>toISOString</code>. Dois meses cabem numa barra larga. Neste palco, um mês.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="modal-open" data-pattern="modal-open">
+        <p class="pattern__index">13</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Modal open</h2>
+            <p>O diálogo nativo cobre a página de verdade. Sobe um pouco, o véu escurece, e o foco volta para quem abriu.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <button type="button" class="md__open" data-md-open>Abrir a ficha</button>
+              <dialog class="md" data-md aria-labelledby="md-title">
+                <div class="md__card">
+                  <p class="md__kicker">Ficha</p>
+                  <h3 id="md-title">Ana Martins</h3>
+                  <p>Revisão de movimento. O gesto entra, espera, e devolve a página no mesmo botão.</p>
+                  <button type="button" class="md__close" data-md-close>Fechar</button>
+                </div>
+              </dialog>
+              <p class="cue">Escape ou o véu devolvem o foco. O miolo não fecha.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/13-modal-open.css</code>
+                <code>scripts/13-modal-open.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Uma ficha curta que pede a página inteira por um instante. Uma lista de verbos é o gesto 07, não este.</p>
+              <h3>Gesto</h3>
+              <p><code>showModal()</code> abre na camada de cima. <code>.is-closing</code> segura o <code>close()</code> até a saída acabar, senão o navegador apaga o diálogo no primeiro frame. O clique no véu chega com <code>target === dialog</code>.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="modal-open"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-closing</code> até o <code>close()</code>. O diálogo não nasce com <code>open</code></dd>
+                <dt>Teclado</dt>
+                <dd>Escape fecha. Tab fica dentro do diálogo</dd>
+                <dt>Movimento</dt>
+                <dd>Abre e fecha no lugar</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Chamar <code>close()</code> no mesmo instante do Escape. A saída não chega a existir. E usar este diálogo no lugar do menu do gesto 07.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="dropdown" data-pattern="dropdown">
+        <p class="pattern__index">14</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Dropdown</h2>
+            <p>O campo mostra o substantivo escolhido. A lista tem a mesma largura e um visto no item atual.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="dd" data-dd>
+                <p class="dd__label" id="dd-label">Lugar</p>
+                <button type="button" class="dd__button" data-dd-button aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-list" aria-labelledby="dd-label dd-value">
+                  <strong id="dd-value" data-dd-value>Janela</strong>
+                  <span class="dd__chev" aria-hidden="true"></span>
+                </button>
+                <ul class="dd__list" id="dd-list" data-dd-list role="listbox" aria-labelledby="dd-label" hidden>
+                  <li><button type="button" role="option" aria-selected="true">Janela</button></li>
+                  <li><button type="button" role="option" aria-selected="false">Balcão</button></li>
+                  <li><button type="button" role="option" aria-selected="false">Calçada</button></li>
+                  <li><button type="button" role="option" aria-selected="false">Salão</button></li>
+                </ul>
+              </div>
+              <p class="cue" data-dd-status>Lugar: Janela.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/14-dropdown.css</code>
+                <code>scripts/14-dropdown.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Escolher um nome que o campo passa a mostrar. Lugar, status, categoria. Não dispara uma ação.</p>
+              <h3>Gesto</h3>
+              <p>Clique abre e fecha. Setas entram na lista. Enter e Space escolhem. As primeiras letras pulam para o item, numa janela de 500&nbsp;ms. Clique fora fecha e deixa o valor como está. O menu de verbos, que nasce no clique, é o gesto 07.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="dropdown"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-open</code>, <code>aria-expanded</code>, <code>aria-selected</code></dd>
+                <dt>Teclado</dt>
+                <dd>Setas, Home, End, Enter, Space, letras, Escape</dd>
+                <dt>Movimento</dt>
+                <dd>A seta gira. Sem movimento, ela só troca</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Uma lista de ações dentro deste campo. Aqui a escolha substitui o texto. Não executa um verbo.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="loading-screen" data-pattern="loading-screen">
+        <p class="pattern__index">15</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Loading screen</h2>
+            <p>Marca, uma barra, uma frase. A tela sai e o miolo fica. Aqui ela cobre só o palco.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="ld" data-ld>
+                <div class="ld__ready">
+                  <p class="ld__kicker">Pronto</p>
+                  <p>Os gestos já estão na mesa.</p>
+                  <button type="button" class="ld__replay" data-ld-replay>Ver de novo</button>
+                </div>
+                <div class="ld__screen">
+                  <p class="ld__mark">Atelier</p>
+                  <div class="ld__track"><span class="ld__bar" data-ld-bar></span></div>
+                  <p class="ld__status" data-ld-status>Separando os gestos</p>
+                </div>
+              </div>
+              <p class="cue">No produto, este véu cobre a viewport. Aqui ele fica no palco.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/15-loading-screen.css</code>
+                <code>scripts/15-loading-screen.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>A página ainda não tem o que mostrar, e o vazio precisa de um nome. Uma vez, na entrada. Ver de novo existe para a referência.</p>
+              <h3>Gesto</h3>
+              <p>A barra é <code>scaleX</code> em 1,2&nbsp;s. No fim, <code>.is-done</code> some com a tela. O palco entra na tela e a primeira corrida dispara. Cobrir o catálogo inteiro deixaria a referência inutilizável. No produto, o mesmo bloco usa <code>position: fixed</code> e cobre o viewport.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="loading-screen"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-running</code> enche a barra. <code>.is-done</code> solta a tela</dd>
+                <dt>Teclado</dt>
+                <dd>O botão Ver de novo</dd>
+                <dt>Movimento</dt>
+                <dd>O miolo aparece na hora</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Observar a section inteira. Ela é mais alta que a tela e o limiar nunca dispara. Observe o palco. E não deixe o véu sem saída: reduced motion pula direto para o pronto.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <h2>O que levar</h2>
+        <p>O gesto mora no arquivo numerado. O chrome desta página — trilho, palco, ficha — mora no 00. Leve o gesto. Deixe a capa.</p>
+        <pre class="tree">ux-atelier/
+  index.html
+  styles/
+    00-base.css
+    01-toggle-squash.css
+    02-hold-to-confirm.css
+    03-magnetic-button.css
+    04-tap-pill-glide.css
+    05-skeleton-handoff.css
+    06-button-to-progress.css
+    07-origin-aware-menu.css
+    08-search-expand.css
+    09-velocity-tilt.css
+    10-liquid-heart.css
+    11-charts.css
+    12-date-range.css
+    13-modal-open.css
+    14-dropdown.css
+    15-loading-screen.css
+  scripts/
+    00-shell.js
+    01-toggle-squash.js
+    02-hold-to-confirm.js
+    03-magnetic-button.js
+    04-tap-pill-glide.js
+    05-skeleton-handoff.js
+    06-button-to-progress.js
+    07-origin-aware-menu.js
+    08-search-expand.js
+    09-velocity-tilt.js
+    10-liquid-heart.js
+    11-charts.js
+    12-date-range.js
+    13-modal-open.js
+    14-dropdown.js
+    15-loading-screen.js</pre>
+      </footer>
+    </main>
+  </div>
+
+  <noscript>
+    <p>Os gestos precisam de JavaScript. O texto de cada ficha continua legível no código da página.</p>
+  </noscript>
+</body>
+</html>

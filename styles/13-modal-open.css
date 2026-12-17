@@ -1,0 +1,125 @@
+/* ============================================================
+   13 · Modal open
+   Escopo: [data-pattern="modal-open"]
+
+   <dialog> nativo. showModal() põe o diálogo na camada de
+   cima e deixa o resto inert. O véu é o ::backdrop.
+   .is-closing segura o close() até a saída acabar, senão
+   o navegador apaga o diálogo no primeiro frame.
+
+   Não use isto para uma lista de ações. Isso é o gesto 07.
+   ============================================================ */
+
+[data-pattern="modal-open"] {
+  --md-ink: var(--ink, #1c1714);
+  --md-paper: var(--white, #fffcf7);
+  --md-soft: var(--ink-soft, #5e564e);
+}
+
+[data-pattern="modal-open"] .md__open,
+[data-pattern="modal-open"] .md__close {
+  border: 0;
+  border-radius: 999px;
+  background: var(--md-ink);
+  color: var(--md-paper);
+  font-weight: 500;
+}
+
+[data-pattern="modal-open"] .md__open {
+  height: 52px;
+  padding: 0 22px;
+}
+
+[data-pattern="modal-open"] .md {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--md-ink);
+  max-width: calc(100vw - 32px);
+}
+
+[data-pattern="modal-open"] .md::backdrop {
+  background: rgba(28, 23, 20, 0.46);
+}
+
+[data-pattern="modal-open"] .md[open] {
+  animation: md-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="modal-open"] .md[open]::backdrop {
+  animation: md-fade 200ms ease;
+}
+
+[data-pattern="modal-open"] .md.is-closing {
+  animation: md-out 180ms ease forwards;
+}
+
+[data-pattern="modal-open"] .md.is-closing::backdrop {
+  animation: md-fade-out 180ms ease forwards;
+}
+
+[data-pattern="modal-open"] .md__card {
+  width: min(400px, calc(100vw - 32px));
+  padding: 28px 28px 22px;
+  border-radius: 24px;
+  background: var(--md-paper);
+  box-shadow: 0 30px 70px rgba(28, 23, 20, 0.22);
+}
+
+[data-pattern="modal-open"] .md__kicker {
+  margin: 0;
+  color: var(--terracotta, #c24b32);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+[data-pattern="modal-open"] .md__card h3 {
+  margin: 8px 0 0;
+  font-family: var(--serif, Georgia, serif);
+  font-weight: 560;
+  font-size: 2.2rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+[data-pattern="modal-open"] .md__card p:last-of-type {
+  margin: 12px 0 0;
+  color: var(--md-soft);
+}
+
+[data-pattern="modal-open"] .md__close {
+  height: 44px;
+  margin-top: 20px;
+  padding: 0 18px;
+}
+
+@keyframes md-in {
+  from { opacity: 0; translate: 0 12px; scale: 0.96; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes md-out {
+  from { opacity: 1; translate: 0 0; scale: 1; }
+  to { opacity: 0; translate: 0 8px; scale: 0.98; }
+}
+
+@keyframes md-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes md-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="modal-open"] .md,
+  [data-pattern="modal-open"] .md::backdrop,
+  [data-pattern="modal-open"] .md.is-closing,
+  [data-pattern="modal-open"] .md.is-closing::backdrop {
+    animation: none;
+  }
+}

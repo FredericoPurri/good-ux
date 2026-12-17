@@ -1,0 +1,119 @@
+/* ============================================================
+   06 · Button to progress
+   Escopo: [data-pattern="button-to-progress"]
+
+   Markup: UM botão .b2p
+     span.b2p__label
+     svg.b2p__ring > circle
+     svg.b2p__check
+
+   .is-loading  largura vai a 56px (círculo) e o arco aparece
+   .is-done     o arco sai, o check entra, o fundo vira pinho
+
+   A largura tem transição. O JS espera transitionend de
+   "width" antes de contar o progresso, senão o arco anda
+   enquanto o botão ainda está virando círculo.
+   O arco lê stroke-dashoffset, escrito pelo JS.
+   ============================================================ */
+
+[data-pattern="button-to-progress"] {
+  --b2p-ink: var(--ink, #1c1714);
+  --b2p-paper: var(--white, #fffcf7);
+  --b2p-done: var(--pine, #1e4a42);
+}
+
+[data-pattern="button-to-progress"] .b2p-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+[data-pattern="button-to-progress"] .b2p {
+  position: relative;
+  width: 168px;
+  height: 56px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--b2p-ink);
+  color: var(--b2p-paper);
+  transition:
+    width 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 320ms ease;
+}
+
+[data-pattern="button-to-progress"] .b2p:disabled {
+  cursor: progress;
+  opacity: 1;
+}
+
+[data-pattern="button-to-progress"] .b2p.is-loading,
+[data-pattern="button-to-progress"] .b2p.is-done {
+  width: 56px;
+}
+
+[data-pattern="button-to-progress"] .b2p.is-done { background: var(--b2p-done); }
+
+[data-pattern="button-to-progress"] .b2p__label {
+  grid-area: 1 / 1;
+  font-weight: 500;
+  transition: opacity 140ms ease;
+}
+
+[data-pattern="button-to-progress"] .b2p.is-loading .b2p__label,
+[data-pattern="button-to-progress"] .b2p.is-done .b2p__label {
+  opacity: 0;
+}
+
+[data-pattern="button-to-progress"] .b2p__ring,
+[data-pattern="button-to-progress"] .b2p__check {
+  grid-area: 1 / 1;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+}
+
+[data-pattern="button-to-progress"] .b2p.is-loading .b2p__ring { opacity: 1; }
+
+[data-pattern="button-to-progress"] .b2p.is-done .b2p__check {
+  opacity: 1;
+  animation: b2p-pop 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="button-to-progress"] .b2p__ring circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transform-origin: center;
+  rotate: -90deg;
+}
+
+[data-pattern="button-to-progress"] .b2p__check path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes b2p-pop {
+  0% { scale: 0.6; }
+  100% { scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="button-to-progress"] .b2p,
+  [data-pattern="button-to-progress"] .b2p.is-loading,
+  [data-pattern="button-to-progress"] .b2p.is-done {
+    transition: none;
+    width: 168px;
+  }
+  [data-pattern="button-to-progress"] .b2p__ring,
+  [data-pattern="button-to-progress"] .b2p.is-done .b2p__check { display: none; }
+  [data-pattern="button-to-progress"] .b2p.is-done .b2p__label { opacity: 1; }
+}
