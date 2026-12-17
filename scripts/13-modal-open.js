@@ -1,12 +1,14 @@
 /* ============================================================
    13 · Modal open
    Escopo: [data-pattern="modal-open"]
-   showModal() abre na camada de cima. O fechamento com
-   animação precisa preventDefault no cancel (Escape) e
-   esperar a animação antes de dialog.close().
-   Clique no ::backdrop chega como clique no próprio dialog,
-   com target === dialog. Clique no miolo não fecha.
-   O foco volta ao gatilho.
+   showModal() abre na camada de cima. A origem é o centro
+   do botão (--md-x, --md-y). O diálogo pousa no centro da
+   tela. O blur do véu mora na mesma animação.
+   O fechamento com animação precisa preventDefault no
+   cancel (Escape) e esperar a animação antes de
+   dialog.close(). Clique no ::backdrop chega como clique
+   no próprio dialog, com target === dialog.
+   O X, o véu ou Escape devolvem o foco ao gatilho.
    ============================================================ */
 (function () {
   "use strict";
@@ -21,6 +23,14 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var closing = false;
+
+  function place() {
+    var rect = trigger.getBoundingClientRect();
+    var dx = rect.left + rect.width / 2 - window.innerWidth / 2;
+    var dy = rect.top + rect.height / 2 - window.innerHeight / 2;
+    dialog.style.setProperty("--md-x", dx.toFixed(1) + "px");
+    dialog.style.setProperty("--md-y", dy.toFixed(1) + "px");
+  }
 
   function finish() {
     if (!dialog.open) return;
@@ -44,12 +54,18 @@
       done = true;
       finish();
     }
-    dialog.addEventListener("animationend", end, { once: true });
-    window.setTimeout(end, 240);
+    function onEnd(event) {
+      if (event.target !== dialog) return;
+      dialog.removeEventListener("animationend", onEnd);
+      end();
+    }
+    dialog.addEventListener("animationend", onEnd);
+    window.setTimeout(end, 380);
   }
 
   trigger.addEventListener("click", function () {
     if (dialog.open) return;
+    place();
     dialog.showModal();
   });
 

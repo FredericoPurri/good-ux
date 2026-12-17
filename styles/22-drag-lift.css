@@ -1,0 +1,48 @@
+/* ============================================================
+   22 · Drag lift
+   Escopo: [data-pattern="drag-lift"]
+   O card sobe no ponteiro. A ordem muda no DOM quando o
+   ponteiro cruza o meio do vizinho. Setas fazem o mesmo.
+   touch-action: none para o dedo não rolar a página.
+   ============================================================ */
+
+[data-pattern="drag-lift"] {
+  --dl-ink: var(--ink, #1c1714);
+  --dl-paper: var(--white, #fffcf7);
+}
+
+[data-pattern="drag-lift"] .dl__list {
+  width: min(100%, 280px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  touch-action: none;
+}
+
+[data-pattern="drag-lift"] .dl__card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--dl-paper);
+  color: var(--dl-ink);
+  box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.08), 0 8px 18px rgba(28, 23, 20, 0.04);
+  font-weight: 500;
+  cursor: grab;
+  transition: scale 180ms ease, box-shadow 180ms ease;
+}
+
+[data-pattern="drag-lift"] .dl__card.is-lifted {
+  position: relative;
+  z-index: 2;
+  scale: 1.03;
+  cursor: grabbing;
+  box-shadow: 0 16px 32px rgba(28, 23, 20, 0.16), 0 0 0 1px rgba(28, 23, 20, 0.08);
+  transition: scale 180ms ease, box-shadow 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="drag-lift"] .dl__card,
+  [data-pattern="drag-lift"] .dl__card.is-lifted { transition: none; }
+}

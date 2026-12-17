@@ -1,0 +1,90 @@
+/* ============================================================
+   26 · Delete collapse
+   Escopo: [data-pattern="delete-collapse"]
+   A linha é um grid 1fr. Ao sair, vira 0fr e o miolo,
+   com overflow hidden, não deixa buraco. O JS só remove
+   depois da transição.
+   ============================================================ */
+
+[data-pattern="delete-collapse"] {
+  --dc-ink: var(--ink, #1c1714);
+  --dc-paper: var(--white, #fffcf7);
+  --dc-soft: var(--ink-soft, #5e564e);
+  --dc-bad: var(--terracotta, #c24b32);
+}
+
+[data-pattern="delete-collapse"] .dc {
+  width: min(100%, 320px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+[data-pattern="delete-collapse"] .dc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-pattern="delete-collapse"] .dc__item {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 280ms ease;
+}
+
+[data-pattern="delete-collapse"] .dc__item.is-leaving { grid-template-rows: 0fr; }
+
+[data-pattern="delete-collapse"] .dc__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+[data-pattern="delete-collapse"] .dc__row {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 8px 0 16px;
+  border-radius: 16px;
+  background: var(--dc-paper);
+  color: var(--dc-ink);
+  box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.08);
+}
+
+[data-pattern="delete-collapse"] .dc__del {
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dc-bad);
+  font-size: 0.85rem;
+}
+
+[data-pattern="delete-collapse"] .dc__empty {
+  margin: 0;
+  text-align: center;
+  color: var(--dc-soft);
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.35rem;
+}
+
+[data-pattern="delete-collapse"] .dc__empty[hidden] { display: none; }
+
+[data-pattern="delete-collapse"] .dc__reset {
+  align-self: center;
+  border: 0;
+  background: transparent;
+  color: var(--dc-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="delete-collapse"] .dc__item { transition: none; }
+}

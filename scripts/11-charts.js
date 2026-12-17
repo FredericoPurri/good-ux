@@ -200,14 +200,40 @@
     });
   }
 
+  var seen = false;
+  var drawToken = 0;
+
+  function reveal() {
+    var token = drawToken + 1;
+    drawToken = token;
+    if (reduce.matches) {
+      chart.classList.add("is-drawn");
+      return;
+    }
+    chart.classList.remove("is-drawn");
+    void chart.offsetWidth;
+    requestAnimationFrame(function () {
+      if (token !== drawToken) return;
+      chart.classList.add("is-drawn");
+    });
+  }
+
   draw();
   setKind("line");
   svg.setAttribute("tabindex", "0");
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "Visitas de segunda a domingo");
 
-  if (reduce.matches) chart.classList.add("is-drawn");
-  else requestAnimationFrame(function () { chart.classList.add("is-drawn"); });
+  if (reduce.matches || !("IntersectionObserver" in window)) reveal();
+  else {
+    var observer = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      seen = true;
+      observer.disconnect();
+      reveal();
+    }, { threshold: 0.4 });
+    observer.observe(chart);
+  }
 
   svg.addEventListener("pointermove", function (event) {
     var box = svg.getBoundingClientRect();
@@ -235,12 +261,16 @@
   });
 
   tabs.forEach(function (tab, index) {
-    tab.addEventListener("click", function () { setKind(tab.dataset.chKind); });
+    tab.addEventListener("click", function () {
+      setKind(tab.dataset.chKind);
+      if (seen || reduce.matches) reveal();
+    });
     tab.addEventListener("keydown", function (event) {
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
       var next = event.key === "ArrowRight" ? (index + 1) % tabs.length : (index - 1 + tabs.length) % tabs.length;
       setKind(tabs[next].dataset.chKind);
+      if (seen || reduce.matches) reveal();
       tabs[next].focus();
     });
   });

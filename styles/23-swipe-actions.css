@@ -1,0 +1,97 @@
+/* ============================================================
+   23 · Swipe actions
+   Escopo: [data-pattern="swipe-actions"]
+   A face desliza e as ações, que já estavam atrás, aparecem.
+   O dedo continua rolando a página: touch-action pan-y.
+   Apagar colapsa a linha. Arquivar só marca e fecha.
+   ============================================================ */
+
+[data-pattern="swipe-actions"] {
+  --sw-ink: var(--ink, #1c1714);
+  --sw-paper: var(--white, #fffcf7);
+  --sw-soft: var(--ink-soft, #5e564e);
+}
+
+[data-pattern="swipe-actions"] .sw__list {
+  width: min(100%, 340px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-pattern="swipe-actions"] .sw__item {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 280ms ease, opacity 280ms ease;
+}
+
+[data-pattern="swipe-actions"] .sw__item.is-leaving {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+[data-pattern="swipe-actions"] .sw__clip { min-height: 0; overflow: hidden; }
+
+[data-pattern="swipe-actions"] .sw__row {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--terracotta, #c24b32);
+}
+
+[data-pattern="swipe-actions"] .sw__actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 168px;
+  display: flex;
+}
+
+[data-pattern="swipe-actions"] .sw__act {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #fffcf7;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+[data-pattern="swipe-actions"] .sw__act--archive { background: var(--pine, #1e4a42); }
+
+[data-pattern="swipe-actions"] .sw__face {
+  position: relative;
+  z-index: 1;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px 0 16px;
+  background: var(--sw-paper);
+  color: var(--sw-ink);
+  translate: 0 0;
+  transition: translate 220ms ease;
+  touch-action: pan-y;
+}
+
+[data-pattern="swipe-actions"] .sw__row.is-open .sw__face { translate: -168px 0; }
+
+[data-pattern="swipe-actions"] .sw__row.is-archived .sw__face { color: var(--sw-soft); }
+
+[data-pattern="swipe-actions"] .sw__key {
+  border: 0;
+  background: transparent;
+  color: var(--sw-soft);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="swipe-actions"] .sw__face,
+  [data-pattern="swipe-actions"] .sw__item { transition: none; }
+}

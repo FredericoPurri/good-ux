@@ -1,0 +1,97 @@
+/* ============================================================
+   18 · Input shake
+   Escopo: [data-pattern="input-shake"]
+
+   Vibra o campo, no envio, quando o valor é recusado.
+   A frase de erro não vibra. O botão não vibra.
+   Corrigir enquanto digita tira o vermelho sem repetir o gesto.
+
+   .is-invalid no campo recusado
+   .is-valid no campo aceito
+   .is-shake só durante a animação
+   ============================================================ */
+
+[data-pattern="input-shake"] {
+  --sk-ink: var(--ink, #1c1714);
+  --sk-paper: var(--white, #fffcf7);
+  --sk-bad: var(--terracotta, #c24b32);
+  --sk-good: var(--pine, #1e4a42);
+}
+
+[data-pattern="input-shake"] .sk {
+  width: min(100%, 380px);
+}
+
+[data-pattern="input-shake"] .sk__label {
+  display: block;
+  margin: 0 0 8px 4px;
+  color: var(--muted, #8a8178);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-pattern="input-shake"] .sk__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-pattern="input-shake"] .sk__field {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-pattern="input-shake"] .sk__field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sk-paper);
+  color: var(--sk-ink);
+  font-size: 16px;
+  box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.12), 0 12px 28px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="input-shake"] .sk__field.is-invalid input {
+  box-shadow: 0 0 0 1.5px var(--sk-bad);
+}
+
+[data-pattern="input-shake"] .sk__field.is-valid input {
+  box-shadow: 0 0 0 1.5px var(--sk-good);
+}
+
+[data-pattern="input-shake"] .sk__field.is-shake {
+  animation: sk-shake 420ms ease;
+}
+
+[data-pattern="input-shake"] .sk__go {
+  height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sk-ink);
+  color: var(--sk-paper);
+  font-weight: 500;
+}
+
+[data-pattern="input-shake"] .sk__error {
+  min-height: 1.3em;
+  margin: 8px 0 0 4px;
+  color: var(--sk-bad);
+  font-size: 0.92rem;
+}
+
+@keyframes sk-shake {
+  0%, 100% { translate: 0 0; }
+  15% { translate: -6px 0; }
+  30% { translate: 5px 0; }
+  45% { translate: -4px 0; }
+  60% { translate: 3px 0; }
+  75% { translate: -2px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="input-shake"] .sk__field.is-shake { animation: none; }
+}

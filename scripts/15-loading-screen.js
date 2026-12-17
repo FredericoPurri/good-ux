@@ -1,17 +1,19 @@
 /* ============================================================
    15 · Loading screen
    Escopo: [data-pattern="loading-screen"]
-   BAR_MS = 1200. A barra é scaleX. No transitionend de
-   transform entra .is-done e a tela sai.
-   Um timeout de 1500 ms segura se a transição não disparar.
+   A tela nasce de um véu radial no centro do palco, a barra
+   corre, e o mesmo véu recolhe até o centro.
+   COVER_MS abre. BAR_MS enche. CLOSE_MS fecha.
+   Timeouts seguram se a transição não disparar.
    A primeira vez espera o palco entrar na tela. "Ver de novo"
-   rearma: tira .is-done, zera a barra, corre outra vez.
-   Reduced motion mostra o miolo na hora.
+   rearma. Reduced motion mostra o miolo na hora.
    ============================================================ */
 (function () {
   "use strict";
 
+  var COVER_MS = 480;
   var BAR_MS = 1200;
+  var CLOSE_MS = 540;
 
   var root = document.querySelector('[data-pattern="loading-screen"]');
   if (!root) return;
@@ -27,41 +29,55 @@
   var timer = 0;
   var seen = false;
   var running = false;
+  var phase = 0;
 
   function say(text) {
     if (status) status.textContent = text;
   }
 
-  function finish() {
-    if (!running) return;
+  function settle(token) {
+    if (token !== phase) return;
     running = false;
-    window.clearTimeout(timer);
-    wrap.classList.remove("is-running");
+    wrap.classList.remove("is-cover", "is-closing", "is-running");
     wrap.classList.add("is-done");
     say("Pronto.");
+  }
+
+  function beginClose(token) {
+    if (token !== phase || wrap.classList.contains("is-closing")) return;
+    running = false;
+    window.clearTimeout(timer);
+    wrap.classList.add("is-closing");
+    timer = window.setTimeout(function () { settle(token); }, CLOSE_MS);
   }
 
   function play() {
     seen = true;
     window.clearTimeout(timer);
+    var token = phase + 1;
+    phase = token;
     running = false;
-    wrap.classList.remove("is-done");
-    wrap.classList.remove("is-running");
+    wrap.classList.remove("is-done", "is-running", "is-cover", "is-closing");
+    say("Separando os gestos");
     if (reduce.matches) {
       wrap.classList.add("is-done");
       say("Pronto.");
       return;
     }
-    void bar.offsetWidth;
-    running = true;
-    say("Separando os gestos");
-    wrap.classList.add("is-running");
-    timer = window.setTimeout(finish, BAR_MS + 300);
+    void wrap.offsetWidth;
+    wrap.classList.add("is-cover");
+    timer = window.setTimeout(function () {
+      if (token !== phase) return;
+      void bar.offsetWidth;
+      running = true;
+      wrap.classList.add("is-running");
+      timer = window.setTimeout(function () { beginClose(token); }, BAR_MS + 120);
+    }, COVER_MS);
   }
 
   bar.addEventListener("transitionend", function (event) {
-    if (event.propertyName !== "transform") return;
-    finish();
+    if (event.propertyName !== "transform" || !running) return;
+    beginClose(phase);
   });
 
   replay.addEventListener("click", play);

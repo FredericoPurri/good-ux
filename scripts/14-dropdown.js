@@ -32,11 +32,32 @@
     return index < 0 ? 0 : index;
   }
 
+  var closeTimer = 0;
+
   function setOpen(next) {
-    open = next;
-    wrap.classList.toggle("is-open", next);
-    button.setAttribute("aria-expanded", next ? "true" : "false");
-    list.hidden = !next;
+    window.clearTimeout(closeTimer);
+    if (next) {
+      wrap.classList.remove("is-closing");
+      list.hidden = false;
+      void list.offsetWidth;
+      open = true;
+      wrap.classList.add("is-open");
+      button.setAttribute("aria-expanded", "true");
+      return;
+    }
+    if (!open) return;
+    open = false;
+    button.setAttribute("aria-expanded", "false");
+    wrap.classList.remove("is-open");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      list.hidden = true;
+      return;
+    }
+    wrap.classList.add("is-closing");
+    closeTimer = window.setTimeout(function () {
+      wrap.classList.remove("is-closing");
+      list.hidden = true;
+    }, 380);
   }
 
   function choose(option) {

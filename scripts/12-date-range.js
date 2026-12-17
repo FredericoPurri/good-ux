@@ -155,19 +155,51 @@
     paint();
   }
 
+  var closeToken = 0;
+
+  function finishClose(token) {
+    if (token !== closeToken) return;
+    wrap.classList.remove("is-closing");
+    pop.hidden = true;
+  }
+
   function setOpen(next, field) {
-    open = next;
-    wrap.classList.toggle("is-open", next);
-    pop.hidden = !next;
-    fields.forEach(function (item) {
-      var on = next && item.dataset.drOpen === field;
-      item.classList.toggle("is-active", on);
-      item.setAttribute("aria-expanded", on ? "true" : "false");
-    });
     if (next) {
+      closeToken += 1;
+      open = true;
+      wrap.classList.remove("is-closing");
+      pop.hidden = false;
+      void pop.offsetWidth;
+      wrap.classList.add("is-open");
+      fields.forEach(function (item) {
+        var on = item.dataset.drOpen === (field || activeField);
+        item.classList.toggle("is-active", on);
+        item.setAttribute("aria-expanded", on ? "true" : "false");
+      });
       activeField = field || activeField;
       paint();
+      return;
     }
+    if (!open) return;
+    open = false;
+    fields.forEach(function (item) {
+      item.classList.remove("is-active");
+      item.setAttribute("aria-expanded", "false");
+    });
+    wrap.classList.remove("is-open");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      pop.hidden = true;
+      return;
+    }
+    wrap.classList.add("is-closing");
+    var token = closeToken + 1;
+    closeToken = token;
+    pop.addEventListener("animationend", function onEnd(event) {
+      if (event.target !== pop) return;
+      pop.removeEventListener("animationend", onEnd);
+      finishClose(token);
+    });
+    window.setTimeout(function () { finishClose(token); }, 280);
   }
 
   fields.forEach(function (field) {
