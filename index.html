@@ -1,5 +1,5 @@
 <!--
-  ATELIER — referência de 26 gestos de interface.
+  ATELIER — referência de 31 gestos de interface.
 
   Como ler, se você é um agente implementando outra tela:
   1. Escolha o gesto pelo data-pattern da <section>.
@@ -31,8 +31,8 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atelier — 26 gestos de interface</title>
-  <meta name="description" content="Vinte e seis gestos de interface, cada um no próprio CSS e no próprio JS, com o contrato de uso ao lado.">
+  <title>Atelier — 31 gestos de interface</title>
+  <meta name="description" content="Trinta e um gestos de interface, cada um no próprio CSS e no próprio JS, com o contrato de uso ao lado.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -65,6 +65,11 @@
   <link rel="stylesheet" href="styles/24-checkmark-draw.css">
   <link rel="stylesheet" href="styles/25-carousel-depth.css">
   <link rel="stylesheet" href="styles/26-delete-collapse.css">
+  <link rel="stylesheet" href="styles/27-nested-accordion.css">
+  <link rel="stylesheet" href="styles/28-hover-reveal.css">
+  <link rel="stylesheet" href="styles/29-breadcrumb-morph.css">
+  <link rel="stylesheet" href="styles/30-offcanvas.css">
+  <link rel="stylesheet" href="styles/31-scrollspy.css">
 
   <script defer src="scripts/00-shell.js"></script>
   <script defer src="scripts/01-toggle-squash.js"></script>
@@ -93,6 +98,11 @@
   <script defer src="scripts/24-checkmark-draw.js"></script>
   <script defer src="scripts/25-carousel-depth.js"></script>
   <script defer src="scripts/26-delete-collapse.js"></script>
+  <script defer src="scripts/27-nested-accordion.js"></script>
+  <script defer src="scripts/28-hover-reveal.js"></script>
+  <script defer src="scripts/29-breadcrumb-morph.js"></script>
+  <script defer src="scripts/30-offcanvas.js"></script>
+  <script defer src="scripts/31-scrollspy.js"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para os gestos</a>
@@ -102,7 +112,7 @@
       <a class="brand" href="#topo">
         <span class="brand__sigil" aria-hidden="true">A</span>
         <span class="brand__mark">Atelier</span>
-        <span class="brand__sub">26 gestos</span>
+        <span class="brand__sub">31 gestos</span>
       </a>
       <button type="button" class="rail__grip" data-rail-toggle aria-expanded="true">
         <span class="rail__grip-icon" aria-hidden="true"></span>
@@ -117,6 +127,11 @@
         </svg>
       </button>
       <input class="rail__search-input" data-rail-search-input type="search" placeholder="Buscar um gesto" aria-label="Buscar um gesto" tabindex="-1">
+      <button type="button" class="rail__search-clear" data-rail-search-clear hidden aria-label="Limpar busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 7 L17 17 M17 7 L7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
     </form>
     <p class="rail__empty" data-rail-empty hidden>Nenhum gesto com esse nome.</p>
     <p class="rail__status" data-rail-status role="status">A busca está recolhida.</p>
@@ -147,6 +162,11 @@
         <li><a href="#checkmark-draw"><span>24</span> <span class="rail__name" data-label="Checkmark draw">Checkmark draw</span></a></li>
         <li><a href="#carousel-depth"><span>25</span> <span class="rail__name" data-label="Carousel depth">Carousel depth</span></a></li>
         <li><a href="#delete-collapse"><span>26</span> <span class="rail__name" data-label="Delete collapse">Delete collapse</span></a></li>
+        <li><a href="#nested-accordion"><span>27</span> <span class="rail__name" data-label="Nested accordion">Nested accordion</span></a></li>
+        <li><a href="#hover-reveal"><span>28</span> <span class="rail__name" data-label="Hover reveal">Hover reveal</span></a></li>
+        <li><a href="#breadcrumb-morph"><span>29</span> <span class="rail__name" data-label="Breadcrumb morph">Breadcrumb morph</span></a></li>
+        <li><a href="#offcanvas"><span>30</span> <span class="rail__name" data-label="Offcanvas drawer">Offcanvas drawer</span></a></li>
+        <li><a href="#scrollspy"><span>31</span> <span class="rail__name" data-label="Scrollspy navigation">Scrollspy navigation</span></a></li>
       </ol>
       <p class="rail__foot">Cada número é um CSS e um JS. O resto é capa.</p>
       <div class="rail__tools">
@@ -163,7 +183,7 @@
       <header class="hero" id="topo">
         <p class="eyebrow">Referência viva</p>
         <h1>Gestos pequenos, prontos para <em>copiar.</em></h1>
-        <p class="lede">Vinte e seis interações, cada uma cercada pelo próprio container. A ficha ao lado diz quando usar, o que o corpo faz e o contrato que o script cumpre.</p>
+        <p class="lede">Trinta e uma interações, cada uma cercada pelo próprio container. A ficha ao lado diz quando usar, o que o corpo faz e o contrato que o script cumpre.</p>
         <ul class="how">
           <li><span>01</span> O <code>data-pattern</code> é a cerca. O script não sai de dentro dela.</li>
           <li><span>02</span> CSS e JS têm o mesmo número. Não há função compartilhada.</li>
@@ -533,6 +553,11 @@
                     </svg>
                   </button>
                   <input class="sx__input" data-sx-input type="search" placeholder="Buscar um gesto" aria-label="Buscar um gesto" tabindex="-1">
+                  <button type="button" class="sx__clear" data-sx-clear hidden aria-label="Limpar busca">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 7 L17 17 M17 7 L7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                    </svg>
+                  </button>
                 </form>
                 <ul class="sx__list" data-sx-list role="listbox" aria-label="Gestos" hidden>
                   <li><button type="button" role="option" data-label="Toggle squash">Toggle squash</button></li>
@@ -561,6 +586,11 @@
                   <li><button type="button" role="option" data-label="Checkmark draw">Checkmark draw</button></li>
                   <li><button type="button" role="option" data-label="Carousel depth">Carousel depth</button></li>
                   <li><button type="button" role="option" data-label="Delete collapse">Delete collapse</button></li>
+                  <li><button type="button" role="option" data-label="Nested accordion">Nested accordion</button></li>
+                  <li><button type="button" role="option" data-label="Hover reveal">Hover reveal</button></li>
+                  <li><button type="button" role="option" data-label="Breadcrumb morph">Breadcrumb morph</button></li>
+                  <li><button type="button" role="option" data-label="Offcanvas drawer">Offcanvas drawer</button></li>
+                  <li><button type="button" role="option" data-label="Scrollspy navigation">Scrollspy navigation</button></li>
                   <li class="sx__empty" data-sx-empty hidden>Nenhum gesto com esse nome.</li>
                 </ul>
               </div>
@@ -574,7 +604,7 @@
               <h3>Quando</h3>
               <p>A busca não pode ocupar a barra o tempo todo. O ícone fechado é a largura de repouso. O bloco em volta já tem a largura final, então o crescimento não empurra os vizinhos para o lado.</p>
               <h3>Gesto</h3>
-              <p>A form vai de 52&nbsp;px até 100% do demo. Escape limpa; Escape de novo recolhe. Clique fora só recolhe se o campo estiver vazio. O <code>&lt;mark&gt;</code> é feito com nós de texto.</p>
+              <p>A form vai de 52&nbsp;px até 100% do demo. O X limpa o texto e devolve a lista, com a busca aberta. Escape faz o mesmo; Escape de novo recolhe. Clique fora só recolhe se o campo estiver vazio. O <code>&lt;mark&gt;</code> é feito com nós de texto.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
@@ -582,7 +612,7 @@
                 <dt>Estado</dt>
                 <dd><code>.is-open</code> na form, <code>aria-expanded</code> no ícone</dd>
                 <dt>Teclado</dt>
-                <dd>Enter abre ou escolhe. Setas andam na lista. Escape limpa e recolhe</dd>
+                <dd>Enter abre ou escolhe. Setas andam na lista. O X e o primeiro Escape limpam</dd>
                 <dt>Movimento</dt>
                 <dd>O campo aparece já na largura final</dd>
               </dl>
@@ -622,7 +652,7 @@
               <h3>Quando</h3>
               <p>Um objeto só, com cara de matéria: passe, capa, cartão. Não em parágrafo, não em lista.</p>
               <h3>Gesto</h3>
-              <p>A perspectiva mora no pai, que não gira. Posição dá até uns 11°. Velocidade, em px/ms, soma no máximo 16°. Ao sair, o que sobrou de velocidade ainda peteleca, e a mola assenta.</p>
+              <p>A perspectiva mora no pai, que não gira. Posição dá até uns 11°. Velocidade, em px/ms, soma no máximo 16°. Ao sair, o que sobrou de velocidade ainda peteleca, e a mola assenta. A tinta do cartão fica clara nos dois temas.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
@@ -895,7 +925,7 @@
               <h3>Quando</h3>
               <p>Escolher um nome que o campo passa a mostrar. Lugar, status, categoria. Não dispara uma ação.</p>
               <h3>Gesto</h3>
-              <p>Fechado, o campo parece uma pilha. Ao abrir, os itens deslizam para baixo, um depois do outro. Escolher, clicar fora ou Escape corre a mesma animação ao contrário e a pilha amontoa de novo. Setas entram na lista. Enter e Space escolhem. As primeiras letras pulam para o item, numa janela de 500&nbsp;ms. O menu de verbos, que nasce no clique, é o gesto 07.</p>
+              <p>Fechado, o campo parece uma pilha. Ao abrir, o box desce e os itens deslizam para baixo, um depois do outro. Escolher, clicar fora ou Escape sobe o box e amontoa a pilha antes de esconder. Setas entram na lista. Enter e Space escolhem. As primeiras letras pulam para o item, numa janela de 500&nbsp;ms. O menu de verbos, que nasce no clique, é o gesto 07.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
@@ -905,7 +935,7 @@
                 <dt>Teclado</dt>
                 <dd>Setas, Home, End, Enter, Space, letras, Escape</dd>
                 <dt>Movimento</dt>
-                <dd>A lista troca no lugar. A seta só muda de ângulo</dd>
+                <dd>O box desce e sobe. A seta só muda de ângulo</dd>
               </dl>
               <h3>Evite</h3>
               <p>Uma lista de ações dentro deste campo. Aqui a escolha substitui o texto. Não executa um verbo.</p>
@@ -1008,17 +1038,17 @@
               <h3>Quando</h3>
               <p>Um formulário que às vezes pede um item e às vezes vários. O gesto 14 é um substantivo só, já escrito no campo. Este guarda os dois modos no mesmo controle.</p>
               <h3>Gesto</h3>
-              <p>No simples, a escolha substitui o texto e a lista fecha. No múltiplo, cada clique soma ou tira, a lista fica aberta e o campo mostra a pastilha. O × tira sem fechar. Trocar para simples guarda só o primeiro. Clique fora e Escape fecham nos dois.</p>
+              <p>No simples, a escolha substitui o texto e a lista fecha. No múltiplo, cada clique soma ou tira, a lista fica aberta e o campo mostra a pastilha. O × tira sem fechar. Trocar para simples guarda só o primeiro. Clique fora e Escape fecham nos dois. O box desce ao abrir e sobe ao fechar, como no gesto 14.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
                 <dd><code>[data-pattern="select-modes"]</code></dd>
                 <dt>Estado</dt>
-                <dd><code>.is-single</code> ou <code>.is-multi</code>, <code>.is-open</code>, <code>.is-filled</code>, <code>aria-selected</code></dd>
+                <dd><code>.is-single</code> ou <code>.is-multi</code>, <code>.is-open</code>, <code>.is-closing</code>, <code>.is-filled</code>, <code>aria-selected</code></dd>
                 <dt>Teclado</dt>
                 <dd>Setas, Home, End, Enter, Space, letras, Escape. As setas do interruptor trocam o modo</dd>
                 <dt>Movimento</dt>
-                <dd>A seta troca no lugar</dd>
+                <dd>O box desce e sobe. A seta troca no lugar</dd>
               </dl>
               <h3>Evite</h3>
               <p>Colocar o × da pastilha dentro do botão que abre. Botão dentro de botão quebra o clique. E não use isto no lugar do gesto 14 se o campo só tem um nome, nem no lugar do menu de verbos do gesto 07.</p>
@@ -1078,7 +1108,7 @@
               <h3>Quando</h3>
               <p>A aplicação tem uma barra de seções e a pessoa quer o miolo largo. Isto é a barra do produto. A capa, no arquivo 00, recolhe do mesmo jeito e fica fora do miolo. Este palco é o que se copia.</p>
               <h3>Gesto</h3>
-              <p>A grade vai de 160px a 64px. Os nomes saem da vista com um recorte de um pixel e continuam no nome acessível do botão. O ícone fica no centro. A seção ativa usa <code>aria-current</code> e troca o texto do miolo. Não há rota.</p>
+              <p>A grade vai de 160px a 64px. Os nomes saem da vista com um recorte de um pixel e continuam no nome acessível do botão. O ícone fica no centro. A seção ativa usa <code>aria-current</code> e troca o texto do miolo. Não há rota. A barra fica escura nos dois temas, com ícone claro. O miolo acompanha a página.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
@@ -1579,6 +1609,860 @@
         </div>
       </section>
 
+      <section class="pattern" id="nested-accordion" data-pattern="nested-accordion">
+        <p class="pattern__index">27</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Nested accordion</h2>
+            <p>O pai abre e fecha. O que estava aberto por dentro espera, e volta junto.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="na" data-na data-na-current="many">
+                <div class="na__tools">
+                  <div class="na__modes" role="group" aria-label="Quantos ficam abertos">
+                    <button type="button" data-na-mode="many" aria-pressed="true">Vários</button>
+                    <button type="button" data-na-mode="one" aria-pressed="false">Um só</button>
+                  </div>
+                  <div class="na__acts">
+                    <button type="button" data-na-act="all">Abrir tudo</button>
+                    <button type="button" data-na-act="first">Primeiro nível</button>
+                    <button type="button" data-na-act="none">Fechar</button>
+                  </div>
+                </div>
+                <div class="na__tree">
+                  <div class="na__item" data-na-item data-na-open="true">
+                    <div class="na__head">
+                      <button type="button" class="na__trigger" id="na-casa-btn" aria-expanded="true" aria-controls="na-casa">
+                        <span class="na__chev" aria-hidden="true"></span>
+                        <span class="na__text"><span class="na__title">Casa</span></span>
+                        <span class="na__count">5</span>
+                      </button>
+                    </div>
+                    <div class="na__panel" id="na-casa" role="region" aria-labelledby="na-casa-btn">
+                      <div class="na__clip">
+                        <div class="na__body">
+                          <div class="na__item" data-na-item data-na-open="true">
+                            <div class="na__head">
+                              <button type="button" class="na__trigger" id="na-lente-btn" aria-expanded="true" aria-controls="na-lente">
+                                <span class="na__chev" aria-hidden="true"></span>
+                                <span class="na__text">
+                                  <span class="na__title">Lente</span>
+                                  <span class="na__flag na__flag--wait">Pendente</span>
+                                </span>
+                                <span class="na__count">2</span>
+                              </button>
+                            </div>
+                            <div class="na__panel" id="na-lente" role="region" aria-labelledby="na-lente-btn">
+                              <div class="na__clip">
+                                <div class="na__body">
+                                  <div class="na__item" data-na-item data-na-open="false">
+                                    <div class="na__head">
+                                      <button type="button" class="na__trigger" id="na-grau-btn" aria-expanded="false" aria-controls="na-grau">
+                                        <span class="na__chev" aria-hidden="true"></span>
+                                        <span class="na__text"><span class="na__title">Grau</span></span>
+                                      </button>
+                                    </div>
+                                    <div class="na__panel" id="na-grau" role="region" aria-labelledby="na-grau-btn">
+                                      <div class="na__clip">
+                                        <div class="na__body">
+                                          <p class="na__copy">OD −1,25. OE −1,00.</p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="na__item" data-na-item data-na-open="false">
+                                    <div class="na__head">
+                                      <button type="button" class="na__trigger" id="na-cor-btn" aria-expanded="false" aria-controls="na-cor">
+                                        <span class="na__chev" aria-hidden="true"></span>
+                                        <span class="na__text"><span class="na__title">Cor</span></span>
+                                      </button>
+                                    </div>
+                                    <div class="na__panel" id="na-cor" role="region" aria-labelledby="na-cor-btn">
+                                      <div class="na__clip">
+                                        <div class="na__body">
+                                          <ul class="na__list">
+                                            <li>Fumê</li>
+                                            <li>Mel</li>
+                                          </ul>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="na__item" data-na-item data-na-open="false">
+                            <div class="na__head">
+                              <button type="button" class="na__trigger" id="na-armacao-btn" aria-expanded="false" aria-controls="na-armacao">
+                                <span class="na__chev" aria-hidden="true"></span>
+                                <span class="na__text">
+                                  <span class="na__title">Armação</span>
+                                  <span class="na__flag na__flag--ok">Pronto</span>
+                                </span>
+                                <span class="na__count">1</span>
+                              </button>
+                            </div>
+                            <div class="na__panel" id="na-armacao" role="region" aria-labelledby="na-armacao-btn">
+                              <div class="na__clip">
+                                <div class="na__body">
+                                  <div class="na__item" data-na-item data-na-open="true">
+                                    <div class="na__head">
+                                      <button type="button" class="na__trigger" id="na-modelo-btn" aria-expanded="true" aria-controls="na-modelo">
+                                        <span class="na__chev" aria-hidden="true"></span>
+                                        <span class="na__text"><span class="na__title">Modelo</span></span>
+                                      </button>
+                                    </div>
+                                    <div class="na__panel" id="na-modelo" role="region" aria-labelledby="na-modelo-btn">
+                                      <div class="na__clip">
+                                        <div class="na__body">
+                                          <table class="na__table">
+                                            <tbody>
+                                              <tr><th>Material</th><td>Acetato</td></tr>
+                                              <tr><th>Cor</th><td>Tartaruga</td></tr>
+                                            </tbody>
+                                          </table>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="na__item" data-na-item data-na-open="false">
+                    <div class="na__head">
+                      <button type="button" class="na__trigger" id="na-loja-btn" aria-expanded="false" aria-controls="na-loja">
+                        <span class="na__chev" aria-hidden="true"></span>
+                        <span class="na__text"><span class="na__title">Loja</span></span>
+                        <span class="na__count">2</span>
+                      </button>
+                    </div>
+                    <div class="na__panel" id="na-loja" role="region" aria-labelledby="na-loja-btn">
+                      <div class="na__clip">
+                        <div class="na__body">
+                          <div class="na__item" data-na-item data-na-open="false">
+                            <div class="na__head">
+                              <button type="button" class="na__trigger" id="na-caixa-btn" aria-expanded="false" aria-controls="na-caixa">
+                                <span class="na__chev" aria-hidden="true"></span>
+                                <span class="na__text"><span class="na__title">Caixa</span></span>
+                                <span class="na__count">1</span>
+                              </button>
+                            </div>
+                            <div class="na__panel" id="na-caixa" role="region" aria-labelledby="na-caixa-btn">
+                              <div class="na__clip">
+                                <div class="na__body">
+                                  <div class="na__item" data-na-item data-na-open="false">
+                                    <div class="na__head">
+                                      <button type="button" class="na__trigger" id="na-turno-btn" aria-expanded="false" aria-controls="na-turno">
+                                        <span class="na__chev" aria-hidden="true"></span>
+                                        <span class="na__text"><span class="na__title">Turno</span></span>
+                                      </button>
+                                    </div>
+                                    <div class="na__panel" id="na-turno" role="region" aria-labelledby="na-turno-btn">
+                                      <div class="na__clip">
+                                        <div class="na__body">
+                                          <p class="na__copy">Manhã, balcão 2.</p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="cue" data-na-cue>Casa aberta, com a lente. A armação guarda o modelo aberto por dentro.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/27-nested-accordion.css</code>
+                <code>scripts/27-nested-accordion.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Muita coisa dentro de coisa. Pedido, modelo, peça. O pai organiza. O filho lembra onde a pessoa parou.</p>
+              <h3>Gesto</h3>
+              <p>A altura vai de <code>0fr</code> a <code>1fr</code>. Não há altura marcada. O chevron gira e o miolo aparece. Fechar o pai não apaga o aberto dos filhos. Abrir o pai não abre os filhos. Um só fecha o irmão do mesmo grupo e deixa os netos guardados. Abrir tudo, só o primeiro nível e fechar escrevem o estado na hora. O painel fechado fica <code>inert</code>. O número conta os acordeões por dentro. Pendente e pronto são palavra, não só cor.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="nested-accordion"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>data-na-open</code> no item. <code>data-na-current</code> é <code>many</code> ou <code>one</code>. <code>aria-expanded</code> e <code>aria-controls</code></dd>
+                <dt>Teclado</dt>
+                <dd>Enter e Space no cabeçalho. Setas andam os cabeçalhos que estão à vista</dd>
+                <dt>Movimento</dt>
+                <dd>A altura troca na hora, sem giro e sem aparecer</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Altura fixa no painel. Abrir o pai e abrir os filhos junto. <code>display: none</code> no meio do movimento, que corta a altura. Isto não é o menu do gesto 07, nem a linha que some no 26.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="hover-reveal" data-pattern="hover-reveal">
+        <p class="pattern__index">28</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Hover reveal</h2>
+            <p>O detalhe entra no item. A lista em volta fica no lugar.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="hr" data-hr>
+                <div>
+                  <p class="hr__kind">Na linha</p>
+                  <ul class="hr__list" data-hr-kind="inline">
+                    <li class="hr__row" data-hr-row>
+                      <div class="hr__face">
+                        <button type="button" class="hr__hit" data-hr-hit aria-expanded="false">
+                          <span class="hr__title">Lente fumê</span>
+                          <span class="hr__meta">4 un</span>
+                        </button>
+                      </div>
+                    </li>
+                    <li class="hr__row" data-hr-row>
+                      <div class="hr__face">
+                        <button type="button" class="hr__hit" data-hr-hit aria-expanded="false">
+                          <span class="hr__title">Armação tartaruga</span>
+                          <span class="hr__meta">pronta</span>
+                        </button>
+                      </div>
+                    </li>
+                    <li class="hr__row" data-hr-row>
+                      <div class="hr__face">
+                        <button type="button" class="hr__hit" data-hr-hit aria-expanded="false">
+                          <span class="hr__title">Estojo rígido</span>
+                          <span class="hr__meta">bancada</span>
+                        </button>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="hr__kind">Embaixo</p>
+                  <ul class="hr__list" data-hr-kind="below">
+                    <li class="hr__row" data-hr-row>
+                      <div class="hr__face">
+                        <button type="button" class="hr__hit" data-hr-hit aria-expanded="false" aria-controls="hr-b1">
+                          <span class="hr__title">Lente fumê</span>
+                        </button>
+                      </div>
+                      <div class="hr__more" id="hr-b1">
+                        <div class="hr__clip"><p class="hr__copy">Aro acetato. O grau ainda espera.</p></div>
+                      </div>
+                    </li>
+                    <li class="hr__row" data-hr-row>
+                      <div class="hr__face">
+                        <button type="button" class="hr__hit" data-hr-hit aria-expanded="false" aria-controls="hr-b2">
+                          <span class="hr__title">Armação tartaruga</span>
+                        </button>
+                      </div>
+                      <div class="hr__more" id="hr-b2">
+                        <div class="hr__clip"><p class="hr__copy">Tartaruga, ponte 18.</p></div>
+                      </div>
+                    </li>
+                    <li class="hr__row" data-hr-row>
+                      <div class="hr__face">
+                        <button type="button" class="hr__hit" data-hr-hit aria-expanded="false" aria-controls="hr-b3">
+                          <span class="hr__title">Estojo rígido</span>
+                        </button>
+                      </div>
+                      <div class="hr__more" id="hr-b3">
+                        <div class="hr__clip"><p class="hr__copy">Rígido, cabe o par.</p></div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="hr__kind">Ações</p>
+                  <ul class="hr__list" data-hr-kind="acts">
+                    <li class="hr__row" data-hr-row>
+                      <div class="hr__face">
+                        <button type="button" class="hr__hit" data-hr-hit aria-expanded="false">
+                          <span class="hr__title">Lente fumê</span>
+                        </button>
+                        <span class="hr__acts" data-hr-acts inert>
+                          <button type="button" data-hr-act="ver">Ver</button>
+                          <button type="button" data-hr-act="editar">Editar</button>
+                          <button type="button" data-hr-act="excluir">Excluir</button>
+                        </span>
+                      </div>
+                    </li>
+                    <li class="hr__row" data-hr-row>
+                      <div class="hr__face">
+                        <button type="button" class="hr__hit" data-hr-hit aria-expanded="false">
+                          <span class="hr__title">Armação tartaruga</span>
+                        </button>
+                        <span class="hr__acts" data-hr-acts inert>
+                          <button type="button" data-hr-act="ver">Ver</button>
+                          <button type="button" data-hr-act="editar">Editar</button>
+                          <button type="button" data-hr-act="excluir">Excluir</button>
+                        </span>
+                      </div>
+                    </li>
+                    <li class="hr__row" data-hr-row>
+                      <div class="hr__face">
+                        <button type="button" class="hr__hit" data-hr-hit aria-expanded="false">
+                          <span class="hr__title">Estojo rígido</span>
+                        </button>
+                        <span class="hr__acts" data-hr-acts inert>
+                          <button type="button" data-hr-act="ver">Ver</button>
+                          <button type="button" data-hr-act="editar">Editar</button>
+                          <button type="button" data-hr-act="excluir">Excluir</button>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <p class="cue" data-hr-cue>Passe, foque ou toque. O resto da lista fica no lugar.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/28-hover-reveal.css</code>
+                <code>scripts/28-hover-reveal.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>A lista é densa e o segundo plano cabe no próprio item. Estoque, pedido, peça. A pessoa olha, e o resto não salta.</p>
+              <h3>Gesto</h3>
+              <p>Três cortes no mesmo palco. Na linha, o meta já tem lugar e só aparece. Embaixo, a frase vai de <code>0fr</code> a <code>1fr</code> e as outras descem só isso. Nas ações, Ver, Editar e Excluir entram pela direita. Hover, foco ou toque. O toque prende <code>.is-on</code>. Tirar o ponteiro recolhe, se a linha não estiver presa. Escape solta. As ações nascem <code>inert</code>. O verbo só fala: a linha continua.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="hover-reveal"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>.is-on</code> prende o toque. <code>aria-expanded</code> no título. As ações perdem <code>inert</code> quando a linha está aberta</dd>
+                <dt>Teclado</dt>
+                <dd>Tab nos títulos. Setas andam a mesma lista. Enter prende. Tab chega em Ver, Editar e Excluir</dd>
+                <dt>Movimento</dt>
+                <dd>Fade e um deslocamento curto. Embaixo, a altura cresce. Sem movimento, aparece no lugar</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p><code>display: none</code> no meio do fade. Isto não é o deslize do 23, nem o menu do 07, nem a linha que some no 26.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="breadcrumb-morph" data-pattern="breadcrumb-morph">
+        <p class="pattern__index">29</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Breadcrumb morph</h2>
+            <p>O caminho entra, sai e, quando o vão aperta, guarda o meio.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="bc" data-bc>
+                <ul class="bc__source" data-bc-tree hidden>
+                  <li data-bc-id="inicio" data-bc-label="Início">
+                    <ul>
+                      <li data-bc-id="produtos" data-bc-label="Produtos">
+                        <ul>
+                          <li data-bc-id="oculos" data-bc-label="Óculos">
+                            <ul>
+                              <li data-bc-id="solar" data-bc-label="Linha solar">
+                                <ul>
+                                  <li data-bc-id="fume" data-bc-label="Fumê A12"></li>
+                                  <li data-bc-id="mel" data-bc-label="Mel B7"></li>
+                                </ul>
+                              </li>
+                              <li data-bc-id="grau" data-bc-label="Linha grau">
+                                <ul>
+                                  <li data-bc-id="acetato" data-bc-label="Acetato C3"></li>
+                                </ul>
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-bc-id="lentes" data-bc-label="Lentes">
+                            <ul>
+                              <li data-bc-id="progressiva" data-bc-label="Progressiva"></li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+                      <li data-bc-id="atelie" data-bc-label="Ateliê">
+                        <ul>
+                          <li data-bc-id="bancada" data-bc-label="Bancada"></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+                <div class="bc__demo" data-bc-demo="morph" data-bc-path="inicio/produtos/oculos">
+                  <p class="bc__kind">Transforma</p>
+                  <div class="bc__well" data-bc-well>
+                    <nav aria-label="Transforma"><ol class="bc__trail" data-bc-trail></ol></nav>
+                  </div>
+                  <div class="bc__kids" data-bc-kids></div>
+                </div>
+                <div class="bc__demo" data-bc-demo="compact" data-bc-path="inicio/produtos/oculos">
+                  <p class="bc__kind">Compacto</p>
+                  <div class="bc__well" data-bc-well>
+                    <nav aria-label="Compacto"><ol class="bc__trail" data-bc-trail></ol></nav>
+                  </div>
+                  <div class="bc__kids" data-bc-kids></div>
+                </div>
+                <div class="bc__demo" data-bc-demo="interactive" data-bc-path="inicio/produtos/oculos">
+                  <p class="bc__kind">Interativo</p>
+                  <div class="bc__well" data-bc-well>
+                    <nav aria-label="Interativo"><ol class="bc__trail" data-bc-trail></ol></nav>
+                  </div>
+                  <div class="bc__kids" data-bc-kids></div>
+                </div>
+              </div>
+              <p class="cue" data-bc-cue>Início, Produtos, Óculos. Escolha um filho ou volte um nível.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/29-breadcrumb-morph.css</code>
+                <code>scripts/29-breadcrumb-morph.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>A página tem fundo. Catálogo, linha, modelo. A pessoa volta um nível ou troca de ramo sem perder o caminho.</p>
+              <h3>Gesto</h3>
+              <p>A mesma árvore em três cortes. Transforma mostra o caminho inteiro: o nível novo entra e o que saiu deixa o fluxo na hora. Compacto mede um rastro fantasma num vão de 300px. Se não cabe, o meio vai para as reticências. Interativo, no hover ou no foco de um nível anterior, abre os outros filhos. O atual é o nome em serifa. O filho fica na fileira de baixo. Cinco níveis até Fumê A12.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="breadcrumb-morph"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>data-bc-path</code> no corte. <code>aria-current="page"</code> no atual. O menu e os caminhos usam <code>hidden</code> ou saem do DOM</dd>
+                <dt>Teclado</dt>
+                <dd>Tab nos níveis, nas reticências e nos filhos. Setas andam a trilha. Escape fecha o extra</dd>
+                <dt>Movimento</dt>
+                <dd>O nível entra pela direita. O que sai some no lugar. Sem movimento, troca na hora</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Medir <code>scrollWidth</code> com overflow visível: ele mente. Esconder o meio sem um menu. Depender só do hover para voltar. Isto não é o trilho.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="offcanvas" data-pattern="offcanvas">
+        <p class="pattern__index">30</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Offcanvas drawer</h2>
+            <p>A gaveta entra pela borda. A página fica.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="oc">
+                <div class="oc__tools">
+                  <div class="oc__group" role="group" aria-label="Largura">
+                    <button type="button" data-oc-width="estreita">Estreita</button>
+                    <button type="button" data-oc-width="media" aria-pressed="true">Média</button>
+                    <button type="button" data-oc-width="larga">Larga</button>
+                  </div>
+                  <button type="button" class="oc__toggle" data-oc-veil aria-pressed="true">Véu</button>
+                  <button type="button" class="oc__toggle" data-oc-outside aria-pressed="true">Clique fora</button>
+                </div>
+                <div class="oc__grid">
+                  <article class="oc__card">
+                    <p class="oc__kind">Direita</p>
+                    <p>A lista de pedidos entra pela direita e o fundo escurece.</p>
+                    <button type="button" class="oc__open" data-oc-open="right">Abrir direita</button>
+                  </article>
+                  <article class="oc__card">
+                    <p class="oc__kind">Esquerda</p>
+                    <p>O menu do balcão entra pela esquerda.</p>
+                    <button type="button" class="oc__open" data-oc-open="left">Abrir esquerda</button>
+                  </article>
+                  <article class="oc__card">
+                    <p class="oc__kind">Baixo</p>
+                    <p>A folha sobe, como no celular.</p>
+                    <button type="button" class="oc__open" data-oc-open="bottom">Abrir de baixo</button>
+                  </article>
+                  <article class="oc__card">
+                    <p class="oc__kind">Ficha</p>
+                    <p>O pedido 1842 abre largo, com campos e ações.</p>
+                    <button type="button" class="oc__open" data-oc-open="detail">Abrir ficha</button>
+                  </article>
+                </div>
+                <dialog class="oc__dialog" data-oc aria-labelledby="oc-title">
+                  <div class="oc__panel">
+                    <div class="oc__handle" aria-hidden="true"></div>
+                    <div class="oc__head">
+                      <div class="oc__titles">
+                        <p class="oc__kicker" data-oc-kicker>Direita</p>
+                        <h3 class="oc__title" id="oc-title" data-oc-title>A gaveta</h3>
+                      </div>
+                      <button type="button" class="oc__x" data-oc-close aria-label="Fechar">×</button>
+                    </div>
+                    <div class="oc__bar-tools">
+                      <div class="oc__group" role="group" aria-label="Direção">
+                        <button type="button" class="oc__side" data-oc-open="right" aria-pressed="true">Direita</button>
+                        <button type="button" class="oc__side" data-oc-open="left" aria-pressed="false">Esquerda</button>
+                        <button type="button" class="oc__side" data-oc-open="bottom" aria-pressed="false">Baixo</button>
+                        <button type="button" class="oc__side" data-oc-open="detail" aria-pressed="false">Ficha</button>
+                      </div>
+                      <div class="oc__group" role="group" aria-label="Largura da gaveta">
+                        <button type="button" data-oc-width="estreita">Estreita</button>
+                        <button type="button" data-oc-width="media" aria-pressed="true">Média</button>
+                        <button type="button" data-oc-width="larga">Larga</button>
+                      </div>
+                      <button type="button" class="oc__toggle" data-oc-veil aria-pressed="true">Véu</button>
+                      <button type="button" class="oc__toggle" data-oc-outside aria-pressed="true">Clique fora</button>
+                    </div>
+                    <div class="oc__body">
+                      <div class="oc__pane" data-oc-pane="right">
+                        <p class="oc__text">Os pedidos do balcão. Escolher um não fecha a gaveta.</p>
+                        <ul class="oc__list">
+                          <li>1842 <span>Helena Duarte</span></li>
+                          <li>1843 <span>Pedro Lima</span></li>
+                          <li>1844 <span>Nara Costa</span></li>
+                          <li>1845 <span>Ivo Pacheco</span></li>
+                          <li>1846 <span>Lúcia Mendes</span></li>
+                          <li>1847 <span>Raul Teixeira</span></li>
+                          <li>1848 <span>Bia Nogueira</span></li>
+                          <li>1849 <span>Caio Ferraz</span></li>
+                          <li>1850 <span>Olívia Prado</span></li>
+                          <li>1851 <span>Téo Vargas</span></li>
+                          <li>1852 <span>Nina Rocha</span></li>
+                          <li>1853 <span>Davi Luz</span></li>
+                          <li>1854 <span>Eva Monteiro</span></li>
+                          <li>1855 <span>Gil Santos</span></li>
+                          <li>1856 <span>Rita Paiva</span></li>
+                          <li>1857 <span>Otto Klein</span></li>
+                        </ul>
+                        <div class="oc__actions">
+                          <button type="button" data-oc-pick>Ver 1842</button>
+                        </div>
+                      </div>
+                      <div class="oc__pane" data-oc-pane="left" hidden>
+                        <p class="oc__text">O menu fica deste lado. O clique aqui também não fecha.</p>
+                        <button type="button" class="oc__menu" data-oc-pick>Balcão <span>Agora</span></button>
+                        <button type="button" class="oc__menu" data-oc-pick>Oficina <span>3 peças</span></button>
+                        <button type="button" class="oc__menu" data-oc-pick>Caixa <span>Aberta</span></button>
+                        <button type="button" class="oc__menu" data-oc-pick>Turno <span>Tarde</span></button>
+                      </div>
+                      <div class="oc__pane" data-oc-pane="bottom" hidden>
+                        <p class="oc__text">Ações rápidas, com o polegar. A folha cresce com o conteúdo e rola por dentro.</p>
+                        <button type="button" class="oc__menu" data-oc-pick>Ligar para Helena</button>
+                        <button type="button" class="oc__menu" data-oc-pick>Anotar no pedido</button>
+                        <button type="button" class="oc__menu" data-oc-pick>Separar a armação</button>
+                        <button type="button" class="oc__menu" data-oc-pick>Chamar a oficina</button>
+                        <button type="button" class="oc__menu" data-oc-pick>Imprimir o recibo</button>
+                        <button type="button" class="oc__menu" data-oc-pick>Guardar para amanhã</button>
+                      </div>
+                      <div class="oc__pane" data-oc-pane="detail" hidden>
+                        <p class="oc__text">Helena Duarte. Armação tartaruga, lente fumê. Editar não fecha.</p>
+                        <label class="oc__field" for="oc-arm">Armação
+                          <input id="oc-arm" type="text" value="Tartaruga">
+                        </label>
+                        <label class="oc__field" for="oc-lens">Lente
+                          <input id="oc-lens" type="text" value="Fumê">
+                        </label>
+                        <label class="oc__field" for="oc-od">Grau OD
+                          <input id="oc-od" type="text" value="-1.25">
+                        </label>
+                        <label class="oc__field" for="oc-oe">Grau OE
+                          <input id="oc-oe" type="text" value="-1.50">
+                        </label>
+                        <label class="oc__field" for="oc-nota">Nota
+                          <textarea id="oc-nota" rows="3">Entregar na parte da tarde.</textarea>
+                        </label>
+                        <div class="oc__actions">
+                          <button type="button" data-oc-save>Salvar</button>
+                          <button type="button" data-oc-ready>Pronto</button>
+                        </div>
+                      </div>
+                      <p class="oc__status" data-oc-status aria-live="polite">A gaveta está fechada.</p>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+              <p class="cue" data-oc-cue aria-live="polite">Quatro entradas. A gaveta ainda está fechada.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/30-offcanvas.css</code>
+                <code>scripts/30-offcanvas.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>A pessoa precisa de um pedido, um menu ou uma ação sem sair da página. Tabela, painel, celular.</p>
+              <h3>Gesto</h3>
+              <p>Quatro entradas, uma gaveta. Direita, esquerda, baixo e a ficha do pedido 1842. O véu escurece. X, clique fora ou Escape fecham, se o clique fora estiver ligado. A largura e a direção trocam com a gaveta aberta. O miolo rola sozinho. A página de trás não rola e volta ao mesmo ponto. O foco fica na gaveta e retorna ao botão que abriu.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="offcanvas"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>data-oc-side</code>, <code>data-oc-size</code>, <code>.is-bare</code>, <code>.is-closing</code>. <code>aria-pressed</code> nos controles</dd>
+                <dt>Teclado</dt>
+                <dd>Tab fica na gaveta. Escape fecha. O foco volta ao botão</dd>
+                <dt>Movimento</dt>
+                <dd>O painel entra da borda e o véu aparece. Sem movimento, abre e fecha na hora</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Fechar no primeiro frame, antes da saída. Fechar porque a pessoa editou um campo. Travar o scroll e esquecer o ponto. Isto não é o cartão do 13 nem o trilho.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="pattern" id="scrollspy" data-pattern="scrollspy" data-sy-sticky="on" data-sy-side="start" data-sy-offset="0" data-sy-smooth="on" data-sy-tree="tree">
+        <p class="pattern__index">31</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <h2>Scrollspy navigation</h2>
+            <p>O menu acompanha a seção que está na vista.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="sy">
+                <div class="sy__tools">
+                  <button type="button" class="sy__toggle" data-sy-sticky aria-pressed="true">Grudado</button>
+                  <div class="sy__group" role="group" aria-label="Lado do menu">
+                    <button type="button" data-sy-side="start" aria-pressed="true">Esquerda</button>
+                    <button type="button" data-sy-side="end" aria-pressed="false">Direita</button>
+                  </div>
+                  <button type="button" class="sy__toggle" data-sy-smooth aria-pressed="true">Suave</button>
+                  <div class="sy__group" role="group" aria-label="Faixa do balcão">
+                    <button type="button" data-sy-offset="0" aria-pressed="true">Sem faixa</button>
+                    <button type="button" data-sy-offset="32" aria-pressed="false">Baixa</button>
+                    <button type="button" data-sy-offset="64" aria-pressed="false">Alta</button>
+                  </div>
+                  <button type="button" class="sy__toggle" data-sy-tree aria-pressed="true">Grupos</button>
+                </div>
+
+                <div class="sy__demo" data-sy-demo="vertical">
+                  <p class="sy__kind">Lateral</p>
+                  <div class="sy__port" data-sy-port tabindex="0" aria-label="Ficha lateral">
+                    <div class="sy__head" data-sy-head>Balcão</div>
+                    <div class="sy__split">
+                      <nav class="sy__nav" data-sy-nav aria-label="Seções laterais">
+                        <span class="sy__mark" data-sy-mark aria-hidden="true"></span>
+                        <button type="button" data-sy-go="armacao" aria-current="true">Armação</button>
+                        <button type="button" data-sy-go="lente">Lente</button>
+                        <button type="button" data-sy-go="grau">Grau</button>
+                        <button type="button" data-sy-go="estojo">Estojo</button>
+                        <button type="button" data-sy-go="caixa">Caixa</button>
+                        <button type="button" data-sy-go="turno">Turno</button>
+                      </nav>
+                      <div class="sy__sheet">
+                        <section class="sy__block" data-sy-id="armacao">
+                          <h3>Armação</h3>
+                          <p>O aro de acetato tartaruga espera no balcão, com a ponte marcada a lápis.</p>
+                          <p class="sy__ex">Pedido 1842. A armação cabe no rosto da Helena e não aperta a haste.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="lente">
+                          <h3>Lente</h3>
+                          <p>A lente fumê entra depois do corte. O recorte segue o aro, sem folga.</p>
+                          <p class="sy__ex">Fumê A12. O tom cobre o sol da calçada e ainda deixa ler o recibo.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="grau">
+                          <h3>Grau</h3>
+                          <p>OD −1.25 e OE −1.50. A oficina anota os dois antes de montar.</p>
+                          <p class="sy__ex">A diferença entre os olhos fica no cartão, não na conversa.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="estojo">
+                          <h3>Estojo</h3>
+                          <p>O estojo rígido viaja com o par. O pano fica no bolso de dentro.</p>
+                          <p class="sy__ex">Cor de areia. Cabe na gaveta da Helena sem empurrar a chave.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="caixa">
+                          <h3>Caixa</h3>
+                          <p>O pedido passa no caixa quando a oficina devolve a peça pronta.</p>
+                          <p class="sy__ex">Recibo à parte. A tarde ainda está aberta no livro.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="turno">
+                          <h3>Turno</h3>
+                          <p>A entrega fica para a tarde. Quem abre o balcão chama a Helena.</p>
+                          <p class="sy__ex">Turno da tarde. O par não dorme na oficina.</p>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sy__demo" data-sy-demo="horizontal">
+                  <p class="sy__kind">Horizontal</p>
+                  <div class="sy__port" data-sy-port tabindex="0" aria-label="Ficha horizontal">
+                    <div class="sy__head" data-sy-head>Balcão</div>
+                    <div class="sy__split">
+                      <nav class="sy__nav sy__nav--row" data-sy-nav aria-label="Seções horizontais">
+                        <span class="sy__mark" data-sy-mark aria-hidden="true"></span>
+                        <button type="button" data-sy-go="armacao" aria-current="true">Armação</button>
+                        <button type="button" data-sy-go="lente">Lente</button>
+                        <button type="button" data-sy-go="grau">Grau</button>
+                        <button type="button" data-sy-go="estojo">Estojo</button>
+                        <button type="button" data-sy-go="caixa">Caixa</button>
+                        <button type="button" data-sy-go="turno">Turno</button>
+                      </nav>
+                      <div class="sy__sheet">
+                        <section class="sy__block" data-sy-id="armacao">
+                          <h3>Armação</h3>
+                          <p>O mesmo par, lido de cima. O menu corre na horizontal e o item da vez entra na vista.</p>
+                          <p class="sy__ex">No celular o menu desliza. O traço acompanha o nome, não a página do livro.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="lente">
+                          <h3>Lente</h3>
+                          <p>A lente fumê repete o corte da ficha lateral, para os dois menus poderem ser comparados.</p>
+                          <p class="sy__ex">Quem rola o miolo vê o nome acender sem clicar.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="grau">
+                          <h3>Grau</h3>
+                          <p>OD −1.25, OE −1.50. A faixa do balcão, quando ligada, entra na conta do item ativo.</p>
+                          <p class="sy__ex">Sem a faixa, a origem da seção é o topo do miolo.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="estojo">
+                          <h3>Estojo</h3>
+                          <p>O estojo segue a lente. O texto é longo o bastante para a rolagem passar de uma seção a outra.</p>
+                          <p class="sy__ex">Areia por fora, pano por dentro, chave ao lado.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="caixa">
+                          <h3>Caixa</h3>
+                          <p>O caixa só vê a peça quando o traço já chegou neste nome.</p>
+                          <p class="sy__ex">O recibo espera. A Helena passa no fim da tarde.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="turno">
+                          <h3>Turno</h3>
+                          <p>Última seção. Chegar ao fim da rolagem acende este item, sem piscar no vizinho.</p>
+                          <p class="sy__ex">Tarde. O par sai com quem abriu o balcão.</p>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sy__demo" data-sy-demo="nested">
+                  <p class="sy__kind">Aninhado</p>
+                  <div class="sy__port" data-sy-port tabindex="0" aria-label="Ficha aninhada">
+                    <div class="sy__head" data-sy-head>Balcão</div>
+                    <div class="sy__split">
+                      <nav class="sy__nav" data-sy-nav aria-label="Seções aninhadas">
+                        <span class="sy__mark" data-sy-mark aria-hidden="true"></span>
+                        <div class="sy__nest" data-sy-group="armacao">
+                          <div class="sy__grow">
+                            <button type="button" data-sy-go="armacao" aria-current="true">Armação</button>
+                            <button type="button" class="sy__fold" data-sy-fold aria-expanded="true" aria-label="Subseções de Armação"></button>
+                          </div>
+                          <div class="sy__subs">
+                            <button type="button" data-sy-go="aro">Aro</button>
+                            <button type="button" data-sy-go="ponte">Ponte</button>
+                          </div>
+                        </div>
+                        <div class="sy__nest" data-sy-group="lente">
+                          <div class="sy__grow">
+                            <button type="button" data-sy-go="lente">Lente</button>
+                            <button type="button" class="sy__fold" data-sy-fold aria-expanded="false" aria-label="Subseções de Lente"></button>
+                          </div>
+                          <div class="sy__subs" hidden>
+                            <button type="button" data-sy-go="cor">Cor</button>
+                            <button type="button" data-sy-go="grau">Grau</button>
+                          </div>
+                        </div>
+                        <div class="sy__nest" data-sy-group="loja">
+                          <div class="sy__grow">
+                            <button type="button" data-sy-go="loja">Loja</button>
+                            <button type="button" class="sy__fold" data-sy-fold aria-expanded="false" aria-label="Subseções de Loja"></button>
+                          </div>
+                          <div class="sy__subs" hidden>
+                            <button type="button" data-sy-go="caixa">Caixa</button>
+                            <button type="button" data-sy-go="turno">Turno</button>
+                          </div>
+                        </div>
+                      </nav>
+                      <div class="sy__sheet">
+                        <section class="sy__block" data-sy-id="armacao">
+                          <h3>Armação</h3>
+                          <p>O grupo reúne o aro e a ponte. Os dois abrem juntos quando esta parte está na vista.</p>
+                          <p class="sy__ex">Três grupos. Cada um guarda pelo menos duas partes.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="aro" data-sy-parent="armacao">
+                          <h4>Aro</h4>
+                          <p>O aro tartaruga fecha o contorno. A subseção acende sem apagar o grupo.</p>
+                          <p class="sy__ex">Acetato. A haste dobra e não marca.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="ponte" data-sy-parent="armacao">
+                          <h4>Ponte</h4>
+                          <p>A ponte leva o lápis da prova. Ainda é armação, e o menu diz os dois.</p>
+                          <p class="sy__ex">A marca fica até a Helena aprovar.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="lente">
+                          <h3>Lente</h3>
+                          <p>Cor e grau moram aqui. Entrar nesta parte abre o grupo, se ele estiver recolhido.</p>
+                          <p class="sy__ex">O grupo Lente acende junto com a parte visível.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="cor" data-sy-parent="lente">
+                          <h4>Cor</h4>
+                          <p>Fumê. O tom é a primeira escolha, antes do número do grau.</p>
+                          <p class="sy__ex">A12. Escuro o bastante para a calçada.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="grau" data-sy-parent="lente">
+                          <h4>Grau</h4>
+                          <p>OD −1.25 e OE −1.50. A subseção fica sob o mesmo grupo da cor.</p>
+                          <p class="sy__ex">A oficina lê esta parte com a cor ainda aberta no menu.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="loja">
+                          <h3>Loja</h3>
+                          <p>Caixa e turno fecham o pedido. O terceiro grupo só abre quando a rolagem chega aqui.</p>
+                          <p class="sy__ex">A loja não mistura com a armação.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="caixa" data-sy-parent="loja">
+                          <h4>Caixa</h4>
+                          <p>O recibo sai quando a peça volta da oficina.</p>
+                          <p class="sy__ex">Pedido 1842. Helena Duarte.</p>
+                        </section>
+                        <section class="sy__block" data-sy-id="turno" data-sy-parent="loja">
+                          <h4>Turno</h4>
+                          <p>Última parte. O fim da rolagem acende o turno e mantém a loja marcada.</p>
+                          <p class="sy__ex">Tarde. Alguém chama a Helena.</p>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="cue" data-sy-cue aria-live="polite">Role o miolo. O item da seção visível acende.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/31-scrollspy.css</code>
+                <code>scripts/31-scrollspy.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>A página é longa e o menu precisa dizer onde a pessoa está. Manual, ficha, documentação.</p>
+              <h3>Gesto</h3>
+              <p>Três cortes no mesmo palco. Lateral gruda e o traço acompanha o item. Horizontal fica no topo e, se o menu não cabe, o item ativo entra na vista. Aninhado marca o grupo e a subseção, e abre o grupo da seção visível. O espião olha o miolo do palco, não a página do livro. O clique rola o miolo. A faixa do balcão entra na conta. O fim do miolo ganha folga para a última seção chegar nessa faixa.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="scrollspy"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>aria-current</code> no item visível. <code>.is-on</code> no grupo. <code>data-sy-offset</code> na faixa</dd>
+                <dt>Teclado</dt>
+                <dd>Setas no menu andam o foco. Setas no miolo rolam. O clique é um botão</dd>
+                <dt>Movimento</dt>
+                <dd>O traço desliza. A rolagem suave desliga no controle ou sem movimento</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Espiar a página inteira dentro de um catálogo. Piscar entre duas seções na fronteira. Esconder o item ativo fora do menu horizontal. Isto não é o trilho.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       <footer class="colophon">
         <h2>O que levar</h2>
         <p>O gesto mora no arquivo numerado. O chrome desta página — trilho, palco, ficha — mora no 00. Leve o gesto. Deixe a capa.</p>
@@ -1612,6 +2496,11 @@
     24-checkmark-draw.css
     25-carousel-depth.css
     26-delete-collapse.css
+    27-nested-accordion.css
+    28-hover-reveal.css
+    29-breadcrumb-morph.css
+    30-offcanvas.css
+    31-scrollspy.css
   scripts/
     00-shell.js
     01-toggle-squash.js
@@ -1639,7 +2528,12 @@
     23-swipe-actions.js
     24-checkmark-draw.js
     25-carousel-depth.js
-    26-delete-collapse.js</pre>
+    26-delete-collapse.js
+    27-nested-accordion.js
+    28-hover-reveal.js
+    29-breadcrumb-morph.js
+    30-offcanvas.js
+    31-scrollspy.js</pre>
       </footer>
     </main>
   </div>

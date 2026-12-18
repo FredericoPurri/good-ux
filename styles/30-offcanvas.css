@@ -1,0 +1,418 @@
+/* ============================================================
+   30 · Offcanvas drawer
+   Escopo: [data-pattern="offcanvas"]
+
+   Quatro entradas, uma gaveta. Direita, esquerda,
+   baixo e a ficha. O <dialog> prende o foco. O painel
+   entra da borda e sai antes do close(). O miolo rola
+   sozinho. A largura, o véu e o clique fora são
+   controles. Isto não é o cartão do 13 nem o trilho.
+   ============================================================ */
+
+[data-pattern="offcanvas"] .pattern__stage {
+  justify-content: flex-start;
+  align-items: stretch;
+  height: auto;
+  min-height: 0;
+  padding-top: 52px;
+}
+
+[data-pattern="offcanvas"] {
+  --oc-ink: var(--ink, #1c1714);
+  --oc-soft: var(--ink-soft, #5e564e);
+  --oc-muted: var(--muted, #8a8178);
+  --oc-paper: var(--white, #fffcf7);
+  --oc-line: var(--line, rgba(28, 23, 20, 0.12));
+  --oc-mark: var(--terracotta, #c24b32);
+}
+
+[data-pattern="offcanvas"] .oc {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--oc-ink);
+  container-type: inline-size;
+  container-name: oc;
+}
+
+[data-pattern="offcanvas"] .oc__tools,
+[data-pattern="offcanvas"] .oc__bar-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+[data-pattern="offcanvas"] .oc__group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="offcanvas"] .oc__group button,
+[data-pattern="offcanvas"] .oc__toggle,
+[data-pattern="offcanvas"] .oc__open,
+[data-pattern="offcanvas"] .oc__text button,
+[data-pattern="offcanvas"] .oc__actions button {
+  border: 0;
+  background: transparent;
+  color: var(--oc-soft);
+  border-radius: 999px;
+}
+
+[data-pattern="offcanvas"] .oc__group button {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+[data-pattern="offcanvas"] .oc__group button[aria-pressed="true"],
+[data-pattern="offcanvas"] .oc__toggle[aria-pressed="true"] {
+  background: var(--oc-paper);
+  color: var(--oc-ink);
+  box-shadow: 0 4px 10px rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="offcanvas"] .oc__toggle {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+[data-pattern="offcanvas"] .oc__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+[data-pattern="offcanvas"] .oc__card {
+  margin: 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--oc-paper);
+  box-shadow: 0 0 0 1px var(--oc-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+[data-pattern="offcanvas"] .oc__kind {
+  margin: 0;
+  color: var(--oc-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-pattern="offcanvas"] .oc__card p {
+  margin: 0;
+  color: var(--oc-soft);
+  font-size: 0.92rem;
+}
+
+[data-pattern="offcanvas"] .oc__open {
+  margin-top: auto;
+  padding: 8px 14px;
+  background: var(--oc-ink);
+  color: var(--oc-paper);
+  font-weight: 500;
+}
+
+[data-pattern="offcanvas"] .oc__dialog {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: var(--oc-ink);
+  overflow: hidden;
+}
+
+[data-pattern="offcanvas"] .oc__dialog[data-oc-size="estreita"] { --oc-w: 280px; }
+[data-pattern="offcanvas"] .oc__dialog[data-oc-size="media"] { --oc-w: 360px; }
+[data-pattern="offcanvas"] .oc__dialog[data-oc-size="larga"] { --oc-w: 520px; }
+
+[data-pattern="offcanvas"] .oc__dialog::backdrop {
+  background: rgba(22, 18, 16, 0.42);
+}
+
+[data-pattern="offcanvas"] .oc__dialog.is-bare::backdrop {
+  background: transparent;
+}
+
+[data-pattern="offcanvas"] .oc__dialog[open]::backdrop {
+  animation: oc-veil 280ms ease;
+}
+
+[data-pattern="offcanvas"] .oc__dialog.is-closing::backdrop {
+  animation: oc-veil-out 240ms ease both;
+}
+
+[data-pattern="offcanvas"] .oc__panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  background: var(--oc-paper);
+  box-shadow: 0 0 0 1px var(--oc-line), 0 18px 50px rgba(28, 23, 20, 0.16);
+  transition: width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[data-oc-side="right"] .oc__panel,
+[data-pattern="offcanvas"] .oc__dialog[data-oc-side="detail"] .oc__panel {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(var(--oc-w), 100%);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[data-oc-side="left"] .oc__panel {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(var(--oc-w), 100%);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[data-oc-side="bottom"] .oc__panel {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  max-height: min(78dvh, 100%);
+  border-radius: 22px 22px 0 0;
+}
+
+[data-pattern="offcanvas"] .oc__dialog[open][data-oc-side="right"] .oc__panel.is-in,
+[data-pattern="offcanvas"] .oc__dialog[open][data-oc-side="detail"] .oc__panel.is-in {
+  animation: oc-right-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[open][data-oc-side="left"] .oc__panel.is-in {
+  animation: oc-left-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[open][data-oc-side="bottom"] .oc__panel.is-in {
+  animation: oc-bottom-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="offcanvas"] .oc__dialog.is-closing[data-oc-side="right"] .oc__panel,
+[data-pattern="offcanvas"] .oc__dialog.is-closing[data-oc-side="detail"] .oc__panel {
+  animation: oc-right-out 280ms ease both;
+}
+
+[data-pattern="offcanvas"] .oc__dialog.is-closing[data-oc-side="left"] .oc__panel {
+  animation: oc-left-out 280ms ease both;
+}
+
+[data-pattern="offcanvas"] .oc__dialog.is-closing[data-oc-side="bottom"] .oc__panel {
+  animation: oc-bottom-out 280ms ease both;
+}
+
+@keyframes oc-right-in { from { translate: 100% 0; } to { translate: 0 0; } }
+@keyframes oc-right-out { from { translate: 0 0; } to { translate: 100% 0; } }
+@keyframes oc-left-in { from { translate: -100% 0; } to { translate: 0 0; } }
+@keyframes oc-left-out { from { translate: 0 0; } to { translate: -100% 0; } }
+@keyframes oc-bottom-in { from { translate: 0 100%; } to { translate: 0 0; } }
+@keyframes oc-bottom-out { from { translate: 0 0; } to { translate: 0 100%; } }
+@keyframes oc-veil { from { opacity: 0; } to { opacity: 1; } }
+@keyframes oc-veil-out { from { opacity: 1; } to { opacity: 0; } }
+
+[data-pattern="offcanvas"] .oc__handle {
+  display: none;
+  width: 36px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 99px;
+  background: var(--oc-line);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[data-oc-side="bottom"] .oc__handle {
+  display: block;
+}
+
+[data-pattern="offcanvas"] .oc__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 16px 8px;
+}
+
+[data-pattern="offcanvas"] .oc__titles { min-width: 0; flex: 1; }
+
+[data-pattern="offcanvas"] .oc__kicker {
+  margin: 0;
+  color: var(--oc-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-pattern="offcanvas"] .oc__title {
+  margin: 2px 0 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 520;
+  letter-spacing: -0.03em;
+}
+
+[data-pattern="offcanvas"] .oc__x {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--oc-ink);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+[data-pattern="offcanvas"] .oc__x:hover,
+[data-pattern="offcanvas"] .oc__x:focus-visible,
+[data-pattern="offcanvas"] .oc__text button:hover,
+[data-pattern="offcanvas"] .oc__text button:focus-visible {
+  background: rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="offcanvas"] .oc__bar-tools {
+  padding: 0 16px 10px;
+}
+
+[data-pattern="offcanvas"] .oc__body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px 16px 22px;
+}
+
+[data-pattern="offcanvas"] .oc__pane[hidden] { display: none; }
+
+[data-pattern="offcanvas"] .oc__text {
+  margin: 0 0 12px;
+  color: var(--oc-soft);
+}
+
+[data-pattern="offcanvas"] .oc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-pattern="offcanvas"] .oc__list li,
+[data-pattern="offcanvas"] .oc__menu {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(28, 23, 20, 0.04);
+}
+
+[data-pattern="offcanvas"] .oc__menu {
+  width: 100%;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  margin-bottom: 6px;
+}
+
+[data-pattern="offcanvas"] .oc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 12px;
+  color: var(--oc-soft);
+  font-size: 0.86rem;
+}
+
+[data-pattern="offcanvas"] .oc__field input,
+[data-pattern="offcanvas"] .oc__field textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(28, 23, 20, 0.04);
+  color: var(--oc-ink);
+  box-shadow: inset 0 0 0 1px var(--oc-line);
+  resize: vertical;
+}
+
+[data-pattern="offcanvas"] .oc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[data-pattern="offcanvas"] .oc__actions button {
+  padding: 8px 14px;
+  background: rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="offcanvas"] .oc__actions button[data-oc-ready] {
+  background: var(--oc-ink);
+  color: var(--oc-paper);
+}
+
+[data-pattern="offcanvas"] .oc__status {
+  margin: 14px 0 0;
+  color: var(--oc-muted);
+  font-size: 0.88rem;
+}
+
+@container oc (max-width: 460px) {
+  [data-pattern="offcanvas"] .oc__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  [data-pattern="offcanvas"] .oc__dialog[data-oc-side="right"] .oc__panel,
+  [data-pattern="offcanvas"] .oc__dialog[data-oc-side="left"] .oc__panel,
+  [data-pattern="offcanvas"] .oc__dialog[data-oc-side="detail"] .oc__panel {
+    width: 100%;
+  }
+}
+
+html.is-dark [data-pattern="offcanvas"] .oc__card,
+html.is-dark [data-pattern="offcanvas"] .oc__panel {
+  box-shadow: 0 0 0 1px var(--oc-line);
+}
+
+html.is-dark [data-pattern="offcanvas"] .oc__group,
+html.is-dark [data-pattern="offcanvas"] .oc__list li,
+html.is-dark [data-pattern="offcanvas"] .oc__menu,
+html.is-dark [data-pattern="offcanvas"] .oc__field input,
+html.is-dark [data-pattern="offcanvas"] .oc__field textarea,
+html.is-dark [data-pattern="offcanvas"] .oc__actions button {
+  background: rgba(244, 239, 232, 0.06);
+}
+
+html.is-dark [data-pattern="offcanvas"] .oc__group button[aria-pressed="true"],
+html.is-dark [data-pattern="offcanvas"] .oc__toggle[aria-pressed="true"] {
+  box-shadow: none;
+}
+
+html.is-dark [data-pattern="offcanvas"] .oc__actions button[data-oc-ready],
+html.is-dark [data-pattern="offcanvas"] .oc__open {
+  background: var(--oc-ink);
+  color: var(--oc-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="offcanvas"] .oc__panel,
+  [data-pattern="offcanvas"] .oc__dialog[open] .oc__panel,
+  [data-pattern="offcanvas"] .oc__dialog.is-closing .oc__panel,
+  [data-pattern="offcanvas"] .oc__dialog[open]::backdrop,
+  [data-pattern="offcanvas"] .oc__dialog.is-closing::backdrop {
+    animation: none;
+    transition: none;
+  }
+}

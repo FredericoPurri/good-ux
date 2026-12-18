@@ -2,7 +2,8 @@
    00 · Shell
    Capa. Não é um gesto e não exporta função.
    O trilho fica fora do miolo: recolhe, a busca filtra
-   a lista, e o escuro fica gravado. O botão de subir
+   a lista, o X limpa o texto, e o escuro fica gravado.
+   O botão de subir
    também mora aqui. Os gestos não dependem deste arquivo.
    ============================================================ */
 (function () {
@@ -18,6 +19,7 @@
   var form = document.querySelector("[data-rail-search]");
   var icon = document.querySelector("[data-rail-search-open]");
   var input = document.querySelector("[data-rail-search-input]");
+  var clear = document.querySelector("[data-rail-search-clear]");
   var empty = document.querySelector("[data-rail-empty]");
   var status = document.querySelector("[data-rail-status]");
   var darkButton = document.querySelector("[data-rail-dark]");
@@ -92,6 +94,7 @@
     });
     clearHit();
     if (empty) empty.hidden = count !== 0;
+    if (clear) clear.hidden = !form || !form.classList.contains("is-open") || !query;
     if (!form || !form.classList.contains("is-open")) return;
     if (!query) say(links.length + " gestos. Digite para filtrar.");
     else if (!count) say("Nenhum gesto com esse nome.");
@@ -109,8 +112,8 @@
     input.focus();
   }
 
-  function closeSearch(clear) {
-    if (clear && input && input.value) {
+  function closeSearch(andClear) {
+    if (andClear && input && input.value) {
       input.value = "";
       filter();
     }
@@ -121,8 +124,16 @@
       icon.setAttribute("aria-label", "Abrir busca");
     }
     if (input) input.tabIndex = -1;
+    if (clear) clear.hidden = true;
     clearHit();
     say("A busca está recolhida.");
+  }
+
+  function wipeSearch() {
+    if (!input) return;
+    input.value = "";
+    filter();
+    input.focus();
   }
 
   function choose(link) {
@@ -163,6 +174,16 @@
   }
 
   if (form) {
+    form.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      if (input && input.value) {
+        wipeSearch();
+        return;
+      }
+      closeSearch(false);
+      if (icon) icon.focus();
+    });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var shown = visibleLinks();
@@ -174,20 +195,13 @@
     });
   }
 
+  if (clear) {
+    clear.addEventListener("click", wipeSearch);
+  }
+
   if (input) {
     input.addEventListener("input", filter);
     input.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        if (input.value) {
-          input.value = "";
-          filter();
-          return;
-        }
-        closeSearch(false);
-        if (icon) icon.focus();
-        return;
-      }
       if (event.key === "ArrowDown") {
         event.preventDefault();
         moveHit(1);

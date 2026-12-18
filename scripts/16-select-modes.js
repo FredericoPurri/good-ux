@@ -6,6 +6,8 @@
    campo ganha uma pastilha. O × da pastilha tira sem
    fechar. Trocar para simples guarda só o primeiro.
    Clique fora e Escape fecham nos dois modos.
+   O box desce e sobe como no 14. O hidden espera o fim.
+   No múltiplo, escolher não fecha.
    ============================================================ */
 (function () {
   "use strict";
@@ -27,6 +29,7 @@
   var open = false;
   var buffer = "";
   var bufferTimer = 0;
+  var closeTimer = 0;
 
   function picked() {
     return options.filter(function (option) {
@@ -74,10 +77,30 @@
   }
 
   function setOpen(next) {
-    open = next;
-    box.classList.toggle("is-open", next);
-    button.setAttribute("aria-expanded", next ? "true" : "false");
-    list.hidden = !next;
+    window.clearTimeout(closeTimer);
+    if (next) {
+      var wasClosing = box.classList.contains("is-closing");
+      box.classList.remove("is-closing");
+      list.hidden = false;
+      if (!wasClosing) void list.offsetWidth;
+      open = true;
+      box.classList.add("is-open");
+      button.setAttribute("aria-expanded", "true");
+      return;
+    }
+    if (!open) return;
+    open = false;
+    button.setAttribute("aria-expanded", "false");
+    box.classList.remove("is-open");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      list.hidden = true;
+      return;
+    }
+    box.classList.add("is-closing");
+    closeTimer = window.setTimeout(function () {
+      box.classList.remove("is-closing");
+      list.hidden = true;
+    }, 480);
   }
 
   function focusAt(index) {

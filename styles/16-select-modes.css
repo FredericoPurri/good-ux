@@ -8,7 +8,12 @@
 
    .is-single .is-multi no .sm
    .is-open com a lista aberta
+   .is-closing enquanto o box sobe
    .is-filled quando o múltiplo tem pastilha
+
+   O box aprende com o 14: desce ao abrir, sobe ao fechar.
+   O recorte mora na regra de repouso. Os itens empilham
+   por cima. Este arquivo não usa o script do 14.
    ============================================================ */
 
 [data-pattern="select-modes"] .pattern__stage {
@@ -17,7 +22,8 @@
   min-height: 540px;
 }
 
-[data-pattern="select-modes"]:has(.sm.is-open) {
+[data-pattern="select-modes"]:has(.sm.is-open),
+[data-pattern="select-modes"]:has(.sm.is-closing) {
   position: relative;
   z-index: 4;
 }
@@ -160,9 +166,52 @@
   border-radius: 16px;
   background: var(--sm-paper);
   box-shadow: 0 18px 40px rgba(28, 23, 20, 0.12), 0 0 0 1px rgba(28, 23, 20, 0.06);
+  clip-path: inset(0 0 100% 0 round 16px);
+  transition: clip-path 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="select-modes"] .sm.is-open .sm__list {
+  clip-path: inset(0 round 16px);
+}
+
+[data-pattern="select-modes"] .sm.is-closing .sm__list {
+  transition-duration: 440ms;
+  transition-timing-function: cubic-bezier(0.45, 0, 0.85, 0.4);
 }
 
 [data-pattern="select-modes"] .sm__list[hidden] { display: none; }
+
+[data-pattern="select-modes"] .sm__list li {
+  opacity: 0;
+  translate: 0 -16px;
+}
+
+[data-pattern="select-modes"] .sm.is-open .sm__list li,
+[data-pattern="select-modes"] .sm.is-closing .sm__list li {
+  transition: opacity 180ms ease, translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="select-modes"] .sm.is-open .sm__list li {
+  opacity: 1;
+  translate: 0 0;
+}
+
+[data-pattern="select-modes"] .sm.is-open .sm__list li:nth-child(1) { transition-delay: 0ms; }
+[data-pattern="select-modes"] .sm.is-open .sm__list li:nth-child(2) { transition-delay: 45ms; }
+[data-pattern="select-modes"] .sm.is-open .sm__list li:nth-child(3) { transition-delay: 90ms; }
+[data-pattern="select-modes"] .sm.is-open .sm__list li:nth-child(4) { transition-delay: 135ms; }
+[data-pattern="select-modes"] .sm.is-open .sm__list li:nth-child(5) { transition-delay: 180ms; }
+
+[data-pattern="select-modes"] .sm.is-closing .sm__list li {
+  opacity: 0;
+  translate: 0 -16px;
+}
+
+[data-pattern="select-modes"] .sm.is-closing .sm__list li:nth-child(1) { transition-delay: 180ms; }
+[data-pattern="select-modes"] .sm.is-closing .sm__list li:nth-child(2) { transition-delay: 135ms; }
+[data-pattern="select-modes"] .sm.is-closing .sm__list li:nth-child(3) { transition-delay: 90ms; }
+[data-pattern="select-modes"] .sm.is-closing .sm__list li:nth-child(4) { transition-delay: 45ms; }
+[data-pattern="select-modes"] .sm.is-closing .sm__list li:nth-child(5) { transition-delay: 0ms; }
 
 [data-pattern="select-modes"] .sm__list button {
   width: 100%;
@@ -195,5 +244,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-pattern="select-modes"] .sm__chev { transition: none; }
+  [data-pattern="select-modes"] .sm__chev,
+  [data-pattern="select-modes"] .sm__list,
+  [data-pattern="select-modes"] .sm__list li { transition: none; }
+  [data-pattern="select-modes"] .sm__list li {
+    opacity: 1;
+    translate: none;
+  }
 }

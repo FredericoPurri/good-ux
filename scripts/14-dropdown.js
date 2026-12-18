@@ -6,6 +6,7 @@
    Letras pulam para a opção que começa com o que foi
    digitado, numa janela de 500 ms.
    Clique fora fecha e não muda o valor.
+   Fechar espera o box subir. O hidden só entra no fim.
    ============================================================ */
 (function () {
   "use strict";
@@ -37,9 +38,10 @@
   function setOpen(next) {
     window.clearTimeout(closeTimer);
     if (next) {
+      var wasClosing = wrap.classList.contains("is-closing");
       wrap.classList.remove("is-closing");
       list.hidden = false;
-      void list.offsetWidth;
+      if (!wasClosing) void list.offsetWidth;
       open = true;
       wrap.classList.add("is-open");
       button.setAttribute("aria-expanded", "true");
@@ -57,7 +59,7 @@
     closeTimer = window.setTimeout(function () {
       wrap.classList.remove("is-closing");
       list.hidden = true;
-    }, 380);
+    }, 440);
   }
 
   function choose(option) {

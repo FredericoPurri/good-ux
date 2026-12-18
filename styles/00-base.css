@@ -304,10 +304,35 @@ html.is-rail-collapsed .rail__search.is-open {
 
 .rail__search.is-open .rail__search-input {
   width: auto;
-  padding: 0 14px 0 0;
+  padding: 0 4px 0 0;
   opacity: 1;
   transition: opacity 180ms ease 140ms;
 }
+
+.rail__search-clear {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+}
+
+.rail__search-clear[hidden],
+.rail__search:not(.is-open) .rail__search-clear,
+html.is-rail-collapsed .rail__search-clear {
+  display: none;
+}
+
+.rail__search-clear svg { width: 13px; height: 13px; }
+
+.rail__search-clear:hover { background: rgba(28, 23, 20, 0.06); }
+
+html.is-dark .rail__search-clear:hover { background: rgba(244, 239, 232, 0.08); }
 
 .rail__search-input::-webkit-search-cancel-button,
 .rail__search-input::-webkit-search-decoration {

@@ -7,6 +7,7 @@
        form.sx[role="search"]
          button.sx__icon[aria-expanded]
          input.sx__input
+         button.sx__clear          só com texto. Limpa e deixa aberto
        ul.sx__list[role="listbox"]
          li > button[role="option"][data-label]
 
@@ -95,9 +96,40 @@
 
 [data-pattern="search-expand"] .sx.is-open .sx__input {
   width: auto;
-  padding: 0 16px 0 0;
+  padding: 0 4px 0 0;
   opacity: 1;
   transition: opacity 180ms ease 140ms;
+}
+
+[data-pattern="search-expand"] .sx__clear {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+}
+
+[data-pattern="search-expand"] .sx__clear[hidden],
+[data-pattern="search-expand"] .sx:not(.is-open) .sx__clear {
+  display: none;
+}
+
+[data-pattern="search-expand"] .sx__clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+[data-pattern="search-expand"] .sx__clear:hover {
+  background: rgba(28, 23, 20, 0.06);
+}
+
+html.is-dark [data-pattern="search-expand"] .sx__clear:hover {
+  background: rgba(244, 239, 232, 0.08);
 }
 
 [data-pattern="search-expand"] .sx__input::-webkit-search-cancel-button,

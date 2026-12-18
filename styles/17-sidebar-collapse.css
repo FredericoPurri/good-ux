@@ -8,12 +8,24 @@
 
    .is-collapsed no .sb
    aria-expanded no botão que recolhe
+
+   A barra é cromado escuro nos dois temas. --ink e --white
+   trocam no escuro, e usá-los aqui deixava ícone claro
+   em fundo claro. O miolo é que acompanha a página.
    ============================================================ */
 
 [data-pattern="sidebar-collapse"] {
-  --sb-ink: var(--ink, #1c1714);
-  --sb-paper: var(--white, #fffcf7);
+  --sb-bar: #1c1714;
+  --sb-on: #fffcf7;
   --sb-soft: rgba(255, 252, 247, 0.72);
+  --sb-panel: var(--white, #fffcf7);
+}
+
+html.is-dark [data-pattern="sidebar-collapse"] {
+  --sb-bar: #100e0c;
+  --sb-on: #f4efe8;
+  --sb-soft: rgba(244, 239, 232, 0.72);
+  --sb-panel: var(--white, #2a2420);
 }
 
 [data-pattern="sidebar-collapse"] .sb {
@@ -23,7 +35,7 @@
   height: 320px;
   overflow: hidden;
   border-radius: 22px;
-  background: var(--sb-paper);
+  background: var(--sb-panel);
   box-shadow: 0 18px 44px rgba(28, 23, 20, 0.08);
   transition: grid-template-columns 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -36,8 +48,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: var(--sb-ink);
-  color: var(--sb-paper);
+  background: var(--sb-bar);
+  color: var(--sb-on);
 }
 
 [data-pattern="sidebar-collapse"] .sb__toggle {
@@ -100,9 +112,9 @@
   flex: none;
 }
 
-[data-pattern="sidebar-collapse"] .sb__item[aria-current="true"] {
+[data-pattern="sidebar-collapse"] .sb__item[aria-current="page"] {
   background: rgba(255, 252, 247, 0.12);
-  color: var(--sb-paper);
+  color: var(--sb-on);
 }
 
 [data-pattern="sidebar-collapse"] .sb.is-collapsed .sb__item {

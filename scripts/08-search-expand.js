@@ -2,7 +2,8 @@
    08 · Search expand
    Escopo: [data-pattern="search-expand"]
    .is-open na form. O ícone tem aria-expanded.
-   Escape limpa o texto; Escape de novo recolhe, se estiver vazio.
+   O X limpa o texto e devolve a lista. A busca continua aberta.
+   Escape faz o mesmo; Escape de novo recolhe, se estiver vazio.
    Clique fora recolhe só quando o campo está vazio.
    O filtro é local, nos data-label. O recorte do <mark>
    usa nós de texto, nunca innerHTML da consulta.
@@ -18,6 +19,7 @@
   var form = root.querySelector("[data-sx]");
   var icon = root.querySelector("[data-sx-open]");
   var input = root.querySelector("[data-sx-input]");
+  var clear = root.querySelector("[data-sx-clear]");
   var list = root.querySelector("[data-sx-list]");
   var empty = root.querySelector("[data-sx-empty]");
   var cue = root.querySelector("[data-sx-status]");
@@ -83,6 +85,7 @@
       paint(button, query);
     });
     if (empty) empty.hidden = count !== 0;
+    if (clear) clear.hidden = !form.classList.contains("is-open") || !query;
     cursor = -1;
     if (!form.classList.contains("is-open")) return;
     if (!query) {
@@ -109,7 +112,14 @@
     icon.setAttribute("aria-label", "Abrir busca");
     input.tabIndex = -1;
     list.hidden = true;
+    if (clear) clear.hidden = true;
     say("A busca está recolhida.");
+  }
+
+  function wipe() {
+    input.value = "";
+    filter();
+    input.focus();
   }
 
   function choose(button) {
@@ -132,18 +142,22 @@
 
   input.addEventListener("input", filter);
 
-  input.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      if (input.value) {
-        input.value = "";
-        filter();
-        return;
-      }
-      close();
-      icon.focus();
+  if (clear) {
+    clear.addEventListener("click", wipe);
+  }
+
+  form.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    if (input.value) {
+      wipe();
       return;
     }
+    close();
+    icon.focus();
+  });
+
+  input.addEventListener("keydown", function (event) {
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setCursor(cursor + 1);

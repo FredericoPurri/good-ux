@@ -14,7 +14,7 @@ A página pede as fontes Fraunces e Outfit. Sem rede, cai na serif e na sans do 
 2. O `data-pattern` da `<section>` é a cerca. O `id` é o mesmo nome.
 3. O CSS e o JS com o mesmo número não tocam o resto da página.
 4. A ficha (Quando, Gesto, Contrato, Evite) é o contrato. A linha `.cue` é o que a pessoa ouve enquanto usa.
-5. `styles/00-base.css` e `scripts/00-shell.js` são a capa: trilho, hero, palco, ficha, scroll. Não fazem parte do gesto. O trilho fica fora do miolo. Recolhe como o 17, a busca do topo cresce como o 08 e filtra essa lista, e o escuro no pé usa o wipe do 19. A capa lembra o tema. Um botão redondo no canto direito inferior sobe ao topo.
+5. `styles/00-base.css` e `scripts/00-shell.js` são a capa: trilho, hero, palco, ficha, scroll. Não fazem parte do gesto. O trilho fica fora do miolo. Recolhe como o 17, a busca do topo cresce como o 08, filtra essa lista e o X limpa o texto, e o escuro no pé usa o wipe do 19. A capa lembra o tema. Um botão redondo no canto direito inferior sobe ao topo.
 
 ## O que copiar
 
@@ -42,7 +42,7 @@ Não copie um gesto para dentro de outro. O 04 é a pílula que desliza. O 07 é
 | 05 | skeleton handoff | O esqueleto entrega o conteúdo sem pular o layout. |
 | 06 | button to progress | O botão vira a barra de progresso. |
 | 07 | origin aware menu | Menu de ações nascido no ponto do clique. |
-| 08 | search expand | A busca cresce a partir do ícone. |
+| 08 | search expand | A busca cresce a partir do ícone. O X limpa. |
 | 09 | velocity tilt | O cartão inclina com a velocidade do ponteiro. |
 | 10 | liquid heart | O coração enche e esvazia. |
 | 11 | charts | Linha e barras desenham quando o cartão entra na tela. |
@@ -61,6 +61,11 @@ Não copie um gesto para dentro de outro. O 04 é a pílula que desliza. O 07 é
 | 24 | checkmark draw | O círculo se fecha num visto ou num xis. |
 | 25 | carousel depth | Só o card em destaque fica nítido. |
 | 26 | delete collapse | A linha recolhe e a lista fecha o vão. |
+| 27 | nested accordion | O pai abre e fecha. O de dentro fica guardado. |
+| 28 | hover reveal | O detalhe entra na linha, sem mexer no resto. |
+| 29 | breadcrumb morph | O caminho entra, sai e cabe quando o vão aperta. |
+| 30 | offcanvas drawer | A gaveta entra pela borda. A página fica. |
+| 31 | scrollspy navigation | O menu acompanha a seção que está na vista. |
 
 A árvore completa está no colofão da página.
 
@@ -74,7 +79,7 @@ O palco deste gesto alinha o campo no topo e ganha altura, para o calendário ca
 
 **13 Modal open.** `<dialog>` com `showModal()`. A origem é o centro do botão. O cartão pousa no centro da tela. O véu é o `::backdrop`, e o blur acompanha a entrada e a saída. Enquanto o diálogo está aberto, a página de trás não rola. Se o cartão couber na tela, nada rola. Se passar, o scroll é o do diálogo. Ao fechar, a página está no mesmo ponto. Não há um botão escrito Fechar: o X no canto, o clique fora ou Escape. Os três esperam a saída antes de `close()`, senão o navegador apaga o diálogo no primeiro frame. O foco volta ao botão. Isto não substitui o gesto 07: aquele é uma lista de verbos, este é uma ficha.
 
-**14 Dropdown.** O campo fechado já diz o valor (Lugar: Janela, Balcão, Calçada, Salão) e parece uma pilha. Abrir desliza os itens para baixo. Escolher, clicar fora ou Escape corre o mesmo movimento ao contrário e a pilha amontoa antes de sumir. A lista tem a mesma largura, o item atual leva um visto, e as primeiras letras pulam para a opção. É escolha de substantivo. O gesto 07 é o menu de ação que nasce onde você clicou e executa um verbo. Os dois não se substituem.
+**14 Dropdown.** O campo fechado já diz o valor (Lugar: Janela, Balcão, Calçada, Salão) e parece uma pilha. Abrir desce o box e desliza os itens para baixo. Escolher, clicar fora ou Escape sobe o box e a pilha amontoa antes de sumir. A lista tem a mesma largura, o item atual leva um visto, e as primeiras letras pulam para a opção. É escolha de substantivo. O gesto 07 é o menu de ação que nasce onde você clicou e executa um verbo. Os dois não se substituem.
 
 O palco alinha o campo no topo, pelo mesmo motivo do calendário: a lista abre para baixo e não pode cobrir o gesto seguinte sem aviso. Aberta, a section sobe no `z-index`.
 
@@ -82,7 +87,7 @@ O palco alinha o campo no topo, pelo mesmo motivo do calendário: a lista abre p
 
 ## Por que estes três têm este layout
 
-**16 Select modes.** Um campo de formulário com um interruptor Simples | Múltiplos. No simples, escolher substitui o texto e a lista fecha. No múltiplo, a lista fica aberta, cada clique soma ou tira, e o campo mostra pastilhas. O × da pastilha fica fora do botão que abre, senão um botão mora dentro do outro. Trocar de volta para simples guarda só o primeiro. Isto não substitui o gesto 14, que é um substantivo só já escrito no campo, nem o gesto 07, que executa um verbo.
+**16 Select modes.** Um campo de formulário com um interruptor Simples | Múltiplos. No simples, escolher substitui o texto e a lista fecha. O box desce e sobe como no 14. No múltiplo, a lista fica aberta, cada clique soma ou tira, e o campo mostra pastilhas. O × da pastilha fica fora do botão que abre, senão um botão mora dentro do outro. Trocar de volta para simples guarda só o primeiro. Isto não substitui o gesto 14, que é um substantivo só já escrito no campo, nem o gesto 07, que executa um verbo.
 
 O palco alinha o campo no topo e ganha altura. Com a lista aberta, a section sobe no `z-index`.
 
@@ -108,9 +113,23 @@ O palco alinha o campo no topo e ganha altura. Com a lista aberta, a section sob
 
 **26 Delete collapse.** Cada linha é `grid-template-rows: 1fr` com o miolo em `overflow: hidden`. Apagar vai a `0fr` e o nó só sai no fim, para a lista não pular. Vazia, a frase “A lista descansou” entra. Repor devolve o miolo guardado.
 
+**27 Nested accordion.** Uma árvore. A altura do painel vai de `0fr` a `1fr`, sem altura marcada. O chevron gira e o miolo aparece. Fechar o pai não apaga o aberto dos filhos, e abrir o pai não abre os filhos. Um só fecha o irmão do mesmo grupo. Abrir tudo, só o primeiro nível e fechar são comandos à parte. O painel fechado fica `inert`. O número conta os de dentro. Não é o menu do 07 nem a linha que some no 26.
+
+## Por que estes dois têm este layout
+
+**28 Hover reveal.** Três listas no mesmo palco, para comparar o corte. Na linha, o meta já ocupa o lugar e só aparece. Embaixo, a frase vai de `0fr` a `1fr` e as outras descem só isso. Nas ações, Ver, Editar e Excluir entram pela direita com `max-width`. Hover, foco ou toque. O toque prende `.is-on`, porque ponteiro grosso não tem hover estável. Escape solta. As ações nascem `inert`. O verbo só fala: a linha continua. Não é o deslize do 23, nem o menu do 07, nem a linha que some no 26.
+
+**29 Breadcrumb morph.** A mesma árvore em três cortes, cinco níveis até Fumê A12. Transforma mostra o caminho inteiro: o nível novo entra e o que saiu deixa o fluxo na hora. Compacto mede um rastro fantasma num vão de 300px e, se não cabe, guarda o meio nas reticências. Interativo, no hover ou no foco de um nível anterior, abre os outros filhos. O atual é o nome em serifa e não navega. O filho mora na fileira de baixo, então o toque não depende do hover. Não é o trilho.
+
+## Por que estes dois têm este layout
+
+**30 Offcanvas drawer.** Quatro entradas, uma gaveta. Direita, esquerda, a folha de baixo e a ficha do pedido 1842. O painel entra da borda, o véu aparece, e a saída termina antes do `close()`. X, Escape ou o clique fora, se o controle deixar. Arrastar de dentro para o véu não fecha. A largura troca com a gaveta aberta. O miolo rola sozinho. A página trava e volta ao mesmo ponto. O foco volta ao botão. Não é o cartão do 13.
+
+**31 Scrollspy navigation.** Três cortes no mesmo palco. O espião olha o miolo, não a página do livro. A conta é a última seção cuja origem já passou da faixa. Lateral, horizontal e aninhado. O traço acompanha. No horizontal, o item ativo entra na vista do menu. No aninhado, o grupo e a subseção acendem, e o grupo da seção visível abre. O clique rola o miolo. Sem movimento, a rolagem é direta.
+
 ## Como acrescentar um gesto
 
-O próximo número é 27. Sem helper novo.
+O próximo número é 32. Sem helper novo.
 
 1. Crie `styles/NN-nome.css` e `scripts/NN-nome.js`, com o próximo número.
 2. O CSS só estiliza `[data-pattern="nome"]`. Cores com fallback.
