@@ -9,6 +9,9 @@
    dialog.close(). Clique no ::backdrop chega como clique
    no próprio dialog, com target === dialog.
    O X, o véu ou Escape devolvem o foco ao gatilho.
+   Enquanto o diálogo está aberto a página não rola.
+   O scroll fica nele, e só se o cartão passar da tela.
+   Ao fechar, o scroll volta ao ponto de quando abriu.
    ============================================================ */
 (function () {
   "use strict";
@@ -23,6 +26,30 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var closing = false;
+  var scrollY = 0;
+  var locked = false;
+
+  function lockPage() {
+    if (locked) return;
+    locked = true;
+    scrollY = window.scrollY;
+    var gap = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.overflow = "hidden";
+    if (gap > 0) document.body.style.paddingRight = gap + "px";
+  }
+
+  function unlockPage() {
+    if (!locked) return;
+    locked = false;
+    document.documentElement.style.overflow = "";
+    document.body.style.paddingRight = "";
+    if (window.scrollY === scrollY) return;
+    var scrolling = document.documentElement;
+    var previous = scrolling.style.scrollBehavior;
+    scrolling.style.scrollBehavior = "auto";
+    window.scrollTo(0, scrollY);
+    scrolling.style.scrollBehavior = previous;
+  }
 
   function place() {
     var rect = trigger.getBoundingClientRect();
@@ -37,7 +64,8 @@
     closing = false;
     dialog.classList.remove("is-closing");
     dialog.close();
-    trigger.focus();
+    unlockPage();
+    trigger.focus({ preventScroll: true });
   }
 
   function close() {
@@ -65,6 +93,7 @@
 
   trigger.addEventListener("click", function () {
     if (dialog.open) return;
+    lockPage();
     place();
     dialog.showModal();
   });

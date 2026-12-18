@@ -2,8 +2,9 @@
    25 · Carousel depth
    Escopo: [data-pattern="carousel-depth"]
    Os vizinhos ficam menores, baixos e borrados.
-   O destaque fica nítido no centro. Reduced motion
-   troca de card sem viajar.
+   O destaque fica nítido no centro. O palco corta
+   o que passa da borda, para o card não cobrir a ficha.
+   Reduced motion troca de card sem viajar.
    ============================================================ */
 
 [data-pattern="carousel-depth"] {
@@ -24,6 +25,8 @@
   position: relative;
   width: 100%;
   height: 196px;
+  overflow: hidden;
+  isolation: isolate;
 }
 
 [data-pattern="carousel-depth"] .cr__card {

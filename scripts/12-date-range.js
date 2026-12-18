@@ -4,7 +4,8 @@
    WEEK_START 0 = domingo. Para segunda, use 1 e gere a grade
    com (getDay() - WEEK_START + 7) % 7.
    Primeiro clique marca o início e limpa o fim.
-   Segundo clique marca o fim. Se vier antes, os dois trocam.
+   Segundo clique marca o fim e fecha o calendário.
+   Se vier antes, os dois trocam.
    Com início e sem fim, o hover pinta a prévia (.is-preview).
    Datas são meia-noite local. Não compare com toISOString.
    ============================================================ */
@@ -133,14 +134,17 @@
 
   function pick(key) {
     var day = fromKey(key);
+    var complete = false;
     if (!start || end) {
       start = day;
       end = null;
     } else if (day.getTime() < start.getTime()) {
       end = start;
       start = day;
+      complete = true;
     } else {
       end = day;
+      complete = true;
     }
     hover = null;
     if (day.getMonth() !== view.getMonth() || day.getFullYear() !== view.getFullYear()) {
@@ -148,6 +152,7 @@
     }
     say();
     paint();
+    if (complete) setOpen(false);
   }
 
   function shift(delta) {

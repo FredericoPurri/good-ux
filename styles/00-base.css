@@ -4,9 +4,12 @@
    Um agente que for copiar um gesto deixa este arquivo.
    Os gestos moram em styles/01…26 e scripts/01…26.
    html.is-dark pinta o livro inteiro. O wipe mora no 19.
+   O trilho é fixo, fora do miolo. A capa recolhe,
+   busca e lembra o tema. O botão de subir também é daqui.
    ============================================================ */
 
 :root {
+  --rail-w: 252px;
   --ink: #1c1714;
   --ink-soft: #5e564e;
   --muted: #8a8178;
@@ -27,6 +30,8 @@
   --radius: 28px;
   color-scheme: light;
 }
+
+html.is-rail-collapsed { --rail-w: 76px; }
 
 html.is-dark {
   --ink: #f4efe8;
@@ -113,26 +118,45 @@ html.is-dark code {
 .skip:focus { top: 12px; }
 
 .app {
-  width: min(1180px, 100%);
-  margin: 0 auto;
+  margin-left: var(--rail-w);
+  padding-right: 76px;
   min-height: 100vh;
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  min-width: 0;
   background:
     radial-gradient(880px 420px at -10% -20%, rgba(194, 75, 50, 0.09), transparent 55%),
     var(--paper);
+  transition: margin-left 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .rail {
-  position: sticky;
+  position: fixed;
+  z-index: 8;
   top: 0;
-  align-self: start;
-  height: 100vh;
-  min-width: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--rail-w);
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 28px 16px 24px 22px;
+  gap: 12px;
+  padding: 0 0 12px;
+  background: var(--frame);
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+  transition: width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rail__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 22px 12px 0 18px;
+}
+
+html.is-rail-collapsed .rail__head {
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px 0;
 }
 
 .brand {
@@ -153,6 +177,28 @@ html.is-dark code {
   line-height: 1;
 }
 
+.brand__sigil {
+  display: none;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 560;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+html.is-rail-collapsed .brand__sigil { display: block; }
+
+html.is-rail-collapsed .brand__mark,
+html.is-rail-collapsed .brand__sub,
+html.is-rail-collapsed .rail__name,
+html.is-rail-collapsed .rail__dark-label,
+html.is-rail-collapsed .rail__grip-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .brand__sub {
   color: var(--muted);
   font-size: 0.72rem;
@@ -160,27 +206,179 @@ html.is-dark code {
   text-transform: uppercase;
 }
 
+html.is-rail-collapsed .brand {
+  align-items: center;
+  padding: 0;
+}
+
+.rail__grip {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.rail__grip:hover { background: rgba(28, 23, 20, 0.05); }
+
+html.is-dark .rail__grip:hover { background: rgba(244, 239, 232, 0.08); }
+
+.rail__grip-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.rail__grip-icon {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 135deg;
+  transition: rotate 280ms ease;
+}
+
+html.is-rail-collapsed .rail__grip-icon { rotate: -45deg; }
+
+.rail__search {
+  display: flex;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  transition:
+    width 480ms cubic-bezier(0.2, 0.85, 0.2, 1),
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.rail__search.is-open {
+  width: calc(100% - 28px);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.1);
+}
+
+html.is-rail-collapsed .rail__search,
+html.is-rail-collapsed .rail__search.is-open {
+  width: 40px;
+  margin-inline: auto;
+}
+
+.rail__search-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.rail__search-icon svg { width: 18px; height: 18px; }
+
+.rail__search-input {
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  padding: 0;
+  opacity: 0;
+}
+
+.rail__search.is-open .rail__search-input {
+  width: auto;
+  padding: 0 14px 0 0;
+  opacity: 1;
+  transition: opacity 180ms ease 140ms;
+}
+
+.rail__search-input::-webkit-search-cancel-button,
+.rail__search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.rail__empty {
+  margin: 0 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.rail__empty[hidden] { display: none; }
+
+html.is-rail-collapsed .rail__empty { display: none; }
+
+.rail__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .rail ol {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: auto;
 }
 
 .rail ol a {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 6px;
+  position: relative;
+  display: flex;
   align-items: baseline;
+  gap: 8px;
+  min-width: 0;
   text-decoration: none;
   color: var(--ink-soft);
   font-size: 0.92rem;
   padding: 7px 8px;
   border-radius: 10px;
+  white-space: nowrap;
 }
+
+html.is-rail-collapsed .rail ol a {
+  justify-content: center;
+  gap: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.rail__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail mark {
+  background: #f0cfc6;
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+html.is-dark .rail mark { background: #5a332c; }
 
 .rail ol a span:first-child {
   font-variant-numeric: tabular-nums;
@@ -193,23 +391,112 @@ html.is-dark code {
 
 html.is-dark .rail ol a:hover { background: rgba(244, 239, 232, 0.06); }
 
-.rail ol a.is-active {
+.rail ol a.is-active,
+.rail ol a.is-hit {
   background: rgba(194, 75, 50, 0.12);
   color: var(--ink);
 }
 
-html.is-dark .rail ol a.is-active { background: rgba(224, 138, 116, 0.18); }
+html.is-dark .rail ol a.is-active,
+html.is-dark .rail ol a.is-hit { background: rgba(224, 138, 116, 0.18); }
 
 .rail__foot {
-  margin-top: auto;
-  padding: 0 8px;
+  margin: 0;
+  padding: 8px 18px 4px;
+  background: var(--frame);
   color: var(--muted);
   font-size: 0.78rem;
 }
 
+html.is-rail-collapsed .rail__foot { display: none; }
+
+.rail__tools {
+  margin-top: auto;
+  padding: 8px 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rail__dark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 42px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+.rail__dark:hover { background: rgba(28, 23, 20, 0.05); }
+
+html.is-dark .rail__dark:hover { background: rgba(244, 239, 232, 0.08); }
+
+html.is-rail-collapsed .rail__dark {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+.rail__dark-mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+.rail__dark-label--dark { display: none; }
+
+html.is-dark .rail__dark-label--light { display: none; }
+
+html.is-dark .rail__dark-label--dark { display: inline; }
+
+.to-top {
+  position: fixed;
+  z-index: 9;
+  right: 22px;
+  bottom: 22px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 14px 30px rgba(28, 23, 20, 0.18);
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+  transition: opacity 180ms ease, translate 180ms ease;
+}
+
+.to-top.is-on {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.to-top__chev {
+  width: 9px;
+  height: 9px;
+  margin-top: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: -135deg;
+}
+
 .main {
+  width: min(1040px, calc(100% - 72px));
+  margin: 0 auto;
   min-width: 0;
-  padding: 28px 44px 72px 8px;
+  padding: 28px 0 96px;
 }
 
 .hero { padding: 18px 0 8px; }
@@ -446,30 +733,18 @@ html.is-dark .pattern__stage {
 }
 
 @media (max-width: 980px) {
-  .app { grid-template-columns: 1fr; }
-  .rail {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    height: auto;
-    padding: 14px 16px 12px;
-    background: var(--rail);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+  :root,
+  html.is-rail-collapsed { --rail-w: 68px; }
+  .app { padding-right: 0; }
+  html:not(.is-rail-collapsed) .rail {
+    width: min(288px, calc(100vw - 28px));
+    box-shadow: 18px 0 48px rgba(28, 23, 20, 0.14);
   }
-  .rail__foot { display: none; }
-  .rail ol {
-    flex-direction: row;
-    gap: 4px;
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .rail ol a { white-space: nowrap; }
   .brand__mark { font-size: 1.5rem; }
-  .main { padding: 18px 22px 48px; }
-  .pattern { scroll-margin-top: 92px; }
+  .main {
+    width: min(1040px, calc(100% - 36px));
+    padding-top: 18px;
+  }
 }
 
 @media (max-width: 720px) {
@@ -486,4 +761,10 @@ html.is-dark .pattern__stage {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .app,
+  .rail,
+  .rail__search,
+  .rail__search-input,
+  .rail__grip-icon,
+  .to-top { transition: none; }
 }

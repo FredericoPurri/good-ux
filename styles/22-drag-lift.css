@@ -2,8 +2,10 @@
    22 · Drag lift
    Escopo: [data-pattern="drag-lift"]
    O card sobe no ponteiro. A ordem muda no DOM quando o
-   ponteiro cruza o meio do vizinho. Setas fazem o mesmo.
-   touch-action: none para o dedo não rolar a página.
+   ponteiro cruza o meio do vão. O vizinho desliza até
+   esse vão. O card na mão não desliza: segue o ponteiro.
+   Setas fazem a mesma troca. touch-action: none para o
+   dedo não rolar a página.
    ============================================================ */
 
 [data-pattern="drag-lift"] {
@@ -42,7 +44,14 @@
   transition: scale 180ms ease, box-shadow 180ms ease;
 }
 
+/* Só o card que cede o lugar. O levantado fica de fora,
+   senão a mão sente atraso. */
+[data-pattern="drag-lift"] .dl__card.is-settling {
+  transition: scale 180ms ease, box-shadow 180ms ease, translate 560ms cubic-bezier(0.25, 0.1, 0.7, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-pattern="drag-lift"] .dl__card,
-  [data-pattern="drag-lift"] .dl__card.is-lifted { transition: none; }
+  [data-pattern="drag-lift"] .dl__card.is-lifted,
+  [data-pattern="drag-lift"] .dl__card.is-settling { transition: none; }
 }

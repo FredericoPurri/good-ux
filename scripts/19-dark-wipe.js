@@ -1,9 +1,11 @@
 /* ============================================================
    19 · Dark mode wipe
    Escopo do controle: [data-pattern="dark-wipe"]
-   O tema é da página: html.is-dark. Sem localStorage.
-   Recarregar volta ao claro. O círculo nasce no centro
-   da tela, não no botão. Reduced motion troca na hora.
+   O tema é da página: html.is-dark. Este arquivo não
+   escreve no localStorage. A capa lembra a classe, então
+   recarregar fica como a casa estava. O círculo nasce
+   no centro da tela, não no botão. Reduced motion troca
+   na hora. O botão acompanha a classe se a capa mudar.
    ============================================================ */
 (function () {
   "use strict";
@@ -43,4 +45,8 @@
   });
 
   sync();
+  new MutationObserver(sync).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"]
+  });
 })();

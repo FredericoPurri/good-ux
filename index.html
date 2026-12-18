@@ -7,6 +7,8 @@
   3. Copie o miolo do .pattern__stage mais esses dois arquivos.
   4. Deixe o trilho, o hero e a ficha. Isso é chrome
      (styles/00-base.css e scripts/00-shell.js).
+     O trilho fica fora do miolo. Recolhe, busca e
+     lembra o escuro. O botão de subir também é capa.
 
   Não há util compartilhado. Cada script se basta e procura
   um único [data-pattern]. Abrir este arquivo no navegador
@@ -16,6 +18,18 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("atelier-theme") === "dark") {
+          document.documentElement.classList.add("is-dark");
+        }
+      } catch (err) {}
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        document.documentElement.classList.add("is-rail-collapsed");
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Atelier — 26 gestos de interface</title>
   <meta name="description" content="Vinte e seis gestos de interface, cada um no próprio CSS e no próprio JS, com o contrato de uso ao lado.">
@@ -83,43 +97,68 @@
 <body>
   <a class="skip" href="#conteudo">Ir para os gestos</a>
 
-  <div class="app">
-    <nav class="rail" aria-label="Gestos">
+  <nav class="rail" aria-label="Gestos">
+    <div class="rail__head">
       <a class="brand" href="#topo">
+        <span class="brand__sigil" aria-hidden="true">A</span>
         <span class="brand__mark">Atelier</span>
         <span class="brand__sub">26 gestos</span>
       </a>
-      <ol>
-        <li><a href="#toggle-squash"><span>01</span> Toggle squash</a></li>
-        <li><a href="#hold-to-confirm"><span>02</span> Hold to confirm</a></li>
-        <li><a href="#magnetic-button"><span>03</span> Magnetic button</a></li>
-        <li><a href="#tap-pill-glide"><span>04</span> Tap pill glide</a></li>
-        <li><a href="#skeleton-handoff"><span>05</span> Skeleton handoff</a></li>
-        <li><a href="#button-to-progress"><span>06</span> Button to progress</a></li>
-        <li><a href="#origin-aware-menu"><span>07</span> Origin aware menu</a></li>
-        <li><a href="#search-expand"><span>08</span> Search expand</a></li>
-        <li><a href="#velocity-tilt"><span>09</span> Velocity tilt</a></li>
-        <li><a href="#liquid-heart"><span>10</span> Liquid heart</a></li>
-        <li><a href="#charts"><span>11</span> Charts</a></li>
-        <li><a href="#date-range"><span>12</span> Date range</a></li>
-        <li><a href="#modal-open"><span>13</span> Modal open</a></li>
-        <li><a href="#dropdown"><span>14</span> Dropdown</a></li>
-        <li><a href="#loading-screen"><span>15</span> Loading screen</a></li>
-        <li><a href="#select-modes"><span>16</span> Select modes</a></li>
-        <li><a href="#sidebar-collapse"><span>17</span> Sidebar collapse</a></li>
-        <li><a href="#input-shake"><span>18</span> Input shake</a></li>
-        <li><a href="#dark-wipe"><span>19</span> Dark mode wipe</a></li>
-        <li><a href="#number-odometer"><span>20</span> Number odometer</a></li>
-        <li><a href="#text-decode"><span>21</span> Text decode</a></li>
-        <li><a href="#drag-lift"><span>22</span> Drag lift</a></li>
-        <li><a href="#swipe-actions"><span>23</span> Swipe actions</a></li>
-        <li><a href="#checkmark-draw"><span>24</span> Checkmark draw</a></li>
-        <li><a href="#carousel-depth"><span>25</span> Carousel depth</a></li>
-        <li><a href="#delete-collapse"><span>26</span> Delete collapse</a></li>
+      <button type="button" class="rail__grip" data-rail-toggle aria-expanded="true">
+        <span class="rail__grip-icon" aria-hidden="true"></span>
+        <span class="rail__grip-text">Recolher a barra</span>
+      </button>
+    </div>
+    <form class="rail__search" data-rail-search role="search" autocomplete="off">
+      <button type="button" class="rail__search-icon" data-rail-search-open aria-expanded="false" aria-controls="rail-list" aria-label="Abrir busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="M16 16.5 L20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <input class="rail__search-input" data-rail-search-input type="search" placeholder="Buscar um gesto" aria-label="Buscar um gesto" tabindex="-1">
+    </form>
+    <p class="rail__empty" data-rail-empty hidden>Nenhum gesto com esse nome.</p>
+    <p class="rail__status" data-rail-status role="status">A busca está recolhida.</p>
+    <ol id="rail-list">
+        <li><a href="#toggle-squash"><span>01</span> <span class="rail__name" data-label="Toggle squash">Toggle squash</span></a></li>
+        <li><a href="#hold-to-confirm"><span>02</span> <span class="rail__name" data-label="Hold to confirm">Hold to confirm</span></a></li>
+        <li><a href="#magnetic-button"><span>03</span> <span class="rail__name" data-label="Magnetic button">Magnetic button</span></a></li>
+        <li><a href="#tap-pill-glide"><span>04</span> <span class="rail__name" data-label="Tap pill glide">Tap pill glide</span></a></li>
+        <li><a href="#skeleton-handoff"><span>05</span> <span class="rail__name" data-label="Skeleton handoff">Skeleton handoff</span></a></li>
+        <li><a href="#button-to-progress"><span>06</span> <span class="rail__name" data-label="Button to progress">Button to progress</span></a></li>
+        <li><a href="#origin-aware-menu"><span>07</span> <span class="rail__name" data-label="Origin aware menu">Origin aware menu</span></a></li>
+        <li><a href="#search-expand"><span>08</span> <span class="rail__name" data-label="Search expand">Search expand</span></a></li>
+        <li><a href="#velocity-tilt"><span>09</span> <span class="rail__name" data-label="Velocity tilt">Velocity tilt</span></a></li>
+        <li><a href="#liquid-heart"><span>10</span> <span class="rail__name" data-label="Liquid heart">Liquid heart</span></a></li>
+        <li><a href="#charts"><span>11</span> <span class="rail__name" data-label="Charts">Charts</span></a></li>
+        <li><a href="#date-range"><span>12</span> <span class="rail__name" data-label="Date range">Date range</span></a></li>
+        <li><a href="#modal-open"><span>13</span> <span class="rail__name" data-label="Modal open">Modal open</span></a></li>
+        <li><a href="#dropdown"><span>14</span> <span class="rail__name" data-label="Dropdown">Dropdown</span></a></li>
+        <li><a href="#loading-screen"><span>15</span> <span class="rail__name" data-label="Loading screen">Loading screen</span></a></li>
+        <li><a href="#select-modes"><span>16</span> <span class="rail__name" data-label="Select modes">Select modes</span></a></li>
+        <li><a href="#sidebar-collapse"><span>17</span> <span class="rail__name" data-label="Sidebar collapse">Sidebar collapse</span></a></li>
+        <li><a href="#input-shake"><span>18</span> <span class="rail__name" data-label="Input shake">Input shake</span></a></li>
+        <li><a href="#dark-wipe"><span>19</span> <span class="rail__name" data-label="Dark mode wipe">Dark mode wipe</span></a></li>
+        <li><a href="#number-odometer"><span>20</span> <span class="rail__name" data-label="Number odometer">Number odometer</span></a></li>
+        <li><a href="#text-decode"><span>21</span> <span class="rail__name" data-label="Text decode">Text decode</span></a></li>
+        <li><a href="#drag-lift"><span>22</span> <span class="rail__name" data-label="Drag lift">Drag lift</span></a></li>
+        <li><a href="#swipe-actions"><span>23</span> <span class="rail__name" data-label="Swipe actions">Swipe actions</span></a></li>
+        <li><a href="#checkmark-draw"><span>24</span> <span class="rail__name" data-label="Checkmark draw">Checkmark draw</span></a></li>
+        <li><a href="#carousel-depth"><span>25</span> <span class="rail__name" data-label="Carousel depth">Carousel depth</span></a></li>
+        <li><a href="#delete-collapse"><span>26</span> <span class="rail__name" data-label="Delete collapse">Delete collapse</span></a></li>
       </ol>
       <p class="rail__foot">Cada número é um CSS e um JS. O resto é capa.</p>
+      <div class="rail__tools">
+        <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
+          <span class="rail__dark-mark" aria-hidden="true"></span>
+          <span class="rail__dark-label rail__dark-label--light">Claro</span>
+          <span class="rail__dark-label rail__dark-label--dark">Escuro</span>
+        </button>
+      </div>
     </nav>
 
+  <div class="app">
     <main class="main" id="conteudo">
       <header class="hero" id="topo">
         <p class="eyebrow">Referência viva</p>
@@ -756,7 +795,7 @@
               <h3>Quando</h3>
               <p>Um intervalo com começo e fim. Filtro, período, estadia. Um controle só, não dois campos soltos.</p>
               <h3>Gesto</h3>
-              <p>O calendário se desdobra do centro do campo ao abrir e dobra de volta ao fechar. O primeiro clique marca o início e limpa o fim. O segundo marca o fim e troca se vier antes. Com o fim vazio, o ponteiro pinta a prévia. A semana começa no domingo. <code>WEEK_START</code> no JS vira isso para segunda. Clique fora, Escape ou Limpar resolvem.</p>
+              <p>O calendário se desdobra do centro do campo ao abrir e dobra de volta ao fechar. O primeiro clique marca o início e limpa o fim. O segundo marca o fim, troca se vier antes, e o calendário fecha. Com o fim vazio, o ponteiro pinta a prévia. A semana começa no domingo. <code>WEEK_START</code> no JS vira isso para segunda. Clique fora, Escape ou Limpar resolvem.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
@@ -804,7 +843,7 @@
               <h3>Quando</h3>
               <p>Uma ficha curta que pede a página inteira por um instante. Uma lista de verbos é o gesto 07, não este.</p>
               <h3>Gesto</h3>
-              <p><code>showModal()</code> abre na camada de cima. <code>--md-x</code> e <code>--md-y</code> são o centro do botão, medidos antes de abrir. O cartão anima até o centro da tela e o <code>backdrop-filter</code> borra no mesmo tempo. Não há botão escrito Fechar: o X no canto, o clique fora ou Escape. <code>.is-closing</code> segura o <code>close()</code> até a saída acabar.</p>
+              <p><code>showModal()</code> abre na camada de cima. <code>--md-x</code> e <code>--md-y</code> são o centro do botão, medidos antes de abrir. O cartão anima até o centro da tela e o <code>backdrop-filter</code> borra no mesmo tempo. Enquanto está aberto, a página não rola. O scroll fica no diálogo, e só se o cartão for mais alto que a tela. Ao fechar, a página continua no mesmo ponto. Não há botão escrito Fechar: o X no canto, o clique fora ou Escape. <code>.is-closing</code> segura o <code>close()</code> até a saída acabar.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
@@ -817,7 +856,7 @@
                 <dd>Abre no centro da tela, sem sair do botão e sem borrar</dd>
               </dl>
               <h3>Evite</h3>
-              <p>Chamar <code>close()</code> no mesmo instante do Escape. A saída não chega a existir. E usar este diálogo no lugar do menu do gesto 07.</p>
+              <p>Chamar <code>close()</code> no mesmo instante do Escape. A saída não chega a existir. Deixar a página de trás rolar com o diálogo aberto. E usar este diálogo no lugar do menu do gesto 07.</p>
             </aside>
           </div>
         </div>
@@ -1037,7 +1076,7 @@
                 <code>scripts/17-sidebar-collapse.js</code>
               </p>
               <h3>Quando</h3>
-              <p>A aplicação tem uma barra de seções e a pessoa quer o miolo largo. Isto é a barra do produto. O trilho desta página é capa, o arquivo 00.</p>
+              <p>A aplicação tem uma barra de seções e a pessoa quer o miolo largo. Isto é a barra do produto. A capa, no arquivo 00, recolhe do mesmo jeito e fica fora do miolo. Este palco é o que se copia.</p>
               <h3>Gesto</h3>
               <p>A grade vai de 160px a 64px. Os nomes saem da vista com um recorte de um pixel e continuam no nome acessível do botão. O ícone fica no centro. A seção ativa usa <code>aria-current</code> e troca o texto do miolo. Não há rota.</p>
               <h3>Contrato</h3>
@@ -1052,7 +1091,7 @@
                 <dd>A largura troca na hora</dd>
               </dl>
               <h3>Evite</h3>
-              <p><code>display: none</code> nos nomes. O leitor de tela perde o rótulo. E animar o trilho do catálogo achando que este gesto é ele. Recarregar abre de novo: a largura não vai para o <code>localStorage</code>.</p>
+              <p><code>display: none</code> nos nomes. O leitor de tela perde o rótulo. E ligar este script no trilho do catálogo: a capa recolhe no 00, sem este arquivo. Recarregar abre de novo: a largura não vai para o <code>localStorage</code>.</p>
             </aside>
           </div>
         </div>
@@ -1134,7 +1173,7 @@
               <h3>Quando</h3>
               <p>A pessoa troca o tema e a casa inteira acompanha. Um cartão escuro isolado não é este gesto.</p>
               <h3>Gesto</h3>
-              <p>O clique liga <code>html.is-dark</code>. <code>document.startViewTransition</code> revela o novo tema num círculo a partir do centro da tela (<code>--dk-x</code>, <code>--dk-y</code>). O segundo clique volta ao claro pelo mesmo caminho. Não guarda no <code>localStorage</code>. Recarregar acende de novo. Os tokens do livro moram no 00. O wipe e as sobras de fundo claro moram neste arquivo.</p>
+              <p>O clique liga <code>html.is-dark</code>. <code>document.startViewTransition</code> revela o novo tema num círculo de borda macia, devagar, a partir do centro da tela (<code>--dk-x</code>, <code>--dk-y</code>). O segundo clique volta ao claro pelo mesmo caminho. Este botão não escreve sozinho. A capa lembra a escolha, então recarregar fica como a casa estava. Os tokens do livro moram no 00. O wipe e as sobras de fundo claro moram neste arquivo.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
@@ -1265,7 +1304,7 @@
               <h3>Quando</h3>
               <p>Uma lista curta que a pessoa ordena. Prioridade, fila, mesa. Não é uma grade de arquivos.</p>
               <h3>Gesto</h3>
-              <p>O ponteiro levanta o card (<code>scale</code> e sombra). A troca olha o meio do vizinho, que não está transformado, e move o nó no DOM. Soltar assenta. Seta para cima e para baixo fazem o mesmo. <code>touch-action: none</code> na lista.</p>
+              <p>O ponteiro levanta o card (<code>scale</code> e sombra). A troca olha o meio do vão do vizinho, descontando o <code>translate</code> se ele ainda desliza, e move o nó no DOM. O vizinho percorre o vão. O card na mão segue o ponteiro, sem esse deslize. Soltar assenta. Seta para cima e para baixo fazem a mesma troca. <code>touch-action: none</code> na lista.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
@@ -1278,7 +1317,7 @@
                 <dd>A ordem muda no lugar, sem levantar</dd>
               </dl>
               <h3>Evite</h3>
-              <p>Medir o card levantado para decidir a troca. O <code>translate</code> mente a posição. Meça o vizinho.</p>
+              <p>Medir o card levantado para decidir a troca. O <code>translate</code> mente a posição. Meça o vão do vizinho, não o meio visual no meio do deslize.</p>
             </aside>
           </div>
         </div>
@@ -1289,12 +1328,12 @@
         <div class="pattern__main">
           <header class="pattern__head">
             <h2>Swipe actions</h2>
-            <p>A linha desliza e as ações aparecem do lado. Arquivar marca. Apagar recolhe a linha.</p>
+            <p>A linha desliza e as ações aparecem do lado. Arquivar ofusca. Apagar implode. De novo devolve as mesas.</p>
           </header>
           <div class="pattern__body">
             <div class="pattern__stage">
               <p class="stage__tag">Ao vivo</p>
-              <ul class="sw__list">
+              <ul class="sw__list" data-sw-list>
                 <li class="sw__item" data-sw-item>
                   <div class="sw__clip">
                     <div class="sw__row" data-sw-row data-sw-name="Mesa 4">
@@ -1324,6 +1363,7 @@
                   </div>
                 </li>
               </ul>
+              <button type="button" class="sw__again" data-sw-again>De novo</button>
               <p class="cue" data-sw-cue>Deslize a linha, ou use Ações.</p>
             </div>
             <aside class="notes">
@@ -1334,7 +1374,7 @@
               <h3>Quando</h3>
               <p>Uma fila de itens com dois verbos curtos. Arquivar e apagar. Não é um menu de muitas ações. Isso é o gesto 07.</p>
               <h3>Gesto</h3>
-              <p>Arrastar a face para a esquerda revela o que já estava atrás. Passou de um terço, abre. Arquivar marca e fecha. Apagar colapsa a linha. O botão Ações faz o mesmo pelo teclado. <code>touch-action: pan-y</code> deixa a página rolar.</p>
+              <p>Arrastar a face para a esquerda revela o que já estava atrás. Passou de um terço, abre. Arquivar ofusca a linha e fecha. Apagar implode o cartão e o vão fecha em seguida. De novo devolve as duas mesas. O botão Ações faz o mesmo pelo teclado. <code>touch-action: pan-y</code> deixa a página rolar.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
@@ -1342,9 +1382,9 @@
                 <dt>Estado</dt>
                 <dd><code>.is-open</code> na linha, <code>.is-archived</code>, <code>.is-leaving</code> no item</dd>
                 <dt>Teclado</dt>
-                <dd>O botão Ações abre. Tab chega em Arquivar e Apagar</dd>
+                <dd>O botão Ações abre. Tab chega em Arquivar e Apagar. De novo recomeça</dd>
                 <dt>Movimento</dt>
-                <dd>Ações abre no lugar, sem deslizar</dd>
+                <dd>Abre no lugar, sem deslizar. Apagar sai na hora</dd>
               </dl>
               <h3>Evite</h3>
               <p><code>touch-action: none</code> na linha. A página precisa continuar rolando na vertical.</p>
@@ -1358,7 +1398,7 @@
         <div class="pattern__main">
           <header class="pattern__head">
             <h2>Checkmark draw</h2>
-            <p>A validação pede um instante. O círculo se fecha e desenha o visto, ou o xis, conforme o resultado.</p>
+            <p>A validação pede um instante. O círculo se fecha e desenha o visto, ou o xis. No fim do traço, a tinta vira verde ou vermelho.</p>
           </header>
           <div class="pattern__body">
             <div class="pattern__stage">
@@ -1388,13 +1428,13 @@
               <h3>Quando</h3>
               <p>Uma conferência curta de um item. Aprovar, recusar, salvar. Não é a tela de entrada. Isso é o gesto 15.</p>
               <h3>Gesto</h3>
-              <p>O anel usa <code>pathLength="1"</code> e fecha em cerca de 800&nbsp;ms. Depois entra <code>.is-ok</code> ou <code>.is-bad</code> e a marca se desenha. <code>aria-busy</code> enquanto corre. Conferir e Recusar existem para os dois desenhos caberem na referência.</p>
+              <p>O anel usa <code>pathLength="1"</code> e fecha em cerca de 800&nbsp;ms. Depois entra <code>.is-ok</code> ou <code>.is-bad</code> e a marca se desenha, ainda na tinta. No fim do traço, <code>.is-dyed</code> leva a cor devagar: verde no visto, vermelho no xis. <code>aria-busy</code> enquanto corre. Conferir e Recusar existem para os dois desenhos caberem na referência.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
                 <dd><code>[data-pattern="checkmark-draw"]</code></dd>
                 <dt>Estado</dt>
-                <dd><code>.is-run</code>, depois <code>.is-ok</code> ou <code>.is-bad</code>, <code>aria-busy</code></dd>
+                <dd><code>.is-run</code>, depois <code>.is-ok</code> ou <code>.is-bad</code>, então <code>.is-dyed</code>, <code>aria-busy</code></dd>
                 <dt>Teclado</dt>
                 <dd>Conferir e Recusar</dd>
                 <dt>Movimento</dt>
@@ -1455,7 +1495,7 @@
               <h3>Quando</h3>
               <p>Poucos cards e um herói. Vitrine, destaques, capítulos. Não é uma lista para ler todos ao mesmo tempo.</p>
               <h3>Gesto</h3>
-              <p>O script coloca <code>translate</code>, <code>scale</code>, opacidade, <code>blur</code> e <code>z-index</code> pela distância ao destaque. Os botões e um arrasto curto andam. Quem está a mais de dois passos some. Sem movimento, só o destaque fica visível, no lugar.</p>
+              <p>O script coloca <code>translate</code>, <code>scale</code>, opacidade, <code>blur</code> e <code>z-index</code> pela distância ao destaque. Os botões e um arrasto curto andam. Quem está a mais de dois passos some. O palco corta o que sai da borda: o card fica atrás da ficha. Sem movimento, só o destaque fica visível, no lugar.</p>
               <h3>Contrato</h3>
               <dl>
                 <dt>Escopo</dt>
@@ -1603,6 +1643,10 @@
       </footer>
     </main>
   </div>
+
+  <button type="button" class="to-top" data-to-top aria-label="Subir ao topo" aria-hidden="true" tabindex="-1">
+    <span class="to-top__chev" aria-hidden="true"></span>
+  </button>
 
   <noscript>
     <p>Os gestos precisam de JavaScript. O texto de cada ficha continua legível no código da página.</p>

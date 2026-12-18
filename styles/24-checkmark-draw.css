@@ -3,14 +3,20 @@
    Escopo: [data-pattern="checkmark-draw"]
    pathLength="1" faz o traço 1 ser o caminho inteiro.
    .is-run fecha o círculo. .is-ok ou .is-bad desenha
-   a marca depois. É um loading de item, não de página.
+   a marca, ainda na tinta. .is-dyed troca a cor devagar:
+   verde no visto, vermelho no xis.
    ============================================================ */
 
 [data-pattern="checkmark-draw"] {
   --ck-ink: var(--ink, #1c1714);
   --ck-soft: var(--ink-soft, #5e564e);
-  --ck-ok: var(--pine, #1e4a42);
-  --ck-bad: var(--terracotta, #c24b32);
+  --ck-ok: #2c7a48;
+  --ck-bad: #c43732;
+}
+
+html.is-dark [data-pattern="checkmark-draw"] {
+  --ck-ok: #8ed4a8;
+  --ck-bad: #f0a097;
 }
 
 [data-pattern="checkmark-draw"] .ck {
@@ -24,6 +30,7 @@
   width: 88px;
   height: 88px;
   color: var(--ck-ink);
+  transition: color 0s;
 }
 
 [data-pattern="checkmark-draw"] .ck__ring,
@@ -49,8 +56,15 @@
   transition: stroke-dashoffset 320ms ease;
 }
 
-[data-pattern="checkmark-draw"] .ck.is-ok { color: var(--ck-ok); }
-[data-pattern="checkmark-draw"] .ck.is-bad { color: var(--ck-bad); }
+/* A cor só entra com .is-dyed, depois do traço.
+   Sem a classe, a volta para a tinta é imediata. */
+[data-pattern="checkmark-draw"] .ck.is-dyed.is-ok .ck__svg,
+[data-pattern="checkmark-draw"] .ck.is-dyed.is-bad .ck__svg {
+  transition: color 1100ms cubic-bezier(0.33, 0.08, 0.24, 1);
+}
+
+[data-pattern="checkmark-draw"] .ck.is-dyed.is-ok .ck__svg { color: var(--ck-ok); }
+[data-pattern="checkmark-draw"] .ck.is-dyed.is-bad .ck__svg { color: var(--ck-bad); }
 
 [data-pattern="checkmark-draw"] .ck__status {
   margin: 0;
@@ -85,5 +99,10 @@
   [data-pattern="checkmark-draw"] .ck.is-bad .ck__bad path {
     transition: none;
     stroke-dashoffset: 0;
+  }
+
+  [data-pattern="checkmark-draw"] .ck.is-dyed.is-ok .ck__svg,
+  [data-pattern="checkmark-draw"] .ck.is-dyed.is-bad .ck__svg {
+    transition: none;
   }
 }

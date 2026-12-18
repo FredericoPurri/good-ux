@@ -8,7 +8,9 @@
    o navegador apaga o diálogo no primeiro frame.
    --md-x e --md-y são o centro do botão, medidos antes
    de abrir. O cartão pousa no centro da tela. O blur
-   do véu anima junto, via --md-blur.
+   do véu anima junto, via --md-blur. O script trava o
+   scroll da página. Este diálogo só rola se o cartão
+   passar da tela, e o overscroll não vaza para trás.
 
    Não use isto para uma lista de ações. Isso é o gesto 07.
    ============================================================ */
@@ -48,6 +50,9 @@
   background: transparent;
   color: var(--md-ink);
   max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 [data-pattern="modal-open"] .md::backdrop {

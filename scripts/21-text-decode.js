@@ -3,13 +3,14 @@
    Escopo: [data-pattern="text-decode"]
    A frase é constante daqui. Não use innerHTML.
    Cada passo trava mais uma letra e embaralha o resto.
+   O passo é 70 ms, para a letra ser lida antes da próxima.
    ============================================================ */
 (function () {
   "use strict";
 
   var PHRASE = "Atelier aberto";
   var GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-  var STEP_MS = 42;
+  var STEP_MS = 70;
 
   var root = document.querySelector('[data-pattern="text-decode"]');
   if (!root) return;
