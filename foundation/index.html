@@ -1,6 +1,8 @@
 <!--
-  ATELIER · FOUNDATION — Placeholder navegável (Sprint A0).
-  As 7 categorias de Foundation serão preenchidas na Sprint F1.
+  ATELIER · FOUNDATION — Sistema de Design Vivo (Sprint F1).
+  Sete categorias: cores, tipografia, espaçamento, layouts, aparência, técnico e identidade.
+  100% file:// · sem build · sem fetch · sem ES Modules.
+  CSS: foundation/styles/f1-foundation.css · JS: foundation/scripts/f1-foundation.js
 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -20,12 +22,10 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Foundation — Atelier</title>
-  <meta name="description" content="Segmento Foundation do Ateliê: cores, tipografia, espaçamento, elevação, movimento, grade e mídia.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Segmento Foundation do Ateliê: cores, tipografia, espaçamento, layouts, aparência, sistemas técnicos e identidade visual, com palcos interativos e contratos de reprodução.">
 
   <link rel="stylesheet" href="../styles/00-base.css">
+  <link rel="stylesheet" href="styles/f1-foundation.css">
 
   <script defer src="../data/catalog-registry.js"></script>
   <script defer src="../data/catalog-foundation.js"></script>
@@ -36,11 +36,12 @@
   <script defer src="../data/catalog-website-w3.js"></script>
   <script defer src="../data/catalog-loader.js"></script>
   <script defer src="../scripts/00-shell.js"></script>
+  <script defer src="scripts/f1-foundation.js"></script>
 </head>
 <body data-root=".." data-segment="foundation">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
-  <nav class="rail" aria-label="Foundation — Mapa de categorias">
+  <nav class="rail" aria-label="Foundation — Referências">
     <div class="rail__head">
       <a class="brand" href="../index.html" data-root-href="index.html">
         <span class="brand__sigil" aria-hidden="true">A</span>
@@ -58,16 +59,32 @@
       <a class="rail__seg-link" href="../application/index.html" data-root-href="application/index.html"><span class="rail__seg-badge" aria-hidden="true">A</span><span class="rail__seg-label">Application</span></a>
       <a class="rail__seg-link" href="../foundation/index.html" data-root-href="foundation/index.html" aria-current="page"><span class="rail__seg-badge" aria-hidden="true">F</span><span class="rail__seg-label">Foundation</span></a>
     </div>
+    <form class="rail__search" data-rail-search role="search" autocomplete="off">
+      <button type="button" class="rail__search-icon" data-rail-search-open aria-expanded="false" aria-controls="rail-list" aria-label="Abrir busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="M16 16.5 L20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <input class="rail__search-input" data-rail-search-input type="search" placeholder="Buscar uma referência" aria-label="Buscar uma referência" tabindex="-1">
+      <button type="button" class="rail__search-clear" data-rail-search-clear hidden aria-label="Limpar busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 7 L17 17 M17 7 L7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </form>
+    <p class="rail__empty" data-rail-empty hidden>Nenhuma referência com esse nome.</p>
+    <p class="rail__status" data-rail-status role="status">A busca está recolhida.</p>
     <ol id="rail-list">
-      <li><a href="#cat-cores"><span>01</span> <span class="rail__name" data-label="Cores">Cores</span></a></li>
-      <li><a href="#cat-tipografia"><span>02</span> <span class="rail__name" data-label="Tipografia">Tipografia</span></a></li>
-      <li><a href="#cat-espacamento"><span>03</span> <span class="rail__name" data-label="Espaçamento">Espaçamento</span></a></li>
-      <li><a href="#cat-elevacao"><span>04</span> <span class="rail__name" data-label="Elevação &amp; Bordas">Elevação &amp; Bordas</span></a></li>
-      <li><a href="#cat-movimento"><span>05</span> <span class="rail__name" data-label="Movimento">Movimento</span></a></li>
-      <li><a href="#cat-layout"><span>06</span> <span class="rail__name" data-label="Grade &amp; Layout">Grade &amp; Layout</span></a></li>
-      <li><a href="#cat-midia"><span>07</span> <span class="rail__name" data-label="Ícones &amp; Mídia">Ícones &amp; Mídia</span></a></li>
+      <li data-category="cores"><a href="#color-palettes"><span>01</span> <span class="rail__name" data-label="Paletas &amp; Escalas">Paletas &amp; Escalas</span></a></li>
+      <li data-category="tipografia"><a href="#typography-system"><span>02</span> <span class="rail__name" data-label="Sistema Tipográfico">Sistema Tipográfico</span></a></li>
+      <li data-category="espacamento"><a href="#spacing-dimensions"><span>03</span> <span class="rail__name" data-label="Espaçamento &amp; Dimensões">Espaçamento &amp; Dimensões</span></a></li>
+      <li data-category="layouts"><a href="#layout-systems"><span>04</span> <span class="rail__name" data-label="Grids, Flex &amp; Containers">Grids, Flex &amp; Containers</span></a></li>
+      <li data-category="aparencia"><a href="#surface-appearance"><span>05</span> <span class="rail__name" data-label="Superfícies, Bordas &amp; Elevação">Superfícies, Bordas &amp; Elevação</span></a></li>
+      <li data-category="tecnico"><a href="#technical-systems"><span>06</span> <span class="rail__name" data-label="Tokens, Z-index, Motion &amp; Acessibilidade">Tokens, Z-index, Motion &amp; Acessibilidade</span></a></li>
+      <li data-category="identidade"><a href="#visual-identity"><span>07</span> <span class="rail__name" data-label="Hierarquia, Ritmo &amp; Troca de Marca">Hierarquia, Ritmo &amp; Troca de Marca</span></a></li>
     </ol>
-    <p class="rail__foot">Preenchimento completo na Sprint F1.</p>
+    <p class="rail__foot">Sprint F1 · sistema de design vivo.</p>
     <div class="rail__tools">
       <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
         <span class="rail__dark-mark" aria-hidden="true"></span>
@@ -92,60 +109,919 @@
         </div>
       </div>
 
-      <header class="hero" id="topo">
-        <p class="eyebrow">Segmento Foundation · Linguagem base</p>
-        <h1>Tokens, escala e <em>movimento vivo.</em></h1>
-        <p class="lede">O alicerce visual e tátil que sustenta Website e Application: sete categorias de fundação prontas para referência e extração na Sprint F1.</p>
-      </header>
-
-      <div class="segment-notice" role="note">
-        <p><strong>Casca pronta (Sprint A0).</strong> Os palcos interativos de tokens e fundações entram na Sprint F1. Enquanto isso, explore os 31 gestos em <a href="../application/index.html" data-root-href="application/index.html">Application</a>.</p>
-        <span class="segment-notice__tag">Sprint F1 · Próxima onda</span>
+      <div class="focus-banner" data-focus-banner hidden role="region" aria-label="Visualização focada">
+        <p class="focus-banner__text">Visualização focada: <strong data-focus-name></strong> <span aria-hidden="true">·</span> Pressione <code>Esc</code> ou clique ao lado para voltar.</p>
+        <button type="button" class="focus-banner__btn" data-focus-exit>Mostrar todas</button>
       </div>
 
-      <section class="cat-map-grid" aria-label="As 7 categorias de Foundation">
-        <article class="cat-map-card" id="cat-cores">
-          <span class="cat-map-card__num">01</span>
-          <h2>Cores</h2>
-          <p>Paleta editorial, tokens semânticos, superfícies e pares de contraste claro/escuro.</p>
-          <span class="cat-map-card__sprint">Sprint F1 · foundation/</span>
-        </article>
-        <article class="cat-map-card" id="cat-tipografia">
-          <span class="cat-map-card__num">02</span>
-          <h2>Tipografia</h2>
-          <p>Escala Fraunces + Outfit, alturas de linha, medidas ideais e fallbacks de sistema.</p>
-          <span class="cat-map-card__sprint">Sprint F1 · foundation/</span>
-        </article>
-        <article class="cat-map-card" id="cat-espacamento">
-          <span class="cat-map-card__num">03</span>
-          <h2>Espaçamento</h2>
-          <p>Ritmo vertical, respiros de palco, densidade de controles e escalas proporcionais.</p>
-          <span class="cat-map-card__sprint">Sprint F1 · foundation/</span>
-        </article>
-        <article class="cat-map-card" id="cat-elevacao">
-          <span class="cat-map-card__num">04</span>
-          <h2>Elevação &amp; Bordas</h2>
-          <p>Raios, divisórias sutis, níveis de sombra e separação entre papel e palco.</p>
-          <span class="cat-map-card__sprint">Sprint F1 · foundation/</span>
-        </article>
-        <article class="cat-map-card" id="cat-movimento">
-          <span class="cat-map-card__num">05</span>
-          <h2>Movimento</h2>
-          <p>Curvas de aceleração, molas, durações e política obrigatória de movimento reduzido.</p>
-          <span class="cat-map-card__sprint">Sprint F1 · foundation/</span>
-        </article>
-        <article class="cat-map-card" id="cat-layout">
-          <span class="cat-map-card__num">06</span>
-          <h2>Grade &amp; Layout</h2>
-          <p>Containers, proporções de duas colunas, breakpoints responsivos e áreas seguras.</p>
-          <span class="cat-map-card__sprint">Sprint F1 · foundation/</span>
-        </article>
-        <article class="cat-map-card" id="cat-midia">
-          <span class="cat-map-card__num">07</span>
-          <h2>Ícones &amp; Mídia</h2>
-          <p>SVG inline leve, traço consistente, proporções de mídia e gráficos offline.</p>
-          <span class="cat-map-card__sprint">Sprint F1 · foundation/</span>
-        </article>
+      <header class="hero" id="topo">
+        <p class="eyebrow">Segmento Foundation · Sistema de design vivo</p>
+        <h1>Tokens, escala e <em>movimento vivo.</em></h1>
+        <p class="lede">Sete fundamentos que sustentam Website e Application: cor, tipo, espaço, layout, superfície, sistemas técnicos e identidade. Cada palco é interativo e cada ficha traz o contrato de reprodução.</p>
+        <ul class="how">
+          <li><span>01</span> O <code>data-pattern</code> é a cerca. O CSS e o script não saem de dentro dela.</li>
+          <li><span>02</span> A aparência mora em variáveis locais com fallback. Trocar o tema ou a marca não muda a estrutura.</li>
+          <li><span>03</span> Copie o palco, <code>f1-foundation.css</code> e <code>f1-foundation.js</code>. Deixe o trilho e a ficha.</li>
+        </ul>
+      </header>
+
+      <div class="cat-bar" role="group" aria-label="Filtrar referências por categoria">
+        <span class="cat-bar__label">Categoria</span>
+        <button type="button" class="cat-chip" data-cat-filter="all" aria-pressed="true">Todas <span class="cat-chip__count">7</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="cores" aria-pressed="false">Cores <span class="cat-chip__count">1</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="tipografia" aria-pressed="false">Tipografia <span class="cat-chip__count">1</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="espacamento" aria-pressed="false">Espaçamento <span class="cat-chip__count">1</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="layouts" aria-pressed="false">Layouts <span class="cat-chip__count">1</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="aparencia" aria-pressed="false">Aparência <span class="cat-chip__count">1</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="tecnico" aria-pressed="false">Técnico <span class="cat-chip__count">1</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="identidade" aria-pressed="false">Identidade <span class="cat-chip__count">1</span></button>
+        <p class="cat-bar__status" data-cat-status role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- ============================================================
+           01 · CORES — Paletas & Escalas
+           ============================================================ -->
+      <section class="pattern" id="color-palettes" data-pattern="color-palettes" data-category="cores">
+        <p class="pattern__index">01</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Paletas &amp; Escalas</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Cores</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Primária, secundária e neutra em escalas de 50 a 950, cores semânticas, superfícies, gradientes, temas claro e escuro e um verificador de contraste WCAG ao vivo.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="f1 f1-colors">
+                <div class="f1-toolbar">
+                  <div class="f1-seg" role="group" aria-label="Tema da prévia de cores" data-cp-theme-group>
+                    <button type="button" class="f1-seg__btn" data-cp-theme="light" aria-pressed="true">Prévia clara</button>
+                    <button type="button" class="f1-seg__btn" data-cp-theme="dark" aria-pressed="false">Prévia escura</button>
+                  </div>
+                  <p class="f1-hint">Clique numa amostra para copiar o valor.</p>
+                </div>
+
+                <div class="f1-preview" data-cp-preview data-theme="light">
+                  <div class="f1-scales" data-cp-scales></div>
+
+                  <div class="f1-sub">
+                    <h3 class="f1-sub__title">Semânticas</h3>
+                    <ul class="f1-sem" data-cp-semantic></ul>
+                  </div>
+
+                  <div class="f1-sub">
+                    <h3 class="f1-sub__title">Superfícies</h3>
+                    <ul class="f1-surfaces" data-cp-surfaces></ul>
+                  </div>
+
+                  <div class="f1-sub">
+                    <h3 class="f1-sub__title">Gradientes</h3>
+                    <ul class="f1-grads">
+                      <li class="f1-grad f1-grad--linear"><span>Linear</span><code>120deg · primary → secondary</code></li>
+                      <li class="f1-grad f1-grad--soft"><span>Suave</span><code>surface → primary-100</code></li>
+                      <li class="f1-grad f1-grad--radial"><span>Radial</span><code>circle at 30% 20%</code></li>
+                      <li class="f1-grad f1-grad--conic"><span>Cônico</span><code>from 210deg</code></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <section class="f1-contrast" aria-labelledby="cp-contrast-title">
+                  <div class="f1-contrast__head">
+                    <h3 class="f1-sub__title" id="cp-contrast-title">Verificador de contraste WCAG</h3>
+                    <div class="f1-presets" role="group" aria-label="Pares predefinidos" data-cp-presets></div>
+                  </div>
+                  <div class="f1-contrast__grid">
+                    <div class="f1-contrast__controls">
+                      <div class="f1-field">
+                        <label for="cp-fg">Cor do texto</label>
+                        <div class="f1-color">
+                          <input type="color" id="cp-fg-pick" value="#1c1714" aria-label="Seletor da cor do texto" data-cp-fg-pick>
+                          <input type="text" id="cp-fg" value="#1c1714" spellcheck="false" maxlength="7" inputmode="text" data-cp-fg aria-describedby="cp-fg-err">
+                        </div>
+                        <p class="f1-err" id="cp-fg-err" data-cp-fg-err hidden>Use hexadecimal #rgb ou #rrggbb.</p>
+                      </div>
+                      <div class="f1-field">
+                        <label for="cp-bg">Cor do fundo</label>
+                        <div class="f1-color">
+                          <input type="color" id="cp-bg-pick" value="#f3eee6" aria-label="Seletor da cor do fundo" data-cp-bg-pick>
+                          <input type="text" id="cp-bg" value="#f3eee6" spellcheck="false" maxlength="7" inputmode="text" data-cp-bg aria-describedby="cp-bg-err">
+                        </div>
+                        <p class="f1-err" id="cp-bg-err" data-cp-bg-err hidden>Use hexadecimal #rgb ou #rrggbb.</p>
+                      </div>
+                      <button type="button" class="f1-btn f1-btn--ghost" data-cp-swap>Trocar texto ↔ fundo</button>
+                    </div>
+                    <div class="f1-contrast__result">
+                      <div class="f1-contrast__sample" data-cp-sample>
+                        <span class="f1-contrast__big">Aa</span>
+                        <span class="f1-contrast__small">Texto normal de 16&nbsp;px sobre o fundo escolhido.</span>
+                      </div>
+                      <p class="f1-contrast__ratio"><span data-cp-ratio>15.60</span><small>: 1</small></p>
+                      <ul class="f1-badges" data-cp-badges>
+                        <li data-cp-badge="aa-normal"><span>AA normal</span><b>≥ 4.5</b></li>
+                        <li data-cp-badge="aa-large"><span>AA grande</span><b>≥ 3</b></li>
+                        <li data-cp-badge="aaa-normal"><span>AAA normal</span><b>≥ 7</b></li>
+                        <li data-cp-badge="aaa-large"><span>AAA grande</span><b>≥ 4.5</b></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p class="f1-status" role="status" aria-live="polite" data-cp-status></p>
+                </section>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>foundation/styles/f1-foundation.css</code>
+                <code>foundation/scripts/f1-foundation.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Definir ou auditar a paleta de um produto: escalas tonais, papéis semânticos, superfícies e pares de texto/fundo antes de levar a cor para Website ou Application.</p>
+              <h3>Palco</h3>
+              <p>As escalas são geradas pelo script a partir de três cores-base. A prévia clara/escura é local ao palco e troca só os passos exibidos. O verificador calcula a luminância relativa (WCAG 2.x) e marca AA/AAA para texto normal e grande.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="color-palettes"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>data-theme</code> na prévia; <code>.is-pass</code> / <code>.is-fail</code> nos selos</dd>
+                <dt>Teclado</dt>
+                <dd>Tab percorre amostras, campos e botões; Enter/Space aciona</dd>
+                <dt>Movimento</dt>
+                <dd>Só transição de cor; desligada com movimento reduzido</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Usar a cor como único sinal de estado. Combine com texto ou ícone.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><strong>Raiz:</strong> <code>[data-pattern="color-palettes"]</code> com <code>[data-cp-scales]</code>, <code>[data-cp-preview]</code> e os campos <code>[data-cp-fg]</code> / <code>[data-cp-bg]</code>.</p>
+                  <p><strong>Estados:</strong> prévia <code>data-theme="light|dark"</code>; selos <code>.is-pass</code>/<code>.is-fail</code>; erro de hexadecimal em <code>.f1-err</code> com <code>aria-invalid</code> no campo.</p>
+                  <p><strong>Contraste:</strong> razão <code>(L1 + 0.05) / (L2 + 0.05)</code> com luminância relativa sRGB linearizada.</p>
+                  <p><a href="../docs/foundation/cores/color-palettes.md">Documento completo · docs/foundation/cores/color-palettes.md</a></p>
+                </div>
+              </details>
+              <h3>Relacionadas</h3>
+              <div class="related-chips">
+                <a class="related-chip" href="#surface-appearance">Superfícies &amp; Elevação</a>
+                <a class="related-chip" href="#visual-identity">Identidade visual</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           02 · TIPOGRAFIA — Sistema Tipográfico
+           ============================================================ -->
+      <section class="pattern" id="typography-system" data-pattern="typography-system" data-category="tipografia">
+        <p class="pattern__index">02</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Sistema Tipográfico</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Tipografia</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Pareamento display + corpo + mono, hierarquia H1–H6, escala modular fluida com <code>clamp()</code>, pesos, altura de linha e espaçamento entre letras, com viewport simulada.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="f1 f1-type">
+                <div class="f1-controls f1-controls--grid">
+                  <div class="f1-field">
+                    <label for="ty-pair">Pareamento</label>
+                    <select id="ty-pair" data-ty-pair>
+                      <option value="editorial">Editorial · serifada + humanista</option>
+                      <option value="produto">Produto · grotesca + grotesca</option>
+                      <option value="classico">Clássico · old style + transitional</option>
+                    </select>
+                  </div>
+                  <div class="f1-field">
+                    <label for="ty-ratio">Razão modular</label>
+                    <select id="ty-ratio" data-ty-ratio>
+                      <option value="1.125">1.125 · segunda maior</option>
+                      <option value="1.2">1.200 · terça menor</option>
+                      <option value="1.25" selected>1.250 · terça maior</option>
+                      <option value="1.333">1.333 · quarta justa</option>
+                      <option value="1.414">1.414 · quarta aumentada</option>
+                      <option value="1.5">1.500 · quinta justa</option>
+                    </select>
+                  </div>
+                  <div class="f1-field f1-field--range">
+                    <label for="ty-vw">Viewport simulada <output data-ty-vw-out for="ty-vw">960 px</output></label>
+                    <input type="range" id="ty-vw" min="320" max="1280" step="10" value="960" data-ty-vw>
+                  </div>
+                  <div class="f1-field f1-field--range">
+                    <label for="ty-lh">Altura de linha do corpo <output data-ty-lh-out for="ty-lh">1.55</output></label>
+                    <input type="range" id="ty-lh" min="1.2" max="2" step="0.05" value="1.55" data-ty-lh>
+                  </div>
+                  <div class="f1-field f1-field--range">
+                    <label for="ty-ls">Espaço entre letras dos títulos <output data-ty-ls-out for="ty-ls">−0.02 em</output></label>
+                    <input type="range" id="ty-ls" min="-0.05" max="0.1" step="0.005" value="-0.02" data-ty-ls>
+                  </div>
+                </div>
+
+                <div class="f1-viewport" data-ty-frame>
+                  <div class="f1-viewport__bar"><span data-ty-frame-label>960 px · razão 1.250</span></div>
+                  <div class="f1-specimen" data-ty-specimen>
+                    <p class="f1-specimen__kicker" data-ty-kicker>Display · família de destaque</p>
+                    <p class="f1-specimen__display" data-ty-display>Tipo com voz própria</p>
+                    <ol class="f1-specimen__heads" data-ty-heads></ol>
+                    <p class="f1-specimen__body" data-ty-body>O corpo de texto carrega a leitura longa. A medida fica entre 60 e 75 caracteres, a altura de linha acompanha o tamanho e o peso regular mantém o cinza do parágrafo estável.</p>
+                    <p class="f1-specimen__mono" data-ty-mono>mono · clamp(1.953rem, 1.6rem + 1.2vw, 2.441rem)</p>
+                    <ul class="f1-weights" aria-label="Pesos">
+                      <li style="--w:300">Light 300</li>
+                      <li style="--w:400">Regular 400</li>
+                      <li style="--w:500">Medium 500</li>
+                      <li style="--w:600">Semibold 600</li>
+                      <li style="--w:700">Bold 700</li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="f1-status" role="status" aria-live="polite" data-ty-status></p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>foundation/styles/f1-foundation.css</code>
+                <code>foundation/scripts/f1-foundation.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Montar a escala tipográfica de um produto ou página editorial e conferir como a hierarquia se comporta entre 320&nbsp;px e 1280&nbsp;px sem redimensionar a janela.</p>
+              <h3>Palco</h3>
+              <p>Cada nível é <code>base × razão^n</code>. O script gera um <code>clamp(mín, mín + fluidez, máx)</code> por nível e recalcula o tamanho para a viewport simulada, escrevendo a fórmula mono ao lado.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="typography-system"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>data-pair</code> no espécime; variáveis <code>--ty-*</code></dd>
+                <dt>Teclado</dt>
+                <dd>Tab, setas nos selects e ranges</dd>
+                <dt>Movimento</dt>
+                <dd>Largura da moldura transiciona; instantânea com movimento reduzido</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Mais de três famílias ou razões acima de 1.5 em interfaces densas.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><strong>Raiz:</strong> <code>[data-pattern="typography-system"]</code> com <code>[data-ty-pair]</code>, <code>[data-ty-ratio]</code>, <code>[data-ty-vw]</code>, <code>[data-ty-lh]</code>, <code>[data-ty-ls]</code> e <code>[data-ty-heads]</code>.</p>
+                  <p><strong>Estados:</strong> <code>data-pair="editorial|produto|classico"</code> troca as famílias; os valores escolhidos aparecem nos <code>&lt;output&gt;</code>.</p>
+                  <p><strong>Escala:</strong> H6 = base; cada nível acima multiplica pela razão; display = base × razão⁶.</p>
+                  <p><a href="../docs/foundation/tipografia/typography-system.md">Documento completo · docs/foundation/tipografia/typography-system.md</a></p>
+                </div>
+              </details>
+              <h3>Relacionadas</h3>
+              <div class="related-chips">
+                <a class="related-chip" href="#spacing-dimensions">Espaçamento</a>
+                <a class="related-chip" href="#visual-identity">Identidade visual</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           03 · ESPAÇAMENTO — Escala & Dimensões
+           ============================================================ -->
+      <section class="pattern" id="spacing-dimensions" data-pattern="spacing-dimensions" data-category="espacamento">
+        <p class="pattern__index">03</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Espaçamento &amp; Dimensões</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Espaçamento</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Escala base de 4/8&nbsp;px, padding, margin, gap, largura, altura, <code>min-width</code> e <code>max-width</code>, com densidade Compacto / Padrão / Amplo e medidas reais no cartão.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="f1 f1-space">
+                <div class="f1-toolbar">
+                  <div class="f1-seg" role="group" aria-label="Densidade" data-sp-density-group>
+                    <button type="button" class="f1-seg__btn" data-sp-density="compact" aria-pressed="false">Compacto</button>
+                    <button type="button" class="f1-seg__btn" data-sp-density="default" aria-pressed="true">Padrão</button>
+                    <button type="button" class="f1-seg__btn" data-sp-density="roomy" aria-pressed="false">Amplo</button>
+                  </div>
+                  <div class="f1-seg" role="group" aria-label="Base da escala" data-sp-base-group>
+                    <button type="button" class="f1-seg__btn" data-sp-base="4" aria-pressed="true">Base 4 px</button>
+                    <button type="button" class="f1-seg__btn" data-sp-base="8" aria-pressed="false">Base 8 px</button>
+                  </div>
+                </div>
+
+                <ol class="f1-scale" data-sp-scale aria-label="Escala de espaçamento"></ol>
+
+                <div class="f1-demo" data-sp-demo data-density="default">
+                  <div class="f1-demo__margin">
+                    <span class="f1-demo__tag f1-demo__tag--margin">margin <b data-sp-m-margin>24</b></span>
+                    <article class="f1-card" data-sp-card>
+                      <span class="f1-demo__tag f1-demo__tag--pad">padding <b data-sp-m-pad>20</b></span>
+                      <header class="f1-card__head">
+                        <p class="f1-card__kicker">Pedido 4821</p>
+                        <h3>Lente oftálmica</h3>
+                      </header>
+                      <p class="f1-card__text">O cartão mostra padding interno, margem externa e o gap entre blocos. As medidas são lidas do estilo calculado.</p>
+                      <div class="f1-card__actions">
+                        <button type="button" class="f1-btn">Detalhes</button>
+                        <button type="button" class="f1-btn f1-btn--ghost">Histórico</button>
+                      </div>
+                      <dl class="f1-measures">
+                        <div><dt>padding</dt><dd data-sp-m-pad2>—</dd></div>
+                        <div><dt>margin</dt><dd data-sp-m-margin2>—</dd></div>
+                        <div><dt>gap</dt><dd data-sp-m-gap>—</dd></div>
+                        <div><dt>largura</dt><dd data-sp-m-w>—</dd></div>
+                        <div><dt>altura</dt><dd data-sp-m-h>—</dd></div>
+                        <div><dt>botão</dt><dd data-sp-m-btn>—</dd></div>
+                      </dl>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="f1-dims">
+                  <div class="f1-dim">
+                    <span class="f1-dim__label"><code>min-width: 12rem</code></span>
+                    <div class="f1-dim__track"><span class="f1-dim__box f1-dim__box--min">mín.</span></div>
+                  </div>
+                  <div class="f1-dim">
+                    <span class="f1-dim__label"><code>max-width: 32rem</code> · medida de leitura</span>
+                    <div class="f1-dim__track"><span class="f1-dim__box f1-dim__box--max">conteúdo limitado a 32rem, fluido abaixo disso</span></div>
+                  </div>
+                </div>
+                <p class="f1-status" role="status" aria-live="polite" data-sp-status></p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>foundation/styles/f1-foundation.css</code>
+                <code>foundation/scripts/f1-foundation.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Fixar o ritmo de espaçamento e comparar densidades de interface (tabela compacta × página editorial) mantendo a mesma escala de tokens.</p>
+              <h3>Palco</h3>
+              <p>A densidade troca um multiplicador (<code>--sp-density</code>) e a base troca o passo. Padding, margem, gap e altura de botão derivam desses dois valores; as medidas exibidas vêm de <code>getComputedStyle</code> e <code>getBoundingClientRect</code>.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="spacing-dimensions"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>data-density</code> e <code>data-base</code> na demo; <code>aria-pressed</code> nos botões</dd>
+                <dt>Teclado</dt>
+                <dd>Tab e Enter/Space nos grupos</dd>
+                <dt>Movimento</dt>
+                <dd>Padding/margem transicionam 240&nbsp;ms; sem transição com movimento reduzido</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Valores soltos fora da escala (7&nbsp;px, 13&nbsp;px) que quebram o alinhamento entre componentes.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><strong>Raiz:</strong> <code>[data-pattern="spacing-dimensions"]</code> com botões <code>[data-sp-density]</code> e <code>[data-sp-base]</code>, <code>[data-sp-scale]</code> e <code>[data-sp-demo]</code>.</p>
+                  <p><strong>Estados:</strong> <code>data-density="compact|default|roomy"</code> (0.75 / 1 / 1.35) e <code>data-base="4|8"</code>.</p>
+                  <p><strong>Medidas:</strong> recalculadas após cada troca e no <code>resize</code>.</p>
+                  <p><a href="../docs/foundation/espacamento/spacing-dimensions.md">Documento completo · docs/foundation/espacamento/spacing-dimensions.md</a></p>
+                </div>
+              </details>
+              <h3>Relacionadas</h3>
+              <div class="related-chips">
+                <a class="related-chip" href="#layout-systems">Layouts</a>
+                <a class="related-chip" href="#typography-system">Tipografia</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           04 · LAYOUTS — Grids, Flex & Containers
+           ============================================================ -->
+      <section class="pattern" id="layout-systems" data-pattern="layout-systems" data-category="layouts">
+        <p class="pattern__index">04</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Grids, Flex &amp; Containers</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Layouts</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Containers, grade de 12 colunas, flex, colunas fluidas com <code>auto-fit</code>/<code>minmax</code>, wrapper de página e seções, com breakpoints simulados e sobreposição de colunas.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="f1 f1-layout">
+                <div class="f1-toolbar">
+                  <div class="f1-seg" role="group" aria-label="Breakpoint simulado" data-ly-bp-group>
+                    <button type="button" class="f1-seg__btn" data-ly-bp="mobile" aria-pressed="false">Mobile · 390</button>
+                    <button type="button" class="f1-seg__btn" data-ly-bp="tablet" aria-pressed="false">Tablet · 768</button>
+                    <button type="button" class="f1-seg__btn" data-ly-bp="desktop" aria-pressed="true">Desktop · 1200</button>
+                  </div>
+                  <div class="f1-seg" role="group" aria-label="Modo de layout" data-ly-mode-group>
+                    <button type="button" class="f1-seg__btn" data-ly-mode="grid" aria-pressed="true">Grid 12</button>
+                    <button type="button" class="f1-seg__btn" data-ly-mode="flex" aria-pressed="false">Flex</button>
+                    <button type="button" class="f1-seg__btn" data-ly-mode="auto" aria-pressed="false">Auto-fit</button>
+                  </div>
+                  <label class="f1-check"><input type="checkbox" data-ly-overlay checked> Sobrepor colunas</label>
+                </div>
+                <div class="f1-toolbar f1-toolbar--sub" data-ly-align-row>
+                  <span class="f1-toolbar__label">Alinhamento flex</span>
+                  <div class="f1-seg" role="group" aria-label="justify-content" data-ly-justify-group>
+                    <button type="button" class="f1-seg__btn" data-ly-justify="start" aria-pressed="true">start</button>
+                    <button type="button" class="f1-seg__btn" data-ly-justify="center" aria-pressed="false">center</button>
+                    <button type="button" class="f1-seg__btn" data-ly-justify="between" aria-pressed="false">space-between</button>
+                    <button type="button" class="f1-seg__btn" data-ly-justify="end" aria-pressed="false">end</button>
+                  </div>
+                </div>
+
+                <div class="f1-canvas-wrap">
+                  <div class="f1-canvas" data-ly-canvas data-bp="desktop" data-mode="grid" data-justify="start" data-overlay="on">
+                    <div class="f1-page">
+                      <div class="f1-page__bar"><span>wrapper · container 1120 px</span><span data-ly-canvas-label>1200 px</span></div>
+                      <div class="f1-page__body" data-ly-body>
+                        <div class="f1-overlay" aria-hidden="true" data-ly-overlay-el>
+                          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="f1-area f1-area--hero">Hero · 12 col</div>
+                        <div class="f1-area f1-area--main">Conteúdo · 8 col</div>
+                        <aside class="f1-area f1-area--side">Lateral · 4 col</aside>
+                        <div class="f1-area f1-area--card">Card A</div>
+                        <div class="f1-area f1-area--card">Card B</div>
+                        <div class="f1-area f1-area--card">Card C</div>
+                        <div class="f1-area f1-area--card">Card D</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="f1-status" role="status" aria-live="polite" data-ly-status></p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>foundation/styles/f1-foundation.css</code>
+                <code>foundation/scripts/f1-foundation.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Planejar a estrutura de página: onde entra o container, como a grade de 12 colunas colapsa, quando usar flex e quando deixar o <code>auto-fit</code> decidir o número de colunas.</p>
+              <h3>Palco</h3>
+              <p>A moldura tem a largura do breakpoint escolhido (limitada ao palco) e é um container de consulta: as regras responsivas usam <code>@container</code>, então a simulação segue a largura da moldura, não a da janela.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="layout-systems"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>data-bp</code>, <code>data-mode</code>, <code>data-justify</code>, <code>data-overlay</code> na moldura</dd>
+                <dt>Teclado</dt>
+                <dd>Tab, Enter/Space, Space na caixa de seleção</dd>
+                <dt>Movimento</dt>
+                <dd>Largura da moldura transiciona 320&nbsp;ms; instantânea com movimento reduzido</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Breakpoints presos a aparelhos. Use a largura em que o conteúdo deixa de caber.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><strong>Raiz:</strong> <code>[data-pattern="layout-systems"]</code> com <code>[data-ly-canvas]</code>, botões <code>[data-ly-bp]</code>, <code>[data-ly-mode]</code>, <code>[data-ly-justify]</code> e <code>[data-ly-overlay]</code>.</p>
+                  <p><strong>Estados:</strong> <code>data-bp="mobile|tablet|desktop"</code>, <code>data-mode="grid|flex|auto"</code>, <code>data-justify</code>, <code>data-overlay="on|off"</code>.</p>
+                  <p><strong>Responsivo:</strong> <code>container-type: inline-size</code> na moldura; abaixo de 600&nbsp;px tudo ocupa a linha; entre 600 e 900&nbsp;px a lateral vai para baixo.</p>
+                  <p><a href="../docs/foundation/layouts/layout-systems.md">Documento completo · docs/foundation/layouts/layout-systems.md</a></p>
+                </div>
+              </details>
+              <h3>Relacionadas</h3>
+              <div class="related-chips">
+                <a class="related-chip" href="#spacing-dimensions">Espaçamento</a>
+                <a class="related-chip" href="#technical-systems">Sistemas técnicos</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           05 · APARÊNCIA — Superfícies, Bordas & Elevação
+           ============================================================ -->
+      <section class="pattern" id="surface-appearance" data-pattern="surface-appearance" data-category="aparencia">
+        <p class="pattern__index">05</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Superfícies, Bordas &amp; Elevação</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Aparência</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Sistemas de borda, raios, sombras e elevação de 0 a 4, estilos de superfície, tratamentos de fundo, opacidade, divisórias e contorno de foco testável pelo teclado.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="f1 f1-surface">
+                <div class="f1-controls f1-controls--grid">
+                  <div class="f1-field">
+                    <span class="f1-field__label" id="sf-elev-label">Elevação</span>
+                    <div class="f1-seg" role="group" aria-labelledby="sf-elev-label" data-sf-elev-group>
+                      <button type="button" class="f1-seg__btn" data-sf-elev="0" aria-pressed="false">0</button>
+                      <button type="button" class="f1-seg__btn" data-sf-elev="1" aria-pressed="false">1</button>
+                      <button type="button" class="f1-seg__btn" data-sf-elev="2" aria-pressed="true">2</button>
+                      <button type="button" class="f1-seg__btn" data-sf-elev="3" aria-pressed="false">3</button>
+                      <button type="button" class="f1-seg__btn" data-sf-elev="4" aria-pressed="false">4</button>
+                    </div>
+                  </div>
+                  <div class="f1-field f1-field--range">
+                    <label for="sf-radius">Raio <output data-sf-radius-out for="sf-radius">16 px</output></label>
+                    <input type="range" id="sf-radius" min="0" max="32" step="2" value="16" data-sf-radius>
+                  </div>
+                  <div class="f1-field">
+                    <label for="sf-border">Borda</label>
+                    <select id="sf-border" data-sf-border>
+                      <option value="none">Sem borda</option>
+                      <option value="hairline" selected>Fio · 1 px</option>
+                      <option value="strong">Forte · 2 px</option>
+                      <option value="dashed">Tracejada</option>
+                    </select>
+                  </div>
+                  <div class="f1-field">
+                    <label for="sf-style">Superfície</label>
+                    <select id="sf-style" data-sf-style>
+                      <option value="solid" selected>Sólida</option>
+                      <option value="tinted">Tingida</option>
+                      <option value="glass">Vidro</option>
+                      <option value="outline">Contorno</option>
+                    </select>
+                  </div>
+                  <div class="f1-field f1-field--range">
+                    <label for="sf-opacity">Opacidade <output data-sf-opacity-out for="sf-opacity">100%</output></label>
+                    <input type="range" id="sf-opacity" min="40" max="100" step="5" value="100" data-sf-opacity>
+                  </div>
+                </div>
+
+                <div class="f1-surface__stage" data-sf-stage>
+                  <article class="f1-panel" data-sf-panel data-elev="2" data-border="hairline" data-style="solid">
+                    <p class="f1-card__kicker">Superfície</p>
+                    <h3>Cartão de amostra</h3>
+                    <p class="f1-card__text">Raio, borda, sombra e opacidade mudam juntos. Use Tab para ver o contorno de foco nos controles.</p>
+                    <hr class="f1-divider">
+                    <div class="f1-card__actions">
+                      <button type="button" class="f1-btn" data-sf-focus-a>Ação principal</button>
+                      <button type="button" class="f1-btn f1-btn--ghost" data-sf-focus-b>Secundária</button>
+                    </div>
+                    <p class="f1-panel__code"><code data-sf-code>elevation-2 · radius 16px</code></p>
+                  </article>
+                </div>
+
+                <ol class="f1-elevs" aria-label="Níveis de elevação" data-sf-elevs>
+                  <li data-level="0"><span class="f1-elevs__box"></span><b>0</b><small>plana</small></li>
+                  <li data-level="1"><span class="f1-elevs__box"></span><b>1</b><small>repouso</small></li>
+                  <li data-level="2"><span class="f1-elevs__box"></span><b>2</b><small>cartão</small></li>
+                  <li data-level="3"><span class="f1-elevs__box"></span><b>3</b><small>flutuante</small></li>
+                  <li data-level="4"><span class="f1-elevs__box"></span><b>4</b><small>modal</small></li>
+                </ol>
+
+                <div class="f1-sub">
+                  <h3 class="f1-sub__title">Tratamentos de fundo &amp; divisórias</h3>
+                  <ul class="f1-bgs">
+                    <li class="f1-bg f1-bg--plain"><span>Liso</span></li>
+                    <li class="f1-bg f1-bg--dots"><span>Pontos</span></li>
+                    <li class="f1-bg f1-bg--lines"><span>Linhas</span></li>
+                    <li class="f1-bg f1-bg--wash"><span>Lavagem</span></li>
+                  </ul>
+                  <div class="f1-dividers">
+                    <hr class="f1-divider">
+                    <div class="f1-divider-v" role="separator" aria-orientation="vertical"></div>
+                    <hr class="f1-divider f1-divider--dashed">
+                    <p class="f1-divider-label"><span>ou</span></p>
+                  </div>
+                </div>
+                <p class="f1-status" role="status" aria-live="polite" data-sf-status></p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>foundation/styles/f1-foundation.css</code>
+                <code>foundation/scripts/f1-foundation.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Definir como cartões, menus e diálogos se separam do fundo: qual sombra pertence a qual nível, qual raio é padrão e como o foco aparece.</p>
+              <h3>Palco</h3>
+              <p>Cada controle escreve um atributo no cartão (<code>data-elev</code>, <code>data-border</code>, <code>data-style</code>) ou uma variável (<code>--sf-radius</code>, <code>--sf-opacity</code>). As sombras do escuro são mais densas para manter a separação.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="surface-appearance"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>data-elev</code>, <code>data-border</code>, <code>data-style</code> no cartão</dd>
+                <dt>Teclado</dt>
+                <dd>Tab mostra <code>:focus-visible</code> com contorno de 2&nbsp;px e afastamento de 3&nbsp;px</dd>
+                <dt>Movimento</dt>
+                <dd>Sombra e raio transicionam 200&nbsp;ms; sem transição com movimento reduzido</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Sombras pesadas em todos os níveis ou remover o contorno de foco sem substituto visível.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><strong>Raiz:</strong> <code>[data-pattern="surface-appearance"]</code> com <code>[data-sf-panel]</code> e controles <code>[data-sf-elev]</code>, <code>[data-sf-radius]</code>, <code>[data-sf-border]</code>, <code>[data-sf-style]</code>, <code>[data-sf-opacity]</code>.</p>
+                  <p><strong>Estados:</strong> elevação 0..4, borda <code>none|hairline|strong|dashed</code>, superfície <code>solid|tinted|glass|outline</code>.</p>
+                  <p><strong>Tema:</strong> tokens <code>--sf-*</code> com fallback claro e redefinição em <code>html.is-dark</code>.</p>
+                  <p><a href="../docs/foundation/aparencia/surface-appearance.md">Documento completo · docs/foundation/aparencia/surface-appearance.md</a></p>
+                </div>
+              </details>
+              <h3>Relacionadas</h3>
+              <div class="related-chips">
+                <a class="related-chip" href="#color-palettes">Paletas &amp; Escalas</a>
+                <a class="related-chip" href="#technical-systems">Sistemas técnicos</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           06 · TÉCNICO — Tokens, Z-index, Motion & Acessibilidade
+           ============================================================ -->
+      <section class="pattern" id="technical-systems" data-pattern="technical-systems" data-category="tecnico">
+        <p class="pattern__index">06</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Tokens, Z-index, Motion &amp; Acessibilidade</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Técnico</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Camadas de tokens, hierarquia de z-index, durações e curvas de movimento com respeito a movimento reduzido, tamanhos e traço de ícones, regras responsivas e padrões de acessibilidade.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="f1 f1-tech">
+                <div class="f1-sub">
+                  <h3 class="f1-sub__title">Camadas de tokens</h3>
+                  <ol class="f1-tokens">
+                    <li><b>Primitivo</b><code>--terracotta: #c24b32</code><span>valor bruto, sem significado</span></li>
+                    <li><b>Semântico</b><code>--accent: var(--terracotta)</code><span>papel: ação, foco, destaque</span></li>
+                    <li><b>Componente</b><code>--f1-accent: var(--accent, #c24b32)</code><span>uso local com fallback</span></li>
+                  </ol>
+                </div>
+
+                <div class="f1-tech__grid">
+                  <div class="f1-sub">
+                    <h3 class="f1-sub__title">Hierarquia de z-index</h3>
+                    <div class="f1-stack" data-tc-stack data-front="modal">
+                      <div class="f1-layer" data-tc-layer="base" style="--i:0"><span>base</span><code>0</code></div>
+                      <div class="f1-layer" data-tc-layer="sticky" style="--i:1"><span>sticky</span><code>100</code></div>
+                      <div class="f1-layer" data-tc-layer="dropdown" style="--i:2"><span>dropdown</span><code>200</code></div>
+                      <div class="f1-layer" data-tc-layer="overlay" style="--i:3"><span>overlay</span><code>300</code></div>
+                      <div class="f1-layer" data-tc-layer="modal" style="--i:4"><span>modal</span><code>400</code></div>
+                      <div class="f1-layer" data-tc-layer="toast" style="--i:5"><span>toast</span><code>500</code></div>
+                    </div>
+                    <div class="f1-seg f1-seg--wrap" role="group" aria-label="Trazer camada para frente" data-tc-front-group>
+                      <button type="button" class="f1-seg__btn" data-tc-front="sticky" aria-pressed="false">sticky</button>
+                      <button type="button" class="f1-seg__btn" data-tc-front="dropdown" aria-pressed="false">dropdown</button>
+                      <button type="button" class="f1-seg__btn" data-tc-front="modal" aria-pressed="true">modal</button>
+                      <button type="button" class="f1-seg__btn" data-tc-front="toast" aria-pressed="false">toast</button>
+                    </div>
+                  </div>
+
+                  <div class="f1-sub">
+                    <h3 class="f1-sub__title">Movimento</h3>
+                    <div class="f1-controls">
+                      <div class="f1-field">
+                        <label for="tc-dur">Duração</label>
+                        <select id="tc-dur" data-tc-dur>
+                          <option value="120">120 ms · rápida</option>
+                          <option value="240" selected>240 ms · padrão</option>
+                          <option value="480">480 ms · lenta</option>
+                          <option value="800">800 ms · enfática</option>
+                        </select>
+                      </div>
+                      <div class="f1-field">
+                        <label for="tc-ease">Curva</label>
+                        <select id="tc-ease" data-tc-ease>
+                          <option value="standard" selected>standard · cubic-bezier(.2,.7,.2,1)</option>
+                          <option value="enter">entrada · cubic-bezier(0,0,.2,1)</option>
+                          <option value="exit">saída · cubic-bezier(.4,0,1,1)</option>
+                          <option value="spring">mola · cubic-bezier(.34,1.56,.64,1)</option>
+                          <option value="linear">linear</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="f1-motion" data-tc-motion>
+                      <span class="f1-motion__dot" data-tc-dot aria-hidden="true"></span>
+                    </div>
+                    <div class="f1-row">
+                      <button type="button" class="f1-btn" data-tc-play>Disparar</button>
+                      <label class="f1-check"><input type="checkbox" data-tc-reduce> Simular movimento reduzido</label>
+                    </div>
+                    <p class="f1-motion__note" data-tc-motion-note>Sistema: movimento normal.</p>
+                  </div>
+                </div>
+
+                <div class="f1-tech__grid">
+                  <div class="f1-sub">
+                    <h3 class="f1-sub__title">Ícones · tamanho &amp; traço</h3>
+                    <div class="f1-controls">
+                      <div class="f1-field f1-field--range">
+                        <label for="tc-isize">Tamanho <output data-tc-isize-out for="tc-isize">24 px</output></label>
+                        <input type="range" id="tc-isize" min="16" max="48" step="4" value="24" data-tc-isize>
+                      </div>
+                      <div class="f1-field f1-field--range">
+                        <label for="tc-stroke">Traço <output data-tc-stroke-out for="tc-stroke">1.75</output></label>
+                        <input type="range" id="tc-stroke" min="1" max="3" step="0.25" value="1.75" data-tc-stroke>
+                      </div>
+                    </div>
+                    <ul class="f1-icons" data-tc-icons aria-label="Ícones de exemplo">
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5l3 2"></path></svg><span>tempo</span></li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg><span>lista</span></li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l2.3 4.8 5.2.7-3.8 3.6 1 5.2-4.7-2.6-4.7 2.6 1-5.2L4.5 10l5.2-.7z"></path></svg><span>favorito</span></li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>feito</span></li>
+                    </ul>
+                  </div>
+
+                  <div class="f1-sub">
+                    <h3 class="f1-sub__title">Acessibilidade</h3>
+                    <ul class="f1-a11y">
+                      <li>
+                        <button type="button" class="f1-btn f1-a11y__focus" data-tc-focus-demo>Foco visível</button>
+                        <span>Contorno de 2&nbsp;px com afastamento de 3&nbsp;px em <code>:focus-visible</code>.</span>
+                      </li>
+                      <li>
+                        <span class="f1-touch" aria-hidden="true"><i></i><b>44</b></span>
+                        <span>Área de toque mínima de 44 × 44&nbsp;px (o alvo pode ser maior que o desenho).</span>
+                      </li>
+                      <li>
+                        <span class="f1-a11y__pair" aria-hidden="true">Aa</span>
+                        <span>Contraste mínimo 4.5:1 para texto normal, conferido em <a href="#color-palettes">Paletas &amp; Escalas</a>.</span>
+                      </li>
+                    </ul>
+                    <h3 class="f1-sub__title">Regras responsivas</h3>
+                    <ul class="f1-bps">
+                      <li><code>≤ 720px</code><span>mobile · uma coluna</span></li>
+                      <li><code>721–980px</code><span>tablet · trilho recolhido</span></li>
+                      <li><code>&gt; 980px</code><span>desktop · palco + ficha</span></li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="f1-status" role="status" aria-live="polite" data-tc-status></p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>foundation/styles/f1-foundation.css</code>
+                <code>foundation/scripts/f1-foundation.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Combinar as regras invisíveis do sistema: de onde vem cada token, quem fica por cima, quanto tempo dura uma transição e quais mínimos de acessibilidade nenhum componente pode furar.</p>
+              <h3>Palco</h3>
+              <p>A camada escolhida recebe <code>.is-front</code> e sobe. O ponto percorre a trilha com a duração e a curva escolhidas via Web Animations; com movimento reduzido (sistema ou simulado) ele muda de lado sem animar.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="technical-systems"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>data-front</code> na pilha; <code>.is-end</code> no ponto; <code>.is-reduced</code> no palco</dd>
+                <dt>Teclado</dt>
+                <dd>Tab, Enter/Space, setas nos selects e ranges</dd>
+                <dt>Movimento</dt>
+                <dd><code>prefers-reduced-motion</code> lido em CSS e JS</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Z-index arbitrário (9999) e animações de layout (<code>width</code>, <code>top</code>) onde <code>transform</code> resolve.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><strong>Raiz:</strong> <code>[data-pattern="technical-systems"]</code> com <code>[data-tc-stack]</code>, botões <code>[data-tc-front]</code>, <code>[data-tc-play]</code>, <code>[data-tc-dot]</code> e <code>[data-tc-reduce]</code>.</p>
+                  <p><strong>Estados:</strong> <code>data-front</code> nomeia a camada da frente; <code>.is-end</code> marca o ponto no fim da trilha; <code>.is-reduced</code> quando a simulação ou o sistema pedem movimento reduzido.</p>
+                  <p><strong>Z-index:</strong> escala fixa 0 / 100 / 200 / 300 / 400 / 500.</p>
+                  <p><a href="../docs/foundation/tecnico/technical-systems.md">Documento completo · docs/foundation/tecnico/technical-systems.md</a></p>
+                </div>
+              </details>
+              <h3>Relacionadas</h3>
+              <div class="related-chips">
+                <a class="related-chip" href="#surface-appearance">Superfícies &amp; Elevação</a>
+                <a class="related-chip" href="#layout-systems">Layouts</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           07 · IDENTIDADE — Hierarquia, Ritmo & Troca de Marca
+           ============================================================ -->
+      <section class="pattern" id="visual-identity" data-pattern="visual-identity" data-category="identidade">
+        <p class="pattern__index">07</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Hierarquia, Ritmo &amp; Troca de Marca</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Identidade</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Hierarquia visual, densidade, respiro, consistência, contraste, tamanho de componentes e ritmo visual, com um playground que troca a marca só por tokens.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="f1 f1-brand">
+                <div class="f1-toolbar">
+                  <div class="f1-seg" role="group" aria-label="Marca" data-vi-brand-group>
+                    <button type="button" class="f1-seg__btn" data-vi-brand="editorial" aria-pressed="true">Editorial</button>
+                    <button type="button" class="f1-seg__btn" data-vi-brand="saas" aria-pressed="false">SaaS Frio</button>
+                    <button type="button" class="f1-seg__btn" data-vi-brand="quente" aria-pressed="false">Marca Quente</button>
+                  </div>
+                  <p class="f1-hint">Mesma estrutura, mesmos eventos. Só os tokens mudam.</p>
+                </div>
+
+                <div class="f1-brand__stage" data-vi-stage data-brand="editorial">
+                  <header class="f1-brand__top">
+                    <span class="f1-brand__logo" aria-hidden="true" data-vi-logo>E</span>
+                    <span class="f1-brand__name" data-vi-name>Ateliê Editorial</span>
+                    <nav class="f1-brand__nav" aria-label="Navegação de exemplo">
+                      <a href="#visual-identity" aria-current="page">Coleção</a>
+                      <a href="#visual-identity">Ensaios</a>
+                      <a href="#visual-identity">Arquivo</a>
+                    </nav>
+                  </header>
+                  <div class="f1-brand__hero">
+                    <p class="f1-brand__kicker" data-vi-kicker>Edição 07 · Identidade</p>
+                    <h3 data-vi-title>A forma segue o token</h3>
+                    <p class="f1-brand__text">A hierarquia vem do tamanho, do peso e do espaço. O ritmo vem da repetição dos mesmos intervalos entre blocos.</p>
+                    <div class="f1-card__actions">
+                      <button type="button" class="f1-brand__btn f1-brand__btn--primary" data-vi-action>Assinar</button>
+                      <button type="button" class="f1-brand__btn" data-vi-action>Ver índice</button>
+                    </div>
+                  </div>
+                  <div class="f1-brand__cards">
+                    <article class="f1-brand__card"><b>01</b><span>Hierarquia</span><small>Um foco por bloco</small></article>
+                    <article class="f1-brand__card"><b>02</b><span>Ritmo</span><small>Intervalos repetidos</small></article>
+                    <article class="f1-brand__card"><b>03</b><span>Consistência</span><small>Mesmo componente, mesmo tamanho</small></article>
+                  </div>
+                  <footer class="f1-brand__foot">
+                    <span class="f1-brand__pill" data-vi-pill>Novo</span>
+                    <label class="f1-brand__field">E-mail <input type="email" placeholder="nome@exemplo" data-vi-input></label>
+                  </footer>
+                </div>
+
+                <dl class="f1-brand__tokens" data-vi-tokens aria-label="Tokens da marca ativa"></dl>
+                <p class="f1-status" role="status" aria-live="polite" data-vi-status>Cliques nos botões da marca: 0</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>foundation/styles/f1-foundation.css</code>
+                <code>foundation/scripts/f1-foundation.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Provar que um conjunto de componentes serve a marcas diferentes, ou revisar hierarquia, densidade e ritmo antes de fechar uma identidade.</p>
+              <h3>Palco</h3>
+              <p>O botão de marca só troca <code>data-brand</code>. Cada marca redefine variáveis (<code>--vi-*</code>) para cor, família, raio, sombra, densidade e caixa alta. O HTML e os ouvintes de clique continuam os mesmos; o contador de cliques prova que o comportamento não muda.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="visual-identity"]</code></dd>
+                <dt>Estado</dt>
+                <dd><code>data-brand="editorial|saas|quente"</code> no palco; <code>aria-pressed</code> nos botões</dd>
+                <dt>Teclado</dt>
+                <dd>Tab percorre marcas, links, botões e campo</dd>
+                <dt>Movimento</dt>
+                <dd>Cores e raio transicionam 260&nbsp;ms; instantâneo com movimento reduzido</dd>
+              </dl>
+              <h3>Evite</h3>
+              <p>Marca que exige HTML próprio ou classes extras por componente.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><strong>Raiz:</strong> <code>[data-pattern="visual-identity"]</code> com <code>[data-vi-stage]</code> e botões <code>[data-vi-brand]</code>.</p>
+                  <p><strong>Estados:</strong> <code>data-brand</code> escolhe o bloco de tokens; o texto do logotipo, nome e kicker é atualizado pelo script sem trocar elementos.</p>
+                  <p><strong>Independência:</strong> a troca não adiciona nem remove nós; a assinatura do DOM é conferida antes e depois.</p>
+                  <p><a href="../docs/foundation/identidade/visual-identity.md">Documento completo · docs/foundation/identidade/visual-identity.md</a></p>
+                </div>
+              </details>
+              <h3>Relacionadas</h3>
+              <div class="related-chips">
+                <a class="related-chip" href="#color-palettes">Paletas &amp; Escalas</a>
+                <a class="related-chip" href="#typography-system">Tipografia</a>
+              </div>
+            </aside>
+          </div>
+        </div>
       </section>
 
       <footer class="colophon">
@@ -160,3 +1036,4 @@
   </button>
 </body>
 </html>
+
