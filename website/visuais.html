@@ -1,0 +1,447 @@
+<!--
+  ATELIER · WEBSITE · W3 — Elementos Visuais Complementares
+  4 componentes independentes 100% file:// offline.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("atelier-theme") === "dark") {
+          document.documentElement.classList.add("is-dark");
+        }
+      } catch (err) {}
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        document.documentElement.classList.add("is-rail-collapsed");
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website · Visuais — Atelier</title>
+  <meta name="description" content="Elementos Visuais Complementares de Website: background-patterns, image-masks, scroll-parallax e floating-animated-bg.">
+
+  <link rel="stylesheet" href="../styles/00-base.css">
+  <link rel="stylesheet" href="styles/w3-visuais.css">
+
+  <script defer src="../data/catalog-registry.js"></script>
+  <script defer src="../data/catalog-foundation.js"></script>
+  <script defer src="../data/catalog-application-gestos.js"></script>
+  <script defer src="../data/catalog-application-novos.js"></script>
+  <script defer src="../data/catalog-website-w1.js"></script>
+  <script defer src="../data/catalog-website-w2.js"></script>
+  <script defer src="../data/catalog-website-w3.js"></script>
+  <script defer src="../data/catalog-loader.js"></script>
+  <script defer src="../scripts/00-shell.js"></script>
+  <script defer src="scripts/w3-visuais.js"></script>
+</head>
+<body data-root=".." data-segment="website">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <nav class="rail" aria-label="Website — Visuais">
+    <div class="rail__head">
+      <a class="brand" href="../index.html" data-root-href="index.html">
+        <span class="brand__sigil" aria-hidden="true">A</span>
+        <span class="brand__mark">Atelier</span>
+        <span class="brand__sub">Website · Visuais</span>
+      </a>
+      <button type="button" class="rail__grip" data-rail-toggle aria-expanded="true">
+        <span class="rail__grip-icon" aria-hidden="true"></span>
+        <span class="rail__grip-text">Recolher a barra</span>
+      </button>
+    </div>
+    <div class="rail__segments" aria-label="Páginas de Website">
+      <a class="rail__seg-link" href="../website/index.html" data-root-href="website/index.html"><span class="rail__seg-badge" aria-hidden="true">W</span><span class="rail__seg-label">Mapa Website</span></a>
+      <a class="rail__seg-link" href="navegacao.html"><span class="rail__seg-badge" aria-hidden="true">01</span><span class="rail__seg-label">Navegação</span></a>
+      <a class="rail__seg-link" href="hero.html"><span class="rail__seg-badge" aria-hidden="true">02</span><span class="rail__seg-label">Hero</span></a>
+      <a class="rail__seg-link" href="banners.html"><span class="rail__seg-badge" aria-hidden="true">03</span><span class="rail__seg-label">Banners</span></a>
+      <a class="rail__seg-link" href="conversao.html"><span class="rail__seg-badge" aria-hidden="true">06</span><span class="rail__seg-label">Conversão (4)</span></a>
+      <a class="rail__seg-link" href="visuais.html" aria-current="page"><span class="rail__seg-badge" aria-hidden="true">07</span><span class="rail__seg-label">Visuais (4)</span></a>
+    </div>
+    <ol id="rail-list">
+      <li><a href="#background-patterns"><span>01</span> <span class="rail__name" data-label="Background patterns">Background patterns</span></a></li>
+      <li><a href="#image-masks"><span>02</span> <span class="rail__name" data-label="Image masks">Image masks</span></a></li>
+      <li><a href="#scroll-parallax"><span>03</span> <span class="rail__name" data-label="Scroll & parallax">Scroll &amp; parallax</span></a></li>
+      <li><a href="#floating-animated-bg"><span>04</span> <span class="rail__name" data-label="Floating & aurora">Floating &amp; aurora</span></a></li>
+    </ol>
+    <p class="rail__foot">Sprint W3 · 100% file://</p>
+    <div class="rail__tools">
+      <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
+        <span class="rail__dark-icon" aria-hidden="true"></span>
+        <span class="rail__dark-label">Tema escuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page">
+    <main id="conteudo">
+      <header class="cover">
+        <p class="eyebrow">Segmento 01 · Website · Categoria 07</p>
+        <h1>Elementos Visuais Complementares</h1>
+        <p class="lede">
+          Quatro recursos atmosféricos 100% offline que elevam hierarquia visual sem comprometer leitura, contraste ou conforto de movimento: padrões e gradientes ajustáveis, máscaras e divisores de seção, revelações de rolagem e fundos animados pausáveis.
+        </p>
+      </header>
+
+      <!-- ====================================================
+           W3-05 · Background Patterns
+           ==================================================== -->
+      <section class="pattern" id="background-patterns" data-pattern="background-patterns" data-category="visuais">
+        <header class="pattern__head">
+          <div class="pattern__meta">
+            <span class="pattern__num">W3-05</span>
+            <h2>Background Patterns</h2>
+          </div>
+          <button type="button" class="pattern__focus" data-focus-btn aria-pressed="false">Focar</button>
+        </header>
+        <p class="pattern__lede">Padrões geométricos CSS puros, blobs decorativos SVG inline e gradientes mesh com controle deslizante de intensidade e placa de leitura legível em claro e escuro.</p>
+
+        <div class="pattern__grid">
+          <div class="pattern__stage">
+            <div class="variant-tabs" data-variant-tabs role="tablist" aria-label="Variações de Background Patterns">
+              <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="bp-geo">Geométricos CSS</button>
+              <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="bp-blobs">Blobs SVG</button>
+              <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="bp-mesh">Gradiente mesh</button>
+            </div>
+
+            <div class="bp-controls">
+              <div class="bp-slider-wrap">
+                <label for="bp-intensity-range">Intensidade:</label>
+                <input class="bp-range" id="bp-intensity-range" type="range" min="15" max="100" value="65" data-bp-range>
+                <strong data-bp-range-val>65%</strong>
+              </div>
+            </div>
+
+            <div data-variant-panel="bp-geo">
+              <div class="bp-pills" role="group" aria-label="Tipo de padrão geométrico">
+                <button type="button" class="bp-pill" data-bp-geo="grid" aria-pressed="true">Grade</button>
+                <button type="button" class="bp-pill" data-bp-geo="dots" aria-pressed="false">Pontos</button>
+                <button type="button" class="bp-pill" data-bp-geo="diag" aria-pressed="false">Diagonais</button>
+              </div>
+              <div class="bp-stage" data-bp-geo-stage data-geo="grid" style="margin-top:10px;">
+                <div class="bp-layer" aria-hidden="true"></div>
+                <div class="bp-content">
+                  <h3>Superfície geométrica sem imagem externa</h3>
+                  <p>Textura gerada via <code>linear-gradient</code> e <code>radial-gradient</code> em CSS puro, com placa translúcida garantindo contraste WCAG AA.</p>
+                </div>
+              </div>
+            </div>
+
+            <div data-variant-panel="bp-blobs" hidden>
+              <div class="bp-stage">
+                <svg class="bp-blobs" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M430 15c60-20 140 12 155 72s-38 118-112 122-144-32-135-94 32-80 92-100z" fill="#c74a30" opacity="0.24"></path>
+                  <path d="M-20 130c35-54 118-76 168-35s44 118-18 134-185-45-150-99z" fill="#3a6b5c" opacity="0.24"></path>
+                </svg>
+                <div class="bp-content">
+                  <h3>Formas orgânicas posicionadas fora da leitura</h3>
+                  <p>Blobs SVG inline com <code>pointer-events: none</code> e <code>aria-hidden="true"</code>, respeitando o controle de intensidade.</p>
+                </div>
+              </div>
+            </div>
+
+            <div data-variant-panel="bp-mesh" hidden>
+              <div class="bp-stage">
+                <div class="bp-layer bp-layer--mesh" aria-hidden="true"></div>
+                <div class="bp-content">
+                  <h3>Composição mesh radial ajustável</h3>
+                  <p>Três focos radiais suaves combinados em uma única camada CSS, prontos para tema claro e escuro sem sobrecarregar o GPU.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="cue" data-bp-status role="status" aria-live="polite">Ajuste o controle deslizante ou alterne entre grade, pontos, diagonais, blobs e mesh.</p>
+          </div>
+
+          <aside class="notes">
+            <p class="notes__files"><code>website/styles/w3-visuais.css</code> · <code>website/scripts/w3-visuais.js</code></p>
+            <details class="contract">
+              <summary>Contrato de reprodução</summary>
+              <p>Texturas 100% CSS/SVG offline controladas pela custom property <code>--bp-intensity</code>. Placa <code>.bp-content</code> garante contraste de texto mesmo em 100% de intensidade.</p>
+              <p><a href="../docs/website/visuais/background-patterns.md">Abrir documentação completa (.md)</a></p>
+            </details>
+            <div class="related-chips" data-related-for="background-patterns"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           W3-06 · Image Masks & Section Transitions
+           ==================================================== -->
+      <section class="pattern" id="image-masks" data-pattern="image-masks" data-category="visuais">
+        <header class="pattern__head">
+          <div class="pattern__meta">
+            <span class="pattern__num">W3-06</span>
+            <h2>Image Masks &amp; Transitions</h2>
+          </div>
+          <button type="button" class="pattern__focus" data-focus-btn aria-pressed="false">Focar</button>
+        </header>
+        <p class="pattern__lede">Recortes de imagem com <code>clip-path</code> sobre composição SVG offline e três transições entre seções (onda SVG, corte diagonal e cartão sobreposto).</p>
+
+        <div class="pattern__grid">
+          <div class="pattern__stage">
+            <div class="variant-tabs" data-variant-tabs role="tablist" aria-label="Variações de Image Masks">
+              <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="im-masks">Máscaras de imagem</button>
+              <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="im-transitions">Transições de seção</button>
+            </div>
+
+            <div data-variant-panel="im-masks">
+              <div class="im-bar" role="group" aria-label="Escolher forma da máscara">
+                <button type="button" class="im-chip" data-im-mask="arch" aria-pressed="true">Arco editorial</button>
+                <button type="button" class="im-chip" data-im-mask="diagonal" aria-pressed="false">Diagonal</button>
+                <button type="button" class="im-chip" data-im-mask="organic" aria-pressed="false">Orgânica</button>
+              </div>
+              <div class="im-showcase">
+                <div class="im-art" data-im-art data-mask="arch">
+                  <svg viewBox="0 0 400 300" role="img" aria-label="Ilustração editorial abstrata em tons terrosos">
+                    <defs>
+                      <linearGradient id="im-grad-1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#c74a30"/>
+                        <stop offset="55%" stop-color="#d4891c"/>
+                        <stop offset="100%" stop-color="#3a6b5c"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="400" height="300" fill="url(#im-grad-1)"/>
+                    <circle cx="290" cy="95" r="56" fill="#faf6f0" opacity="0.85"/>
+                    <path d="M0 230 Q120 155 240 215 T400 185 L400 300 L0 300 Z" fill="#1c1714" opacity="0.68"/>
+                    <path d="M0 265 Q150 210 290 255 T400 240 L400 300 L0 300 Z" fill="#1c1714" opacity="0.9"/>
+                  </svg>
+                </div>
+                <div class="im-copy">
+                  <h3>Recorte limpo sem alterar o arquivo original</h3>
+                  <p>Alternar <code>data-mask</code> aplica <code>clip-path</code> nativo com transição suave (desativada em <code>prefers-reduced-motion</code>), mantendo a ilustração responsiva.</p>
+                </div>
+              </div>
+            </div>
+
+            <div data-variant-panel="im-transitions" hidden>
+              <div class="im-bar" role="group" aria-label="Escolher transição entre seções">
+                <button type="button" class="im-chip" data-im-trans="wave" aria-pressed="true">Onda SVG</button>
+                <button type="button" class="im-chip" data-im-trans="slant" aria-pressed="false">Corte diagonal</button>
+                <button type="button" class="im-chip" data-im-trans="overlap" aria-pressed="false">Cartão sobreposto</button>
+              </div>
+
+              <div data-im-trans-panel="wave">
+                <div class="im-trans-box">
+                  <div class="im-band-top">
+                    <h3>Seção superior escura</h3>
+                    <p>Fluxo orgânico ligando o destaque inicial ao corpo claro da página.</p>
+                  </div>
+                  <svg class="im-divider" viewBox="0 0 600 36" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 16 Q150 38 300 18 T600 14 L600 36 L0 36 Z" fill="currentColor"></path>
+                  </svg>
+                  <div class="im-band-bot">
+                    <p>A onda usa <code>fill="currentColor"</code> para acompanhar automaticamente claro e escuro.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div data-im-trans-panel="slant" hidden>
+                <div class="im-trans-box">
+                  <div class="im-band-top">
+                    <h3>Seção com corte diagonal</h3>
+                    <p>Divisor geométrico direto que cria ritmo entre blocos contrastantes.</p>
+                  </div>
+                  <svg class="im-divider" viewBox="0 0 600 36" preserveAspectRatio="none" aria-hidden="true">
+                    <polygon points="0,36 600,0 600,36" fill="currentColor"></polygon>
+                  </svg>
+                  <div class="im-band-bot">
+                    <p>Zero margem negativa frágil: o polígono SVG escala sem serrilhado em qualquer largura.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div data-im-trans-panel="overlap" hidden>
+                <div class="im-trans-box">
+                  <div class="im-band-top">
+                    <h3>Transição por sobreposição de cartão</h3>
+                    <p>Um cartão âncora cruza a fronteira entre os dois blocos para puxar o olhar.</p>
+                  </div>
+                  <div class="im-band-bot">
+                    <div class="im-overlap-card">
+                      <strong>Cartão ponte entre seções</strong>
+                      <p>Funciona bem para resumir métricas, garantias ou um resumo executivo logo após o hero.</p>
+                    </div>
+                    <p>O conteúdo da seção seguinte continua alinhado normalmente abaixo do cartão.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="cue" data-im-status role="status" aria-live="polite">Selecione uma máscara ou uma transição de seção para inspecionar o recorte.</p>
+          </div>
+
+          <aside class="notes">
+            <p class="notes__files"><code>website/styles/w3-visuais.css</code> · <code>website/scripts/w3-visuais.js</code></p>
+            <details class="contract">
+              <summary>Contrato de reprodução</summary>
+              <p>Máscaras por <code>clip-path</code> puro + divisores SVG com <code>preserveAspectRatio="none"</code> e <code>currentColor</code>, 100% offline sem bitmap externo.</p>
+              <p><a href="../docs/website/visuais/image-masks.md">Abrir documentação completa (.md)</a></p>
+            </details>
+            <div class="related-chips" data-related-for="image-masks"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           W3-07 · Scroll Reveals & Parallax
+           ==================================================== -->
+      <section class="pattern" id="scroll-parallax" data-pattern="scroll-parallax" data-category="visuais">
+        <header class="pattern__head">
+          <div class="pattern__meta">
+            <span class="pattern__num">W3-07</span>
+            <h2>Scroll Reveals &amp; Parallax</h2>
+          </div>
+          <button type="button" class="pattern__focus" data-focus-btn aria-pressed="false">Focar</button>
+        </header>
+        <p class="pattern__lede">Palco rolável interno com revelação progressiva via <code>IntersectionObserver</code> (stagger e barra de progresso), parallax suave em camadas e botão «Reiniciar».</p>
+
+        <div class="pattern__grid">
+          <div class="pattern__stage">
+            <div class="variant-tabs" data-variant-tabs role="tablist" aria-label="Variações de Scroll Reveals &amp; Parallax">
+              <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="sp-reveal">Revelação &amp; stagger</button>
+              <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="sp-parallax">Parallax em camadas</button>
+            </div>
+
+            <div class="sp-toolbar">
+              <div class="sp-progress-wrap" aria-hidden="true">
+                <div class="sp-progress-bar" data-sp-bar></div>
+              </div>
+              <button type="button" class="sp-reset" data-sp-reset>Reiniciar</button>
+            </div>
+
+            <div data-variant-panel="sp-reveal">
+              <div class="sp-scroller" data-sp-scroller tabindex="0" aria-label="Palco rolável de revelação progressiva">
+                <article class="sp-card" data-sp-card style="--sp-delay:0ms">
+                  <h4>01 · Entrada imediata</h4>
+                  <p>O primeiro bloco entra assim que o palco aparece, com opacidade e deslocamento curtos (18px).</p>
+                </article>
+                <article class="sp-card" data-sp-card style="--sp-delay:70ms">
+                  <h4>02 · Stagger controlado</h4>
+                  <p>Atraso curto via <code>--sp-delay</code> evita que a leitura pareça lenta em conexões ou rolagem rápida.</p>
+                </article>
+                <article class="sp-card" data-sp-card style="--sp-delay:120ms">
+                  <h4>03 · Observação única</h4>
+                  <p>Assim que um cartão entra em tela, o <code>IntersectionObserver</code> chama <code>unobserve()</code> para zero retrabalho.</p>
+                </article>
+                <article class="sp-card" data-sp-card style="--sp-delay:160ms">
+                  <h4>04 · Linha de progresso</h4>
+                  <p>A barra no topo acompanha <code>scrollTop</code> em listener passivo e volta a 0% ao clicar em «Reiniciar».</p>
+                </article>
+                <article class="sp-card" data-sp-card style="--sp-delay:200ms">
+                  <h4>05 · Fallback em movimento reduzido</h4>
+                  <p>Com <code>prefers-reduced-motion: reduce</code>, todos os cartões já nascem visíveis sem deslocamento.</p>
+                </article>
+              </div>
+            </div>
+
+            <div data-variant-panel="sp-parallax" hidden>
+              <div class="sp-px-scroller" data-sp-px-scroller tabindex="0" aria-label="Palco rolável de parallax em camadas">
+                <div class="sp-px-canvas">
+                  <div class="sp-px-layer sp-px-layer--back" data-sp-px-back aria-hidden="true"></div>
+                  <div class="sp-px-layer sp-px-layer--mid" data-sp-px-mid aria-hidden="true"></div>
+                  <div class="sp-px-box">
+                    <h4>Camada frontal estável</h4>
+                    <p>Role este quadro: o texto mantém leitura estável enquanto os planos decorativos se deslocam com fatores suaves (0.28 e -0.18).</p>
+                  </div>
+                  <div class="sp-px-box">
+                    <h4>Profundidade sem tontura</h4>
+                    <p>Apenas <code>transform: translate3d</code> é animado em listener passivo, desligado automaticamente em <code>prefers-reduced-motion</code>.</p>
+                  </div>
+                  <div class="sp-px-box">
+                    <h4>Retorno imediato</h4>
+                    <p>O botão «Reiniciar» devolve ambos os palcos ao topo e zera os deslocamentos.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="cue" data-sp-status role="status" aria-live="polite">Role o palco interno para observar a revelação em stagger ou clique em «Reiniciar».</p>
+          </div>
+
+          <aside class="notes">
+            <p class="notes__files"><code>website/styles/w3-visuais.css</code> · <code>website/scripts/w3-visuais.js</code></p>
+            <details class="contract">
+              <summary>Contrato de reprodução</summary>
+              <p><code>IntersectionObserver</code> escopado no contêiner rolável + listener <code>{ passive: true }</code> para barra de progresso e parallax. Respeito estrito a <code>prefers-reduced-motion</code>.</p>
+              <p><a href="../docs/website/visuais/scroll-parallax.md">Abrir documentação completa (.md)</a></p>
+            </details>
+            <div class="related-chips" data-related-for="scroll-parallax"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           W3-08 · Floating & Animated BG
+           ==================================================== -->
+      <section class="pattern" id="floating-animated-bg" data-pattern="floating-animated-bg" data-category="visuais">
+        <header class="pattern__head">
+          <div class="pattern__meta">
+            <span class="pattern__num">W3-08</span>
+            <h2>Floating &amp; Animated BG</h2>
+          </div>
+          <button type="button" class="pattern__focus" data-focus-btn aria-pressed="false">Focar</button>
+        </header>
+        <p class="pattern__lede">Fundo aurora animado em <code>&lt;canvas&gt;</code> offline e variação de elementos flutuantes CSS com botão «Pausar / Reproduzir» obrigatório e pausa inicial em <code>prefers-reduced-motion</code>.</p>
+
+        <div class="pattern__grid">
+          <div class="pattern__stage">
+            <div class="variant-tabs" data-variant-tabs role="tablist" aria-label="Variações de Floating &amp; Animated BG">
+              <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="fa-aurora">Aurora em canvas</button>
+              <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="fa-float">Flutuantes CSS</button>
+            </div>
+
+            <div class="fa-bar">
+              <button type="button" class="fa-toggle" data-fa-toggle aria-pressed="false">Pausar animação</button>
+            </div>
+
+            <div data-variant-panel="fa-aurora">
+              <div class="fa-stage">
+                <canvas class="fa-canvas" width="480" height="220" data-fa-canvas aria-hidden="true"></canvas>
+                <div class="fa-overlay">
+                  <h3>Aurora suave em canvas 2D offline</h3>
+                  <p>Três gradientes radiais em movimento lento com pausa instantânea (<code>cancelAnimationFrame</code>) que congela o quadro atual sem piscar.</p>
+                </div>
+              </div>
+            </div>
+
+            <div data-variant-panel="fa-float" hidden>
+              <div class="fa-float-stage">
+                <span class="fa-orb fa-orb--1" aria-hidden="true"></span>
+                <span class="fa-orb fa-orb--2" aria-hidden="true"></span>
+                <span class="fa-orb fa-orb--3" aria-hidden="true"></span>
+                <div class="fa-float-copy">
+                  <h3>Elementos flutuantes em CSS puro</h3>
+                  <p>Orbes decorativos animados apenas por <code>transform</code> e suspensos com <code>animation-play-state: paused</code> ao acionar o controle acima.</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="cue" data-fa-status role="status" aria-live="polite">Animação em execução suave (use o botão para pausar a qualquer momento).</p>
+          </div>
+
+          <aside class="notes">
+            <p class="notes__files"><code>website/styles/w3-visuais.css</code> · <code>website/scripts/w3-visuais.js</code></p>
+            <details class="contract">
+              <summary>Contrato de reprodução</summary>
+              <p>Controle acessível <code>aria-pressed</code> sincroniza tanto o loop <code>requestAnimationFrame</code> do <code>&lt;canvas&gt;</code> quanto a classe <code>.is-paused</code> dos elementos CSS. Inicia pausado quando <code>prefers-reduced-motion: reduce</code>.</p>
+              <p><a href="../docs/website/visuais/floating-animated-bg.md">Abrir documentação completa (.md)</a></p>
+            </details>
+            <div class="related-chips" data-related-for="floating-animated-bg"></div>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <h2>Voltar ao segmento Website</h2>
+        <p>Veja o <a href="index.html">Mapa completo de Website</a> ou revise <a href="conversao.html">Conversão &amp; Comunicação</a>.</p>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo" aria-hidden="true" tabindex="-1">
+    <span class="to-top__chev" aria-hidden="true"></span>
+  </button>
+</body>
+</html>

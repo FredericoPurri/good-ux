@@ -1,0 +1,477 @@
+<!--
+  ATELIER · WEBSITE · W3 — Conversão e Comunicação
+  4 componentes independentes 100% file:// offline.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("atelier-theme") === "dark") {
+          document.documentElement.classList.add("is-dark");
+        }
+      } catch (err) {}
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        document.documentElement.classList.add("is-rail-collapsed");
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website · Conversão — Atelier</title>
+  <meta name="description" content="Conversão e Comunicação de Website: cta-section, newsletter-capture, contact-section e trust-social-proof.">
+
+  <link rel="stylesheet" href="../styles/00-base.css">
+  <link rel="stylesheet" href="styles/w3-conversao.css">
+
+  <script defer src="../data/catalog-registry.js"></script>
+  <script defer src="../data/catalog-foundation.js"></script>
+  <script defer src="../data/catalog-application-gestos.js"></script>
+  <script defer src="../data/catalog-application-novos.js"></script>
+  <script defer src="../data/catalog-website-w1.js"></script>
+  <script defer src="../data/catalog-website-w2.js"></script>
+  <script defer src="../data/catalog-website-w3.js"></script>
+  <script defer src="../data/catalog-loader.js"></script>
+  <script defer src="../scripts/00-shell.js"></script>
+  <script defer src="scripts/w3-conversao.js"></script>
+</head>
+<body data-root=".." data-segment="website">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <nav class="rail" aria-label="Website — Conversão">
+    <div class="rail__head">
+      <a class="brand" href="../index.html" data-root-href="index.html">
+        <span class="brand__sigil" aria-hidden="true">A</span>
+        <span class="brand__mark">Atelier</span>
+        <span class="brand__sub">Website · Conversão</span>
+      </a>
+      <button type="button" class="rail__grip" data-rail-toggle aria-expanded="true">
+        <span class="rail__grip-icon" aria-hidden="true"></span>
+        <span class="rail__grip-text">Recolher a barra</span>
+      </button>
+    </div>
+    <div class="rail__segments" aria-label="Páginas de Website">
+      <a class="rail__seg-link" href="../website/index.html" data-root-href="website/index.html"><span class="rail__seg-badge" aria-hidden="true">W</span><span class="rail__seg-label">Mapa Website</span></a>
+      <a class="rail__seg-link" href="navegacao.html"><span class="rail__seg-badge" aria-hidden="true">01</span><span class="rail__seg-label">Navegação</span></a>
+      <a class="rail__seg-link" href="hero.html"><span class="rail__seg-badge" aria-hidden="true">02</span><span class="rail__seg-label">Hero</span></a>
+      <a class="rail__seg-link" href="banners.html"><span class="rail__seg-badge" aria-hidden="true">03</span><span class="rail__seg-label">Banners</span></a>
+      <a class="rail__seg-link" href="conversao.html" aria-current="page"><span class="rail__seg-badge" aria-hidden="true">06</span><span class="rail__seg-label">Conversão (4)</span></a>
+      <a class="rail__seg-link" href="visuais.html"><span class="rail__seg-badge" aria-hidden="true">07</span><span class="rail__seg-label">Visuais (4)</span></a>
+    </div>
+    <ol id="rail-list">
+      <li><a href="#cta-section"><span>01</span> <span class="rail__name" data-label="CTA section">CTA section</span></a></li>
+      <li><a href="#newsletter-capture"><span>02</span> <span class="rail__name" data-label="Newsletter">Newsletter</span></a></li>
+      <li><a href="#contact-section"><span>03</span> <span class="rail__name" data-label="Contato">Contato</span></a></li>
+      <li><a href="#trust-social-proof"><span>04</span> <span class="rail__name" data-label="Confiança">Confiança</span></a></li>
+    </ol>
+    <p class="rail__foot">Sprint W3 · 100% file://</p>
+    <div class="rail__tools">
+      <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
+        <span class="rail__dark-icon" aria-hidden="true"></span>
+        <span class="rail__dark-label">Tema escuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page">
+    <main id="conteudo">
+      <header class="cover">
+        <p class="eyebrow">Segmento 01 · Website · Categoria 06</p>
+        <h1>Conversão &amp; Comunicação</h1>
+        <p class="lede">
+          Quatro blocos independentes para transformar leitura em ação: seções de CTA, captura de newsletter e leads com validação acessível, contato em duas colunas e indicadores de confiança com prova social.
+        </p>
+      </header>
+
+      <!-- ====================================================
+           W3-01 · CTA Section
+           ==================================================== -->
+      <section class="pattern" id="cta-section" data-pattern="cta-section" data-category="conversao">
+        <header class="pattern__head">
+          <div class="pattern__meta">
+            <span class="pattern__num">W3-01</span>
+            <h2>CTA Section</h2>
+          </div>
+          <button type="button" class="pattern__focus" data-focus-btn aria-pressed="false">Focar</button>
+        </header>
+        <p class="pattern__lede">Chamadas de fechamento em três composições: centrado de alto contraste, cartão promocional com oferta destacada e dividido com garantias objetivas.</p>
+
+        <div class="pattern__grid">
+          <div class="pattern__stage">
+            <div class="variant-tabs" data-variant-tabs role="tablist" aria-label="Variações de CTA Section">
+              <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="cta-center">Centrado</button>
+              <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="cta-promo">Cartão promocional</button>
+              <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="cta-split">Dividido com garantias</button>
+            </div>
+
+            <div class="cta-shell">
+              <div data-variant-panel="cta-center">
+                <div class="cta-box cta-box--center">
+                  <span class="cta-eyebrow">Pronto para publicar</span>
+                  <h3 class="cta-title">Coloque seu sistema de design em produção hoje</h3>
+                  <p class="cta-desc">Componentes testados em teclado, alto contraste e tema escuro sem dependências externas ou build complexo.</p>
+                  <div class="cta-actions">
+                    <button type="button" class="cta-btn cta-btn--primary" data-cta-action="Começar teste gratuito">Começar teste gratuito</button>
+                    <button type="button" class="cta-btn cta-btn--ghost" data-cta-action="Ver demonstração guiada">Ver demonstração guiada</button>
+                  </div>
+                </div>
+              </div>
+
+              <div data-variant-panel="cta-promo" hidden>
+                <div class="cta-box cta-box--promo">
+                  <div>
+                    <span class="cta-eyebrow">Oferta de lançamento · -30%</span>
+                    <h3 class="cta-title">Licença vitalícia para toda a equipe de produto</h3>
+                    <p class="cta-desc">Inclui todos os blocos de Website, Application e contratos de reprodução auditados.</p>
+                    <div class="cta-actions">
+                      <button type="button" class="cta-btn cta-btn--primary" data-cta-action="Garantir oferta -30%">Garantir oferta</button>
+                      <button type="button" class="cta-btn cta-btn--ghost" data-cta-action="Comparar licenças">Comparar licenças</button>
+                    </div>
+                  </div>
+                  <div class="cta-promo-card">
+                    <span class="cta-note">Pagamento único</span>
+                    <div class="cta-price"><del>R$ 890</del>R$ 620</div>
+                    <p class="cta-note">Válido até o fechamento do lote atual. Reembolso integral em 14 dias.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div data-variant-panel="cta-split" hidden>
+                <div class="cta-box cta-box--split">
+                  <div>
+                    <span class="cta-eyebrow">Sem risco na adoção</span>
+                    <h3 class="cta-title">Migre tela por tela no ritmo do seu time</h3>
+                    <p class="cta-desc">Cada componente funciona isolado em HTML, CSS e JS puro, pronto para acoplar em qualquer stack.</p>
+                    <div class="cta-actions">
+                      <button type="button" class="cta-btn cta-btn--primary" data-cta-action="Agendar implantação">Agendar implantação</button>
+                    </div>
+                  </div>
+                  <ul class="cta-guarantees">
+                    <li><span class="cta-check" aria-hidden="true">✓</span><span>Garantia de 30 dias com devolução sem burocracia.</span></li>
+                    <li><span class="cta-check" aria-hidden="true">✓</span><span>Suporte direto de engenharia para dúvidas de acessibilidade.</span></li>
+                    <li><span class="cta-check" aria-hidden="true">✓</span><span>Atualizações de contrato inclusas durante 12 meses.</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="cue" data-cta-status role="status" aria-live="polite">Escolha uma variação e acione qualquer botão para validar o retorno acessível.</p>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p class="notes__files"><code>website/styles/w3-conversao.css</code> · <code>website/scripts/w3-conversao.js</code></p>
+            <details class="contract">
+              <summary>Contrato de reprodução</summary>
+              <p>Seção de fechamento com 3 layouts escopados em <code>[data-pattern="cta-section"]</code>. Tokens locais <code>--cta-bg</code>, <code>--cta-surface</code>, <code>--cta-accent</code> e <code>--cta-dark-bg</code> com fallback independente.</p>
+              <p><a href="../docs/website/conversao/cta-section.md">Abrir documentação completa (.md)</a></p>
+            </details>
+            <div class="related-chips" data-related-for="cta-section"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           W3-02 · Newsletter Capture
+           ==================================================== -->
+      <section class="pattern" id="newsletter-capture" data-pattern="newsletter-capture" data-category="conversao">
+        <header class="pattern__head">
+          <div class="pattern__meta">
+            <span class="pattern__num">W3-02</span>
+            <h2>Newsletter Capture</h2>
+          </div>
+          <button type="button" class="pattern__focus" data-focus-btn aria-pressed="false">Focar</button>
+        </header>
+        <p class="pattern__lede">Formulários de captura de newsletter e geração de leads com validação acessível em tempo real, <code>aria-invalid</code>, consentimento opcional e retorno sem reload.</p>
+
+        <div class="pattern__grid">
+          <div class="pattern__stage">
+            <div class="variant-tabs" data-variant-tabs role="tablist" aria-label="Variações de Newsletter Capture">
+              <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="nl-simple">Newsletter direta</button>
+              <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="nl-lead">Lead-gen multi-campo</button>
+            </div>
+
+            <div data-variant-panel="nl-simple">
+              <form class="nl-card" data-nl-simple novalidate>
+                <div class="nl-head">
+                  <h3>Receba notas práticas de UX toda quinta</h3>
+                  <p>Uma leitura de 4 minutos com padrões auditados. Cancele com um clique quando quiser.</p>
+                </div>
+                <div class="nl-inline">
+                  <div class="nl-field">
+                    <label for="nl-email-input">Seu melhor e-mail</label>
+                    <input class="nl-input" id="nl-email-input" type="email" autocomplete="email" placeholder="voce@empresa.com" aria-invalid="false" aria-describedby="nl-email-err" data-nl-email required>
+                    <p class="nl-error" id="nl-email-err" data-nl-email-err></p>
+                  </div>
+                  <button type="submit" class="nl-submit">Inscrever-se</button>
+                </div>
+                <label class="nl-check">
+                  <input type="checkbox" data-nl-consent>
+                  <span>Quero receber também o resumo semanal de novos componentes (opcional).</span>
+                </label>
+                <p class="nl-feedback" data-nl-feedback data-state="idle" role="status" aria-live="polite">Teste enviar vazio ou com e-mail inválido para validar os estados de erro e sucesso.</p>
+              </form>
+            </div>
+
+            <div data-variant-panel="nl-lead" hidden>
+              <form class="nl-card" data-nl-lead novalidate>
+                <div class="nl-head">
+                  <h3>Baixe o guia de arquitetura front-end offline</h3>
+                  <p>Preencha os três campos para receber o material ajustado ao foco da sua equipe.</p>
+                </div>
+                <div class="nl-grid">
+                  <div class="nl-field">
+                    <label for="nl-lead-name">Nome</label>
+                    <input class="nl-input" id="nl-lead-name" type="text" autocomplete="name" placeholder="Ana Ribeiro" aria-invalid="false" aria-describedby="nl-name-err" data-nl-name required>
+                    <p class="nl-error" id="nl-name-err" data-nl-name-err></p>
+                  </div>
+                  <div class="nl-field">
+                    <label for="nl-lead-email">E-mail corporativo</label>
+                    <input class="nl-input" id="nl-lead-email" type="email" autocomplete="email" placeholder="ana@estudio.com" aria-invalid="false" aria-describedby="nl-lead-email-err" data-nl-lead-email required>
+                    <p class="nl-error" id="nl-lead-email-err" data-nl-lead-email-err></p>
+                  </div>
+                  <div class="nl-field nl-field--full">
+                    <label for="nl-lead-topic">Interesse principal</label>
+                    <select class="nl-select" id="nl-lead-topic" aria-invalid="false" aria-describedby="nl-topic-err" data-nl-topic required>
+                      <option value="">Selecione um foco…</option>
+                      <option value="design-system">Design System &amp; Tokens</option>
+                      <option value="conversao">Landing Pages &amp; Conversão</option>
+                      <option value="acessibilidade">Acessibilidade WCAG AA</option>
+                    </select>
+                    <p class="nl-error" id="nl-topic-err" data-nl-topic-err></p>
+                  </div>
+                </div>
+                <div>
+                  <button type="submit" class="nl-submit">Receber guia agora</button>
+                </div>
+                <p class="nl-feedback" data-nl-lead-feedback data-state="idle" role="status" aria-live="polite">Nenhum dado sai do navegador: validação e confirmação rodam 100% localmente.</p>
+              </form>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p class="notes__files"><code>website/styles/w3-conversao.css</code> · <code>website/scripts/w3-conversao.js</code></p>
+            <details class="contract">
+              <summary>Contrato de reprodução</summary>
+              <p>Formulários com <code>novalidate</code> e validação JS explícita que atualiza <code>aria-invalid</code>, move foco ao primeiro campo inválido e anuncia retorno em <code>role="status"</code> com <code>aria-live="polite"</code>.</p>
+              <p><a href="../docs/website/conversao/newsletter-capture.md">Abrir documentação completa (.md)</a></p>
+            </details>
+            <div class="related-chips" data-related-for="newsletter-capture"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           W3-03 · Contact Section
+           ==================================================== -->
+      <section class="pattern" id="contact-section" data-pattern="contact-section" data-category="conversao">
+        <header class="pattern__head">
+          <div class="pattern__meta">
+            <span class="pattern__num">W3-03</span>
+            <h2>Contact Section</h2>
+          </div>
+          <button type="button" class="pattern__focus" data-focus-btn aria-pressed="false">Focar</button>
+        </header>
+        <p class="pattern__lede">Layout em duas colunas com canais diretos, horários, ilustração de mapa SVG 100% offline e formulário com assunto, contador de caracteres ao vivo e confirmação sem reload.</p>
+
+        <div class="pattern__grid">
+          <div class="pattern__stage">
+            <div class="variant-tabs" data-variant-tabs role="tablist" aria-label="Variações de Contact Section">
+              <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="ct-full">Completo 2 colunas</button>
+              <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="ct-quick">Canais rápidos</button>
+            </div>
+
+            <div data-variant-panel="ct-full">
+              <div class="ct-layout">
+                <div class="ct-panel">
+                  <h3>Canais diretos</h3>
+                  <ul class="ct-channels">
+                    <li><strong>E-mail comercial</strong><span>contato@atelier-exemplo.local</span></li>
+                    <li><strong>Horário de atendimento</strong><span>Seg a Sex, 9h às 18h (UTC-3)</span></li>
+                    <li><strong>Estúdio</strong><span>Av. do Contorno, 1420 · Belo Horizonte</span></li>
+                  </ul>
+                  <div class="ct-map" aria-label="Mapa ilustrativo da localização do estúdio">
+                    <svg viewBox="0 0 360 150" role="img" aria-label="Mapa estilizado com marcador do estúdio">
+                      <rect width="360" height="150" fill="currentColor" opacity="0.04"></rect>
+                      <path d="M0 44 L360 32 M0 98 L360 112 M84 0 L72 150 M210 0 L228 150 M302 0 L290 150" stroke="currentColor" stroke-opacity="0.16" stroke-width="6" fill="none"></path>
+                      <path d="M18 128 Q140 70 218 76 T342 26" stroke="#c74a30" stroke-width="3" stroke-dasharray="6 5" fill="none"></path>
+                      <circle cx="218" cy="76" r="14" fill="#c74a30" opacity="0.2"></circle>
+                      <circle cx="218" cy="76" r="6" fill="#c74a30"></circle>
+                      <rect x="234" y="60" width="108" height="28" rx="6" fill="#1c1714"></rect>
+                      <text x="288" y="78" text-anchor="middle" fill="#faf6f0" font-size="11" font-family="system-ui, sans-serif">Estúdio Atelier</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <form class="ct-panel" data-ct-form novalidate>
+                  <h3>Envie uma mensagem</h3>
+                  <div class="ct-field">
+                    <label for="ct-name">Seu nome</label>
+                    <input class="ct-input" id="ct-name" type="text" placeholder="Marcos Silva" aria-invalid="false" data-ct-name required>
+                  </div>
+                  <div class="ct-field">
+                    <label for="ct-subject">Assunto</label>
+                    <select class="ct-select" id="ct-subject" aria-invalid="false" data-ct-subject required>
+                      <option value="">Escolha o assunto…</option>
+                      <option value="orcamento">Orçamento de projeto</option>
+                      <option value="suporte">Suporte técnico</option>
+                      <option value="parceria">Parceria editorial</option>
+                    </select>
+                  </div>
+                  <div class="ct-field">
+                    <div class="ct-label-row">
+                      <label for="ct-message">Mensagem</label>
+                      <span class="ct-counter" data-ct-counter>0 / 280</span>
+                    </div>
+                    <textarea class="ct-textarea" id="ct-message" maxlength="280" placeholder="Conte brevemente o contexto e prazo desejado…" aria-invalid="false" data-ct-message required></textarea>
+                  </div>
+                  <button type="submit" class="ct-btn">Enviar mensagem</button>
+                  <p class="ct-status" data-ct-status data-state="idle" role="status" aria-live="polite">Preencha os campos acima; o contador acompanha o limite em tempo real.</p>
+                </form>
+              </div>
+            </div>
+
+            <div data-variant-panel="ct-quick" hidden>
+              <div class="ct-quick-grid">
+                <article class="ct-quick-card">
+                  <h4>Comercial</h4>
+                  <p>Propostas, licenças para equipes e escopo personalizado.</p>
+                  <button type="button" class="ct-copy-btn" data-ct-copy="comercial@atelier-exemplo.local">Selecionar e-mail</button>
+                </article>
+                <article class="ct-quick-card">
+                  <h4>Suporte</h4>
+                  <p>Dúvidas sobre acessibilidade, tokens e integração offline.</p>
+                  <button type="button" class="ct-copy-btn" data-ct-copy="suporte@atelier-exemplo.local">Selecionar e-mail</button>
+                </article>
+                <article class="ct-quick-card">
+                  <h4>Imprensa</h4>
+                  <p>Kit de marca, entrevistas e materiais de divulgação.</p>
+                  <button type="button" class="ct-copy-btn" data-ct-copy="imprensa@atelier-exemplo.local">Selecionar e-mail</button>
+                </article>
+              </div>
+              <p class="cue" data-ct-copy-status role="status" aria-live="polite">Clique em um canal rápido para simular a seleção de contato.</p>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p class="notes__files"><code>website/styles/w3-conversao.css</code> · <code>website/scripts/w3-conversao.js</code></p>
+            <details class="contract">
+              <summary>Contrato de reprodução</summary>
+              <p>Grade responsiva 2→1 coluna com mapa SVG inline 100% offline (zero iframe/tile externo), contador de caracteres sincronizado no evento <code>input</code> e feedback em <code>aria-live="polite"</code>.</p>
+              <p><a href="../docs/website/conversao/contact-section.md">Abrir documentação completa (.md)</a></p>
+            </details>
+            <div class="related-chips" data-related-for="contact-section"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ====================================================
+           W3-04 · Trust & Social Proof
+           ==================================================== -->
+      <section class="pattern" id="trust-social-proof" data-pattern="trust-social-proof" data-category="conversao">
+        <header class="pattern__head">
+          <div class="pattern__meta">
+            <span class="pattern__num">W3-04</span>
+            <h2>Trust &amp; Social Proof</h2>
+          </div>
+          <button type="button" class="pattern__focus" data-focus-btn aria-pressed="false">Focar</button>
+        </header>
+        <p class="pattern__lede">Indicadores de confiança objetivos (garantia, segurança, nota média com estrelas SVG acessíveis e métricas) e bloco de prova social com avatares SVG inline, depoimento e atividade recente.</p>
+
+        <div class="pattern__grid">
+          <div class="pattern__stage">
+            <div class="variant-tabs" data-variant-tabs role="tablist" aria-label="Variações de Trust &amp; Social Proof">
+              <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="tr-seals">Selos &amp; Métricas</button>
+              <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="tr-social">Prova social</button>
+            </div>
+
+            <div data-variant-panel="tr-seals">
+              <div class="tr-strip">
+                <article class="tr-seal">
+                  <div class="tr-seal-top">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+                    <span>Segurança</span>
+                  </div>
+                  <div class="tr-metric">100% local</div>
+                  <p>Zero rastreador de terceiros e execução auditada em modo offline.</p>
+                </article>
+                <article class="tr-seal">
+                  <div class="tr-seal-top">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                    <span>Garantia</span>
+                  </div>
+                  <div class="tr-metric">30 dias</div>
+                  <p>Devolução integral sem formulário escondido nem fidelidade.</p>
+                </article>
+                <article class="tr-seal">
+                  <div class="tr-seal-top">
+                    <span>Avaliação</span>
+                  </div>
+                  <div class="tr-metric">4,9 / 5</div>
+                  <div class="tr-stars" role="img" aria-label="Nota média 4,9 de 5 estrelas">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                  </div>
+                  <p>Baseada em 420 equipes verificadas.</p>
+                </article>
+                <article class="tr-seal">
+                  <div class="tr-seal-top">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+                    <span>Disponibilidade</span>
+                  </div>
+                  <div class="tr-metric">99,95%</div>
+                  <p>SLA medido nos últimos 12 meses com histórico público.</p>
+                </article>
+              </div>
+            </div>
+
+            <div data-variant-panel="tr-social" hidden>
+              <div class="tr-social">
+                <div class="tr-social-head">
+                  <div class="tr-avatars" role="img" aria-label="Avatares de quatro clientes verificados">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#c74a30"/><circle cx="20" cy="15" r="7" fill="#faf6f0"/><path d="M8 38c2-8 22-8 24 0" fill="#faf6f0"/></svg>
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#3a6b5c"/><circle cx="20" cy="15" r="7" fill="#faf6f0"/><path d="M8 38c2-8 22-8 24 0" fill="#faf6f0"/></svg>
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#51588e"/><circle cx="20" cy="15" r="7" fill="#faf6f0"/><path d="M8 38c2-8 22-8 24 0" fill="#faf6f0"/></svg>
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#8b6232"/><circle cx="20" cy="15" r="7" fill="#faf6f0"/><path d="M8 38c2-8 22-8 24 0" fill="#faf6f0"/></svg>
+                  </div>
+                  <span class="tr-live-pill"><span class="tr-dot" aria-hidden="true"></span>420+ equipes ativas</span>
+                </div>
+                <blockquote class="tr-quote">
+                  <p>“Conseguimos padronizar nossas páginas de lançamento em uma semana mantendo teclado, contraste e zero regressão mobile.”</p>
+                  <footer>— Camila Duarte, Líder de Produto · Estúdio Norte</footer>
+                </blockquote>
+                <div class="tr-feed">
+                  <span class="tr-activity" data-tr-activity role="status" aria-live="polite">Equipe de Produto em Belo Horizonte ativou o plano Estúdio há 4 min.</span>
+                  <button type="button" class="tr-next" data-tr-next>Próximo registro</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="notes">
+            <p class="notes__files"><code>website/styles/w3-conversao.css</code> · <code>website/scripts/w3-conversao.js</code></p>
+            <details class="contract">
+              <summary>Contrato de reprodução</summary>
+              <p>Estrelas agrupadas em <code>role="img"</code> com <code>aria-label</code> único (evitando leitura repetida de 5 SVGs), avatares SVG inline offline e registro recente ciclado sob demanda (sem auto-ticker intrusivo).</p>
+              <p><a href="../docs/website/conversao/trust-social-proof.md">Abrir documentação completa (.md)</a></p>
+            </details>
+            <div class="related-chips" data-related-for="trust-social-proof"></div>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <h2>Continuar no segmento Website</h2>
+        <p>Siga para <a href="visuais.html">Elementos Visuais Complementares</a> ou volte ao <a href="index.html">Mapa de Website</a>.</p>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo" aria-hidden="true" tabindex="-1">
+    <span class="to-top__chev" aria-hidden="true"></span>
+  </button>
+</body>
+</html>
