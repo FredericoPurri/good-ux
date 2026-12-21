@@ -285,6 +285,23 @@
               </dl>
               <h3>Evite</h3>
               <p>Ação difícil de desfazer. Isso é o gesto 02.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>button.sq__button[role="switch"][data-sq-toggle]</code> com <code>.sq__track</code> (scale 560ms) e <code>.sq__knob</code> (translate 44px em 520ms). Estados: <code>.is-on</code> + <code>aria-checked</code> e <code>.is-squashing</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="toggle-squash"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--sq-off</code>, <code>--sq-on</code>, <code>--sq-knob</code>, <code>--sq-ink</code></li>
+                    <li><strong>Extração:</strong> <code>styles/01-toggle-squash.css</code> + <code>scripts/01-toggle-squash.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/controles/toggle-squash.md">Abrir contrato completo (toggle-squash.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#tap-pill-glide">04 · Tap pill glide</a>
+                  <a class="related-chip" href="#liquid-heart">10 · Liquid heart</a>
+                  <a class="related-chip" href="#dark-wipe">19 · Dark mode wipe</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -334,6 +351,23 @@
               </dl>
               <h3>Evite</h3>
               <p><code>touch-action: none</code> está no botão para o scroll não roubar o dedo. Não use este gesto num controle que também arrasta.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>button.hc[data-hc]</code> com <code>[data-hc-fill]</code> animado via <code>rAF</code> em <code>scaleX(0→1)</code> por 900ms. Estados: <code>.is-holding</code> e <code>.is-done</code> (reset em 1400ms). Teclado: segurar <code>Space</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="hold-to-confirm"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--hc-ink</code>, <code>--hc-fill</code>, <code>--hc-paper</code></li>
+                    <li><strong>Extração:</strong> <code>styles/02-hold-to-confirm.css</code> + <code>scripts/02-hold-to-confirm.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/controles/hold-to-confirm.md">Abrir contrato completo (hold-to-confirm.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#button-to-progress">06 · Button to progress</a>
+                  <a class="related-chip" href="#delete-collapse">26 · Delete collapse</a>
+                  <a class="related-chip" href="#checkmark-draw">24 · Checkmark draw</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -384,6 +418,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Rotate. A área de clique deixa de parecer onde o botão está.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>.mag-field[data-mag-field]</code> fixo envolvendo <code>button.mag[data-mag]</code>. Centro medido no pai (nunca no botão); deslocamento interpolado por <code>rAF</code> em <code>translate3d</code>, desligado em touch e reduced-motion.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="magnetic-button"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--mag-ink</code>, <code>--mag-paper</code></li>
+                    <li><strong>Extração:</strong> <code>styles/03-magnetic-button.css</code> + <code>scripts/03-magnetic-button.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/controles/magnetic-button.md">Abrir contrato completo (magnetic-button.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#velocity-tilt">09 · Velocity tilt</a>
+                  <a class="related-chip" href="#button-to-progress">06 · Button to progress</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -438,6 +488,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Mais de cinco itens. Aí já é menu, não pílula.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[role="tablist"]</code> com <code>[data-glide-pill]</code> absoluta (<code>offsetLeft</code>/<code>offsetWidth</code>) + <code>[data-glide-tab]</code> com roving <code>tabindex</code> e <code>aria-selected</code>. Teclado: <code>ArrowLeft/Right</code>, <code>Home</code>, <code>End</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="tap-pill-glide"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--glide-track</code>, <code>--glide-pill</code>, <code>--glide-ink</code>, <code>--glide-soft</code></li>
+                    <li><strong>Extração:</strong> <code>styles/04-tap-pill-glide.css</code> + <code>scripts/04-tap-pill-glide.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/controles/tap-pill-glide.md">Abrir contrato completo (tap-pill-glide.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#toggle-squash">01 · Toggle squash</a>
+                  <a class="related-chip" href="#scrollspy">31 · Scrollspy navigation</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -504,6 +570,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Esconder o texto com <code>display: none</code>. A célula perde a altura e o card pula na troca.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-sk-card][aria-busy]</code> com células sobrepostas (<code>grid-area: 1 / 1</code>) para osso e texto real. Estado: <code>.is-ready</code> após <code>WAIT_MS = 1100ms</code> (CLS zero).</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="skeleton-handoff"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--sk-card</code>, <code>--sk-bone</code>, <code>--sk-shine</code>, <code>--sk-pine</code>, <code>--sk-ink</code>, <code>--sk-soft</code></li>
+                    <li><strong>Extração:</strong> <code>styles/05-skeleton-handoff.css</code> + <code>scripts/05-skeleton-handoff.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/feedback/skeleton-handoff.md">Abrir contrato completo (skeleton-handoff.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#loading-screen">15 · Loading screen</a>
+                  <a class="related-chip" href="#checkmark-draw">24 · Checkmark draw</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -560,6 +642,23 @@
               </dl>
               <h3>Evite</h3>
               <p>Dois elementos, um botão e um loader, se a pessoa precisa reconhecer que é a mesma ação.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>button.b2p[data-b2p]</code> único com <code>[data-b2p-ring]</code> (<code>r=15</code>, 1300ms via <code>rAF</code>) e check SVG. Fases: <code>.is-loading</code> (espera <code>transitionend</code> ou 700ms) → <code>.is-done</code> → volta.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="button-to-progress"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--b2p-ink</code>, <code>--b2p-paper</code>, <code>--b2p-done</code></li>
+                    <li><strong>Extração:</strong> <code>styles/06-button-to-progress.css</code> + <code>scripts/06-button-to-progress.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/controles/button-to-progress.md">Abrir contrato completo (button-to-progress.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#hold-to-confirm">02 · Hold to confirm</a>
+                  <a class="related-chip" href="#checkmark-draw">24 · Checkmark draw</a>
+                  <a class="related-chip" href="#loading-screen">15 · Loading screen</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -617,6 +716,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Centralizar o menu com <code>translate: -50%</code>. A origem do clique passa a empurrar o menu para o lado.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-oa]</code> com <code>[data-oa-trigger]</code> e <code>[role="menu"][data-oa-pop]</code>. Calcula <code>transform-origin</code> pelo clique (<code>clientX - rect.left</code>), alterna <code>.is-open</code> + <code>aria-expanded</code>; fecha com <code>Escape</code> e clique fora.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="origin-aware-menu"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--oa-ink</code>, <code>--oa-paper</code>, <code>--oa-danger</code></li>
+                    <li><strong>Extração:</strong> <code>styles/07-origin-aware-menu.css</code> + <code>scripts/07-origin-aware-menu.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/sobreposicoes/origin-aware-menu.md">Abrir contrato completo (origin-aware-menu.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#modal-open">13 · Modal open</a>
+                  <a class="related-chip" href="#dropdown">14 · Dropdown</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -712,6 +827,23 @@
               </dl>
               <h3>Evite</h3>
               <p>Input abaixo de 16&nbsp;px. No iOS o foco dá zoom. Num produto, ligue também <code>aria-activedescendant</code>.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>form.sx[role="search"][data-sx]</code> com <code>.is-open</code>, <code>[data-sx-input]</code>, filtro NFD sem acentos com <code>&lt;mark&gt;</code> seguro e duplo <code>Escape</code> (limpa → fecha).</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="search-expand"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--sx-ink</code>, <code>--sx-paper</code>, <code>--sx-soft</code>, <code>--sx-mark</code></li>
+                    <li><strong>Extração:</strong> <code>styles/08-search-expand.css</code> + <code>scripts/08-search-expand.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/formularios/search-expand.md">Abrir contrato completo (search-expand.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#dropdown">14 · Dropdown</a>
+                  <a class="related-chip" href="#select-modes">16 · Select modes</a>
+                  <a class="related-chip" href="#input-shake">18 · Input shake</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -766,6 +898,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Ler o retângulo do cartão já rotacionado. A leitura oscila. Use o pai sem transform.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>.vt[data-vt]</code> (pai fixo com <code>perspective</code>) envolvendo <code>[data-vt-card]</code> e <code>[data-vt-glare]</code>. Combina <code>px/py</code> e velocidade <code>vx/vy</code> via <code>rAF</code>; desligado em touch e reduced-motion.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="velocity-tilt"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>html.is-dark (.vt__card box-shadow / border-color)</code></li>
+                    <li><strong>Extração:</strong> <code>styles/09-velocity-tilt.css</code> + <code>scripts/09-velocity-tilt.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/interacoes/velocity-tilt.md">Abrir contrato completo (velocity-tilt.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#magnetic-button">03 · Magnetic button</a>
+                  <a class="related-chip" href="#carousel-depth">25 · Carousel depth</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -830,6 +978,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Repetir <code>id="liquid-heart-clip"</code>. O segundo coração seria cortado pelo primeiro. Um id por instância.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>button.lh[data-lh][aria-pressed]</code> com SVG <code>clipPath</code>, <code>[data-lh-fill]</code> (<code>EMPTY_Y=50</code>→<code>FULL_Y=-8</code>), onda <code>[data-lh-wave]</code> e <code>[data-lh-count]</code>. Estados: <code>.is-liked</code>, <code>.is-squashing</code>, <code>.is-pop</code>, <code>.is-tick</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="liquid-heart"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--lh-ink</code>, <code>--lh-fill</code></li>
+                    <li><strong>Extração:</strong> <code>styles/10-liquid-heart.css</code> + <code>scripts/10-liquid-heart.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/controles/liquid-heart.md">Abrir contrato completo (liquid-heart.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#toggle-squash">01 · Toggle squash</a>
+                  <a class="related-chip" href="#checkmark-draw">24 · Checkmark draw</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -888,6 +1052,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Uma biblioteca para sete pontos. A série e o teto do eixo moram no começo do JS. Mude lá.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-ch]</code> com tabs <code>[data-ch-kind]</code> (<code>.is-line</code> / <code>.is-bar</code>), <code>svg[data-ch-svg]</code> gerado via <code>createElementNS</code> (<code>pathLength="1"</code>), <code>.is-drawn</code> e inspeção <code>.is-hot</code> por ponteiro/setas.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="charts"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--ch-ink</code>, <code>--ch-soft</code>, <code>--ch-muted</code>, <code>--ch-line</code>, <code>--ch-bar</code>, <code>--ch-paper</code>, <code>--ch-grid</code></li>
+                    <li><strong>Extração:</strong> <code>styles/11-charts.css</code> + <code>scripts/11-charts.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/dados/charts.md">Abrir contrato completo (charts.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#number-odometer">20 · Number odometer</a>
+                  <a class="related-chip" href="#tap-pill-glide">04 · Tap pill glide</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -957,6 +1137,22 @@
               </dl>
               <h3>Evite</h3>
               <p><code>input type="date"</code>, que muda de cara em cada sistema. Compare as datas na meia-noite local, nunca com <code>toISOString</code>. Dois meses cabem numa barra larga. Neste palco, um mês.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-dr]</code> com <code>[data-dr-open]</code>, <code>[data-dr-pop]</code> (<code>dr-emerge</code>/<code>dr-fold</code>) e grade <code>[data-dr-grid]</code>. Estados: <code>.is-open</code>, <code>.is-closing</code>, <code>.is-start</code>, <code>.is-end</code>, <code>.is-between</code>, <code>.is-preview</code>, <code>.is-today</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="date-range"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--dr-ink</code>, <code>--dr-soft</code>, <code>--dr-muted</code>, <code>--dr-paper</code>, <code>--dr-fill</code>, <code>--dr-accent</code></li>
+                    <li><strong>Extração:</strong> <code>styles/12-date-range.css</code> + <code>scripts/12-date-range.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/formularios/date-range.md">Abrir contrato completo (date-range.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#dropdown">14 · Dropdown</a>
+                  <a class="related-chip" href="#select-modes">16 · Select modes</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1011,6 +1207,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Chamar <code>close()</code> no mesmo instante do Escape. A saída não chega a existir. Deixar a página de trás rolar com o diálogo aberto. E usar este diálogo no lugar do menu do gesto 07.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>dialog.md[data-md]</code> nativo aberto com <code>showModal()</code> a partir de <code>--md-x/--md-y</code> do botão <code>[data-md-open]</code>. Intercepta <code>cancel</code> para animar <code>.is-closing</code> (<code>md-out</code>) antes de <code>close()</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="modal-open"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--md-ink</code>, <code>--md-paper</code>, <code>--md-soft</code>, <code>--md-x</code>, <code>--md-y</code>, <code>--md-blur</code></li>
+                    <li><strong>Extração:</strong> <code>styles/13-modal-open.css</code> + <code>scripts/13-modal-open.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/sobreposicoes/modal-open.md">Abrir contrato completo (modal-open.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#origin-aware-menu">07 · Origin aware menu</a>
+                  <a class="related-chip" href="#offcanvas">30 · Offcanvas drawer</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1069,6 +1281,23 @@
               </dl>
               <h3>Evite</h3>
               <p>Uma lista de ações dentro deste campo. Aqui a escolha substitui o texto. Não executa um verbo.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-dd]</code> com <code>[data-dd-button][aria-haspopup="listbox"]</code> e <code>[role="listbox"][data-dd-list]</code>. Estados: <code>.is-open</code>, <code>.is-closing</code>, <code>aria-selected</code>. Teclado: setas, <code>Home/End</code>, <code>Enter</code>, <code>Escape</code> e typeahead.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="dropdown"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--dd-ink</code>, <code>--dd-soft</code>, <code>--dd-muted</code>, <code>--dd-paper</code></li>
+                    <li><strong>Extração:</strong> <code>styles/14-dropdown.css</code> + <code>scripts/14-dropdown.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/formularios/dropdown.md">Abrir contrato completo (dropdown.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#select-modes">16 · Select modes</a>
+                  <a class="related-chip" href="#origin-aware-menu">07 · Origin aware menu</a>
+                  <a class="related-chip" href="#date-range">12 · Date range</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1126,6 +1355,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Observar a section inteira. Ela é mais alta que a tela e o limiar nunca dispara. Observe o palco. E não deixe o véu sem saída: reduced motion pula direto para o pronto.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-ld]</code> com véu radial (<code>--ld-r: 0% → 260% → 0%</code>) e barra <code>[data-ld-bar]</code>. Fases: <code>.is-cover</code> (480ms) → <code>.is-running</code> (1200ms) → <code>.is-closing</code> (540ms) → <code>.is-done</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="loading-screen"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--ld-ink</code>, <code>--ld-paper</code>, <code>--ld-bar</code>, <code>--ld-r</code></li>
+                    <li><strong>Extração:</strong> <code>styles/15-loading-screen.css</code> + <code>scripts/15-loading-screen.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/feedback/loading-screen.md">Abrir contrato completo (loading-screen.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#skeleton-handoff">05 · Skeleton handoff</a>
+                  <a class="related-chip" href="#button-to-progress">06 · Button to progress</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1194,6 +1439,23 @@
               </dl>
               <h3>Evite</h3>
               <p>Colocar o × da pastilha dentro do botão que abre. Botão dentro de botão quebra o clique. E não use isto no lugar do gesto 14 se o campo só tem um nome, nem no lugar do menu de verbos do gesto 07.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-sm]</code> alternando <code>.is-single</code> e <code>.is-multi</code> (<code>aria-multiselectable</code>) com pastilhas <code>[data-sm-chips]</code> removíveis sem fechar a lista, <code>.is-open</code>/<code>.is-closing</code>/<code>.is-filled</code> e typeahead.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="select-modes"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--sm-ink</code>, <code>--sm-soft</code>, <code>--sm-muted</code>, <code>--sm-paper</code></li>
+                    <li><strong>Extração:</strong> <code>styles/16-select-modes.css</code> + <code>scripts/16-select-modes.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/formularios/select-modes.md">Abrir contrato completo (select-modes.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#dropdown">14 · Dropdown</a>
+                  <a class="related-chip" href="#search-expand">08 · Search expand</a>
+                  <a class="related-chip" href="#date-range">12 · Date range</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1270,6 +1532,23 @@
               </dl>
               <h3>Evite</h3>
               <p><code>display: none</code> nos nomes. O leitor de tela perde o rótulo. E ligar este script no trilho do catálogo: a capa recolhe no 00, sem este arquivo. Recarregar abre de novo: a largura não vai para o <code>localStorage</code>.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-sb]</code> alternando <code>.is-collapsed</code> (160px ↔ 64px) via <code>[data-sb-toggle][aria-expanded]</code> e seções <code>[data-sb-item][aria-current]</code> com rótulos preservados no texto do botão.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="sidebar-collapse"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--sb-bar</code>, <code>--sb-on</code>, <code>--sb-soft</code>, <code>--sb-panel</code></li>
+                    <li><strong>Extração:</strong> <code>styles/17-sidebar-collapse.css</code> + <code>scripts/17-sidebar-collapse.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/navegacao/sidebar-collapse.md">Abrir contrato completo (sidebar-collapse.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#offcanvas">30 · Offcanvas drawer</a>
+                  <a class="related-chip" href="#scrollspy">31 · Scrollspy navigation</a>
+                  <a class="related-chip" href="#nested-accordion">27 · Nested accordion</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1325,6 +1604,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Vibrar a página, o botão ou a frase. E vibrar a cada tecla. Um id de campo por instância, senão o <code>label</code> aponta para o primeiro.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>form[data-sk]</code> com <code>[data-sk-field]</code> e <code>input[data-sk-input][aria-invalid][aria-describedby]</code>. Estados: <code>.is-invalid</code> + <code>.is-shake</code> (<code>sk-shake</code> removida no <code>animationend</code>) e <code>.is-valid</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="input-shake"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--sk-ink</code>, <code>--sk-paper</code>, <code>--sk-bad</code>, <code>--sk-good</code></li>
+                    <li><strong>Extração:</strong> <code>styles/18-input-shake.css</code> + <code>scripts/18-input-shake.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/formularios/input-shake.md">Abrir contrato completo (input-shake.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#checkmark-draw">24 · Checkmark draw</a>
+                  <a class="related-chip" href="#search-expand">08 · Search expand</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1377,6 +1672,21 @@
               </dl>
               <h3>Evite</h3>
               <p>Nascer o círculo no botão. O pedido é o centro da tela. E copiar só o palco sem o bloco <code>html.is-dark</code> do 00: o resto da página ficaria claro.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>button[data-dk-toggle][aria-pressed]</code> alternando <code>html.is-dark</code> via <code>document.startViewTransition</code> + <code>@keyframes dk-wipe</code> (raio <code>Math.hypot</code> do centro do botão). Sincronizado por <code>MutationObserver</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="dark-wipe"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--dk-ink</code>, <code>--dk-soft</code>, <code>--dk-paper</code>, <code>--dk-accent</code></li>
+                    <li><strong>Extração:</strong> <code>styles/19-dark-wipe.css</code> + <code>scripts/19-dark-wipe.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/controles/dark-wipe.md">Abrir contrato completo (dark-wipe.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#toggle-squash">01 · Toggle squash</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1426,6 +1736,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Animar uma variável dentro de <code>translate</code>. O valor calculado não interpola. Escreva o <code>translate</code> no elemento.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-od]</code> com <code>[data-od-figure]</code> (tiras <code>0..9</code> com <code>aria-hidden</code> e <code>tabular-nums</code>) e <code>[data-od-add]</code>. Sobe de 0→128 na entrada e soma 24; cria nova coluna acima de 999.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="number-odometer"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--od-ink</code>, <code>--od-soft</code></li>
+                    <li><strong>Extração:</strong> <code>styles/20-number-odometer.css</code> + <code>scripts/20-number-odometer.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/dados/number-odometer.md">Abrir contrato completo (number-odometer.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#charts">11 · Charts</a>
+                  <a class="related-chip" href="#text-decode">21 · Text decode</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1475,6 +1801,22 @@
               </dl>
               <h3>Evite</h3>
               <p><code>innerHTML</code> com texto que a pessoa digitou. Aqui a frase é do componente. Um parágrafo longo vira ruído.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-tx]</code> decodificado via <code>setInterval</code> de <code>STEP_MS = 70ms</code> travando 1 letra por passo (preservando espaços, apenas <code>textContent</code>) + <code>[data-tx-again]</code>. Instantâneo em reduced-motion.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="text-decode"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--tx-ink</code>, <code>--tx-soft</code></li>
+                    <li><strong>Extração:</strong> <code>styles/21-text-decode.css</code> + <code>scripts/21-text-decode.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/dados/text-decode.md">Abrir contrato completo (text-decode.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#number-odometer">20 · Number odometer</a>
+                  <a class="related-chip" href="#hover-reveal">28 · Hover reveal</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1526,6 +1868,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Medir o card levantado para decidir a troca. O <code>translate</code> mente a posição. Meça o vão do vizinho, não o meio visual no meio do deslize.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-dl-list]</code> com <code>[data-dl-card]</code> usando <code>setPointerCapture</code>, <code>layoutMidY</code> (sem <code>translate</code>) e FLIP nos vizinhos. Estados: <code>.is-lifted</code>, <code>.is-settling</code>. Teclado: <code>ArrowUp/Down</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="drag-lift"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--dl-ink</code>, <code>--dl-paper</code></li>
+                    <li><strong>Extração:</strong> <code>styles/22-drag-lift.css</code> + <code>scripts/22-drag-lift.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/interacoes/drag-lift.md">Abrir contrato completo (drag-lift.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#swipe-actions">23 · Swipe actions</a>
+                  <a class="related-chip" href="#delete-collapse">26 · Delete collapse</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1602,6 +1960,22 @@
               </dl>
               <h3>Evite</h3>
               <p><code>touch-action: none</code> na linha. A página precisa continuar rolando na vertical.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-sw-list]</code> com <code>[data-sw-row]</code>, face deslizante <code>[data-sw-face]</code> e botão de teclado <code>[data-sw-key][aria-expanded]</code>. Estados: <code>.is-open</code>, <code>.is-archived</code>, <code>.is-leaving</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="swipe-actions"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--sw-ink</code>, <code>--sw-paper</code>, <code>--sw-soft</code></li>
+                    <li><strong>Extração:</strong> <code>styles/23-swipe-actions.css</code> + <code>scripts/23-swipe-actions.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/interacoes/swipe-actions.md">Abrir contrato completo (swipe-actions.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#delete-collapse">26 · Delete collapse</a>
+                  <a class="related-chip" href="#drag-lift">22 · Drag lift</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1662,6 +2036,23 @@
               </dl>
               <h3>Evite</h3>
               <p>Trocar o ícone no fim, sem desenhar. O tempo da conferência é o traço.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-ck]</code> com SVG de anel (820ms) + visto/xis (360ms) + tingimento (1100ms). Estados: <code>.is-run</code>, <code>.is-ok</code> / <code>.is-bad</code>, <code>.is-dyed</code> e <code>aria-busy</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="checkmark-draw"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--ck-ink</code>, <code>--ck-soft</code>, <code>--ck-ok</code>, <code>--ck-bad</code></li>
+                    <li><strong>Extração:</strong> <code>styles/24-checkmark-draw.css</code> + <code>scripts/24-checkmark-draw.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/feedback/checkmark-draw.md">Abrir contrato completo (checkmark-draw.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#button-to-progress">06 · Button to progress</a>
+                  <a class="related-chip" href="#input-shake">18 · Input shake</a>
+                  <a class="related-chip" href="#skeleton-handoff">05 · Skeleton handoff</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1735,6 +2126,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Borrar o card que está em foco. O ofuscado é o vizinho.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-cr]</code> com <code>[data-cr-stage]</code>, <code>[data-cr-card]</code> e botões <code>[data-cr-prev]/[data-cr-next]</code>. Calcula <code>delta = i - index</code> (escala/opacidade/z-index); <code>|delta| > 2</code> some.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="carousel-depth"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--cr-ink</code>, <code>--cr-paper</code>, <code>--cr-soft</code></li>
+                    <li><strong>Extração:</strong> <code>styles/25-carousel-depth.css</code> + <code>scripts/25-carousel-depth.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/dados/carousel-depth.md">Abrir contrato completo (carousel-depth.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#velocity-tilt">09 · Velocity tilt</a>
+                  <a class="related-chip" href="#hover-reveal">28 · Hover reveal</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -1806,6 +2213,23 @@
               </dl>
               <h3>Evite</h3>
               <p>Remover o nó no clique. A lista pula. Espere a linha chegar a zero.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-dc-list]</code> com <code>[data-dc-item]</code> e <code>[data-dc-del]</code>. Aplica <code>.is-leaving</code>, aguarda <code>transitionend</code> (com fallback) antes de <code>remove()</code> e alterna <code>[data-dc-empty]</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="delete-collapse"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--dc-ink</code>, <code>--dc-paper</code>, <code>--dc-soft</code>, <code>--dc-bad</code></li>
+                    <li><strong>Extração:</strong> <code>styles/26-delete-collapse.css</code> + <code>scripts/26-delete-collapse.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/interacoes/delete-collapse.md">Abrir contrato completo (delete-collapse.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#swipe-actions">23 · Swipe actions</a>
+                  <a class="related-chip" href="#drag-lift">22 · Drag lift</a>
+                  <a class="related-chip" href="#hold-to-confirm">02 · Hold to confirm</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -2015,6 +2439,23 @@
               </dl>
               <h3>Evite</h3>
               <p>Altura fixa no painel. Abrir o pai e abrir os filhos junto. <code>display: none</code> no meio do movimento, que corta a altura. Isto não é o menu do gesto 07, nem a linha que some no 26.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-na]</code> com nós <code>[data-na-item][data-na-open]</code>, modo <code>[data-na-mode]</code> (único/múltiplo) e ações em lote <code>[data-na-act]</code>. Fechar pai preserva estado dos filhos; <code>ArrowUp/Down</code> navega triggers.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="nested-accordion"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--na-ink</code>, <code>--na-soft</code>, <code>--na-muted</code>, <code>--na-paper</code>, <code>--na-line</code>, <code>--na-mark</code>, <code>--na-ok</code></li>
+                    <li><strong>Extração:</strong> <code>styles/27-nested-accordion.css</code> + <code>scripts/27-nested-accordion.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/navegacao/nested-accordion.md">Abrir contrato completo (nested-accordion.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#sidebar-collapse">17 · Sidebar collapse</a>
+                  <a class="related-chip" href="#scrollspy">31 · Scrollspy navigation</a>
+                  <a class="related-chip" href="#breadcrumb-morph">29 · Breadcrumb morph</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -2167,6 +2608,22 @@
               </dl>
               <h3>Evite</h3>
               <p><code>display: none</code> no meio do fade. Isto não é o deslize do 23, nem o menu do 07, nem a linha que some no 26.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-hr]</code> com linhas <code>[data-hr-row]</code>, gatilho <code>[data-hr-hit][aria-expanded]</code> e ações <code>[data-hr-acts]</code> mantidas <code>inert</code> até abrir por hover/foco ou <code>.is-on</code> (toque/Enter).</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="hover-reveal"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--hr-ink</code>, <code>--hr-soft</code>, <code>--hr-muted</code>, <code>--hr-paper</code>, <code>--hr-line</code>, <code>--hr-mark</code>, <code>--hr-wash</code></li>
+                    <li><strong>Extração:</strong> <code>styles/28-hover-reveal.css</code> + <code>scripts/28-hover-reveal.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/dados/hover-reveal.md">Abrir contrato completo (hover-reveal.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#carousel-depth">25 · Carousel depth</a>
+                  <a class="related-chip" href="#text-decode">21 · Text decode</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -2270,6 +2727,23 @@
               </dl>
               <h3>Evite</h3>
               <p>Medir <code>scrollWidth</code> com overflow visível: ele mente. Esconder o meio sem um menu. Depender só do hover para voltar. Isto não é o trilho.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-bc]</code> com árvore <code>[data-bc-tree]</code> e demos <code>[data-bc-demo][data-bc-path]</code>. Mede overflow real (<code>ResizeObserver</code>), colapsa miolo em <code>…</code> e anima <code>.is-in</code>/<code>.is-out</code> (<code>bc-in</code>).</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="breadcrumb-morph"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--bc-ink</code>, <code>--bc-soft</code>, <code>--bc-muted</code>, <code>--bc-paper</code>, <code>--bc-line</code></li>
+                    <li><strong>Extração:</strong> <code>styles/29-breadcrumb-morph.css</code> + <code>scripts/29-breadcrumb-morph.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/navegacao/breadcrumb-morph.md">Abrir contrato completo (breadcrumb-morph.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#nested-accordion">27 · Nested accordion</a>
+                  <a class="related-chip" href="#scrollspy">31 · Scrollspy navigation</a>
+                  <a class="related-chip" href="#sidebar-collapse">17 · Sidebar collapse</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -2440,6 +2914,22 @@
               </dl>
               <h3>Evite</h3>
               <p>Fechar no primeiro frame, antes da saída. Fechar porque a pessoa editou um campo. Travar o scroll e esquecer o ponto. Isto não é o cartão do 13 nem o trilho.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>dialog.oc[data-oc]</code> nativo (<code>showModal()</code>) com 3 lados (<code>oc-right/left/bottom</code>), 3 larguras (<code>--oc-w</code>: 280/360/520px), véu opcional (<code>.is-bare</code>) e saída animada <code>.is-closing</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="offcanvas"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--oc-ink</code>, <code>--oc-soft</code>, <code>--oc-muted</code>, <code>--oc-paper</code>, <code>--oc-line</code>, <code>--oc-mark</code>, <code>--oc-w</code></li>
+                    <li><strong>Extração:</strong> <code>styles/30-offcanvas.css</code> + <code>scripts/30-offcanvas.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/navegacao/offcanvas.md">Abrir contrato completo (offcanvas.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#modal-open">13 · Modal open</a>
+                  <a class="related-chip" href="#sidebar-collapse">17 · Sidebar collapse</a>
+              </div>
             </aside>
           </div>
         </div>
@@ -2690,6 +3180,23 @@
               </dl>
               <h3>Evite</h3>
               <p>Espiar a página inteira dentro de um catálogo. Piscar entre duas seções na fronteira. Esconder o item ativo fora do menu horizontal. Isto não é o trilho.</p>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-sy-port]</code> com scroller próprio, cálculo determinístico <code>scrollTop + coverOf(port)</code>, indicador <code>[data-sy-mark]</code>, grupos <code>[data-sy-fold]</code> e modos sticky/side/smooth/offset/tree. Estados: <code>.is-on</code>, <code>.is-sticky</code>, <code>.is-end</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="scrollspy"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--sy-ink</code>, <code>--sy-soft</code>, <code>--sy-muted</code>, <code>--sy-paper</code>, <code>--sy-line</code>, <code>--sy-mark</code></li>
+                    <li><strong>Extração:</strong> <code>styles/31-scrollspy.css</code> + <code>scripts/31-scrollspy.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/navegacao/scrollspy.md">Abrir contrato completo (scrollspy.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Gestos relacionados">
+                  <a class="related-chip" href="#sidebar-collapse">17 · Sidebar collapse</a>
+                  <a class="related-chip" href="#nested-accordion">27 · Nested accordion</a>
+                  <a class="related-chip" href="#breadcrumb-morph">29 · Breadcrumb morph</a>
+              </div>
             </aside>
           </div>
         </div>
