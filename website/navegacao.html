@@ -1,0 +1,746 @@
+<!--
+  ATELIER · WEBSITE · W1 — Estrutura e Navegação
+  5 componentes independentes 100% file:// offline.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("atelier-theme") === "dark") {
+          document.documentElement.classList.add("is-dark");
+        }
+      } catch (err) {}
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        document.documentElement.classList.add("is-rail-collapsed");
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website · Navegação — Atelier</title>
+  <meta name="description" content="Estrutura e Navegação de Website: site-header, mega-menu, floating-nav, announcement-bar e site-footer.">
+
+  <link rel="stylesheet" href="../styles/00-base.css">
+  <link rel="stylesheet" href="styles/w1-navegacao.css">
+
+  <script defer src="../data/catalog-registry.js"></script>
+  <script defer src="../data/catalog-foundation.js"></script>
+  <script defer src="../data/catalog-application-gestos.js"></script>
+  <script defer src="../data/catalog-application-novos.js"></script>
+  <script defer src="../data/catalog-website-w1.js"></script>
+  <script defer src="../data/catalog-website-w2.js"></script>
+  <script defer src="../data/catalog-website-w3.js"></script>
+  <script defer src="../data/catalog-loader.js"></script>
+  <script defer src="../scripts/00-shell.js"></script>
+  <script defer src="scripts/w1-navegacao.js"></script>
+</head>
+<body data-root=".." data-segment="website">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <nav class="rail" aria-label="Website — Navegação">
+    <div class="rail__head">
+      <a class="brand" href="../index.html" data-root-href="index.html">
+        <span class="brand__sigil" aria-hidden="true">A</span>
+        <span class="brand__mark">Atelier</span>
+        <span class="brand__sub">Website · Navegação</span>
+      </a>
+      <button type="button" class="rail__grip" data-rail-toggle aria-expanded="true">
+        <span class="rail__grip-icon" aria-hidden="true"></span>
+        <span class="rail__grip-text">Recolher a barra</span>
+      </button>
+    </div>
+    <div class="rail__segments" aria-label="Páginas W1 de Website">
+      <a class="rail__seg-link" href="../website/index.html" data-root-href="website/index.html"><span class="rail__seg-badge" aria-hidden="true">W</span><span class="rail__seg-label">Mapa Website</span></a>
+      <a class="rail__seg-link" href="navegacao.html" aria-current="page"><span class="rail__seg-badge" aria-hidden="true">01</span><span class="rail__seg-label">Navegação (5)</span></a>
+      <a class="rail__seg-link" href="hero.html"><span class="rail__seg-badge" aria-hidden="true">02</span><span class="rail__seg-label">Hero (3)</span></a>
+      <a class="rail__seg-link" href="banners.html"><span class="rail__seg-badge" aria-hidden="true">03</span><span class="rail__seg-label">Banners (2)</span></a>
+    </div>
+    <ol id="rail-list">
+      <li><a href="#site-header"><span>01</span> <span class="rail__name" data-label="Site header">Site header</span></a></li>
+      <li><a href="#mega-menu"><span>02</span> <span class="rail__name" data-label="Mega menu">Mega menu</span></a></li>
+      <li><a href="#floating-nav"><span>03</span> <span class="rail__name" data-label="Floating nav">Floating nav</span></a></li>
+      <li><a href="#announcement-bar"><span>04</span> <span class="rail__name" data-label="Announcement bar">Announcement bar</span></a></li>
+      <li><a href="#site-footer"><span>05</span> <span class="rail__name" data-label="Site footer">Site footer</span></a></li>
+    </ol>
+    <p class="rail__foot">Sprint W1 · 100% file://</p>
+    <div class="rail__tools">
+      <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
+        <span class="rail__dark-mark" aria-hidden="true"></span>
+        <span class="rail__dark-label rail__dark-label--light">Claro</span>
+        <span class="rail__dark-label rail__dark-label--dark">Escuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="app">
+    <main class="main" id="conteudo">
+      <div class="seg-bar">
+        <nav class="seg-bar__nav" aria-label="Navegação entre segmentos">
+          <a class="seg-bar__link" href="../index.html" data-root-href="index.html">Início <span class="seg-bar__count" data-catalog-count="all"></span></a>
+          <a class="seg-bar__link" href="../website/index.html" data-root-href="website/index.html" aria-current="page">Website <span class="seg-bar__count" data-catalog-count="website"></span></a>
+          <a class="seg-bar__link" href="../application/index.html" data-root-href="application/index.html">Application <span class="seg-bar__count" data-catalog-count="application"></span></a>
+          <a class="seg-bar__link" href="../foundation/index.html" data-root-href="foundation/index.html">Foundation <span class="seg-bar__count" data-catalog-count="foundation"></span></a>
+        </nav>
+        <div class="seg-bar__meta">
+          <span>W1 · Navegação</span>
+          <a class="seg-bar__doc" href="hero.html">Hero →</a>
+          <a class="seg-bar__doc" href="banners.html">Banners →</a>
+        </div>
+      </div>
+
+      <div class="focus-banner" data-focus-banner hidden role="region" aria-label="Visualização focada">
+        <p class="focus-banner__text">Visualização focada: <strong data-focus-name></strong> <span aria-hidden="true">·</span> Pressione <code>Esc</code> ou clique ao lado para voltar.</p>
+        <button type="button" class="focus-banner__btn" data-focus-exit>Mostrar todas</button>
+      </div>
+
+      <header class="hero" id="topo">
+        <p class="eyebrow">Website · Categoria 01 · Navegação</p>
+        <h1>Estrutura que orienta sem <em>roubar o palco.</em></h1>
+        <p class="lede">Cinco padrões independentes de navegação pública — cabeçalho com scroll, mega menu acessível, pílula flutuante, faixa de aviso e rodapé completo — prontos para copiar em qualquer site offline.</p>
+      </header>
+
+      <!-- ============================================================
+           W1-01 · SITE HEADER
+           ============================================================ -->
+      <section class="pattern" id="site-header" data-category="navegacao" data-pattern="site-header">
+        <p class="pattern__index">W1-01</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Website Header &amp; Navigation Bar</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Navegação</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Barra superior editorial com 4 variações reais: padrão, sticky que compacta no scroll, transparente que fica sólida sobre imagem e menu mobile expansível.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="sh-stage">
+                <div class="variant-tabs" role="tablist" aria-label="Variações de Site Header" data-variant-tabs>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="sh-padrao">Padrão</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="sh-sticky">Sticky no scroll</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="sh-over">Transparente → Sólido</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="sh-mobile">Menu mobile</button>
+                </div>
+
+                <div data-variant-panel="sh-padrao">
+                  <div class="sh-frame">
+                    <header class="sh-bar">
+                      <a class="sh-brand" href="#site-header"><span class="sh-dot" aria-hidden="true"></span>Atelier Studio</a>
+                      <nav class="sh-nav" aria-label="Navegação principal padrão">
+                        <a class="sh-link" href="#site-header" aria-current="page">Produto</a>
+                        <a class="sh-link" href="#site-header">Soluções</a>
+                        <a class="sh-link" href="#site-header">Clientes</a>
+                        <a class="sh-link" href="#site-header">Preços</a>
+                      </nav>
+                      <a class="sh-cta" href="#site-header">Começar agora</a>
+                    </header>
+                    <div class="sh-filler">
+                      <p>Variação base para páginas institucionais: marca à esquerda, até 5 links curtos e um único CTA principal de alto contraste.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div data-variant-panel="sh-sticky" hidden>
+                  <div class="sh-frame sh-frame--scroll" data-sh-scroll-sticky tabindex="0" aria-label="Palco rolável do header sticky">
+                    <header class="sh-bar sh-bar--sticky" data-sh-bar-sticky>
+                      <a class="sh-brand" href="#site-header"><span class="sh-dot" aria-hidden="true"></span>Atelier Studio</a>
+                      <nav class="sh-nav" aria-label="Navegação sticky">
+                        <a class="sh-link" href="#site-header" aria-current="page">Visão geral</a>
+                        <a class="sh-link" href="#site-header">Arquitetura</a>
+                        <a class="sh-link" href="#site-header">Docs</a>
+                      </nav>
+                      <a class="sh-cta" href="#site-header">Testar</a>
+                    </header>
+                    <div class="sh-filler">
+                      <p><strong>Role este quadro para baixo.</strong> Após 24px de rolagem, a barra aplica <code>.is-scrolled</code>, reduz o padding vertical e ganha elevação sutil.</p>
+                      <div class="sh-pill-row">
+                        <span class="sh-pill">position: sticky</span>
+                        <span class="sh-pill">scrollTop &gt; 24px</span>
+                        <span class="sh-pill">zero salto de layout</span>
+                      </div>
+                      <p>Manter o cabeçalho compacto preserva altura útil de leitura sem perder o atalho do CTA principal em páginas longas.</p>
+                      <p>Ao retornar ao topo, a sombra some e a barra volta à altura inicial de descanso.</p>
+                      <p>Conteúdo adicional de demonstração para garantir rolagem confortável em desktop e mobile.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div data-variant-panel="sh-over" hidden>
+                  <div class="sh-frame sh-frame--scroll" data-sh-scroll-over tabindex="0" aria-label="Palco rolável do header transparente">
+                    <header class="sh-bar sh-bar--over" data-sh-bar-over>
+                      <a class="sh-brand" href="#site-header"><span class="sh-dot" aria-hidden="true"></span>Atelier Studio</a>
+                      <nav class="sh-nav" aria-label="Navegação sobre imagem">
+                        <a class="sh-link" href="#site-header">Coleção</a>
+                        <a class="sh-link" href="#site-header">Editorial</a>
+                        <a class="sh-link" href="#site-header">Contato</a>
+                      </nav>
+                      <a class="sh-cta" href="#site-header">Explorar</a>
+                    </header>
+                    <div class="sh-hero-backdrop">
+                      <h4>Abertura sobre fundo fotográfico</h4>
+                      <p>Role 36px para ver o cabeçalho sair do modo transparente e assumir superfície sólida com contraste garantido.</p>
+                    </div>
+                    <div class="sh-filler">
+                      <p>Assim que a dobra escura passa, <code>.is-solid</code> troca o fundo transparente pela superfície do tema ativo (claro ou escuro).</p>
+                      <p>Continue rolando para conferir que os links permanecem legíveis sobre o conteúdo editorial abaixo do hero.</p>
+                      <p>Espaço extra de leitura para testar o retorno suave ao topo.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div data-variant-panel="sh-mobile" hidden>
+                  <div class="sh-frame">
+                    <header class="sh-bar">
+                      <a class="sh-brand" href="#site-header"><span class="sh-dot" aria-hidden="true"></span>Atelier</a>
+                      <button type="button" class="sh-burger" data-sh-burger aria-expanded="false" aria-controls="sh-mobile-drawer">Menu</button>
+                    </header>
+                    <nav class="sh-drawer" id="sh-mobile-drawer" data-sh-drawer hidden aria-label="Menu mobile expansível">
+                      <a href="#site-header">Produto</a>
+                      <a href="#site-header">Soluções</a>
+                      <a href="#site-header">Clientes</a>
+                      <a href="#site-header">Preços</a>
+                    </nav>
+                    <div class="sh-filler">
+                      <p>Clique em <strong>Menu</strong> para expandir o painel acessível. <code>Escape</code> fecha e devolve o foco ao botão.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="cue" data-sh-status role="status" aria-live="polite">Alterne entre as 4 variações ou role os palcos interativos.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w1-navegacao.css</code>
+                <code>website/scripts/w1-navegacao.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Topo de qualquer página pública com até 5 destinos de primeiro nível e uma ação principal clara.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="site-header"]</code></dd>
+                <dt>Estados</dt>
+                <dd><code>.is-scrolled</code>, <code>.is-solid</code>, <code>aria-expanded</code></dd>
+                <dt>Teclado</dt>
+                <dd>Tab, Enter/Space no menu, Escape devolve foco</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Header escopado com listeners passivos de scroll (<code>scrollTop &gt; 24</code> / <code>&gt; 36</code>) e drawer mobile controlado por <code>aria-expanded</code> + <code>hidden</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="site-header"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--sh-bg</code>, <code>--sh-surface</code>, <code>--sh-ink</code>, <code>--sh-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w1-navegacao.css</code> + <code>website/scripts/w1-navegacao.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/navegacao/site-header.md">Abrir contrato completo (site-header.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#mega-menu">W1-02 · Mega menu</a>
+                <a class="related-chip" href="#floating-nav">W1-03 · Floating nav</a>
+                <a class="related-chip" href="hero.html#hero-editorial">W1-06 · Hero editorial</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W1-02 · MEGA MENU
+           ============================================================ -->
+      <section class="pattern" id="mega-menu" data-category="navegacao" data-pattern="mega-menu">
+        <p class="pattern__index">W1-02</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Mega Menu &amp; Navigation Variations</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Navegação</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Painel multi-coluna categorizado com ícones SVG inline, descrições e destaque lateral, além de variação dropdown simples com teclado completo.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="mm-stage">
+                <div class="variant-tabs" role="tablist" aria-label="Variações de Mega Menu" data-variant-tabs>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="mm-mega">Mega menu multi-coluna</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="mm-drop">Dropdown simples</button>
+                </div>
+
+                <div data-variant-panel="mm-mega">
+                  <div class="mm-shell">
+                    <div class="mm-bar">
+                      <span class="mm-brand">Atelier</span>
+                      <div class="mm-triggers" role="group" aria-label="Menus principais">
+                        <button type="button" class="mm-trigger" data-mm-trigger aria-expanded="false" aria-controls="mm-panel-produto">
+                          Plataforma <span class="mm-chev" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="mm-trigger" data-mm-trigger aria-expanded="false" aria-controls="mm-panel-recursos">
+                          Recursos <span class="mm-chev" aria-hidden="true"></span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="mm-placeholder" data-mm-placeholder>Clique em <strong>Plataforma</strong> ou <strong>Recursos</strong> (ou use setas e <code>Enter</code>) para abrir o painel categorizado.</div>
+
+                    <div class="mm-panel" id="mm-panel-produto" data-mm-panel hidden role="region" aria-label="Menu Plataforma">
+                      <div class="mm-col">
+                        <h4>Construção</h4>
+                        <ul class="mm-list">
+                          <li>
+                            <a class="mm-item" href="#mega-menu">
+                              <span class="mm-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="12" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                              <div><strong>Blocos editoriais</strong><span>Headers, heros e banners prontos.</span></div>
+                            </a>
+                          </li>
+                          <li>
+                            <a class="mm-item" href="#mega-menu">
+                              <span class="mm-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                              <div><strong>Microinterações</strong><span>31 gestos físicos escopados.</span></div>
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="mm-col">
+                        <h4>Operação</h4>
+                        <ul class="mm-list">
+                          <li>
+                            <a class="mm-item" href="#mega-menu">
+                              <span class="mm-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 12L7 8l2.5 2.5L13 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                              <div><strong>Performance offline</strong><span>Zero bundler e zero fetch.</span></div>
+                            </a>
+                          </li>
+                          <li>
+                            <a class="mm-item" href="#mega-menu">
+                              <span class="mm-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2.5l5 2.2v3.6c0 2.7-2 4.7-5 5.7-3-1-5-3-5-5.7V4.7l5-2.2z" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                              <div><strong>Acessibilidade</strong><span>ARIA, teclado e reduced motion.</span></div>
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="mm-feature">
+                        <span class="mm-feature__tag">Destaque</span>
+                        <h5>Contratos de reprodução</h5>
+                        <p>Cada padrão traz especificação completa para copiar em minutos.</p>
+                        <a href="#mega-menu">Ver guia técnico →</a>
+                      </div>
+                    </div>
+
+                    <div class="mm-panel" id="mm-panel-recursos" data-mm-panel hidden role="region" aria-label="Menu Recursos">
+                      <div class="mm-col">
+                        <h4>Aprendizado</h4>
+                        <ul class="mm-list">
+                          <li>
+                            <a class="mm-item" href="#mega-menu">
+                              <span class="mm-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 3.5h10v9H3z" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 6.5h5M5.5 9h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                              <div><strong>Documentação</strong><span>Modelo canônico de 9 seções.</span></div>
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="mm-col">
+                        <h4>Referências</h4>
+                        <ul class="mm-list">
+                          <li>
+                            <a class="mm-item" href="#mega-menu">
+                              <span class="mm-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                              <div><strong>Busca global</strong><span>Índice offline no Hub.</span></div>
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="mm-feature">
+                        <span class="mm-feature__tag">Novidade</span>
+                        <h5>Catálogo Website W1</h5>
+                        <p>10 padrões novos de Navegação, Hero e Banners.</p>
+                        <a href="#mega-menu">Explorar W1 →</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div data-variant-panel="mm-drop" hidden>
+                  <div class="mm-shell">
+                    <div class="mm-bar">
+                      <span class="mm-brand">Atelier</span>
+                      <div class="mm-triggers" role="group" aria-label="Menu dropdown simples">
+                        <button type="button" class="mm-trigger" data-mm-trigger aria-expanded="false" aria-controls="mm-panel-simples">
+                          Empresa <span class="mm-chev" aria-hidden="true"></span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="mm-placeholder" data-mm-placeholder>Clique em <strong>Empresa</strong> para abrir a lista compacta de 1 coluna.</div>
+                    <div class="mm-dropdown" id="mm-panel-simples" data-mm-panel hidden role="region" aria-label="Dropdown Empresa">
+                      <a class="mm-item" href="#mega-menu"><div><strong>Sobre nós</strong><span>História e princípios</span></div></a>
+                      <a class="mm-item" href="#mega-menu"><div><strong>Carreiras</strong><span>Vagas abertas</span></div></a>
+                      <a class="mm-item" href="#mega-menu"><div><strong>Imprensa</strong><span>Kit de marca e notas</span></div></a>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="cue" data-mm-status role="status" aria-live="polite">Use clique ou setas/Escape para navegar nos painéis.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w1-navegacao.css</code>
+                <code>website/scripts/w1-navegacao.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Arquiteturas com 6 a 15 destinos agrupáveis em categorias claras com resumo curto e um cartão de destaque.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="mega-menu"]</code></dd>
+                <dt>Estados</dt>
+                <dd><code>aria-expanded</code> + <code>hidden</code> no painel alvo</dd>
+                <dt>Teclado</dt>
+                <dd>ArrowLeft/Right entre gatilhos, ArrowDown/Up nos itens, Escape devolve foco</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Gatilhos <code>[data-mm-trigger]</code> ligados por <code>aria-controls</code> aos painéis <code>[data-mm-panel]</code>. Clique fora ou <code>Escape</code> fecham todos os painéis sem estado órfão.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="mega-menu"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--mm-bg</code>, <code>--mm-surface</code>, <code>--mm-accent</code>, <code>--mm-shadow</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w1-navegacao.css</code> + <code>website/scripts/w1-navegacao.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/navegacao/mega-menu.md">Abrir contrato completo (mega-menu.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#site-header">W1-01 · Site header</a>
+                <a class="related-chip" href="#floating-nav">W1-03 · Floating nav</a>
+                <a class="related-chip" href="#site-footer">W1-05 · Site footer</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W1-03 · FLOATING NAV
+           ============================================================ -->
+      <section class="pattern" id="floating-nav" data-category="navegacao" data-pattern="floating-nav">
+        <p class="pattern__index">W1-03</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Floating Navigation</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Navegação</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Barra flutuante em pílula centrada no topo ou base do viewport simulado, com indicador deslizante medido no botão ativo.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="fn-stage">
+                <div class="fn-controls">
+                  <span style="font-size:0.82rem;color:var(--fn-muted)">Alterne a seção ou troque a ancoragem:</span>
+                  <button type="button" class="fn-pos-btn" data-fn-pos aria-pressed="false">Posição: Topo</button>
+                </div>
+                <div class="fn-viewport" data-fn-viewport>
+                  <div class="fn-dock">
+                    <nav class="fn-pillbar" data-fn-bar aria-label="Navegação flutuante em pílula">
+                      <span class="fn-indicator" data-fn-indicator aria-hidden="true"></span>
+                      <button type="button" class="fn-btn" data-fn-item="visao" aria-current="true">Visão</button>
+                      <button type="button" class="fn-btn" data-fn-item="recursos" aria-current="false">Recursos</button>
+                      <button type="button" class="fn-btn" data-fn-item="casos" aria-current="false">Casos</button>
+                      <button type="button" class="fn-btn" data-fn-item="precos" aria-current="false">Preços</button>
+                    </nav>
+                  </div>
+                  <div class="fn-view">
+                    <h4 data-fn-title>Visão geral do produto</h4>
+                    <p data-fn-desc>A pílula flutuante acompanha a leitura sem ocupar a largura inteira da tela.</p>
+                  </div>
+                </div>
+                <p class="cue" data-fn-status role="status" aria-live="polite">Seção ativa: Visão. Use clique ou setas esquerda/direita.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w1-navegacao.css</code>
+                <code>website/scripts/w1-navegacao.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Landing pages de produto ou portfólios com 3 a 5 seções curtas onde a barra compacta deixa a mídia respirar.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="floating-nav"]</code></dd>
+                <dt>Estados</dt>
+                <dd><code>aria-current="true"</code> + <code>.is-bottom</code></dd>
+                <dt>Movimento</dt>
+                <dd>Indicador desliza por <code>transform</code>/<code>width</code>; instantâneo em reduced motion</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Indicador <code>[data-fn-indicator]</code> posicionado via <code>offsetLeft</code> e <code>offsetWidth</code> do botão com <code>aria-current="true"</code>, recalculado no <code>resize</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="floating-nav"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--fn-bg</code>, <code>--fn-pill</code>, <code>--fn-pill-ink</code>, <code>--fn-shadow</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w1-navegacao.css</code> + <code>website/scripts/w1-navegacao.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/navegacao/floating-nav.md">Abrir contrato completo (floating-nav.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#site-header">W1-01 · Site header</a>
+                <a class="related-chip" href="../application/index.html#tap-pill-glide">04 · Tap pill glide</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W1-04 · ANNOUNCEMENT BAR
+           ============================================================ -->
+      <section class="pattern" id="announcement-bar" data-category="navegacao" data-pattern="announcement-bar">
+        <p class="pattern__index">W1-04</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Announcement Bar</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Navegação</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Faixa superior dispensável (com fechar e reabrir), variação com badge + CTA e ticker alternável com controle de pausa acessível.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="ab-stage">
+                <div class="variant-tabs" role="tablist" aria-label="Variações de Announcement Bar" data-variant-tabs>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="ab-disp">Dispensável + CTA</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="ab-ticker">Ticker com pausa</button>
+                </div>
+
+                <div data-variant-panel="ab-disp">
+                  <div class="ab-frame">
+                    <div class="ab-bar" data-ab-dismissible role="region" aria-label="Aviso de lançamento">
+                      <div class="ab-main">
+                        <span class="ab-badge">Novo</span>
+                        <span>Guia de Componentes Website W1 liberado em modo 100% offline.</span>
+                        <a class="ab-link" href="#announcement-bar">Ver novidades</a>
+                      </div>
+                      <div class="ab-actions">
+                        <button type="button" class="ab-icon-btn" data-ab-close aria-label="Fechar aviso">Fechar ✕</button>
+                      </div>
+                    </div>
+                    <div class="ab-body">
+                      <span>Área principal da página abaixo da faixa de topo.</span>
+                      <button type="button" class="ab-reopen" data-ab-reopen hidden>Reabrir aviso</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div data-variant-panel="ab-ticker" hidden>
+                  <div class="ab-frame">
+                    <div class="ab-bar" role="region" aria-label="Recados rotativos">
+                      <div class="ab-main">
+                        <span class="ab-badge">Avisos</span>
+                        <span data-ab-ticker-text>Entrega expressa ativa para pedidos confirmados até 17h.</span>
+                      </div>
+                      <div class="ab-actions">
+                        <button type="button" class="ab-icon-btn" data-ab-prev aria-label="Recado anterior">‹</button>
+                        <button type="button" class="ab-icon-btn" data-ab-next aria-label="Próximo recado">›</button>
+                        <button type="button" class="ab-icon-btn" data-ab-pause aria-pressed="false">Pausar</button>
+                      </div>
+                    </div>
+                    <div class="ab-body">
+                      <span>Em <code>prefers-reduced-motion: reduce</code>, o ticker já inicia pausado e avança apenas sob comando manual.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="cue" data-ab-status role="status" aria-live="polite">Teste fechar/reabrir ou pausar a alternância de recados.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w1-navegacao.css</code>
+                <code>website/scripts/w1-navegacao.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Comunicados curtos de topo (lançamento, frete, manutenção) que não merecem um modal bloqueante.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="announcement-bar"]</code></dd>
+                <dt>Estados</dt>
+                <dd><code>hidden</code> na faixa, <code>aria-pressed</code> no botão Pausar</dd>
+                <dt>Reduced motion</dt>
+                <dd>Ticker nasce pausado quando a preferência está ativa</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Faixa dispensável com devolução explícita de foco entre <code>[data-ab-close]</code> e <code>[data-ab-reopen]</code>, e rotação com pausa obrigatória (WCAG 2.2.2).</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="announcement-bar"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--ab-bg</code>, <code>--ab-ink</code>, <code>--ab-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w1-navegacao.css</code> + <code>website/scripts/w1-navegacao.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/navegacao/announcement-bar.md">Abrir contrato completo (announcement-bar.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="banners.html#banner-promo">W1-09 · Banner promo</a>
+                <a class="related-chip" href="#site-header">W1-01 · Site header</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W1-05 · SITE FOOTER
+           ============================================================ -->
+      <section class="pattern" id="site-footer" data-category="navegacao" data-pattern="site-footer">
+        <p class="pattern__index">W1-05</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Website Footer</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Navegação</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Rodapé estruturado em duas variações: multi-coluna completo com formulário de newsletter offline e compacto minimalista.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="sf-stage">
+                <div class="variant-tabs" role="tablist" aria-label="Variações de Site Footer" data-variant-tabs>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="sf-full">Multi-coluna completo</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="sf-min">Compacto minimalista</button>
+                </div>
+
+                <div data-variant-panel="sf-full">
+                  <footer class="sf-foot" aria-label="Rodapé completo de demonstração">
+                    <div class="sf-grid">
+                      <div>
+                        <p class="sf-brand">Atelier Studio</p>
+                        <p class="sf-desc">Biblioteca viva de padrões independentes para web pública e sistemas.</p>
+                      </div>
+                      <div class="sf-col">
+                        <h4>Produto</h4>
+                        <ul>
+                          <li><a href="#site-footer">Navegação</a></li>
+                          <li><a href="#site-footer">Heros</a></li>
+                          <li><a href="#site-footer">Banners</a></li>
+                        </ul>
+                      </div>
+                      <div class="sf-col">
+                        <h4>Empresa</h4>
+                        <ul>
+                          <li><a href="#site-footer">Sobre</a></li>
+                          <li><a href="#site-footer">Contato</a></li>
+                          <li><a href="#site-footer">Status</a></li>
+                        </ul>
+                      </div>
+                      <div class="sf-col">
+                        <h4>Newsletter</h4>
+                        <p class="sf-desc">Receba novos contratos uma vez por mês.</p>
+                        <form class="sf-form" data-sf-form novalidate>
+                          <label class="skip" for="sf-email-input">Seu e-mail</label>
+                          <input id="sf-email-input" class="sf-input" data-sf-email type="email" placeholder="voce@empresa.com" autocomplete="email" required>
+                          <button type="submit" class="sf-submit">Assinar</button>
+                        </form>
+                        <p class="sf-feedback" data-sf-feedback role="status" aria-live="polite"></p>
+                      </div>
+                    </div>
+                    <div class="sf-bottom">
+                      <span>© 2026 Atelier Studio. Todos os direitos reservados.</span>
+                      <div class="sf-legal">
+                        <a href="#site-footer">Privacidade</a>
+                        <a href="#site-footer">Termos</a>
+                        <a href="#site-footer">GitHub</a>
+                      </div>
+                    </div>
+                  </footer>
+                </div>
+
+                <div data-variant-panel="sf-min" hidden>
+                  <footer class="sf-foot sf-compact" aria-label="Rodapé compacto de demonstração">
+                    <span class="sf-brand" style="margin:0">Atelier Studio</span>
+                    <div class="sf-legal">
+                      <a href="#site-footer">Documentação</a>
+                      <a href="#site-footer">Privacidade</a>
+                      <a href="#site-footer">Contato</a>
+                    </div>
+                    <span style="font-size:0.78rem;color:var(--sf-muted)">© 2026</span>
+                  </footer>
+                </div>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w1-navegacao.css</code>
+                <code>website/scripts/w1-navegacao.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Encerramento previsível de páginas institucionais: mapa secundário, captura leve de newsletter e links legais.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="site-footer"]</code></dd>
+                <dt>Validação</dt>
+                <dd>Inline sem reload (<code>.is-ok</code> / <code>.is-err</code> + <code>aria-live="polite"</code>)</dd>
+                <dt>Responsivo</dt>
+                <dd>4 colunas no desktop → 1 coluna em <code>&lt;= 720px</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Grade CSS responsiva + formulário <code>[data-sf-form]</code> com validação cliente sem requisições de rede e anúncio em região viva.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="site-footer"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--sf-bg</code>, <code>--sf-surface</code>, <code>--sf-accent</code>, <code>--sf-ok</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w1-navegacao.css</code> + <code>website/scripts/w1-navegacao.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/navegacao/site-footer.md">Abrir contrato completo (site-footer.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#site-header">W1-01 · Site header</a>
+                <a class="related-chip" href="banners.html#banner-cta">W1-10 · Banner CTA</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <h2>Próximas categorias da Sprint W1</h2>
+        <p>Continue para <a href="hero.html">02 · Hero (3 componentes)</a>, <a href="banners.html">03 · Banners (2 componentes)</a> ou volte ao <a href="../website/index.html" data-root-href="website/index.html">Mapa de Website</a>.</p>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo" aria-hidden="true" tabindex="-1">
+    <span class="to-top__chev" aria-hidden="true"></span>
+  </button>
+</body>
+</html>
