@@ -4,22 +4,22 @@
 
 **Ponto de entrada canônico** para agentes de desenvolvimento e humanos que leem, auditam ou extraem referências do **Atelier** (`FredericoPurri/good-ux`).
 
-**80 referências vivas** · **29 Website** · **44 Application** · **7 Foundation** · 11 páginas HTML abertas por `file://`
+**81 referências vivas** · **29 Website** · **45 Application** · **7 Foundation** · 11 páginas HTML abertas por `file://`
 
-[Visão geral](../README.md) · [Mapa das páginas](#3-mapa-das-11-páginas-html) · [Website](#4-website--29-referências) · [Application](#5-application--44-referências-31-gestos-originais--13-componentes-funcionais) · [Foundation](#6-foundation--7-referências-foundationindexhtml)
+[Visão geral](../README.md) · [Mapa das páginas](#3-mapa-das-11-páginas-html) · [Website](#4-website--29-referências) · [Application](#5-application--45-referências-31-gestos-originais--14-componentes-funcionais) · [Foundation](#6-foundation--7-referências-foundationindexhtml)
 
 </div>
 
-[![Capa do Atelier com a busca global pelas 80 referências e os cartões dos segmentos Website, Application e Foundation](assets/hub.webp)](../index.html)
+[![Capa do Atelier com a busca global pelas 81 referências e os cartões dos segmentos Website, Application e Foundation](assets/hub.webp)](../index.html)
 
-Cada referência tem um **ID** (por exemplo `W2-06`) que aparece no título dela e no nome dos seus arquivos CSS e JS. Não há ficha separada: a documentação de cada item está nos **comentários bem explicados** do CSS e do JS desse item (o que faz, estrutura HTML, comportamento, estados, acessibilidade e cuidados). Ao lado de cada título há o botão **Copiar ID**, que copia o ID e o título juntos para colar no pedido a um agente.
+Cada referência tem um **ID** (por exemplo `W2-06`) que aparece no título dela e no nome dos seus arquivos CSS e JS. Não há ficha separada: a documentação de cada item está nos **comentários bem explicados** do CSS e do JS desse item (o que faz, estrutura HTML, comportamento, estados, acessibilidade e cuidados). Ao lado de cada título há o botão **Copiar ID**, que copia o ID e o título juntos para colar no pedido a um agente. Esse botão é o item **A2-14 · Copiar ID**, e o próprio Ateliê o usa ao lado de todos os títulos.
 
 **Para um agente:** busque o ID no diretório do repositório (por exemplo `rg -il "w2-06" .` ou pelo nome do arquivo). A busca encontra o CSS e o JS do item, que dizem em quais página e âncora está o HTML dele. As tabelas abaixo levam de cada ID aos arquivos e à página ao vivo.
 
 | Segmento | Onde está o mapa | Referências | Página ao vivo |
 |---|---|---|---|
 | **Website** | [§ 4 · Website](#4-website--29-referências) | 29 | [`website/index.html`](../website/index.html) |
-| **Application** | [§ 5 · Application](#5-application--44-referências-31-gestos-originais--13-componentes-funcionais) | 44 (31 gestos originais + 13 componentes) | [`application/index.html`](../application/index.html) |
+| **Application** | [§ 5 · Application](#5-application--45-referências-31-gestos-originais--14-componentes-funcionais) | 45 (31 gestos originais + 14 componentes) | [`application/index.html`](../application/index.html) |
 | **Foundation** | [§ 6 · Foundation](#6-foundation--7-referências-foundationindexhtml) | 7 | [`foundation/index.html`](../foundation/index.html) |
 
 
@@ -28,14 +28,14 @@ Cada referência tem um **ID** (por exemplo `W2-06`) que aparece no título dela
 1. **100% `file://` sem build:** todo arquivo abre direto no navegador sem servidor local, sem bundler, sem ES Modules (`type="module"`) e sem `fetch()`/`XHR`.
 2. **Carregamento clássico via `<script defer>`:** o catálogo offline vive em `data/catalog-registry.js` + `data/catalog-*.js` + `data/catalog-loader.js`, carregados antes de `scripts/00-shell.js`.
 3. **Independência total dos componentes:** cada referência vive cercada em `[data-pattern="<id>"]`, usa CSS custom properties locais com fallback e não depende de utilitários compartilhados nem da casca (`styles/00-base.css` e `scripts/00-shell.js`).
-4. **Um CSS e um JS por item:** cada item tem arquivos próprios com o ID no nome. Application: `styles/A1-NN-<slug>.css` e `scripts/A1-NN-<slug>.js` (A1-01 a A1-31, os 31 gestos) e `styles/A2-NN-<slug>.css` e `scripts/A2-NN-<slug>.js` (A2-01 a A2-13, os 13 componentes). Website: `website/styles/<ID>-<slug>.css` e `website/scripts/<ID>-<slug>.js`. Foundation: `foundation/styles/f0N-<slug>.css` e `foundation/scripts/f0N-<slug>.js` (nomes em minúsculas; a busca sem diferenciar maiúsculas encontra o ID).
+4. **Um CSS e um JS por item:** cada item tem arquivos próprios com o ID no nome. Application: `styles/A1-NN-<slug>.css` e `scripts/A1-NN-<slug>.js` (A1-01 a A1-31, os 31 gestos) e `styles/A2-NN-<slug>.css` e `scripts/A2-NN-<slug>.js` (A2-01 a A2-14, os 14 componentes). Website: `website/styles/<ID>-<slug>.css` e `website/scripts/<ID>-<slug>.js`. Foundation: `foundation/styles/f0N-<slug>.css` e `foundation/scripts/f0N-<slug>.js` (nomes em minúsculas; a busca sem diferenciar maiúsculas encontra o ID).
 5. **Documentação nos comentários:** a explicação para replicar cada item fica nos comentários do CSS e do JS dele, sempre com o ID. O HTML do item fica na `<section>` dele na página ao vivo, marcada com o ID em comentário; os comentários do CSS e do JS indicam essa página e âncora.
 
 ## 2. Como Consultar o Catálogo em Runtime
 
 Com as tags `<script defer>` de `data/` carregadas, os seguintes objetos globais ficam disponíveis imediatamente:
 
-- `window.ATELIER_CATALOG`: `{ version, segments, items }` (80 itens)
+- `window.ATELIER_CATALOG`: `{ version, segments, items }` (81 itens)
 - `window.registerAtelierItems(items)`: registra itens no catálogo deduplicando por `segment:id`
 - `window.searchAtelierCatalog(query, segmentFilter)`: busca síncrona por nome, número, ID, segmento, categoria, resumo e tags
 - `window.getSegmentCounts()`: retorna `{ all, bySegment, byCategory }`
@@ -46,7 +46,7 @@ Com as tags `<script defer>` de `data/` carregadas, os seguintes objetos globais
 
 | Segmento | Página HTML | Papel | Referências |
 |---|---|---|---|
-| Hub Geral | `index.html` | Entrada principal, busca global (80 itens) e cartões dos 3 segmentos | 80 (índice global) |
+| Hub Geral | `index.html` | Entrada principal, busca global (81 itens) e cartões dos 3 segmentos | 81 (índice global) |
 | Website | `website/index.html` | Hub do segmento Website com filtro por categoria e texto | 29 (índice Website) |
 | Website | `website/navegacao.html` | Estrutura & Navegação | 5 |
 | Website | `website/hero.html` | Seções Hero | 3 |
@@ -55,7 +55,7 @@ Com as tags `<script defer>` de `data/` carregadas, os seguintes objetos globais
 | Website | `website/conteudo.html` | Apresentação de Conteúdo | 7 |
 | Website | `website/conversao.html` | Conversão & Comunicação | 4 |
 | Website | `website/visuais.html` | Visuais Complementares | 4 |
-| Application | `application/index.html` | 44 referências juntas: 31 gestos (A1-01 a A1-31, `styles/A1-*` + `scripts/A1-*`) e 13 componentes (A2-01 a A2-13, `styles/A2-*` + `scripts/A2-*`) | 44 |
+| Application | `application/index.html` | 45 referências juntas: 31 gestos (A1-01 a A1-31, `styles/A1-*` + `scripts/A1-*`) e 14 componentes (A2-01 a A2-14, `styles/A2-*` + `scripts/A2-*`) | 45 |
 | Foundation | `foundation/index.html` | 7 sistemas de design vivos (cores, tipografia, espaço, layouts, superfícies, técnico, identidade) | 7 |
 
 ## 4. WEBSITE — 29 Referências
@@ -124,7 +124,7 @@ Com as tags `<script defer>` de `data/` carregadas, os seguintes objetos globais
 | W3-07 | `scroll-parallax` | Scroll Reveals & Parallax | `website/visuais.html#scroll-parallax` | `website/styles/W3-07-scroll-parallax.css` | `website/scripts/W3-07-scroll-parallax.js` |
 | W3-08 | `floating-animated-bg` | Floating & Animated BG | `website/visuais.html#floating-animated-bg` | `website/styles/W3-08-floating-animated-bg.css` | `website/scripts/W3-08-floating-animated-bg.js` |
 
-## 5. APPLICATION — 44 Referências (31 Gestos Originais + 13 Componentes Funcionais)
+## 5. APPLICATION — 45 Referências (31 Gestos Originais + 14 Componentes Funcionais)
 
 ### Controles (`controles` · 9)
 
@@ -186,7 +186,7 @@ Com as tags `<script defer>` de `data/` carregadas, os seguintes objetos globais
 | A2-10 | `data-table` | Data Table, Badges, Status & Empty States | `application/index.html#data-table` | `styles/A2-10-data-table.css` | `scripts/A2-10-data-table.js` |
 | A2-11 | `kpi-progress-cards` | Statistics Cards & Progress Indicators | `application/index.html#kpi-progress-cards` | `styles/A2-11-kpi-progress-cards.css` | `scripts/A2-11-kpi-progress-cards.js` |
 
-### Feedback (`feedback` · 4)
+### Feedback (`feedback` · 5)
 
 | ID | `data-pattern` | Nome | Página ao vivo | CSS | JS |
 |---|---|---|---|---|---|
@@ -194,6 +194,7 @@ Com as tags `<script defer>` de `data/` carregadas, os seguintes objetos globais
 | A1-15 | `loading-screen` | Loading screen | `application/index.html#loading-screen` | `styles/A1-15-loading-screen.css` | `scripts/A1-15-loading-screen.js` |
 | A1-24 | `checkmark-draw` | Checkmark draw | `application/index.html#checkmark-draw` | `styles/A1-24-checkmark-draw.css` | `scripts/A1-24-checkmark-draw.js` |
 | A2-12 | `toasts-notifications` | Toast Messages, Notifications & Inline Alerts | `application/index.html#toasts-notifications` | `styles/A2-12-toasts-notifications.css` | `scripts/A2-12-toasts-notifications.js` |
+| A2-14 | `copy-id` | Copiar ID | `application/index.html#copy-id` | `styles/A2-14-copy-id.css` | `scripts/A2-14-copy-id.js` |
 
 ### Interações (`interacoes` · 5)
 

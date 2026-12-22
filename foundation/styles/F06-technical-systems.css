@@ -12,13 +12,13 @@
    - Camada ativa da pilha recebe destaque (.is-front) sem subir.
    - .f1-motion__dot não tem transição CSS própria: o movimento vem da Web Animation
      disparada pelo script.
-   - Botão de referência .f1-copy-ref: .is-copied fica verde; na linha do título no
+   - Botão Copiar ID .copy-id (A2-14): na linha do título no
      desktop, pode quebrar abaixo só até 720px.
 
    ESTRUTURA HTML NECESSÁRIA
    - Raiz [data-pattern="technical-systems"] > .pattern__stage > .f1, com o trecho
      delimitado por INÍCIO/FIM F06 em foundation/index.html.
-   - Título dentro de .f1-title-group com o botão .f1-copy-ref ao lado.
+   - Título dentro de .f1-title-group com o botão .copy-id (A2-14) ao lado.
 
    DESIGN E TOKENS
    - Tokens locais --f1-* (claro/escuro via html.is-dark); tokens em 3 camadas
@@ -728,76 +728,14 @@ html.is-dark [data-pattern="technical-systems"] .f1-stack--iso .f1-layer {
   [data-pattern="technical-systems"] .f1-stack--iso .f1-layer { transition: none !important; }
 }
 
-/* ---------- Botão copiar ID + título ---------- */
+/* ---------- Cabeçalho: título + botão Copiar ID (A2-14) ----------
+   O visual e a animação do botão .copy-id vêm de styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js. */
 [data-pattern="technical-systems"] .f1-title-group {
   display: inline-flex;
   flex-wrap: nowrap;
   align-items: center; /* botão na mesma linha do título no desktop */
   gap: 8px 10px;
   min-width: 0;
-}
-
-[data-pattern="technical-systems"] .f1-copy-ref {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 28px;
-  padding: 3px 10px;
-  border: 1px solid var(--f1-line);
-  border-radius: 999px;
-  background: var(--f1-surface);
-  color: var(--f1-ink-soft);
-  font-family: var(--f1-sans);
-  font-size: 0.74rem;
-  font-weight: 500;
-  line-height: 1.2;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background-color 200ms var(--f1-spring, ease),
-    color 200ms var(--f1-spring, ease),
-    border-color 200ms var(--f1-spring, ease),
-    transform 200ms var(--f1-spring, ease);
-}
-
-[data-pattern="technical-systems"] .f1-copy-ref:hover {
-  border-color: var(--f1-line-strong);
-  color: var(--f1-ink);
-  transform: translateY(-1px);
-}
-
-[data-pattern="technical-systems"] .f1-copy-ref:active {
-  transform: scale(0.96);
-}
-
-[data-pattern="technical-systems"] .f1-copy-ref:focus-visible {
-  outline: 2px solid var(--f1-accent);
-  outline-offset: 2px;
-}
-
-[data-pattern="technical-systems"] .f1-copy-ref.is-copied {
-  border-color: var(--f1-ok);
-  background: var(--f1-ok-soft);
-  color: var(--f1-ok);
-}
-
-[data-pattern="technical-systems"] .f1-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-@media (pointer: coarse) {
-  [data-pattern="technical-systems"] .f1-copy-ref {
-    min-height: 36px;
-    padding: 6px 12px;
-  }
 }
 
 /* Mobile: se não couber, o botão pode quebrar para baixo do título. */
@@ -828,7 +766,7 @@ html.is-dark [data-pattern="technical-systems"] .f1-stack--iso .f1-layer {
     flex: 0 1 auto;
     min-width: 0;
   }
-  [data-pattern="technical-systems"] .f1-copy-ref {
+  [data-pattern="technical-systems"] .copy-id {
     flex: 0 0 auto;
     margin-left: 0;
     vertical-align: baseline;

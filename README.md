@@ -4,15 +4,15 @@
 
 **Biblioteca viva de referências de frontend para humanos e agentes de desenvolvimento.**
 
-80 referências em 3 segmentos — **Website**, **Application** e **Foundation** — abertas ao vivo no navegador por `file://`, sem build e sem bundler, cada uma com um ID próprio e a documentação nos comentários do seu CSS e do seu JS.
+81 referências em 3 segmentos — **Website**, **Application** e **Foundation** — abertas ao vivo no navegador por `file://`, sem build e sem bundler, cada uma com um ID próprio e a documentação nos comentários do seu CSS e do seu JS.
 
 [Começar](#como-abrir-localmente) · [Os 3 segmentos](#os-3-segmentos) · [Para agentes](#para-agentes-de-desenvolvimento) · [Índice mestre](docs/INDEX.md)
 
 </div>
 
-[![Capa do Atelier: título «Referências prontas para estudar e copiar», busca global pelas 80 referências e os cartões dos segmentos Website, Application e Foundation](docs/assets/hub.webp)](index.html)
+[![Capa do Atelier: título «Referências prontas para estudar e copiar», busca global pelas 81 referências e os cartões dos segmentos Website, Application e Foundation](docs/assets/hub.webp)](index.html)
 
-<div align="center"><sub>A capa (<code>index.html</code>) aberta direto no navegador: busca global pelas 80 referências e entrada para os 3 segmentos.</sub></div>
+<div align="center"><sub>A capa (<code>index.html</code>) aberta direto no navegador: busca global pelas 81 referências e entrada para os 3 segmentos.</sub></div>
 
 ## O que é
 
@@ -20,7 +20,7 @@ Cada referência é uma peça de interface funcionando ao vivo, cercada no próp
 
 | | |
 |---|---|
-| **80 referências** | 29 de Website · 44 de Application · 7 de Foundation, em 11 páginas HTML |
+| **81 referências** | 29 de Website · 45 de Application · 7 de Foundation, em 11 páginas HTML |
 | **Um ID por referência** | no título e no nome dos arquivos CSS e JS (ex.: `W2-06`, `website/styles/W2-06-editorial-showcases.css`) |
 | **Abre por `file://`** | duplo clique no arquivo, sem servidor local, sem build e sem bundler |
 | **Documentação nos comentários** | o CSS e o JS de cada item explicam em comentários como replicá-lo |
@@ -37,8 +37,8 @@ Cada referência é uma peça de interface funcionando ao vivo, cercada no próp
     </td>
     <td width="33%" valign="top">
       <a href="application/index.html"><img src="docs/assets/application.webp" alt="Página do segmento Application com os 31 gestos originais e os filtros por categoria"></a>
-      <p><strong>Application · 44 referências</strong><br>
-      Os 31 gestos originais preservados e mais 13 componentes funcionais: botões, formulários, navegação, sobreposições, dados, feedback e interações.<br>
+      <p><strong>Application · 45 referências</strong><br>
+      Os 31 gestos originais preservados e mais 14 componentes funcionais: botões, formulários, navegação, sobreposições, dados, feedback e interações.<br>
       <a href="application/index.html"><code>application/index.html</code></a></p>
     </td>
     <td width="33%" valign="top">
@@ -60,7 +60,7 @@ Cada referência é uma peça de interface funcionando ao vivo, cercada no próp
     </td>
     <td width="50%" valign="top">
       <a href="application/index.html#buttons-groups"><img src="docs/assets/application-componentes.webp" alt="Componentes de Application, começando por Buttons e Button Groups, na mesma página dos 31 gestos"></a>
-      <p><sub>Application · <a href="application/index.html#buttons-groups"><code>application/index.html#buttons-groups</code></a>: os 13 componentes funcionais (A2-01 a A2-13), na mesma página e na mesma lista dos 31 gestos.</sub></p>
+      <p><sub>Application · <a href="application/index.html#buttons-groups"><code>application/index.html#buttons-groups</code></a>: os 14 componentes funcionais (A2-01 a A2-14), na mesma página e na mesma lista dos 31 gestos.</sub></p>
     </td>
   </tr>
 </table>
@@ -82,35 +82,35 @@ Cada referência é uma peça de interface funcionando ao vivo, cercada no próp
 
 | Segmento | Páginas HTML | Conteúdo | Referências |
 |---|---|---|---|
-| **Hub geral** | [`index.html`](index.html) | Entrada principal, busca global e mapa dos 3 segmentos | 80 (índice) |
+| **Hub geral** | [`index.html`](index.html) | Entrada principal, busca global e mapa dos 3 segmentos | 81 (índice) |
 | **Website** | [`website/index.html`](website/index.html) + 7 páginas (`navegacao`, `hero`, `banners`, `galerias`, `conteudo`, `conversao`, `visuais`) | Cabeçalhos, hero, banners, carrosséis, galerias, conteúdo editorial, conversão e visuais complementares | **29** |
-| **Application** | [`application/index.html`](application/index.html) | **31 gestos originais preservados** + **13 componentes funcionais** | **44** |
+| **Application** | [`application/index.html`](application/index.html) | **31 gestos originais preservados** + **14 componentes funcionais** | **45** |
 | **Foundation** | [`foundation/index.html`](foundation/index.html) | 7 sistemas de design vivos | **7** |
 
 ```text
 good-ux/
 |-- index.html            capa e busca global
 |-- website/              29 referências em 7 categorias
-|-- application/          31 gestos originais + 13 componentes
+|-- application/          31 gestos originais + 14 componentes
 |-- foundation/           7 sistemas de design
-|-- styles/  scripts/     casca (00) e os 44 itens de Application (A1-01..A1-31 e A2-01..A2-13)
+|-- styles/  scripts/     casca (00) e os 45 itens de Application (A1-01..A1-31 e A2-01..A2-14)
 |-- data/                 catálogo usado pela busca
 `-- docs/
-    `-- INDEX.md          índice mestre das 80 referências (ID, página, CSS e JS)
+    `-- INDEX.md          índice mestre das 81 referências (ID, página, CSS e JS)
 ```
 
 ## Para agentes de desenvolvimento
 
-1. **Comece pelo índice mestre:** [`docs/INDEX.md`](docs/INDEX.md) mapeia as **80 referências** com o **ID**, a página HTML ao vivo e os arquivos CSS/JS exatos de cada uma.
-2. **Busque pelo ID:** cada referência tem um ID (`W1-01` a `W1-10`, `W2-01` a `W2-11`, `W3-01` a `W3-08`, `A1-01` a `A1-31`, `A2-01` a `A2-13`, `F01` a `F07`). O ID está no título da referência e no nome dos arquivos CSS e JS dela, então buscar o ID no diretório (por exemplo `rg -il "w2-06" .`) encontra exatamente os arquivos desse item, sem ler os outros.
+1. **Comece pelo índice mestre:** [`docs/INDEX.md`](docs/INDEX.md) mapeia as **81 referências** com o **ID**, a página HTML ao vivo e os arquivos CSS/JS exatos de cada uma.
+2. **Busque pelo ID:** cada referência tem um ID (`W1-01` a `W1-10`, `W2-01` a `W2-11`, `W3-01` a `W3-08`, `A1-01` a `A1-31`, `A2-01` a `A2-14`, `F01` a `F07`). O ID está no título da referência e no nome dos arquivos CSS e JS dela, então buscar o ID no diretório (por exemplo `rg -il "w2-06" .`) encontra exatamente os arquivos desse item, sem ler os outros.
 3. **Leia os comentários do CSS e do JS:** não há ficha separada. Os arquivos CSS e JS de cada item têm comentários bem explicados com o que o item faz, a estrutura HTML necessária, o comportamento, os estados, a acessibilidade e os cuidados para replicar. Eles também dizem em qual página e âncora está o HTML do item.
-4. **Botão Copiar ID:** ao lado do título de cada referência há um botão que copia o ID e o título juntos (por exemplo `W2-06 Editorial, Product & Service Showcases`), pronto para colar no pedido ao agente.
+4. **Botão Copiar ID:** ao lado do título de cada referência há um botão que copia o ID e o título juntos (por exemplo `W2-06 Editorial, Product & Service Showcases`), pronto para colar no pedido ao agente. Esse botão é o item **A2-14 · Copiar ID** do Application (`styles/A2-14-copy-id.css` + `scripts/A2-14-copy-id.js`), usado pelo próprio Ateliê nos três segmentos: tem ícone de caderno e, ao copiar, mostra um visto, fica verde, faz um squash curto e troca o texto para «Copiado».
 5. **Copie só a referência:** cada componente vive isolado em `[data-pattern="<id>"]`, declara suas custom properties com fallback local e não depende de utilitários compartilhados nem da casca (`styles/00-base.css` e `scripts/00-shell.js`). Copie o palco, o CSS e o JS da referência e adapte ao seu projeto.
 6. **Consulte o catálogo em runtime:** os scripts clássicos (`<script defer>`) em `data/` expõem `window.ATELIER_CATALOG`, `window.searchAtelierCatalog(query, segment)` e `window.getSegmentCounts()`, sem `fetch()`, sem `XMLHttpRequest` e sem `type="module"`.
 
 ## Princípios de implementação
 
-- **Arquivos separados por item:** cada uma das 80 referências tem o próprio CSS e o próprio JS, nomeados com o ID, para um agente ler só o que pertence ao item pedido.
+- **Arquivos separados por item:** cada uma das 81 referências tem o próprio CSS e o próprio JS, nomeados com o ID, para um agente ler só o que pertence ao item pedido.
 - **Acessibilidade e movimento:** `prefers-reduced-motion` é tratado no CSS e no JS de cada padrão; ponteiro grosso (`hover: none`) desliga gestos que dependem de hover fino; controles interativos respeitam navegação por teclado e atributos ARIA.
 - **Mídia local:** ilustrações, ícones, mapas, gráficos e efeitos usam SVG inline ou data-URI, gradientes CSS ou `<canvas>`.
 

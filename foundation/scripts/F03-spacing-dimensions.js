@@ -12,7 +12,7 @@
    ESTRUTURA OBRIGATÓRIA (data-*)
    - Raiz [data-pattern="spacing-dimensions"]; botões [data-sp-density], palco [data-sp-demo],
      escala [data-sp-scale], leituras [data-sp-read-*] e status [data-sp-status].
-   - Botão copiar referência: [data-f1-copy-ref="F03 Espaçamento & Dimensões"] + [data-f1-copy-label].
+   - Botão copiar ID: .copy-id[data-copy-text="F03 Espaçamento & Dimensões"], do item A2-14 (styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js).
 
    ESTADOS
    - Densidade ativa: data-density="compact|default|spacious" em [data-sp-demo] e
@@ -71,61 +71,6 @@
     return n.toFixed(digits).replace(".", ",");
   }
 
-  function copyText(text, done) {
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "0";
-      ta.style.left = "-9999px";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-      document.body.removeChild(ta);
-      done(ok);
-    }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  function bindCopyRef(id) {
-    var nodes = document.querySelectorAll('[data-pattern="' + id + '"]');
-    for (var i = 0; i < nodes.length; i += 1) {
-      var btn = nodes[i].querySelector("[data-f1-copy-ref]");
-      if (!btn || btn.getAttribute("data-f1-copy-ready") === "1") continue;
-      btn.setAttribute("data-f1-copy-ready", "1");
-      (function (button) {
-        var timer = null;
-        var label = button.querySelector("[data-f1-copy-label]");
-        var live = button.parentNode && button.parentNode.querySelector("[data-f1-copy-live]");
-        var defaultText = label ? label.textContent : button.textContent;
-        button.addEventListener("click", function () {
-          var text = button.getAttribute("data-f1-copy-ref") || "";
-          if (!text) return;
-          copyText(text, function () {
-            button.classList.add("is-copied");
-            if (label) label.textContent = "Copiado";
-            if (live) live.textContent = text + " copiado.";
-            if (timer) clearTimeout(timer);
-            timer = setTimeout(function () {
-              button.classList.remove("is-copied");
-              if (label) label.textContent = defaultText;
-              if (live) live.textContent = "";
-            }, 1800);
-          });
-        });
-      })(btn);
-    }
-  }
-
-
   /* Ajusta a largura do título à linha mais longa quando ele quebra (desktop),
      para o botão de copiar ficar logo depois do texto. */
   function fitTitleWidth(id) {
@@ -156,7 +101,6 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
   }
 
-  bindCopyRef("spacing-dimensions");
   fitTitleWidth("spacing-dimensions");
 
   /* ============================================================

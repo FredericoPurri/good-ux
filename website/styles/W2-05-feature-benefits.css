@@ -258,7 +258,8 @@ html.is-dark [data-pattern="feature-benefits"] {
   [data-pattern="feature-benefits"] [data-variant-panel] { animation: none !important; }
 }
 
-/* --- Cabeçalho: título + botão Copiar ID --- */
+/* --- Cabeçalho: título + botão Copiar ID (A2-14) ---
+   O visual e a animação do botão .copy-id vêm de styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js. */
 [data-pattern="feature-benefits"] .pattern__title-row {
   display: flex;
   flex-wrap: wrap;
@@ -266,59 +267,3 @@ html.is-dark [data-pattern="feature-benefits"] {
   gap: 10px 12px;
 }
 [data-pattern="feature-benefits"] .pattern__title-row h2 { margin: 0; }
-[data-pattern="feature-benefits"] .pattern__copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--line, rgba(28, 23, 20, 0.16));
-  background: var(--white, #fffcf7);
-  color: var(--ink-soft, #5a524c);
-  font: 500 0.76rem/1.2 inherit;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
-}
-[data-pattern="feature-benefits"] .pattern__copy-btn:hover {
-  color: var(--ink, #1c1714);
-  border-color: var(--terracotta, #c2593f);
-}
-[data-pattern="feature-benefits"] .pattern__copy-btn:focus-visible {
-  outline: 2px solid var(--terracotta, #c2593f);
-  outline-offset: 2px;
-}
-[data-pattern="feature-benefits"] .pattern__copy-btn.is-copied {
-  background: var(--pine, #2c5e4f);
-  border-color: var(--pine, #2c5e4f);
-  color: #fffcf7;
-}
-html.is-dark [data-pattern="feature-benefits"] .pattern__copy-btn {
-  background: rgba(255, 252, 247, 0.06);
-  color: var(--ink-soft, #c8bfb6);
-  border-color: var(--line, rgba(255, 252, 247, 0.16));
-}
-html.is-dark [data-pattern="feature-benefits"] .pattern__copy-btn:hover {
-  color: var(--ink, #f5efe7);
-  border-color: var(--terracotta, #e07b61);
-}
-html.is-dark [data-pattern="feature-benefits"] .pattern__copy-btn.is-copied {
-  background: var(--pine, #56a38c);
-  border-color: var(--pine, #56a38c);
-  color: #12100e;
-}
-[data-pattern="feature-benefits"] .pattern__copy-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-pattern="feature-benefits"] .pattern__copy-btn { transition: none !important; }
-}

@@ -1,0 +1,382 @@
+/* ============================================================
+   A2-14 · Copiar ID
+   Escopo: o botão .copy-id[data-copy-text] (não depende de um container [data-pattern]).
+   Arquivos: styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js
+   HTML: <section id="copy-id" data-pattern="copy-id"> em application/index.html (demonstração).
+         O mesmo botão fica ao lado do título de cada referência do Ateliê:
+         application/index.html, website/*.html (páginas de categoria) e foundation/index.html.
+   Este arquivo: visual, tokens, estados e movimento. Comportamento: scripts/A2-14-copy-id.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: botão pequeno em pílula, com ícone de caderno e o texto "Copiar ID", que copia
+     para a área de transferência o ID e o título de uma referência (ex.: "A2-14 Copiar ID").
+   - Objetivo: dar ao visitante o nome exato da referência para colar num pedido a um agente,
+     com confirmação visual clara de que a cópia aconteceu.
+   - Casos de utilização:
+     - Ao lado do título de um item de catálogo, documentação ou biblioteca de componentes.
+     - Quando não usar: copiar conteúdo longo ou sensível; para isso use um campo com botão próprio.
+
+   ESTRUTURA
+   - Anatomia:
+     - <button class="copy-id" data-copy-text="ID Título"> com o texto a copiar em data-copy-text.
+     - .copy-id__icon: caixa do ícone com dois SVG sobrepostos:
+       .copy-id__glyph--note (caderno, visível em repouso) e .copy-id__glyph--check (visto, visível após copiar).
+     - .copy-id__label: texto visível "Copiar ID" (aria-hidden, porque o aria-label do botão já o descreve).
+     - .copy-id__status: região role="status" aria-live="polite", oculta visualmente, que anuncia o resultado.
+   - O script monta ícone, rótulo e região de status se o botão vier só com o texto; por isso o HTML mínimo é:
+       <button type="button" class="copy-id" data-copy-text="A2-14 Copiar ID" aria-label="Copiar A2-14 Copiar ID">Copiar ID</button>
+   - HTML completo:
+       <button type="button" class="copy-id" data-copy-text="A2-14 Copiar ID" aria-label="Copiar A2-14 Copiar ID">
+         <span class="copy-id__icon" aria-hidden="true">
+           <svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16">...</svg>
+           <svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16">...</svg>
+         </span>
+         <span class="copy-id__label" aria-hidden="true">Copiar ID</span>
+         <span class="copy-id__status" role="status" aria-live="polite"></span>
+       </button>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --copy-id-ink, --copy-id-soft, --copy-id-line, --copy-id-surface,
+     --copy-id-accent, --copy-id-ok, --copy-id-ok-ink, --copy-id-fail, --copy-id-spring.
+   - Tema claro e escuro: seguem as variáveis da página (--ink, --line, --pine...); html.is-dark só ajusta a sombra.
+   - O botão declara fonte, borda e fundo próprios, então fica igual nos três segmentos.
+
+   ESTADOS
+   - Repouso: pílula transparente, borda --copy-id-line, caderno e "Copiar ID".
+   - Hover: borda e texto em --copy-id-accent; o caderno sobe 1px.
+   - :active: leve compressão (scale 0.96).
+   - :focus-visible: contorno de 2px em --copy-id-accent.
+   - .is-copied: fundo e borda --copy-id-ok, texto --copy-id-ok-ink, caderno sai e o visto entra desenhado,
+     rótulo "Copiado", e o botão faz um squash curto (encolhe, estica e volta).
+   - .is-failed: borda e texto --copy-id-fail, rótulo "Não copiou", sem squash.
+   - Depois de 1,8 s o botão volta ao repouso.
+
+   MOVIMENTO E PREFERS-REDUCED-MOTION
+   - Squash: @keyframes copy-id-squash, 460 ms, curva de mola.
+   - Troca de ícone: opacidade, escala e rotação em 220 ms; o visto é desenhado por stroke-dashoffset em 320 ms.
+   - prefers-reduced-motion: reduce: sem squash, sem deslocamento e sem desenho; só a troca de cor e de ícone.
+
+   ACESSIBILIDADE
+   - <button type="button"> nativo: funciona com clique, Enter e Espaço.
+   - aria-label="Copiar <ID> <Título>" identifica qual referência será copiada.
+   - .copy-id__status anuncia "Copiado: <ID> <Título>" ou "Não foi possível copiar. Selecione o título e copie.".
+   - O resultado não depende só de cor: o texto muda e o ícone troca.
+   ============================================================ */
+
+.copy-id {
+  --copy-id-ink: var(--ink, #1c1714);
+  --copy-id-soft: var(--ink-soft, #5e564e);
+  --copy-id-line: var(--line, rgba(28, 23, 20, 0.16));
+  --copy-id-surface: var(--white, #fffcf7);
+  --copy-id-accent: var(--terracotta, #c24b32);
+  --copy-id-ok: var(--pine, #1e4a42);
+  --copy-id-ok-ink: #fffcf7;
+  --copy-id-fail: #a8321f;
+  --copy-id-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 28px;
+  margin: 0;
+  padding: 4px 11px 4px 9px;
+  border: 1px solid var(--copy-id-line);
+  border-radius: 999px;
+  background: var(--copy-id-surface);
+  color: var(--copy-id-soft);
+  font-family: var(--sans, "Outfit", system-ui, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 160ms ease;
+}
+
+html.is-dark .copy-id {
+  --copy-id-ok-ink: #12100e;
+  --copy-id-fail: #f08a74;
+  background: rgba(255, 252, 247, 0.06);
+}
+
+.copy-id:hover {
+  color: var(--copy-id-ink);
+  border-color: var(--copy-id-accent);
+}
+
+.copy-id:active {
+  transform: scale(0.96);
+}
+
+.copy-id:focus-visible {
+  outline: 2px solid var(--copy-id-accent);
+  outline-offset: 2px;
+}
+
+/* Ícone: caderno em repouso, visto após copiar */
+.copy-id__icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+}
+
+.copy-id__glyph {
+  grid-area: 1 / 1;
+  display: block;
+  width: 14px;
+  height: 14px;
+  overflow: visible;
+  transition: opacity 220ms ease, transform 260ms var(--copy-id-spring);
+}
+
+.copy-id__glyph--note {
+  opacity: 1;
+  transform: none;
+}
+
+.copy-id:hover .copy-id__glyph--note {
+  transform: translateY(-1px);
+}
+
+.copy-id__glyph--check {
+  opacity: 0;
+  transform: scale(0.4) rotate(-25deg);
+}
+
+.copy-id__glyph--check path {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 0;
+}
+
+.copy-id.is-copied .copy-id__glyph--note,
+.copy-id.is-failed .copy-id__glyph--note {
+  opacity: 0;
+  transform: scale(0.5) rotate(20deg);
+}
+
+.copy-id.is-copied .copy-id__glyph--check {
+  opacity: 1;
+  transform: none;
+}
+
+.copy-id.is-copied .copy-id__glyph--check path {
+  animation: copy-id-draw 320ms ease-out 60ms both;
+}
+
+/* Sucesso: muda de cor e faz o squash */
+.copy-id.is-copied,
+.copy-id.is-copied:hover {
+  background: var(--copy-id-ok);
+  border-color: var(--copy-id-ok);
+  color: var(--copy-id-ok-ink);
+}
+
+.copy-id.is-copied.is-squash {
+  animation: copy-id-squash 460ms var(--copy-id-spring) both;
+}
+
+/* Falha */
+.copy-id.is-failed,
+.copy-id.is-failed:hover {
+  background: transparent;
+  border-color: var(--copy-id-fail);
+  color: var(--copy-id-fail);
+}
+
+.copy-id__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes copy-id-squash {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.14, 0.84); }
+  55% { transform: scale(0.93, 1.1); }
+  78% { transform: scale(1.03, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes copy-id-draw {
+  from { stroke-dashoffset: 14; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (pointer: coarse) {
+  .copy-id {
+    min-height: 36px;
+    padding: 6px 13px 6px 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-id,
+  .copy-id__glyph {
+    transition: none !important;
+  }
+  .copy-id:active,
+  .copy-id:hover .copy-id__glyph--note {
+    transform: none;
+  }
+  .copy-id.is-copied.is-squash,
+  .copy-id.is-copied .copy-id__glyph--check path {
+    animation: none !important;
+  }
+}
+
+/* ---------- Demonstração do A2-14 em application/index.html ---------- */
+[data-pattern="copy-id"] {
+  --cid-surface: var(--white, #fffcf7);
+  --cid-paper: var(--paper, #f3eee6);
+  --cid-ink: var(--ink, #1c1714);
+  --cid-soft: var(--ink-soft, #5e564e);
+  --cid-line: var(--line, rgba(28, 23, 20, 0.14));
+  --cid-accent: var(--terracotta, #c24b32);
+}
+
+[data-pattern="copy-id"] .cid-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+[data-pattern="copy-id"] .cid-card {
+  padding: 18px 20px;
+  border: 1px solid var(--cid-line);
+  border-radius: 14px;
+  background: var(--cid-surface);
+}
+
+[data-pattern="copy-id"] .cid-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+[data-pattern="copy-id"] .cid-card__title {
+  margin: 0;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1.35rem;
+  font-weight: 560;
+  line-height: 1.2;
+  color: var(--cid-ink);
+}
+
+[data-pattern="copy-id"] .cid-card__text {
+  margin: 10px 0 0;
+  color: var(--cid-soft);
+  font-size: 0.92rem;
+}
+
+[data-pattern="copy-id"] .cid-out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--cid-paper);
+  color: var(--cid-soft);
+  font-size: 0.88rem;
+}
+
+[data-pattern="copy-id"] .cid-out code {
+  color: var(--cid-ink);
+  font-size: 0.86rem;
+}
+
+[data-pattern="copy-id"] .cid-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-pattern="copy-id"] .cid-steps li {
+  padding: 10px 12px;
+  border: 1px dashed var(--cid-line);
+  border-radius: 10px;
+  color: var(--cid-soft);
+  font-size: 0.84rem;
+}
+
+[data-pattern="copy-id"] .cid-steps strong {
+  display: block;
+  color: var(--cid-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  [data-pattern="copy-id"] .cid-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Posição: o botão fica ao lado do título ----------
+   O botão vem logo depois do título, na mesma linha. O título não ocupa a linha inteira,
+   então o botão acompanha o fim do texto. scripts/A2-14-copy-id.js ajusta a largura do título
+   à linha mais longa quando ele quebra.
+   No Application, as ações (categoria e Focar) continuam à direita.
+   Em telas estreitas, se não couber, o botão pode descer para baixo do título. */
+[data-pattern] .pattern__title-row:has(> .copy-id),
+[data-pattern] .f1-title-group:has(> .copy-id),
+body[data-segment="application"] .pattern__head-top:has(> .copy-id) {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+[data-pattern] .pattern__title-row:has(> .copy-id) > :is(h1, h2, h3),
+[data-pattern] .f1-title-group:has(> .copy-id) > :is(h1, h2, h3),
+body[data-segment="application"] .pattern__head-top:has(> .copy-id) > h2 {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+body[data-segment="application"] .pattern__head-top:has(> .copy-id) > h2 {
+  margin-right: 0;
+}
+
+body[data-segment="application"] .pattern__head-top:has(> .copy-id) > .pattern__actions {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.copy-id {
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  [data-pattern] .pattern__title-row:has(> .copy-id),
+  [data-pattern] .f1-title-group:has(> .copy-id),
+  body[data-segment="application"] .pattern__head-top:has(> .copy-id) {
+    flex-wrap: wrap;
+  }
+}

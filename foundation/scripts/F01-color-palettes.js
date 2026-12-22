@@ -15,7 +15,7 @@
      campos [data-cp-fg]/[data-cp-bg] + pickers [data-cp-fg-pick]/[data-cp-bg-pick],
      erros [data-cp-fg-err]/[data-cp-bg-err], [data-cp-swap], [data-cp-sample],
      [data-cp-ratio], [data-cp-presets], 4x [data-cp-badge] e status [data-cp-status].
-   - Botão copiar referência: [data-f1-copy-ref="F01 Paletas & Escalas"] + [data-f1-copy-label].
+   - Botão copiar ID: .copy-id[data-copy-text="F01 Paletas & Escalas"], do item A2-14 (styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js).
 
    ESTADOS
    - Prévia: data-theme="light|dark" em [data-cp-preview]; aria-pressed no botão ativo.
@@ -135,37 +135,6 @@
     }
   }
 
-  function bindCopyRef(id) {
-    var nodes = document.querySelectorAll('[data-pattern="' + id + '"]');
-    for (var i = 0; i < nodes.length; i += 1) {
-      var btn = nodes[i].querySelector("[data-f1-copy-ref]");
-      if (!btn || btn.getAttribute("data-f1-copy-ready") === "1") continue;
-      btn.setAttribute("data-f1-copy-ready", "1");
-      (function (button) {
-        var timer = null;
-        var label = button.querySelector("[data-f1-copy-label]");
-        var live = button.parentNode && button.parentNode.querySelector("[data-f1-copy-live]");
-        var defaultText = label ? label.textContent : button.textContent;
-        button.addEventListener("click", function () {
-          var text = button.getAttribute("data-f1-copy-ref") || "";
-          if (!text) return;
-          copyText(text, function () {
-            button.classList.add("is-copied");
-            if (label) label.textContent = "Copiado";
-            if (live) live.textContent = text + " copiado.";
-            if (timer) clearTimeout(timer);
-            timer = setTimeout(function () {
-              button.classList.remove("is-copied");
-              if (label) label.textContent = defaultText;
-              if (live) live.textContent = "";
-            }, 1800);
-          });
-        });
-      })(btn);
-    }
-  }
-
-
   /* Ajusta a largura do título à linha mais longa quando ele quebra (desktop),
      para o botão de copiar ficar logo depois do texto. */
   function fitTitleWidth(id) {
@@ -196,7 +165,6 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
   }
 
-  bindCopyRef("color-palettes");
   fitTitleWidth("color-palettes");
 
   /* ============================================================

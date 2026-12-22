@@ -2589,3 +2589,17 @@ code {
     transition: none !important;
   }
 }
+
+/* Application: a coluna do índice comporta IDs A1-xx / A2-xx. */
+body[data-segment="application"] .pattern {
+  grid-template-columns: 84px minmax(0, 1fr);
+}
+
+body[data-segment="application"] .pattern__index {
+  font-size: 1.55rem;
+  white-space: nowrap;
+}
+
+body[data-segment="application"] .pattern__head-top h2 {
+  margin-right: auto;
+}

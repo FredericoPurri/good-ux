@@ -1,6 +1,6 @@
 /* ============================================================
-   ATELIER · Catalog — Application · 13 Novos Componentes Funcionais
-   A2-01 .. A2-13 registrados em window.ATELIER_CATALOG.
+   ATELIER · Catalog — Application · 14 Novos Componentes Funcionais
+   A2-01 .. A2-14 registrados em window.ATELIER_CATALOG.
    100% file:// offline — sem chamadas de rede, sem ES Modules. Ficam em application/index.html, depois dos 31 gestos.
    Documentação de cada item: comentários no CSS e no JS dele (doc = CSS, docPath = JS).
    ============================================================ */
@@ -215,6 +215,22 @@
       tags: ["resizable", "painéis", "divisória", "separator", "atalhos", "teclado", "interações"],
       variations: ["Arraste por ponteiro (PointerEvents)", "Ajuste por teclado ←/→/Home/End", "Reset 50/50 por duplo clique"],
       related: ["drag-lift", "sidebar-collapse", "command-menu", "swipe-actions"],
+      status: "ready"
+    },
+    {
+      id: "copy-id",
+      number: "A2-14",
+      name: "Copiar ID",
+      segment: "application",
+      category: "feedback",
+      categoryLabel: "Feedback",
+      summary: "Botão com ícone de caderno que copia o ID e o título de uma referência; ao copiar, o ícone vira um visto, o botão fica verde, faz um squash curto e mostra «Copiado». É o botão usado pelo próprio Ateliê ao lado de cada título.",
+      href: "application/index.html#copy-id",
+      doc: "styles/A2-14-copy-id.css",
+      docPath: "scripts/A2-14-copy-id.js",
+      tags: ["copiar", "copy", "id", "clipboard", "caderno", "squash", "feedback", "confirmação"],
+      variations: ["Ícone de caderno em repouso", "Visto e squash na cópia bem-sucedida", "Aviso quando não foi possível copiar"],
+      related: ["checkmark-draw", "toggle-squash", "toasts-notifications"],
       status: "ready"
     }
   ]);

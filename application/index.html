@@ -1,5 +1,5 @@
 <!--
-  ATELIER · APPLICATION — 44 referências de interface: 31 gestos (A1-01 a A1-31) e 13 componentes (A2-01 a A2-13).
+  ATELIER · APPLICATION — 45 referências de interface: 31 gestos (A1-01 a A1-31) e 14 componentes (A2-01 a A2-14).
 
   Como ler, se você é um agente implementando outra tela:
   1. Escolha o gesto pelo data-pattern da <section>.
@@ -36,8 +36,8 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Application — Atelier · 44 referências de interface</title>
-  <meta name="description" content="Quarenta e quatro referências de interface para aplicações web: 31 gestos e 13 componentes, cada um no próprio CSS e JS, com contrato de uso e filtro por categoria.">
+  <title>Application — Atelier · 45 referências de interface</title>
+  <meta name="description" content="Quarenta e cinco referências de interface para aplicações web: 31 gestos e 14 componentes, cada um no próprio CSS e JS, com contrato de uso e filtro por categoria.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -76,7 +76,7 @@
   <link rel="stylesheet" href="../styles/A1-30-offcanvas.css">
   <link rel="stylesheet" href="../styles/A1-31-scrollspy.css">
 
-  <!-- 13 componentes (A2-01 a A2-13), um CSS por componente -->
+  <!-- 14 componentes (A2-01 a A2-14), um CSS por componente -->
   <link rel="stylesheet" href="../styles/A2-01-buttons-groups.css">
   <link rel="stylesheet" href="../styles/A2-02-choice-controls.css">
   <link rel="stylesheet" href="../styles/A2-03-form-inputs-masks.css">
@@ -90,7 +90,7 @@
   <link rel="stylesheet" href="../styles/A2-11-kpi-progress-cards.css">
   <link rel="stylesheet" href="../styles/A2-12-toasts-notifications.css">
   <link rel="stylesheet" href="../styles/A2-13-resizable-panels.css">
-  <link rel="stylesheet" href="../styles/application-ids.css">
+  <link rel="stylesheet" href="../styles/A2-14-copy-id.css">
 
   <!-- Catálogo offline (sem fetch) + Capa + 31 gestos -->
   <script defer src="../data/catalog-registry.js"></script>
@@ -134,7 +134,7 @@
   <script defer src="../scripts/A1-30-offcanvas.js"></script>
   <script defer src="../scripts/A1-31-scrollspy.js"></script>
 
-  <!-- 13 componentes (A2-01 a A2-13), um JS por componente -->
+  <!-- 14 componentes (A2-01 a A2-14), um JS por componente -->
   <script defer src="../scripts/A2-01-buttons-groups.js"></script>
   <script defer src="../scripts/A2-02-choice-controls.js"></script>
   <script defer src="../scripts/A2-03-form-inputs-masks.js"></script>
@@ -148,7 +148,7 @@
   <script defer src="../scripts/A2-11-kpi-progress-cards.js"></script>
   <script defer src="../scripts/A2-12-toasts-notifications.js"></script>
   <script defer src="../scripts/A2-13-resizable-panels.js"></script>
-  <script defer src="../scripts/application-copy-id.js"></script>
+  <script defer src="../scripts/A2-14-copy-id.js"></script>
 </head>
 <body data-root=".." data-segment="application">
   <a class="skip" href="#conteudo">Ir para as referências</a>
@@ -158,7 +158,7 @@
       <a class="brand" href="../index.html" data-root-href="index.html">
         <span class="brand__sigil" aria-hidden="true">A</span>
         <span class="brand__mark">Atelier</span>
-        <span class="brand__sub">Application · 44 referências</span>
+        <span class="brand__sub">Application · 45 referências</span>
       </a>
       <button type="button" class="rail__grip" data-rail-toggle aria-expanded="true">
         <span class="rail__grip-icon" aria-hidden="true"></span>
@@ -232,6 +232,7 @@
       <li data-category="dados"><a href="#kpi-progress-cards"><span>A2-11</span> <span class="rail__name" data-label="KPI Cards &amp; Progress">KPI Cards &amp; Progress</span></a></li>
       <li data-category="feedback"><a href="#toasts-notifications"><span>A2-12</span> <span class="rail__name" data-label="Toasts &amp; Inline Alerts">Toasts &amp; Inline Alerts</span></a></li>
       <li data-category="interacoes"><a href="#resizable-panels"><span>A2-13</span> <span class="rail__name" data-label="Resizable Panels &amp; Shortcuts">Resizable Panels &amp; Shortcuts</span></a></li>
+      <li data-category="feedback"><a href="#copy-id"><span>A2-14</span> <span class="rail__name" data-label="Copiar ID">Copiar ID</span></a></li>
     </ol>
     <p class="rail__foot">Cada ID é um CSS e um JS. O resto é capa.</p>
     <div class="rail__tools">
@@ -266,7 +267,7 @@
       <header class="hero" id="topo">
         <p class="eyebrow">Segmento Application · Referência viva</p>
         <h1>Gestos pequenos, prontos para <em>copiar.</em></h1>
-        <p class="lede">Quarenta e quatro referências — 31 gestos e 13 componentes —, cada uma cercada pelo próprio container. A ficha ao lado diz quando usar, o que o corpo faz e o contrato que o script cumpre.</p>
+        <p class="lede">Quarenta e cinco referências — 31 gestos e 14 componentes —, cada uma cercada pelo próprio container. A ficha ao lado diz quando usar, o que o corpo faz e o contrato que o script cumpre.</p>
         <ul class="how">
           <li><span>01</span> O <code>data-pattern</code> é a cerca. O script não sai de dentro dela.</li>
           <li><span>02</span> CSS e JS têm o mesmo ID. Não há função compartilhada.</li>
@@ -277,13 +278,13 @@
 
       <div class="cat-bar" role="group" aria-label="Filtrar gestos por categoria">
         <span class="cat-bar__label">Categoria</span>
-        <button type="button" class="cat-chip" data-cat-filter="all" aria-pressed="true">Todas <span class="cat-chip__count" data-catalog-count="application">44</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="all" aria-pressed="true">Todas <span class="cat-chip__count" data-catalog-count="application">45</span></button>
         <button type="button" class="cat-chip" data-cat-filter="controles" aria-pressed="false">Controles <span class="cat-chip__count" data-catalog-cat-count="application:controles">9</span></button>
         <button type="button" class="cat-chip" data-cat-filter="formularios" aria-pressed="false">Formulários <span class="cat-chip__count" data-catalog-cat-count="application:formularios">8</span></button>
         <button type="button" class="cat-chip" data-cat-filter="navegacao" aria-pressed="false">Navegação <span class="cat-chip__count" data-catalog-cat-count="application:navegacao">8</span></button>
         <button type="button" class="cat-chip" data-cat-filter="sobreposicoes" aria-pressed="false">Sobreposições <span class="cat-chip__count" data-catalog-cat-count="application:sobreposicoes">3</span></button>
         <button type="button" class="cat-chip" data-cat-filter="dados" aria-pressed="false">Dados <span class="cat-chip__count" data-catalog-cat-count="application:dados">7</span></button>
-        <button type="button" class="cat-chip" data-cat-filter="feedback" aria-pressed="false">Feedback <span class="cat-chip__count" data-catalog-cat-count="application:feedback">4</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="feedback" aria-pressed="false">Feedback <span class="cat-chip__count" data-catalog-cat-count="application:feedback">5</span></button>
         <button type="button" class="cat-chip" data-cat-filter="interacoes" aria-pressed="false">Interações <span class="cat-chip__count" data-catalog-cat-count="application:interacoes">5</span></button>
         <p class="cat-bar__status" data-cat-status role="status" aria-live="polite"></p>
       </div>
@@ -299,7 +300,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-01 · Toggle squash</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-01 Toggle squash" aria-label="Copiar A1-01 Toggle squash"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-01 Toggle squash" aria-label="Copiar A1-01 Toggle squash"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Controles</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -375,7 +376,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-02 · Hold to confirm</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-02 Hold to confirm" aria-label="Copiar A1-02 Hold to confirm"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-02 Hold to confirm" aria-label="Copiar A1-02 Hold to confirm"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Controles</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -447,7 +448,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-03 · Magnetic button</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-03 Magnetic button" aria-label="Copiar A1-03 Magnetic button"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-03 Magnetic button" aria-label="Copiar A1-03 Magnetic button"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Controles</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -519,7 +520,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-04 · Tap pill glide</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-04 Tap pill glide" aria-label="Copiar A1-04 Tap pill glide"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-04 Tap pill glide" aria-label="Copiar A1-04 Tap pill glide"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Controles</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -595,7 +596,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-05 · Skeleton handoff</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-05 Skeleton handoff" aria-label="Copiar A1-05 Skeleton handoff"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-05 Skeleton handoff" aria-label="Copiar A1-05 Skeleton handoff"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Feedback</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -683,7 +684,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-06 · Button to progress</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-06 Button to progress" aria-label="Copiar A1-06 Button to progress"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-06 Button to progress" aria-label="Copiar A1-06 Button to progress"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Controles</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -762,7 +763,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-07 · Origin aware menu</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-07 Origin aware menu" aria-label="Copiar A1-07 Origin aware menu"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-07 Origin aware menu" aria-label="Copiar A1-07 Origin aware menu"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Sobreposições</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -841,7 +842,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-08 · Search expand</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-08 Search expand" aria-label="Copiar A1-08 Search expand"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-08 Search expand" aria-label="Copiar A1-08 Search expand"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Formulários</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -959,7 +960,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-09 · Velocity tilt</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-09 Velocity tilt" aria-label="Copiar A1-09 Velocity tilt"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-09 Velocity tilt" aria-label="Copiar A1-09 Velocity tilt"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Interações</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1035,7 +1036,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-10 · Liquid heart</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-10 Liquid heart" aria-label="Copiar A1-10 Liquid heart"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-10 Liquid heart" aria-label="Copiar A1-10 Liquid heart"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Controles</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1121,7 +1122,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-11 · Charts</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-11 Charts" aria-label="Copiar A1-11 Charts"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-11 Charts" aria-label="Copiar A1-11 Charts"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Dados</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1201,7 +1202,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-12 · Date range</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-12 Date range" aria-label="Copiar A1-12 Date range"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-12 Date range" aria-label="Copiar A1-12 Date range"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Formulários</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1292,7 +1293,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-13 · Modal open</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-13 Modal open" aria-label="Copiar A1-13 Modal open"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-13 Modal open" aria-label="Copiar A1-13 Modal open"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Sobreposições</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1368,7 +1369,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-14 · Dropdown</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-14 Dropdown" aria-label="Copiar A1-14 Dropdown"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-14 Dropdown" aria-label="Copiar A1-14 Dropdown"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Formulários</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1449,7 +1450,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-15 · Loading screen</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-15 Loading screen" aria-label="Copiar A1-15 Loading screen"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-15 Loading screen" aria-label="Copiar A1-15 Loading screen"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Feedback</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1528,7 +1529,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-16 · Select modes</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-16 Select modes" aria-label="Copiar A1-16 Select modes"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-16 Select modes" aria-label="Copiar A1-16 Select modes"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Formulários</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1619,7 +1620,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-17 · Sidebar collapse</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-17 Sidebar collapse" aria-label="Copiar A1-17 Sidebar collapse"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-17 Sidebar collapse" aria-label="Copiar A1-17 Sidebar collapse"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Navegação</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1718,7 +1719,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-18 · Input shake</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-18 Input shake" aria-label="Copiar A1-18 Input shake"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-18 Input shake" aria-label="Copiar A1-18 Input shake"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Formulários</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1795,7 +1796,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-19 · Dark mode wipe</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-19 Dark mode wipe" aria-label="Copiar A1-19 Dark mode wipe"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-19 Dark mode wipe" aria-label="Copiar A1-19 Dark mode wipe"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Controles</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1868,7 +1869,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-20 · Number odometer</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-20 Number odometer" aria-label="Copiar A1-20 Number odometer"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-20 Number odometer" aria-label="Copiar A1-20 Number odometer"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Dados</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1939,7 +1940,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-21 · Text decode</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-21 Text decode" aria-label="Copiar A1-21 Text decode"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-21 Text decode" aria-label="Copiar A1-21 Text decode"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Dados</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -2010,7 +2011,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-22 · Drag lift</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-22 Drag lift" aria-label="Copiar A1-22 Drag lift"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-22 Drag lift" aria-label="Copiar A1-22 Drag lift"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Interações</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -2083,7 +2084,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-23 · Swipe actions</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-23 Swipe actions" aria-label="Copiar A1-23 Swipe actions"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-23 Swipe actions" aria-label="Copiar A1-23 Swipe actions"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Interações</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -2181,7 +2182,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-24 · Checkmark draw</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-24 Checkmark draw" aria-label="Copiar A1-24 Checkmark draw"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-24 Checkmark draw" aria-label="Copiar A1-24 Checkmark draw"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Feedback</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -2264,7 +2265,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-25 · Carousel depth</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-25 Carousel depth" aria-label="Copiar A1-25 Carousel depth"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-25 Carousel depth" aria-label="Copiar A1-25 Carousel depth"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Dados</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -2359,7 +2360,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-26 · Delete collapse</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-26 Delete collapse" aria-label="Copiar A1-26 Delete collapse"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-26 Delete collapse" aria-label="Copiar A1-26 Delete collapse"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Interações</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -2453,7 +2454,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-27 · Nested accordion</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-27 Nested accordion" aria-label="Copiar A1-27 Nested accordion"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-27 Nested accordion" aria-label="Copiar A1-27 Nested accordion"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Navegação</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -2685,7 +2686,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-28 · Hover reveal</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-28 Hover reveal" aria-label="Copiar A1-28 Hover reveal"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-28 Hover reveal" aria-label="Copiar A1-28 Hover reveal"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Dados</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -2859,7 +2860,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-29 · Breadcrumb morph</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-29 Breadcrumb morph" aria-label="Copiar A1-29 Breadcrumb morph"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-29 Breadcrumb morph" aria-label="Copiar A1-29 Breadcrumb morph"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Navegação</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -2985,7 +2986,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-30 · Offcanvas drawer</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-30 Offcanvas drawer" aria-label="Copiar A1-30 Offcanvas drawer"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-30 Offcanvas drawer" aria-label="Copiar A1-30 Offcanvas drawer"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Navegação</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -3177,7 +3178,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A1-31 · Scrollspy navigation</h2>
-              <button type="button" class="copy-id" data-copy-text="A1-31 Scrollspy navigation" aria-label="Copiar A1-31 Scrollspy navigation"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A1-31 Scrollspy navigation" aria-label="Copiar A1-31 Scrollspy navigation"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Navegação</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -3450,7 +3451,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-01 · Buttons &amp; Button Groups</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-01 Buttons &amp; Button Groups" aria-label="Copiar A2-01 Buttons &amp; Button Groups"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-01 Buttons &amp; Button Groups" aria-label="Copiar A2-01 Buttons &amp; Button Groups"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Controles</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -3544,7 +3545,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-02 · Checkboxes, Radio Buttons &amp; Range Slider</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-02 Checkboxes, Radio Buttons &amp; Range Slider" aria-label="Copiar A2-02 Checkboxes, Radio Buttons &amp; Range Slider"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-02 Checkboxes, Radio Buttons &amp; Range Slider" aria-label="Copiar A2-02 Checkboxes, Radio Buttons &amp; Range Slider"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Controles</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -3668,7 +3669,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-03 · Text Inputs, Textarea, Masks &amp; Validation States</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-03 Text Inputs, Textarea, Masks &amp; Validation States" aria-label="Copiar A2-03 Text Inputs, Textarea, Masks &amp; Validation States"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-03 Text Inputs, Textarea, Masks &amp; Validation States" aria-label="Copiar A2-03 Text Inputs, Textarea, Masks &amp; Validation States"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Formulários</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -3776,7 +3777,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-04 · Multi-step Form Wizard</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-04 Multi-step Form Wizard" aria-label="Copiar A2-04 Multi-step Form Wizard"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-04 Multi-step Form Wizard" aria-label="Copiar A2-04 Multi-step Form Wizard"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Formulários</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -3909,7 +3910,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-05 · File Upload (Drag &amp; Drop)</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-05 File Upload (Drag &amp; Drop)" aria-label="Copiar A2-05 File Upload (Drag &amp; Drop)"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-05 File Upload (Drag &amp; Drop)" aria-label="Copiar A2-05 File Upload (Drag &amp; Drop)"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Formulários</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -3986,7 +3987,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-06 · Tabs ARIA</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-06 Tabs ARIA" aria-label="Copiar A2-06 Tabs ARIA"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-06 Tabs ARIA" aria-label="Copiar A2-06 Tabs ARIA"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Navegação</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -4073,7 +4074,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-07 · Pagination</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-07 Pagination" aria-label="Copiar A2-07 Pagination"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-07 Pagination" aria-label="Copiar A2-07 Pagination"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Navegação</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -4153,7 +4154,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-08 · Command Menu (Ctrl/Cmd+K)</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-08 Command Menu (Ctrl/Cmd+K)" aria-label="Copiar A2-08 Command Menu (Ctrl/Cmd+K)"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-08 Command Menu (Ctrl/Cmd+K)" aria-label="Copiar A2-08 Command Menu (Ctrl/Cmd+K)"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Navegação</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -4236,7 +4237,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-09 · Popovers, Tooltips &amp; Contextual Dialog</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-09 Popovers, Tooltips &amp; Contextual Dialog" aria-label="Copiar A2-09 Popovers, Tooltips &amp; Contextual Dialog"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-09 Popovers, Tooltips &amp; Contextual Dialog" aria-label="Copiar A2-09 Popovers, Tooltips &amp; Contextual Dialog"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Sobreposições</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -4330,7 +4331,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-10 · Data Table, Badges, Status &amp; Empty States</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-10 Data Table, Badges, Status &amp; Empty States" aria-label="Copiar A2-10 Data Table, Badges, Status &amp; Empty States"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-10 Data Table, Badges, Status &amp; Empty States" aria-label="Copiar A2-10 Data Table, Badges, Status &amp; Empty States"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Dados</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -4427,7 +4428,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-11 · Statistics Cards &amp; Progress Indicators</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-11 Statistics Cards &amp; Progress Indicators" aria-label="Copiar A2-11 Statistics Cards &amp; Progress Indicators"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-11 Statistics Cards &amp; Progress Indicators" aria-label="Copiar A2-11 Statistics Cards &amp; Progress Indicators"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Dados</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -4553,7 +4554,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-12 · Toast Messages, Notifications &amp; Inline Alerts</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-12 Toast Messages, Notifications &amp; Inline Alerts" aria-label="Copiar A2-12 Toast Messages, Notifications &amp; Inline Alerts"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-12 Toast Messages, Notifications &amp; Inline Alerts" aria-label="Copiar A2-12 Toast Messages, Notifications &amp; Inline Alerts"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Feedback</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -4631,7 +4632,7 @@
           <header class="pattern__head">
             <div class="pattern__head-top">
               <h2>A2-13 · Resizable Panels &amp; Keyboard Shortcuts</h2>
-              <button type="button" class="copy-id" data-copy-text="A2-13 Resizable Panels &amp; Keyboard Shortcuts" aria-label="Copiar A2-13 Resizable Panels &amp; Keyboard Shortcuts"><span aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <button type="button" class="copy-id" data-copy-text="A2-13 Resizable Panels &amp; Keyboard Shortcuts" aria-label="Copiar A2-13 Resizable Panels &amp; Keyboard Shortcuts"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Interações</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -4709,9 +4710,84 @@
         </div>
       </section>
 
+      <!-- ================= A2-14 · copy-id =================
+           A2-14 · Copiar ID
+           HTML deste item: esta <section id="copy-id"> (para copiar, leve o miolo do .pattern__stage e, para usar ao lado de um título, o <button class="copy-id">).
+           CSS: styles/A2-14-copy-id.css · JS: scripts/A2-14-copy-id.js (a documentação para replicar está nos comentários desses dois arquivos).
+           O próprio Ateliê usa este botão ao lado do título de todas as referências de Application, Website e Foundation.
+           ============================================================ -->
+      <section class="pattern" id="copy-id" data-category="feedback" data-pattern="copy-id">
+        <p class="pattern__index">A2-14</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>A2-14 · Copiar ID</h2>
+              <button type="button" class="copy-id" data-copy-text="A2-14 Copiar ID" aria-label="Copiar A2-14 Copiar ID"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Feedback</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Botão com ícone de caderno que copia o ID e o título de uma referência. Na cópia, o caderno vira um visto, o botão fica verde e faz um squash curto, e o texto passa a «Copiado». É o botão que o próprio Ateliê usa ao lado de cada título.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="cid-demo">
+                <div class="cid-card">
+                  <div class="cid-card__row">
+                    <h3 class="cid-card__title">A2-14 · Copiar ID</h3>
+                    <button type="button" class="copy-id" data-copy-text="A2-14 Copiar ID" aria-label="Copiar A2-14 Copiar ID"><span class="copy-id__icon" aria-hidden="true"><svg class="copy-id__glyph copy-id__glyph--note" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3.2" y="1.8" width="10.2" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M6 1.8v12.4" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M8.4 5.4h3M8.4 8h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><svg class="copy-id__glyph copy-id__glyph--check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="copy-id__label" aria-hidden="true">Copiar ID</span><span class="copy-id__status" role="status" aria-live="polite"></span></button>
+                  </div>
+                  <p class="cid-card__text">Clique no botão, ou foque-o e pressione Enter ou Espaço, para copiar «A2-14 Copiar ID» e ver a animação.</p>
+                </div>
+                <p class="cid-out">Último texto copiado: <code data-cid-out>—</code></p>
+                <ul class="cid-steps" aria-label="Estados do botão">
+                  <li><strong>Repouso</strong> Caderno e «Copiar ID».</li>
+                  <li><strong>Copiado</strong> Visto, verde, squash e «Copiado».</li>
+                  <li><strong>Volta</strong> Depois de 1,8 s, retorna ao repouso.</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>styles/A2-14-copy-id.css</code>
+                <code>scripts/A2-14-copy-id.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Ao lado do título de um item de catálogo, documentação ou biblioteca de componentes, quando quem lê precisa levar o ID e o nome exatos para outro lugar.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Botão</dt><dd><code>button.copy-id[data-copy-text]</code></dd>
+                <dt>Cópia</dt><dd><code>navigator.clipboard</code>; se falhar, <code>textarea</code> + <code>document.execCommand("copy")</code></dd>
+                <dt>Estados</dt><dd><code>.is-copied</code> com <code>.is-squash</code>; <code>.is-failed</code> na falha</dd>
+                <dt>Anúncio</dt><dd><code>.copy-id__status[role="status"][aria-live="polite"]</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Botão <code>.copy-id</code> com <code>data-copy-text</code>, ícone de caderno e rótulo «Copiar ID». No sucesso, ícone de visto, cor verde, squash curto e rótulo «Copiado» por 1,8 s.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>.copy-id[data-copy-text]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--copy-id-accent</code>, <code>--copy-id-ok</code>, <code>--copy-id-line</code>, <code>--copy-id-surface</code></li>
+                    <li><strong>Extração:</strong> <code>styles/A2-14-copy-id.css</code> + <code>scripts/A2-14-copy-id.js</code> + o <code>&lt;button class="copy-id"&gt;</code> ao lado do título</li>
+                  </ul>
+                  <p>Documentação para replicar A2-14: comentários em <code>styles/A2-14-copy-id.css</code> e <code>scripts/A2-14-copy-id.js</code>.</p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Referências relacionadas">
+                <a class="related-chip" href="#checkmark-draw">A1-24 · Checkmark draw</a>
+                <a class="related-chip" href="#toggle-squash">A1-01 · Toggle squash</a>
+                <a class="related-chip" href="#toasts-notifications">A2-12 · Toasts &amp; Inline Alerts</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       <footer class="colophon">
         <h2>Uma referência, dois arquivos.</h2>
-        <p>Cada item tem CSS e JS próprios com o ID no nome: os gestos, <code>styles/A1-NN-id.css</code> e <code>scripts/A1-NN-id.js</code> (A1-01..A1-31); os componentes, <code>styles/A2-NN-id.css</code> e <code>scripts/A2-NN-id.js</code> (A2-01..A2-13). O HTML de cada item é a <code>&lt;section&gt;</code> dele nesta página. Para copiar uma referência, leve o miolo do <code>.pattern__stage</code> e o CSS e o JS dela; a documentação para replicar está nos comentários do CSS e do JS.</p>
+        <p>Cada item tem CSS e JS próprios com o ID no nome: os gestos, <code>styles/A1-NN-id.css</code> e <code>scripts/A1-NN-id.js</code> (A1-01..A1-31); os componentes, <code>styles/A2-NN-id.css</code> e <code>scripts/A2-NN-id.js</code> (A2-01..A2-14). O HTML de cada item é a <code>&lt;section&gt;</code> dele nesta página. Para copiar uma referência, leve o miolo do <code>.pattern__stage</code> e o CSS e o JS dela; a documentação para replicar está nos comentários do CSS e do JS.</p>
       </footer>
     </main>
   </div>
