@@ -1,8 +1,25 @@
+<div align="center">
+
 # Índice Mestre para Agentes — Atelier
 
-Ponto de entrada canônico para agentes de desenvolvimento e humanos que leem, auditam ou extraem referências do **Atelier** (`FredericoPurri/good-ux`).
+**Ponto de entrada canônico** para agentes de desenvolvimento e humanos que leem, auditam ou extraem referências do **Atelier** (`FredericoPurri/good-ux`).
 
-Total consolidado: **80 referências vivas** (**29 Website** · **44 Application** · **7 Foundation**), distribuídas em **12 páginas HTML** 100% offline (`file://`), cada uma com documentação técnica e **REPRODUCTION CONTRACT** (perguntas `1.` a `10.`).
+**80 referências vivas** · **29 Website** · **44 Application** · **7 Foundation** · 12 páginas HTML abertas por `file://`
+
+[Visão geral](../README.md) · [Mapa das páginas](#3-mapa-das-12-páginas-html) · [Website](#4-website--29-referências) · [Application](#5-application--44-referências-31-gestos-originais--13-componentes-funcionais) · [Foundation](#6-foundation--7-referências-foundationindexhtml) · [Modelo de ficha](_MODELO-COMPONENTE.md)
+
+</div>
+
+[![Capa do Atelier com a busca global pelas 80 referências e os cartões dos segmentos Website, Application e Foundation](assets/hub.webp)](../index.html)
+
+Cada referência tem documentação técnica própria e um **REPRODUCTION CONTRACT** (perguntas `1.` a `10.`). Para achar uma referência, use o mapa das páginas ou vá direto ao segmento:
+
+| Segmento | Onde está o mapa | Referências | Página ao vivo |
+|---|---|---|---|
+| **Website** | [§ 4 · Website](#4-website--29-referências) | 29 | [`website/index.html`](../website/index.html) |
+| **Application** | [§ 5 · Application](#5-application--44-referências-31-gestos-originais--13-componentes-funcionais) | 44 (31 gestos originais + 13 componentes) | [`application/index.html`](../application/index.html) |
+| **Foundation** | [§ 6 · Foundation](#6-foundation--7-referências-foundationindexhtml) | 7 | [`foundation/index.html`](../foundation/index.html) |
+
 
 ## 1. Princípios de Arquitetura
 
@@ -29,9 +46,9 @@ Com as tags `<script defer>` de `data/` carregadas, os seguintes objetos globais
 |---|---|---|---|
 | Hub Geral | `index.html` | Entrada principal, busca global (80 itens) e cartões dos 3 segmentos | 80 (índice global) |
 | Website | `website/index.html` | Hub do segmento Website com filtro por categoria e texto | 29 (índice Website) |
-| Website | `website/navegacao.html` | Estrutura & Navegação | 4 |
+| Website | `website/navegacao.html` | Estrutura & Navegação | 5 |
 | Website | `website/hero.html` | Seções Hero | 3 |
-| Website | `website/banners.html` | Banners & Faixas | 3 |
+| Website | `website/banners.html` | Banners & Faixas | 2 |
 | Website | `website/galerias.html` | Carousels & Galerias | 4 |
 | Website | `website/conteudo.html` | Apresentação de Conteúdo | 7 |
 | Website | `website/conversao.html` | Conversão & Comunicação | 4 |
