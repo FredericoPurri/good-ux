@@ -1708,6 +1708,23 @@ html.is-dark [data-pattern="faq-section"] {
   min-width: 0;
 }
 
+/* O rótulo do filtro fica disponível para leitores de tela, sem aparecer.
+   A classe .skip da casca é o atalho "Ir para o conteúdo": ela posiciona o
+   elemento no topo e o desenha como uma pílula escura, que aqui cobria o texto. */
+[data-pattern="faq-section"] .faq-search-wrap > label.skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+}
+
 [data-pattern="faq-section"] .faq-search {
   width: 100%;
   box-sizing: border-box;
