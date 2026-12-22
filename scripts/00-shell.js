@@ -38,6 +38,28 @@
     return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   }
 
+  /* Texto comparável da busca: sem acentos, minúsculo e com pontuação (· , & -) trocada por espaço,
+     para que o texto copiado pelo botão Copiar ID ("A1-13 Modal open") encontre o item. */
+  function searchKey(value) {
+    return fold(value).replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  /* Onde procurar cada item do menu lateral: ID exibido, nome do menu e título completo da seção. */
+  function linkSearchText(link) {
+    var nameEl = link.querySelector(".rail__name");
+    var label = nameEl ? nameEl.dataset.label || "" : link.textContent;
+    var idEl = link.querySelector("span:not(.rail__name)");
+    var id = idEl ? idEl.textContent : "";
+    var title = "";
+    var href = link.getAttribute("href") || "";
+    if (href.charAt(0) === "#") {
+      var sec = document.getElementById(href.slice(1));
+      var heading = sec ? sec.querySelector("h1, h2, h3") : null;
+      if (heading) title = heading.textContent;
+    }
+    return searchKey(id + " " + label + " " + title + " " + link.textContent);
+  }
+
   function resolveUrl(rel) {
     if (typeof window.resolveAtelierUrl === "function") {
       return window.resolveAtelierUrl(dataRoot, rel);
@@ -100,6 +122,7 @@
     }
     var folded = fold(label);
     var at = folded.indexOf(query);
+    if (at < 0) at = folded.indexOf(searchKey(query));
     if (at < 0 || folded.length !== label.length) {
       nameEl.textContent = label;
       return;
@@ -134,14 +157,15 @@
   }
 
   function filter() {
-    var query = input ? fold(input.value.trim()) : "";
+    var query = input ? searchKey(input.value) : "";
+    var terms = query ? query.split(" ") : [];
     var count = 0;
     links.forEach(function (link) {
       var nameEl = link.querySelector(".rail__name");
-      var label = nameEl ? nameEl.dataset.label || "" : link.textContent;
       var cat = getLinkCategory(link);
       var catOk = activeCategory === "all" || !cat || cat === activeCategory;
-      var textOk = !query || fold(label).indexOf(query) !== -1;
+      var haystack = terms.length ? linkSearchText(link) : "";
+      var textOk = terms.every(function (term) { return haystack.indexOf(term) !== -1; });
       var match = catOk && textOk;
       var item = link.closest("li");
       if (item) item.hidden = !match;
