@@ -1,7 +1,7 @@
 <!--
-  ATELIER · WEBSITE — Hub completo do Segmento 01 (Sprint W3)
-  Conecta todas as 7 categorias de Website com contagens vivas
-  e índice filtrável direto de window.ATELIER_CATALOG.
+  ATELIER · WEBSITE — Hub do Segmento 01 (Craft P4)
+  Alinhado à estética editorial do portal principal (P1).
+  Funciona 100% em file:// sem build, sem requisições de rede e sem ES Modules.
 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -21,7 +21,10 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Website — Atelier</title>
-  <meta name="description" content="Hub do segmento Website do Atelier: 7 categorias de componentes 100% file:// offline com índice vivo e filtro rápido.">
+  <meta name="description" content="Hub do segmento Website do Atelier: 7 categorias de componentes 100% file:// offline com prévia editorial, índice vivo e filtro rápido.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../styles/00-base.css">
   <link rel="stylesheet" href="styles/w3-hub.css">
@@ -57,6 +60,8 @@
       <a class="rail__seg-link" href="navegacao.html"><span class="rail__seg-badge" aria-hidden="true">01</span><span class="rail__seg-label">Navegação</span></a>
       <a class="rail__seg-link" href="hero.html"><span class="rail__seg-badge" aria-hidden="true">02</span><span class="rail__seg-label">Hero</span></a>
       <a class="rail__seg-link" href="banners.html"><span class="rail__seg-badge" aria-hidden="true">03</span><span class="rail__seg-label">Banners</span></a>
+      <a class="rail__seg-link" href="galerias.html"><span class="rail__seg-badge" aria-hidden="true">04</span><span class="rail__seg-label">Galerias</span></a>
+      <a class="rail__seg-link" href="conteudo.html"><span class="rail__seg-badge" aria-hidden="true">05</span><span class="rail__seg-label">Conteúdo</span></a>
       <a class="rail__seg-link" href="conversao.html"><span class="rail__seg-badge" aria-hidden="true">06</span><span class="rail__seg-label">Conversão</span></a>
       <a class="rail__seg-link" href="visuais.html"><span class="rail__seg-badge" aria-hidden="true">07</span><span class="rail__seg-label">Visuais</span></a>
     </div>
@@ -64,41 +69,87 @@
       <li><a href="#mapa-categorias"><span>01</span> <span class="rail__name" data-label="7 Categorias">7 Categorias</span></a></li>
       <li><a href="#indice-website"><span>02</span> <span class="rail__name" data-label="Índice vivo">Índice vivo</span></a></li>
     </ol>
-    <p class="rail__foot">Website · 100% file://</p>
+    <p class="rail__foot">Website · Craft P4 · file://</p>
     <div class="rail__tools">
       <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
-        <span class="rail__dark-icon" aria-hidden="true"></span>
-        <span class="rail__dark-label">Tema escuro</span>
+        <span class="rail__dark-mark" aria-hidden="true"></span>
+        <span class="rail__dark-label rail__dark-label--light">Claro</span>
+        <span class="rail__dark-label rail__dark-label--dark">Escuro</span>
       </button>
     </div>
   </nav>
 
-  <div class="page">
-    <main id="conteudo">
-      <header class="cover">
-        <p class="eyebrow">Segmento 01 · Website</p>
-        <h1>Mapa de Website</h1>
+  <div class="app">
+    <main class="main" id="conteudo">
+      <div class="seg-bar">
+        <nav class="seg-bar__nav" aria-label="Navegação entre segmentos">
+          <a class="seg-bar__link" href="../index.html" data-root-href="index.html">Início <span class="seg-bar__count" data-catalog-count="all"></span></a>
+          <a class="seg-bar__link" href="../website/index.html" data-root-href="website/index.html" aria-current="page">Website <span class="seg-bar__count" data-catalog-count="website"></span></a>
+          <a class="seg-bar__link" href="../application/index.html" data-root-href="application/index.html">Application <span class="seg-bar__count" data-catalog-count="application"></span></a>
+          <a class="seg-bar__link" href="../foundation/index.html" data-root-href="foundation/index.html">Foundation <span class="seg-bar__count" data-catalog-count="foundation"></span></a>
+        </nav>
+        <div class="seg-bar__meta">
+          <span>Segmento 01 · Website</span>
+          <a class="seg-bar__doc" href="navegacao.html">Começar pela 01 →</a>
+        </div>
+      </div>
+
+      <header class="hero hero--hub" id="topo">
+        <div class="hero__kicker-row">
+          <p class="eyebrow">Segmento 01 · Website</p>
+          <span class="hero__folio">
+            <span class="hero__folio-dot" aria-hidden="true"></span>
+            <strong data-whub-folio-total>29</strong> referências · <strong data-whub-folio-cats>7</strong> categorias
+          </span>
+        </div>
+        <h1>Páginas públicas com <em>alma editorial.</em></h1>
         <p class="lede">
-          Hub vivo das 7 categorias de componentes para sites e landing pages — cada referência com variações reais, acessibilidade auditada, tema claro/escuro e contrato de reprodução 100% <code>file://</code> offline.
+          Sete categorias vivas para sites, vitrines e landing pages — da primeira dobra ao fechamento de conversão, com movimento calibrado, acessibilidade auditada e contrato 100% <code>file://</code> offline.
         </p>
-        <div class="whub-stats">
-          <span class="whub-stat"><strong data-whub-total>0</strong> referências carregadas</span>
-          <span class="whub-stat"><strong data-whub-ready-cats>0 / 7</strong> categorias ativas</span>
-          <span class="whub-stat"><strong>100%</strong> file:// offline</span>
+        <div class="hero__metrics">
+          <div class="hero__metric">
+            <strong class="whub-metric__val" data-whub-total>0</strong>
+            <span class="whub-metric__lbl">referências ativas</span>
+          </div>
+          <div class="hero__metric">
+            <strong class="whub-metric__val" data-whub-ready-cats>7 / 7</strong>
+            <span class="whub-metric__lbl">categorias no ar</span>
+          </div>
+          <div class="hero__metric">
+            <strong class="whub-metric__val">100%</strong>
+            <span class="whub-metric__lbl">file:// offline</span>
+          </div>
         </div>
       </header>
 
-      <section id="mapa-categorias" aria-label="As 7 categorias de Website">
+      <section class="whub-section" id="mapa-categorias" aria-label="As 7 categorias de Website">
+        <div class="whub-section__head">
+          <div>
+            <p class="whub-section__kicker">Mapa editorial</p>
+            <h2>Sete salas do segmento Website</h2>
+          </div>
+          <p class="whub-section__note">Cada página traz variações reais, tema claro/escuro e respeito a <code>prefers-reduced-motion</code>.</p>
+        </div>
         <div class="whub-cats" data-whub-cats></div>
       </section>
 
       <section class="whub-index" id="indice-website" aria-label="Índice vivo de Website">
         <div class="whub-index__head">
-          <h2>Índice vivo de referências</h2>
-          <p class="cue" data-whub-status role="status" aria-live="polite">Carregando catálogo de Website…</p>
+          <div>
+            <p class="whub-section__kicker">Catálogo filtrável</p>
+            <h2>Índice vivo de referências</h2>
+          </div>
+          <p class="whub-index__status" data-whub-status role="status" aria-live="polite">Carregando catálogo de Website…</p>
         </div>
         <div class="whub-controls">
-          <input class="whub-search" type="search" placeholder="Filtrar por nome, tag, código (ex.: W3-01, cta, parallax)…" aria-label="Filtrar referências de Website" data-whub-search>
+          <div class="whub-search-wrap">
+            <svg class="whub-search-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="M16 16.5 L20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <input class="whub-search" type="search" size="1" placeholder="Filtrar por nome, tag, código (ex.: W3-01, cta, parallax, hero)…" aria-label="Filtrar referências de Website" data-whub-search autocomplete="off">
+            <button type="button" class="whub-search-clear" data-whub-clear hidden>Limpar</button>
+          </div>
           <div class="whub-chips" data-whub-chips role="group" aria-label="Filtrar por categoria"></div>
         </div>
         <div class="whub-list" data-whub-list></div>
@@ -106,7 +157,7 @@
 
       <footer class="colophon">
         <h2>Voltar ao portal</h2>
-        <p>Acesse o <a href="../index.html" data-root-href="index.html">Hub principal</a> para busca global ou explore <a href="../application/index.html" data-root-href="application/index.html">Application</a>.</p>
+        <p>Acesse o <a href="../index.html" data-root-href="index.html">Hub principal</a> para busca global ou explore <a href="../application/index.html" data-root-href="application/index.html">Application</a> e <a href="../foundation/index.html" data-root-href="foundation/index.html">Foundation</a>.</p>
       </footer>
     </main>
   </div>

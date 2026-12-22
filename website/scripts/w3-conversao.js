@@ -1,240 +1,343 @@
 /* ============================================================
-   ATELIER · WEBSITE · W3 — Conversão e Comunicação
-   4 IIFEs independentes (cta-section, newsletter-capture,
-   contact-section, trust-social-proof). 100% file:// offline.
+   ATELIER · WEBSITE · P4 — Conversão & Comunicação
+   Abas acessíveis, luz radial --mx/--my, validação gentil com
+   micro-shake + visto SVG, contador progressivo e contagem suave.
+   100% file:// offline.
    ============================================================ */
-
-/* 01. CTA Section */
 (function () {
   "use strict";
-  const root = document.querySelector('[data-pattern="cta-section"]');
-  if (!root) return;
 
-  const status = root.querySelector("[data-cta-status]");
-  const buttons = root.querySelectorAll("[data-cta-action]");
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const label = btn.getAttribute("data-cta-action") || btn.textContent.trim();
-      if (status) {
-        status.textContent = "Ação acionada: «" + label + "» (simulação local sem navegação).";
-      }
-    });
-  });
-})();
+  function initVariantTabs() {
+    var groups = document.querySelectorAll("[data-variant-tabs]");
+    groups.forEach(function (group) {
+      var tabs = Array.prototype.slice.call(group.querySelectorAll("[data-variant-target]"));
+      var stage = group.closest(".pattern__stage") || group.parentElement;
 
-/* 02. Newsletter Capture */
-(function () {
-  "use strict";
-  const root = document.querySelector('[data-pattern="newsletter-capture"]');
-  if (!root) return;
-
-  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-  function validateField(input, errEl, message) {
-    const val = (input.value || "").trim();
-    const isEmail = input.type === "email";
-    const ok = isEmail ? emailRe.test(val) : val.length >= 2;
-    input.setAttribute("aria-invalid", ok ? "false" : "true");
-    if (errEl) errEl.textContent = ok ? "" : message;
-    return ok;
-  }
-
-  /* Variação A: newsletter direta */
-  const simpleForm = root.querySelector("[data-nl-simple]");
-  if (simpleForm) {
-    const email = simpleForm.querySelector("[data-nl-email]");
-    const err = simpleForm.querySelector("[data-nl-email-err]");
-    const consent = simpleForm.querySelector("[data-nl-consent]");
-    const fb = simpleForm.querySelector("[data-nl-feedback]");
-
-    if (email) {
-      email.addEventListener("input", function () {
-        if (email.getAttribute("aria-invalid") === "true") {
-          validateField(email, err, "Informe um e-mail válido (ex.: nome@empresa.com).");
+      function activate(tab, moveFocus) {
+        var target = tab.getAttribute("data-variant-target");
+        tabs.forEach(function (t) {
+          var isOn = t === tab;
+          t.setAttribute("aria-selected", isOn ? "true" : "false");
+          t.tabIndex = isOn ? 0 : -1;
+        });
+        if (stage) {
+          stage.querySelectorAll("[data-variant-panel]").forEach(function (panel) {
+            panel.hidden = panel.getAttribute("data-variant-panel") !== target;
+          });
         }
+        if (moveFocus) tab.focus();
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener("click", function () {
+          activate(tab, false);
+        });
+        tab.addEventListener("keydown", function (e) {
+          var next = idx;
+          if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+          else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = tabs.length - 1;
+          else return;
+          e.preventDefault();
+          activate(tabs[next], true);
+        });
       });
-    }
-
-    simpleForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const ok = email ? validateField(email, err, "Informe um e-mail válido (ex.: nome@empresa.com).") : false;
-      if (!ok) {
-        if (fb) {
-          fb.setAttribute("data-state", "err");
-          fb.textContent = "Corrija o campo de e-mail para concluir a inscrição.";
-        }
-        if (email) email.focus();
-        return;
-      }
-      const opted = consent && consent.checked ? "com resumo semanal" : "apenas lançamentos essenciais";
-      if (fb) {
-        fb.setAttribute("data-state", "ok");
-        fb.textContent = "Inscrição confirmada para " + email.value.trim() + " (" + opted + ").";
-      }
-      simpleForm.reset();
-      if (email) email.setAttribute("aria-invalid", "false");
     });
   }
 
-  /* Variação B: lead-gen multi-campo */
-  const leadForm = root.querySelector("[data-nl-lead]");
-  if (leadForm) {
-    const nameEl = leadForm.querySelector("[data-nl-name]");
-    const nameErr = leadForm.querySelector("[data-nl-name-err]");
-    const mailEl = leadForm.querySelector("[data-nl-lead-email]");
-    const mailErr = leadForm.querySelector("[data-nl-lead-email-err]");
-    const topicEl = leadForm.querySelector("[data-nl-topic]");
-    const topicErr = leadForm.querySelector("[data-nl-topic-err]");
-    const fb = leadForm.querySelector("[data-nl-lead-feedback]");
+  function triggerShake(el) {
+    if (!el || reducedMotion) return;
+    el.classList.remove("is-shaking");
+    void el.offsetWidth;
+    el.classList.add("is-shaking");
+  }
 
-    if (nameEl) {
-      nameEl.addEventListener("input", function () {
-        if (nameEl.getAttribute("aria-invalid") === "true") {
-          validateField(nameEl, nameErr, "Informe seu nome (mínimo 2 caracteres).");
-        }
-      });
-    }
-    if (mailEl) {
-      mailEl.addEventListener("input", function () {
-        if (mailEl.getAttribute("aria-invalid") === "true") {
-          validateField(mailEl, mailErr, "Informe um e-mail corporativo válido.");
-        }
-      });
-    }
-    if (topicEl) {
-      topicEl.addEventListener("change", function () {
-        if (topicEl.getAttribute("aria-invalid") === "true") {
-          validateField(topicEl, topicErr, "Escolha um interesse principal.");
-        }
-      });
-    }
+  function isValidEmail(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || "").trim());
+  }
 
-    leadForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const okName = nameEl ? validateField(nameEl, nameErr, "Informe seu nome (mínimo 2 caracteres).") : false;
-      const okMail = mailEl ? validateField(mailEl, mailErr, "Informe um e-mail corporativo válido.") : false;
-      const okTopic = topicEl ? validateField(topicEl, topicErr, "Escolha um interesse principal.") : false;
-      if (!okName || !okMail || !okTopic) {
-        if (fb) {
-          fb.setAttribute("data-state", "err");
-          fb.textContent = "Revise os campos destacados antes de enviar.";
+  /* --- W3-01 · CTA Section --- */
+  function initCtaSection() {
+    var sec = document.querySelector('[data-pattern="cta-section"]');
+    if (!sec) return;
+    var statusEl = sec.querySelector("[data-cta-status]");
+
+    sec.querySelectorAll("[data-cta-glow]").forEach(function (box) {
+      box.addEventListener("pointermove", function (e) {
+        var r = box.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var mx = ((e.clientX - r.left) / r.width) * 100;
+        var my = ((e.clientY - r.top) / r.height) * 100;
+        box.style.setProperty("--mx", mx.toFixed(1) + "%");
+        box.style.setProperty("--my", my.toFixed(1) + "%");
+      });
+    });
+
+    sec.querySelectorAll("[data-cta-action]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (statusEl) {
+          statusEl.textContent = "Ação registrada: " + btn.getAttribute("data-cta-action") + ".";
         }
-        const firstBad = leadForm.querySelector('[aria-invalid="true"]');
-        if (firstBad && typeof firstBad.focus === "function") firstBad.focus();
-        return;
-      }
-      if (fb) {
-        fb.setAttribute("data-state", "ok");
-        fb.textContent = "Lead registrado para " + nameEl.value.trim() + " (" + topicEl.options[topicEl.selectedIndex].text + ").";
-      }
-      leadForm.reset();
-      [nameEl, mailEl, topicEl].forEach(function (el) {
-        if (el) el.setAttribute("aria-invalid", "false");
       });
     });
   }
-})();
 
-/* 03. Contact Section */
-(function () {
-  "use strict";
-  const root = document.querySelector('[data-pattern="contact-section"]');
-  if (!root) return;
+  /* --- W3-02 · Newsletter & Lead Capture --- */
+  function validateField(input, form) {
+    var name = input.name;
+    var errEl = form.querySelector('[data-field-error="' + name + '"]');
+    var msg = "";
+    if (input.type === "checkbox") {
+      if (input.required && !input.checked) msg = "Confirme o consentimento para continuar.";
+    } else if (input.type === "email") {
+      if (!input.value.trim()) msg = "Informe seu e-mail.";
+      else if (!isValidEmail(input.value)) msg = "Digite um e-mail válido (ex.: nome@empresa.com).";
+    } else if (input.tagName === "SELECT") {
+      if (input.required && !input.value) msg = "Selecione uma opção.";
+    } else {
+      if (input.required && input.value.trim().length < 2) msg = "Preencha este campo com pelo menos 2 caracteres.";
+    }
 
-  const form = root.querySelector("[data-ct-form]");
-  const nameEl = root.querySelector("[data-ct-name]");
-  const subjectEl = root.querySelector("[data-ct-subject]");
-  const msgEl = root.querySelector("[data-ct-message]");
-  const counter = root.querySelector("[data-ct-counter]");
-  const status = root.querySelector("[data-ct-status]");
-  const maxLen = 280;
-
-  function updateCounter() {
-    if (!msgEl || !counter) return;
-    const len = msgEl.value.length;
-    counter.textContent = len + " / " + maxLen;
+    if (errEl) errEl.textContent = msg;
+    if (msg) {
+      input.setAttribute("aria-invalid", "true");
+      input.classList.remove("is-valid");
+      return false;
+    }
+    input.removeAttribute("aria-invalid");
+    if (input.type !== "checkbox") input.classList.add("is-valid");
+    return true;
   }
 
-  if (msgEl) {
-    msgEl.addEventListener("input", function () {
+  function initNewsletter() {
+    var sec = document.querySelector('[data-pattern="newsletter-capture"]');
+    if (!sec) return;
+
+    sec.querySelectorAll("[data-nl-form]").forEach(function (form) {
+      var kind = form.getAttribute("data-nl-form");
+      var successBox = sec.querySelector('[data-nl-success="' + kind + '"]');
+      var resetBtn = sec.querySelector('[data-nl-reset="' + kind + '"]');
+      var submitBtn = form.querySelector("[data-nl-submit]");
+      var inputs = Array.prototype.slice.call(form.querySelectorAll("input, select"));
+
+      inputs.forEach(function (inp) {
+        var evt = inp.type === "checkbox" || inp.tagName === "SELECT" ? "change" : "input";
+        inp.addEventListener(evt, function () {
+          if (inp.getAttribute("aria-invalid") === "true" || inp.value.trim() !== "") {
+            validateField(inp, form);
+          }
+        });
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var firstBad = null;
+        inputs.forEach(function (inp) {
+          if (!validateField(inp, form) && !firstBad) firstBad = inp;
+        });
+        if (firstBad) {
+          triggerShake(firstBad.closest(".nl-field") || firstBad);
+          firstBad.focus();
+          return;
+        }
+        if (submitBtn) submitBtn.classList.add("is-done");
+        var emailInp = form.querySelector('input[type="email"]');
+        var showSuccess = function () {
+          form.hidden = true;
+          if (successBox) {
+            var msgEl = successBox.querySelector("[data-nl-success-msg]");
+            if (msgEl && emailInp) {
+              msgEl.textContent = "Confirmação enviada para " + emailInp.value.trim() + ".";
+            }
+            successBox.hidden = false;
+          }
+        };
+        if (reducedMotion) showSuccess();
+        else window.setTimeout(showSuccess, 420);
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          form.reset();
+          form.hidden = false;
+          if (submitBtn) submitBtn.classList.remove("is-done");
+          inputs.forEach(function (inp) {
+            inp.removeAttribute("aria-invalid");
+            inp.classList.remove("is-valid");
+          });
+          form.querySelectorAll("[data-field-error]").forEach(function (el) { el.textContent = ""; });
+          if (successBox) successBox.hidden = true;
+          if (inputs[0]) inputs[0].focus();
+        });
+      }
+    });
+  }
+
+  /* --- W3-03 · Contact Section --- */
+  function initContact() {
+    var sec = document.querySelector('[data-pattern="contact-section"]');
+    if (!sec) return;
+
+    var form = sec.querySelector("[data-ct-form]");
+    var successBox = sec.querySelector("[data-ct-success]");
+    var resetBtn = sec.querySelector("[data-ct-reset]");
+    var submitBtn = sec.querySelector("[data-ct-submit]");
+    var textarea = sec.querySelector("#ct-message");
+    var counter = sec.querySelector("[data-ct-counter]");
+    var meter = sec.querySelector("[data-ct-meter]");
+
+    function updateCounter() {
+      if (!textarea || !counter || !meter) return;
+      var len = textarea.value.length;
+      var max = parseInt(textarea.getAttribute("maxlength") || "320", 10);
+      var pct = Math.min(100, (len / max) * 100);
+      counter.textContent = len + " / " + max;
+      meter.style.width = pct.toFixed(1) + "%";
+      var isMax = len >= max;
+      var isWarn = !isMax && len >= Math.floor(max * 0.8);
+      counter.classList.toggle("is-warn", isWarn);
+      counter.classList.toggle("is-max", isMax);
+      meter.classList.toggle("is-warn", isWarn);
+      meter.classList.toggle("is-max", isMax);
+    }
+
+    if (textarea) {
+      textarea.addEventListener("input", updateCounter);
       updateCounter();
-      if (msgEl.getAttribute("aria-invalid") === "true" && msgEl.value.trim().length >= 10) {
-        msgEl.setAttribute("aria-invalid", "false");
-      }
-    });
-    updateCounter();
-  }
+    }
 
-  if (nameEl) {
-    nameEl.addEventListener("input", function () {
-      if (nameEl.getAttribute("aria-invalid") === "true" && nameEl.value.trim().length >= 2) {
-        nameEl.setAttribute("aria-invalid", "false");
-      }
-    });
-  }
+    if (form) {
+      var fields = Array.prototype.slice.call(form.querySelectorAll("input, select, textarea"));
+      fields.forEach(function (inp) {
+        var evt = inp.tagName === "SELECT" ? "change" : "input";
+        inp.addEventListener(evt, function () {
+          if (inp.getAttribute("aria-invalid") === "true" || inp.value.trim() !== "") {
+            validateField(inp, form);
+          }
+        });
+      });
 
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const okName = nameEl && nameEl.value.trim().length >= 2;
-      const okSub = subjectEl && subjectEl.value.trim().length >= 2;
-      const okMsg = msgEl && msgEl.value.trim().length >= 10;
-
-      if (nameEl) nameEl.setAttribute("aria-invalid", okName ? "false" : "true");
-      if (subjectEl) subjectEl.setAttribute("aria-invalid", okSub ? "false" : "true");
-      if (msgEl) msgEl.setAttribute("aria-invalid", okMsg ? "false" : "true");
-
-      if (!okName || !okSub || !okMsg) {
-        if (status) {
-          status.setAttribute("data-state", "err");
-          status.textContent = "Preencha nome, assunto e uma mensagem com pelo menos 10 caracteres.";
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var firstBad = null;
+        fields.forEach(function (inp) {
+          if (!validateField(inp, form) && !firstBad) firstBad = inp;
+        });
+        if (firstBad) {
+          triggerShake(firstBad.closest(".nl-field") || firstBad);
+          firstBad.focus();
+          return;
         }
-        const bad = form.querySelector('[aria-invalid="true"]');
-        if (bad && typeof bad.focus === "function") bad.focus();
-        return;
-      }
+        if (submitBtn) submitBtn.classList.add("is-done");
+        var nameInp = form.querySelector("#ct-name");
+        var finish = function () {
+          form.hidden = true;
+          if (successBox) {
+            var msgEl = successBox.querySelector("[data-ct-success-msg]");
+            if (msgEl && nameInp) {
+              msgEl.textContent = "Obrigado, " + nameInp.value.trim() + "! Responderemos em até 4h úteis.";
+            }
+            successBox.hidden = false;
+          }
+        };
+        if (reducedMotion) finish();
+        else window.setTimeout(finish, 420);
+      });
 
-      if (status) {
-        status.setAttribute("data-state", "ok");
-        status.textContent = "Mensagem enviada sobre «" + subjectEl.options[subjectEl.selectedIndex].text + "». Retorno estimado em até 2h úteis.";
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          form.reset();
+          form.hidden = false;
+          if (submitBtn) submitBtn.classList.remove("is-done");
+          fields.forEach(function (inp) {
+            inp.removeAttribute("aria-invalid");
+            inp.classList.remove("is-valid");
+          });
+          form.querySelectorAll("[data-field-error]").forEach(function (el) { el.textContent = ""; });
+          if (successBox) successBox.hidden = true;
+          updateCounter();
+          if (fields[0]) fields[0].focus();
+        });
       }
-      form.reset();
-      updateCounter();
+    }
+
+    var quickStatus = sec.querySelector("[data-ct-quick-status]");
+    sec.querySelectorAll("[data-ct-quick]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        if (quickStatus) quickStatus.textContent = card.getAttribute("data-ct-quick");
+      });
     });
   }
 
-  const copyStatus = root.querySelector("[data-ct-copy-status]");
-  root.querySelectorAll("[data-ct-copy]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const value = btn.getAttribute("data-ct-copy") || "";
-      if (copyStatus) {
-        copyStatus.textContent = "Canal selecionado: " + value + " (pronto para copiar ou acionar).";
-      }
-    });
-  });
-})();
+  /* --- W3-04 · Trust & Social Proof --- */
+  function initTrust() {
+    var sec = document.querySelector('[data-pattern="trust-social-proof"]');
+    if (!sec) return;
+    var vals = Array.prototype.slice.call(sec.querySelectorAll("[data-count-to]"));
+    var replayBtn = sec.querySelector("[data-tr-replay]");
 
-/* 04. Trust & Social Proof */
-(function () {
-  "use strict";
-  const root = document.querySelector('[data-pattern="trust-social-proof"]');
-  if (!root) return;
+    function formatVal(el, num) {
+      var prefix = el.getAttribute("data-count-prefix") || "";
+      var suffix = el.getAttribute("data-count-suffix") || "";
+      var dec = parseInt(el.getAttribute("data-count-decimals") || "0", 10);
+      return prefix + num.toFixed(dec) + suffix;
+    }
 
-  const events = [
-    "Equipe de Produto em Belo Horizonte ativou o plano Estúdio há 4 min.",
-    "Time de Design em Curitiba publicou 12 componentes acessíveis há 11 min.",
-    "Estúdio editorial em Florianópolis concluiu auditoria WCAG AA há 19 min."
-  ];
-  let idx = 0;
+    function animateCounts() {
+      vals.forEach(function (el) {
+        var target = parseFloat(el.getAttribute("data-count-to") || "0");
+        if (reducedMotion) {
+          el.textContent = formatVal(el, target);
+          return;
+        }
+        var start = performance.now();
+        var dur = 760;
+        function step(now) {
+          var t = Math.min(1, (now - start) / dur);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = formatVal(el, target * eased);
+          if (t < 1) requestAnimationFrame(step);
+          else el.textContent = formatVal(el, target);
+        }
+        requestAnimationFrame(step);
+      });
+    }
 
-  const activityEl = root.querySelector("[data-tr-activity]");
-  const nextBtn = root.querySelector("[data-tr-next]");
+    if ("IntersectionObserver" in window && !reducedMotion) {
+      var done = false;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !done) {
+            done = true;
+            animateCounts();
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      io.observe(sec);
+    } else {
+      animateCounts();
+    }
 
-  if (nextBtn && activityEl) {
-    nextBtn.addEventListener("click", function () {
-      idx = (idx + 1) % events.length;
-      activityEl.textContent = events[idx];
-    });
+    if (replayBtn) {
+      replayBtn.addEventListener("click", animateCounts);
+    }
+  }
+
+  function init() {
+    initVariantTabs();
+    initCtaSection();
+    initNewsletter();
+    initContact();
+    initTrust();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 })();
