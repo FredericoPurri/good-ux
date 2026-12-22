@@ -1,0 +1,272 @@
+/* ============================================================
+   A1-17 · Sidebar collapse
+   Escopo: [data-pattern="sidebar-collapse"]
+   Arquivos: styles/A1-17-sidebar-collapse.css + scripts/A1-17-sidebar-collapse.js
+   HTML: <section id="sidebar-collapse"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-17-sidebar-collapse.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="sidebar-collapse"]
+   
+   A barra deste exemplo, não o trilho do catálogo.
+   Aberta: 160px, ícone e nome. Recolhida: 64px, só o ícone.
+   O nome continua no botão. display:none tiraria o rótulo.
+   
+   .is-collapsed no .sb
+   aria-expanded no botão que recolhe
+   
+   A barra é cromado escuro nos dois temas. --ink e --white
+   trocam no escuro, e usá-los aqui deixava ícone claro
+   em fundo claro. O miolo é que acompanha a página.
+
+   O QUE É E QUANDO USAR
+   - Descrição: A barra do aplicativo cede a largura. Os ícones ficam. Os nomes continuam no botão, só saem da vista.
+   - Objetivo: Recolher a barra lateral de navegação de 160px para 64px (somente ícones) sem perder acessibilidade dos rótulos nem quebrar o fluxo do painel de conteúdo.
+   - Casos de utilização:
+     - Aplicações desktop com navegação lateral fixa onde o usuário quer ganhar espaço horizontal para tabelas ou editores.
+     - Painéis com 4 a 8 seções principais identificáveis por ícone + rótulo curto.
+     - Quando não usar: Telas mobile onde a barra não cabe fixa ao lado do conteúdo (use offcanvas A1-30).
+
+   ESTRUTURA
+   - Anatomia:
+     - div.sb[data-sb]: layout de duas colunas (160px 1fr → 64px 1fr com .is-collapsed).
+     - button[data-sb-toggle][aria-expanded][aria-controls]: alterna o estado recolhido.
+     - Navegação com botões [data-sb-item][aria-current]: cada item tem ícone (aria-hidden="true") e texto preservado no botão (oculto visualmente ao recolher).
+     - Painel [data-sb-title] e [data-sb-copy] + [data-sb-status].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="sidebar-collapse"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-sb, data-sb-toggle, data-sb-item, data-sb-title, data-sb-copy, data-sb-status, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-expanded, aria-controls, aria-hidden, aria-label, aria-current) e papéis (Sem role customizado (usa semântica nativa das tags)) mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="sidebar-collapse"] e os seletores data-* consultados em scripts/A1-17-sidebar-collapse.js (data-pattern, data-sb, data-sb-toggle, data-sb-title, data-sb-copy, data-sb-status, data-sb-item).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="sidebar-collapse"] -->
+       <div data-pattern="sidebar-collapse">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="sb" data-sb>
+       <div class="sb__bar">
+       <button type="button" class="sb__toggle" data-sb-toggle aria-expanded="true" aria-controls="sb-nav">
+       <span class="sb__grip" aria-hidden="true"></span>
+       <span class="sb__toggle-text">Recolher</span>
+       </button>
+       <nav class="sb__nav" id="sb-nav" aria-label="Seções do exemplo">
+       <button type="button" class="sb__item" data-sb-item aria-current="page">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 L12 5 L20 11.5 V19.5 H15.2 V14.2 H8.8 V19.5 H4 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+       <span class="sb__label">Início</span>
+       </button>
+       <button type="button" class="sb__item" data-sb-item>
+       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="1.4" fill="currentColor"></circle><circle cx="12" cy="8" r="1.4" fill="currentColor"></circle><circle cx="17" cy="8" r="1.4" fill="currentColor"></circle><circle cx="7" cy="13" r="1.4" fill="currentColor"></circle><circle cx="12" cy="13" r="1.4" fill="currentColor"></circle><circle cx="17" cy="13" r="1.4" fill="currentColor"></circle><circle cx="7" cy="18" r="1.4" fill="currentColor"></circle><circle cx="12" cy="18" r="1.4" fill="currentColor"></circle><circle cx="17" cy="18" r="1.4" fill="currentColor"></circle></svg>
+       <span class="sb__label">Gestos</span>
+       </button>
+       <button type="button" class="sb__item" data-sb-item>
+       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M8 8.5 H16 M8 12.5 H14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+       <span class="sb__label">Ficha</span>
+       </button>
+       <button type="button" class="sb__item" data-sb-item>
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8 H20 M4 16 H20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="9" cy="8" r="2.1" fill="currentColor"></circle><circle cx="15" cy="16" r="2.1" fill="currentColor"></circle></svg>
+       <span class="sb__label">Ajustes</span>
+       </button>
+       </nav>
+       </div>
+       <div class="sb__main">
+       <p class="sb__kicker">Seção</p>
+       <p class="sb__title" data-sb-title>Início</p>
+       <p class="sb__copy" data-sb-copy>A casa do atelier, com a mesa posta.</p>
+       </div>
+       </div>
+       <p class="cue" data-sb-status>A barra está aberta.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: width: min(100%, 520px), height: 320px, min-width: 0, width: 100%, height: 56px, width: 8px, height: 8px, height: 42px, width: 18px, height: 18px
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 12px, padding: 0 18px, gap: 0, padding: 0, gap: 4px, padding: 10px, padding: 0 10px, padding: 28px 22px
+   - Posicionamento: display: grid, grid-template-columns: 160px minmax(0, 1fr), grid-template-columns: 64px minmax(0, 1fr), display: flex, position: relative, align-items: center, justify-content: center, position: absolute
+   - Tipografia: font-size: 0.72rem, letter-spacing: 0.16em, font-family: var(--serif, Georgia, serif), font-weight: 560, font-size: 2rem, letter-spacing: -0.04em, line-height: 1, font-size: 1.45rem
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --sb-bar, --sb-on, --sb-soft, --sb-panel, --sb-bar, --sb-on, --sb-soft, --sb-panel.
+     - Tema escuro: html.is-dark [data-pattern="sidebar-collapse"] { --sb-bar: #100e0c; --sb-on: #f4efe8; --sb-soft: rgba(244, 239, 232, 0.72); --sb-panel: var(--white, #2a2420); }
+   - Bordas: border-radius: 22px, border: 0, border-radius: 12px
+   - Sombras: box-shadow: 0 18px 44px rgba(28, 23, 20, 0.08)
+   - Animações: transition: grid-template-columns 280ms cubic-bezier(0.2, 0.8, 0.2, 1);; transition: rotate 280ms ease;; transition: none;
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="sidebar-collapse"] {
+  --sb-bar: #1c1714;
+  --sb-on: #fffcf7;
+  --sb-soft: rgba(255, 252, 247, 0.72);
+  --sb-panel: var(--white, #fffcf7);
+}
+
+html.is-dark [data-pattern="sidebar-collapse"] {
+  --sb-bar: #100e0c;
+  --sb-on: #f4efe8;
+  --sb-soft: rgba(244, 239, 232, 0.72);
+  --sb-panel: var(--white, #2a2420);
+}
+
+[data-pattern="sidebar-collapse"] .sb {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  width: min(100%, 520px);
+  height: 320px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--sb-panel);
+  box-shadow: 0 18px 44px rgba(28, 23, 20, 0.08);
+  transition: grid-template-columns 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="sidebar-collapse"] .sb.is-collapsed {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+
+[data-pattern="sidebar-collapse"] .sb__bar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--sb-bar);
+  color: var(--sb-on);
+}
+
+[data-pattern="sidebar-collapse"] .sb__toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 252, 247, 0.08);
+  background: transparent;
+  color: inherit;
+}
+
+[data-pattern="sidebar-collapse"] .sb.is-collapsed .sb__toggle {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+[data-pattern="sidebar-collapse"] .sb__grip {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 135deg;
+  transition: rotate 280ms ease;
+}
+
+[data-pattern="sidebar-collapse"] .sb.is-collapsed .sb__grip { rotate: -45deg; }
+
+[data-pattern="sidebar-collapse"] .sb__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+}
+
+[data-pattern="sidebar-collapse"] .sb__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 42px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--sb-soft);
+  text-align: left;
+}
+
+[data-pattern="sidebar-collapse"] .sb__item svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+[data-pattern="sidebar-collapse"] .sb__item[aria-current="page"] {
+  background: rgba(255, 252, 247, 0.12);
+  color: var(--sb-on);
+}
+
+[data-pattern="sidebar-collapse"] .sb.is-collapsed .sb__item {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+[data-pattern="sidebar-collapse"] .sb.is-collapsed .sb__toggle-text,
+[data-pattern="sidebar-collapse"] .sb.is-collapsed .sb__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+[data-pattern="sidebar-collapse"] .sb__main {
+  min-width: 0;
+  padding: 28px 22px;
+}
+
+[data-pattern="sidebar-collapse"] .sb__kicker {
+  margin: 0;
+  color: var(--terracotta, #c24b32);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+[data-pattern="sidebar-collapse"] .sb__title {
+  margin: 8px 0 0;
+  font-family: var(--serif, Georgia, serif);
+  font-weight: 560;
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+[data-pattern="sidebar-collapse"] .sb__copy {
+  margin: 12px 0 0;
+  color: var(--ink-soft, #5e564e);
+}
+
+[data-pattern="sidebar-collapse"] .pattern__stage {
+  container-type: inline-size;
+  container-name: sb-stage;
+}
+
+@container sb-stage (max-width: 440px) {
+  [data-pattern="sidebar-collapse"] .sb:not(.is-collapsed) {
+    grid-template-columns: 118px minmax(0, 1fr);
+  }
+
+  [data-pattern="sidebar-collapse"] .sb__title { font-size: 1.45rem; }
+
+  [data-pattern="sidebar-collapse"] .sb__main { padding: 18px 12px; }
+
+  [data-pattern="sidebar-collapse"] .sb__toggle,
+  [data-pattern="sidebar-collapse"] .sb__item {
+    gap: 8px;
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 0.92rem;
+  }
+
+  [data-pattern="sidebar-collapse"] .sb__nav { padding: 8px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sidebar-collapse"] .sb,
+  [data-pattern="sidebar-collapse"] .sb__grip { transition: none; }
+}

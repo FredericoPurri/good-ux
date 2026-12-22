@@ -1,8 +1,8 @@
 <!--
-  ATELIER · FOUNDATION — Sistema de Design Vivo (Sprint F1).
+  ATELIER · FOUNDATION — Sistema de Design Vivo (F01 a F07).
   Sete categorias: cores, tipografia, espaçamento, layouts, aparência, técnico e identidade.
   100% file:// · sem build · sem fetch · sem ES Modules.
-  CSS: foundation/styles/f1-foundation.css · JS: foundation/scripts/f1-foundation.js
+  CSS/JS individuais por componente: foundation/styles/f01..f07-*.css · foundation/scripts/f01..f07-*.js
 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -32,14 +32,20 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Foundation — Atelier</title>
-  <meta name="description" content="Segmento Foundation do Ateliê: cores, tipografia, espaçamento, layouts, aparência, sistemas técnicos e identidade visual, com palcos interativos e contratos de reprodução.">
+  <meta name="description" content="Segmento Foundation do Ateliê: cores, tipografia, espaçamento, layouts, aparência, sistemas técnicos e identidade visual, com palcos interativos e instruções de reprodução nos comentários dos arquivos CSS e JS de cada item.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../styles/00-base.css">
-  <link rel="stylesheet" href="styles/f1-foundation.css">
+  <link rel="stylesheet" href="styles/F01-color-palettes.css">
+  <link rel="stylesheet" href="styles/F02-typography-system.css">
+  <link rel="stylesheet" href="styles/F03-spacing-dimensions.css">
+  <link rel="stylesheet" href="styles/F04-layout-systems.css">
+  <link rel="stylesheet" href="styles/F05-surface-appearance.css">
+  <link rel="stylesheet" href="styles/F06-technical-systems.css">
+  <link rel="stylesheet" href="styles/F07-visual-identity.css">
 
   <script defer src="../data/catalog-registry.js"></script>
   <script defer src="../data/catalog-foundation.js"></script>
@@ -50,7 +56,13 @@
   <script defer src="../data/catalog-website-w3.js"></script>
   <script defer src="../data/catalog-loader.js"></script>
   <script defer src="../scripts/00-shell.js"></script>
-  <script defer src="scripts/f1-foundation.js"></script>
+  <script defer src="scripts/F01-color-palettes.js"></script>
+  <script defer src="scripts/F02-typography-system.js"></script>
+  <script defer src="scripts/F03-spacing-dimensions.js"></script>
+  <script defer src="scripts/F04-layout-systems.js"></script>
+  <script defer src="scripts/F05-surface-appearance.js"></script>
+  <script defer src="scripts/F06-technical-systems.js"></script>
+  <script defer src="scripts/F07-visual-identity.js"></script>
 </head>
 <body data-root=".." data-segment="foundation">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -90,15 +102,15 @@
     <p class="rail__empty" data-rail-empty hidden>Nenhuma referência com esse nome.</p>
     <p class="rail__status" data-rail-status role="status">A busca está recolhida.</p>
     <ol id="rail-list">
-      <li data-category="cores"><a href="#color-palettes"><span>01</span> <span class="rail__name" data-label="Paletas &amp; Escalas">Paletas &amp; Escalas</span></a></li>
-      <li data-category="tipografia"><a href="#typography-system"><span>02</span> <span class="rail__name" data-label="Sistema Tipográfico">Sistema Tipográfico</span></a></li>
-      <li data-category="espacamento"><a href="#spacing-dimensions"><span>03</span> <span class="rail__name" data-label="Espaçamento &amp; Dimensões">Espaçamento &amp; Dimensões</span></a></li>
-      <li data-category="layouts"><a href="#layout-systems"><span>04</span> <span class="rail__name" data-label="Grids, Flex &amp; Containers">Grids, Flex &amp; Containers</span></a></li>
-      <li data-category="aparencia"><a href="#surface-appearance"><span>05</span> <span class="rail__name" data-label="Superfícies, Bordas &amp; Elevação">Superfícies, Bordas &amp; Elevação</span></a></li>
-      <li data-category="tecnico"><a href="#technical-systems"><span>06</span> <span class="rail__name" data-label="Tokens, Z-index, Motion &amp; Acessibilidade">Tokens, Z-index, Motion &amp; Acessibilidade</span></a></li>
-      <li data-category="identidade"><a href="#visual-identity"><span>07</span> <span class="rail__name" data-label="Hierarquia, Ritmo &amp; Troca de Marca">Hierarquia, Ritmo &amp; Troca de Marca</span></a></li>
+      <li data-category="cores"><a href="#color-palettes"><span>F01</span> <span class="rail__name" data-label="Paletas &amp; Escalas">Paletas &amp; Escalas</span></a></li>
+      <li data-category="tipografia"><a href="#typography-system"><span>F02</span> <span class="rail__name" data-label="Sistema Tipográfico">Sistema Tipográfico</span></a></li>
+      <li data-category="espacamento"><a href="#spacing-dimensions"><span>F03</span> <span class="rail__name" data-label="Espaçamento &amp; Dimensões">Espaçamento &amp; Dimensões</span></a></li>
+      <li data-category="layouts"><a href="#layout-systems"><span>F04</span> <span class="rail__name" data-label="Grids, Flex &amp; Containers">Grids, Flex &amp; Containers</span></a></li>
+      <li data-category="aparencia"><a href="#surface-appearance"><span>F05</span> <span class="rail__name" data-label="Superfícies, Bordas &amp; Elevação">Superfícies, Bordas &amp; Elevação</span></a></li>
+      <li data-category="tecnico"><a href="#technical-systems"><span>F06</span> <span class="rail__name" data-label="Tokens, Z-index, Motion &amp; Acessibilidade">Tokens, Z-index, Motion &amp; Acessibilidade</span></a></li>
+      <li data-category="identidade"><a href="#visual-identity"><span>F07</span> <span class="rail__name" data-label="Hierarquia, Ritmo &amp; Troca de Marca">Hierarquia, Ritmo &amp; Troca de Marca</span></a></li>
     </ol>
-    <p class="rail__foot">Sprint F1 · sistema de design vivo.</p>
+    <p class="rail__foot">F01 a F07 · sistema de design vivo.</p>
     <div class="rail__tools">
       <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
         <span class="rail__dark-mark" aria-hidden="true"></span>
@@ -131,11 +143,11 @@
       <header class="hero" id="topo">
         <p class="eyebrow">Segmento Foundation · Sistema de design vivo</p>
         <h1>Tokens, escala e <em>movimento vivo.</em></h1>
-        <p class="lede">Sete fundamentos que sustentam Website e Application: cor, tipo, espaço, layout, superfície, sistemas técnicos e identidade. Cada palco é interativo e cada ficha traz o contrato de reprodução.</p>
+        <p class="lede">Sete fundamentos que sustentam Website e Application: cor, tipo, espaço, layout, superfície, sistemas técnicos e identidade. Cada palco é interativo e as instruções de reprodução estão nos comentários dos arquivos CSS e JS de cada item.</p>
         <ul class="how">
           <li><span>01</span> O <code>data-pattern</code> é a cerca. O CSS e o script não saem de dentro dela.</li>
           <li><span>02</span> A aparência mora em variáveis locais com fallback. Trocar o tema ou a marca não muda a estrutura.</li>
-          <li><span>03</span> Copie o palco, <code>f1-foundation.css</code> e <code>f1-foundation.js</code>. Deixe o trilho e a ficha.</li>
+          <li><span>03</span> Copie o palco e os arquivos individuais <code>f0X-&lt;id&gt;.css</code> e <code>f0X-&lt;id&gt;.js</code>, que trazem as instruções de reprodução nos comentários. Deixe o trilho e as notas.</li>
         </ul>
       </header>
 
@@ -155,12 +167,27 @@
       <!-- ============================================================
            01 · CORES — Paletas & Escalas
            ============================================================ -->
+      <!-- INÍCIO F01 · Paletas & Escalas (color-palettes) · CSS: foundation/styles/F01-color-palettes.css · JS: foundation/scripts/F01-color-palettes.js -->
       <section class="pattern" id="color-palettes" data-pattern="color-palettes" data-category="cores">
-        <p class="pattern__index">01</p>
+        <p class="pattern__index">F01</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Paletas &amp; Escalas</h2>
+              <div class="f1-title-group">
+
+                <h2>F01 · Paletas &amp; Escalas</h2>
+
+                <button type="button" class="f1-copy-ref" data-f1-copy-ref="F01 Paletas &amp; Escalas" aria-label="Copiar referência F01 Paletas &amp; Escalas">
+
+                  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M10.5 5V3.4A1.4 1.4 0 0 0 9.1 2H3.4A1.4 1.4 0 0 0 2 3.4v5.7a1.4 1.4 0 0 0 1.4 1.4H5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+
+                  <span data-f1-copy-label>Copiar</span>
+
+                </button>
+
+                <span class="f1-sr-only" role="status" aria-live="polite" data-f1-copy-live></span>
+
+              </div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Cores</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -257,12 +284,14 @@
                   </div>
                   <p class="f1-status" role="status" aria-live="polite" data-cp-status></p>
                 </section>
+      <!-- FIM F01 · Paletas & Escalas (color-palettes) -->
               </div>
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>foundation/styles/f1-foundation.css</code>
-                <code>foundation/scripts/f1-foundation.js</code>
+                <code>foundation/index.html#color-palettes</code>
+                <code>foundation/styles/F01-color-palettes.css</code>
+                <code>foundation/scripts/F01-color-palettes.js</code>
               </p>
               <h3>Quando</h3>
               <p>Definir ou auditar a paleta de um produto: escalas tonais, papéis semânticos, superfícies e pares de texto/fundo antes de levar a cor para Website ou Application.</p>
@@ -287,7 +316,7 @@
                   <p><strong>Raiz:</strong> <code>[data-pattern="color-palettes"]</code> com <code>[data-cp-scales]</code>, <code>[data-cp-preview]</code> e os campos <code>[data-cp-fg]</code> / <code>[data-cp-bg]</code>.</p>
                   <p><strong>Estados:</strong> prévia <code>data-theme="light|dark"</code>; selos <code>.is-pass</code>/<code>.is-fail</code>; erro de hexadecimal em <code>.f1-err</code> com <code>aria-invalid</code> no campo.</p>
                   <p><strong>Contraste:</strong> razão <code>(L1 + 0.05) / (L2 + 0.05)</code> com luminância relativa sRGB linearizada.</p>
-                  <p><a href="../docs/foundation/cores/color-palettes.md">Documento completo · docs/foundation/cores/color-palettes.md</a></p>
+                  <p><strong>Arquivos:</strong> <code>foundation/styles/F01-color-palettes.css</code> · <code>foundation/scripts/F01-color-palettes.js</code> · trecho <code>F01</code> em <code>foundation/index.html#color-palettes</code>.</p>
                 </div>
               </details>
               <h3>Relacionadas</h3>
@@ -300,15 +329,27 @@
         </div>
       </section>
 
-      <!-- ============================================================
-           02 · TIPOGRAFIA — Sistema Tipográfico
-           ============================================================ -->
+      <!-- INÍCIO F02 · Sistema Tipográfico (typography-system) · CSS: foundation/styles/F02-typography-system.css · JS: foundation/scripts/F02-typography-system.js -->
       <section class="pattern" id="typography-system" data-pattern="typography-system" data-category="tipografia">
-        <p class="pattern__index">02</p>
+        <p class="pattern__index">F02</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Sistema Tipográfico</h2>
+              <div class="f1-title-group">
+
+                <h2>F02 · Sistema Tipográfico</h2>
+
+                <button type="button" class="f1-copy-ref" data-f1-copy-ref="F02 Sistema Tipográfico" aria-label="Copiar referência F02 Sistema Tipográfico">
+
+                  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M10.5 5V3.4A1.4 1.4 0 0 0 9.1 2H3.4A1.4 1.4 0 0 0 2 3.4v5.7a1.4 1.4 0 0 0 1.4 1.4H5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+
+                  <span data-f1-copy-label>Copiar</span>
+
+                </button>
+
+                <span class="f1-sr-only" role="status" aria-live="polite" data-f1-copy-live></span>
+
+              </div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Tipografia</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -383,8 +424,9 @@
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>foundation/styles/f1-foundation.css</code>
-                <code>foundation/scripts/f1-foundation.js</code>
+                <code>foundation/index.html#typography-system</code>
+                <code>foundation/styles/F02-typography-system.css</code>
+                <code>foundation/scripts/F02-typography-system.js</code>
               </p>
               <h3>Quando</h3>
               <p>Montar a escala tipográfica de um produto ou página editorial e conferir como a hierarquia se comporta entre 320&nbsp;px e 1280&nbsp;px sem redimensionar a janela.</p>
@@ -409,7 +451,7 @@
                   <p><strong>Raiz:</strong> <code>[data-pattern="typography-system"]</code> com <code>[data-ty-pair]</code>, <code>[data-ty-ratio]</code>, <code>[data-ty-vw]</code>, <code>[data-ty-lh]</code>, <code>[data-ty-ls]</code> e <code>[data-ty-heads]</code>.</p>
                   <p><strong>Estados:</strong> <code>data-pair="editorial|produto|classico"</code> troca as famílias; os valores escolhidos aparecem nos <code>&lt;output&gt;</code>.</p>
                   <p><strong>Escala:</strong> H6 = base; cada nível acima multiplica pela razão; display = base × razão⁶.</p>
-                  <p><a href="../docs/foundation/tipografia/typography-system.md">Documento completo · docs/foundation/tipografia/typography-system.md</a></p>
+                  <p><strong>Arquivos:</strong> <code>foundation/styles/F02-typography-system.css</code> · <code>foundation/scripts/F02-typography-system.js</code> · trecho <code>F02</code> em <code>foundation/index.html#typography-system</code>.</p>
                 </div>
               </details>
               <h3>Relacionadas</h3>
@@ -421,16 +463,29 @@
           </div>
         </div>
       </section>
+      <!-- FIM F02 · Sistema Tipográfico (typography-system) -->
 
-      <!-- ============================================================
-           03 · ESPAÇAMENTO — Escala & Dimensões
-           ============================================================ -->
+      <!-- INÍCIO F03 · Espaçamento & Dimensões (spacing-dimensions) · CSS: foundation/styles/F03-spacing-dimensions.css · JS: foundation/scripts/F03-spacing-dimensions.js -->
       <section class="pattern" id="spacing-dimensions" data-pattern="spacing-dimensions" data-category="espacamento">
-        <p class="pattern__index">03</p>
+        <p class="pattern__index">F03</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Espaçamento &amp; Dimensões</h2>
+              <div class="f1-title-group">
+
+                <h2>F03 · Espaçamento &amp; Dimensões</h2>
+
+                <button type="button" class="f1-copy-ref" data-f1-copy-ref="F03 Espaçamento &amp; Dimensões" aria-label="Copiar referência F03 Espaçamento &amp; Dimensões">
+
+                  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M10.5 5V3.4A1.4 1.4 0 0 0 9.1 2H3.4A1.4 1.4 0 0 0 2 3.4v5.7a1.4 1.4 0 0 0 1.4 1.4H5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+
+                  <span data-f1-copy-label>Copiar</span>
+
+                </button>
+
+                <span class="f1-sr-only" role="status" aria-live="polite" data-f1-copy-live></span>
+
+              </div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Espaçamento</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -498,8 +553,9 @@
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>foundation/styles/f1-foundation.css</code>
-                <code>foundation/scripts/f1-foundation.js</code>
+                <code>foundation/index.html#spacing-dimensions</code>
+                <code>foundation/styles/F03-spacing-dimensions.css</code>
+                <code>foundation/scripts/F03-spacing-dimensions.js</code>
               </p>
               <h3>Quando</h3>
               <p>Fixar o ritmo de espaçamento e comparar densidades de interface (tabela compacta × página editorial) mantendo a mesma escala de tokens.</p>
@@ -524,7 +580,7 @@
                   <p><strong>Raiz:</strong> <code>[data-pattern="spacing-dimensions"]</code> com botões <code>[data-sp-density]</code> e <code>[data-sp-base]</code>, <code>[data-sp-scale]</code> e <code>[data-sp-demo]</code>.</p>
                   <p><strong>Estados:</strong> <code>data-density="compact|default|roomy"</code> (0.75 / 1 / 1.35) e <code>data-base="4|8"</code>.</p>
                   <p><strong>Medidas:</strong> recalculadas após cada troca e no <code>resize</code>.</p>
-                  <p><a href="../docs/foundation/espacamento/spacing-dimensions.md">Documento completo · docs/foundation/espacamento/spacing-dimensions.md</a></p>
+                  <p><strong>Arquivos:</strong> <code>foundation/styles/F03-spacing-dimensions.css</code> · <code>foundation/scripts/F03-spacing-dimensions.js</code> · trecho <code>F03</code> em <code>foundation/index.html#spacing-dimensions</code>.</p>
                 </div>
               </details>
               <h3>Relacionadas</h3>
@@ -536,16 +592,29 @@
           </div>
         </div>
       </section>
+      <!-- FIM F03 · Espaçamento & Dimensões (spacing-dimensions) -->
 
-      <!-- ============================================================
-           04 · LAYOUTS — Grids, Flex & Containers
-           ============================================================ -->
+      <!-- INÍCIO F04 · Grids, Flex & Containers (layout-systems) · CSS: foundation/styles/F04-layout-systems.css · JS: foundation/scripts/F04-layout-systems.js -->
       <section class="pattern" id="layout-systems" data-pattern="layout-systems" data-category="layouts">
-        <p class="pattern__index">04</p>
+        <p class="pattern__index">F04</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Grids, Flex &amp; Containers</h2>
+              <div class="f1-title-group">
+
+                <h2>F04 · Grids, Flex &amp; Containers</h2>
+
+                <button type="button" class="f1-copy-ref" data-f1-copy-ref="F04 Grids, Flex &amp; Containers" aria-label="Copiar referência F04 Grids, Flex &amp; Containers">
+
+                  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M10.5 5V3.4A1.4 1.4 0 0 0 9.1 2H3.4A1.4 1.4 0 0 0 2 3.4v5.7a1.4 1.4 0 0 0 1.4 1.4H5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+
+                  <span data-f1-copy-label>Copiar</span>
+
+                </button>
+
+                <span class="f1-sr-only" role="status" aria-live="polite" data-f1-copy-live></span>
+
+              </div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Layouts</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -604,8 +673,9 @@
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>foundation/styles/f1-foundation.css</code>
-                <code>foundation/scripts/f1-foundation.js</code>
+                <code>foundation/index.html#layout-systems</code>
+                <code>foundation/styles/F04-layout-systems.css</code>
+                <code>foundation/scripts/F04-layout-systems.js</code>
               </p>
               <h3>Quando</h3>
               <p>Planejar a estrutura de página: onde entra o container, como a grade de 12 colunas colapsa, quando usar flex e quando deixar o <code>auto-fit</code> decidir o número de colunas.</p>
@@ -630,7 +700,7 @@
                   <p><strong>Raiz:</strong> <code>[data-pattern="layout-systems"]</code> com <code>[data-ly-canvas]</code>, botões <code>[data-ly-bp]</code>, <code>[data-ly-mode]</code>, <code>[data-ly-justify]</code> e <code>[data-ly-overlay]</code>.</p>
                   <p><strong>Estados:</strong> <code>data-bp="mobile|tablet|desktop"</code>, <code>data-mode="grid|flex|auto"</code>, <code>data-justify</code>, <code>data-overlay="on|off"</code>.</p>
                   <p><strong>Responsivo:</strong> <code>container-type: inline-size</code> na moldura; abaixo de 600&nbsp;px tudo ocupa a linha; entre 600 e 900&nbsp;px a lateral vai para baixo.</p>
-                  <p><a href="../docs/foundation/layouts/layout-systems.md">Documento completo · docs/foundation/layouts/layout-systems.md</a></p>
+                  <p><strong>Arquivos:</strong> <code>foundation/styles/F04-layout-systems.css</code> · <code>foundation/scripts/F04-layout-systems.js</code> · trecho <code>F04</code> em <code>foundation/index.html#layout-systems</code>.</p>
                 </div>
               </details>
               <h3>Relacionadas</h3>
@@ -642,16 +712,29 @@
           </div>
         </div>
       </section>
+      <!-- FIM F04 · Grids, Flex & Containers (layout-systems) -->
 
-      <!-- ============================================================
-           05 · APARÊNCIA — Superfícies, Bordas & Elevação
-           ============================================================ -->
+      <!-- INÍCIO F05 · Superfícies, Bordas & Elevação (surface-appearance) · CSS: foundation/styles/F05-surface-appearance.css · JS: foundation/scripts/F05-surface-appearance.js -->
       <section class="pattern" id="surface-appearance" data-pattern="surface-appearance" data-category="aparencia">
-        <p class="pattern__index">05</p>
+        <p class="pattern__index">F05</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Superfícies, Bordas &amp; Elevação</h2>
+              <div class="f1-title-group">
+
+                <h2>F05 · Superfícies, Bordas &amp; Elevação</h2>
+
+                <button type="button" class="f1-copy-ref" data-f1-copy-ref="F05 Superfícies, Bordas &amp; Elevação" aria-label="Copiar referência F05 Superfícies, Bordas &amp; Elevação">
+
+                  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M10.5 5V3.4A1.4 1.4 0 0 0 9.1 2H3.4A1.4 1.4 0 0 0 2 3.4v5.7a1.4 1.4 0 0 0 1.4 1.4H5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+
+                  <span data-f1-copy-label>Copiar</span>
+
+                </button>
+
+                <span class="f1-sr-only" role="status" aria-live="polite" data-f1-copy-live></span>
+
+              </div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Aparência</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -744,8 +827,9 @@
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>foundation/styles/f1-foundation.css</code>
-                <code>foundation/scripts/f1-foundation.js</code>
+                <code>foundation/index.html#surface-appearance</code>
+                <code>foundation/styles/F05-surface-appearance.css</code>
+                <code>foundation/scripts/F05-surface-appearance.js</code>
               </p>
               <h3>Quando</h3>
               <p>Definir como cartões, menus e diálogos se separam do fundo: qual sombra pertence a qual nível, qual raio é padrão e como o foco aparece.</p>
@@ -770,7 +854,7 @@
                   <p><strong>Raiz:</strong> <code>[data-pattern="surface-appearance"]</code> com <code>[data-sf-panel]</code> e controles <code>[data-sf-elev]</code>, <code>[data-sf-radius]</code>, <code>[data-sf-border]</code>, <code>[data-sf-style]</code>, <code>[data-sf-opacity]</code>.</p>
                   <p><strong>Estados:</strong> elevação 0..4, borda <code>none|hairline|strong|dashed</code>, superfície <code>solid|tinted|glass|outline</code>.</p>
                   <p><strong>Tema:</strong> tokens <code>--sf-*</code> com fallback claro e redefinição em <code>html.is-dark</code>.</p>
-                  <p><a href="../docs/foundation/aparencia/surface-appearance.md">Documento completo · docs/foundation/aparencia/surface-appearance.md</a></p>
+                  <p><strong>Arquivos:</strong> <code>foundation/styles/F05-surface-appearance.css</code> · <code>foundation/scripts/F05-surface-appearance.js</code> · trecho <code>F05</code> em <code>foundation/index.html#surface-appearance</code>.</p>
                 </div>
               </details>
               <h3>Relacionadas</h3>
@@ -782,16 +866,29 @@
           </div>
         </div>
       </section>
+      <!-- FIM F05 · Superfícies, Bordas & Elevação (surface-appearance) -->
 
-      <!-- ============================================================
-           06 · TÉCNICO — Tokens, Z-index, Motion & Acessibilidade
-           ============================================================ -->
+      <!-- INÍCIO F06 · Tokens, Z-index, Motion & Acessibilidade (technical-systems) · CSS: foundation/styles/F06-technical-systems.css · JS: foundation/scripts/F06-technical-systems.js -->
       <section class="pattern" id="technical-systems" data-pattern="technical-systems" data-category="tecnico">
-        <p class="pattern__index">06</p>
+        <p class="pattern__index">F06</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Tokens, Z-index, Motion &amp; Acessibilidade</h2>
+              <div class="f1-title-group">
+
+                <h2>F06 · Tokens, Z-index, Motion &amp; Acessibilidade</h2>
+
+                <button type="button" class="f1-copy-ref" data-f1-copy-ref="F06 Tokens, Z-index, Motion &amp; Acessibilidade" aria-label="Copiar referência F06 Tokens, Z-index, Motion &amp; Acessibilidade">
+
+                  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M10.5 5V3.4A1.4 1.4 0 0 0 9.1 2H3.4A1.4 1.4 0 0 0 2 3.4v5.7a1.4 1.4 0 0 0 1.4 1.4H5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+
+                  <span data-f1-copy-label>Copiar</span>
+
+                </button>
+
+                <span class="f1-sr-only" role="status" aria-live="polite" data-f1-copy-live></span>
+
+              </div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Técnico</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -929,7 +1026,7 @@
                     <ul class="f1-bps">
                       <li><code>≤ 720px</code><span>mobile · uma coluna</span></li>
                       <li><code>721–980px</code><span>tablet · trilho recolhido</span></li>
-                      <li><code>&gt; 980px</code><span>desktop · palco + ficha</span></li>
+                      <li><code>&gt; 980px</code><span>desktop · palco + coluna de notas</span></li>
                     </ul>
                   </div>
                 </div>
@@ -938,8 +1035,9 @@
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>foundation/styles/f1-foundation.css</code>
-                <code>foundation/scripts/f1-foundation.js</code>
+                <code>foundation/index.html#technical-systems</code>
+                <code>foundation/styles/F06-technical-systems.css</code>
+                <code>foundation/scripts/F06-technical-systems.js</code>
               </p>
               <h3>Quando</h3>
               <p>Combinar as regras invisíveis do sistema: de onde vem cada token, quem fica por cima, quanto tempo dura uma transição e quais mínimos de acessibilidade nenhum componente pode furar.</p>
@@ -964,7 +1062,7 @@
                   <p><strong>Raiz:</strong> <code>[data-pattern="technical-systems"]</code> com <code>[data-tc-stack]</code>, botões <code>[data-tc-front]</code>, <code>[data-tc-play]</code>, <code>[data-tc-dot]</code> e <code>[data-tc-reduce]</code>.</p>
                   <p><strong>Estados:</strong> <code>data-front</code> nomeia a camada da frente; <code>.is-end</code> marca o ponto no fim da trilha; <code>.is-reduced</code> quando a simulação ou o sistema pedem movimento reduzido.</p>
                   <p><strong>Z-index:</strong> escala fixa 0 / 100 / 200 / 300 / 400 / 500.</p>
-                  <p><a href="../docs/foundation/tecnico/technical-systems.md">Documento completo · docs/foundation/tecnico/technical-systems.md</a></p>
+                  <p><strong>Arquivos:</strong> <code>foundation/styles/F06-technical-systems.css</code> · <code>foundation/scripts/F06-technical-systems.js</code> · trecho <code>F06</code> em <code>foundation/index.html#technical-systems</code>.</p>
                 </div>
               </details>
               <h3>Relacionadas</h3>
@@ -976,16 +1074,29 @@
           </div>
         </div>
       </section>
+      <!-- FIM F06 · Tokens, Z-index, Motion & Acessibilidade (technical-systems) -->
 
-      <!-- ============================================================
-           07 · IDENTIDADE — Hierarquia, Ritmo & Troca de Marca
-           ============================================================ -->
+      <!-- INÍCIO F07 · Hierarquia, Ritmo & Troca de Marca (visual-identity) · CSS: foundation/styles/F07-visual-identity.css · JS: foundation/scripts/F07-visual-identity.js -->
       <section class="pattern" id="visual-identity" data-pattern="visual-identity" data-category="identidade">
-        <p class="pattern__index">07</p>
+        <p class="pattern__index">F07</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Hierarquia, Ritmo &amp; Troca de Marca</h2>
+              <div class="f1-title-group">
+
+                <h2>F07 · Hierarquia, Ritmo &amp; Troca de Marca</h2>
+
+                <button type="button" class="f1-copy-ref" data-f1-copy-ref="F07 Hierarquia, Ritmo &amp; Troca de Marca" aria-label="Copiar referência F07 Hierarquia, Ritmo &amp; Troca de Marca">
+
+                  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M10.5 5V3.4A1.4 1.4 0 0 0 9.1 2H3.4A1.4 1.4 0 0 0 2 3.4v5.7a1.4 1.4 0 0 0 1.4 1.4H5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+
+                  <span data-f1-copy-label>Copiar</span>
+
+                </button>
+
+                <span class="f1-sr-only" role="status" aria-live="polite" data-f1-copy-live></span>
+
+              </div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Identidade</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1049,8 +1160,9 @@
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>foundation/styles/f1-foundation.css</code>
-                <code>foundation/scripts/f1-foundation.js</code>
+                <code>foundation/index.html#visual-identity</code>
+                <code>foundation/styles/F07-visual-identity.css</code>
+                <code>foundation/scripts/F07-visual-identity.js</code>
               </p>
               <h3>Quando</h3>
               <p>Provar que um conjunto de componentes serve a marcas diferentes, ou revisar hierarquia, densidade e ritmo antes de fechar uma identidade.</p>
@@ -1075,7 +1187,7 @@
                   <p><strong>Raiz:</strong> <code>[data-pattern="visual-identity"]</code> com <code>[data-vi-stage]</code> e botões <code>[data-vi-brand]</code>.</p>
                   <p><strong>Estados:</strong> <code>data-brand</code> escolhe o bloco de tokens; o texto do logotipo, nome e kicker é atualizado pelo script sem trocar elementos.</p>
                   <p><strong>Independência:</strong> a troca não adiciona nem remove nós; a assinatura do DOM é conferida antes e depois.</p>
-                  <p><a href="../docs/foundation/identidade/visual-identity.md">Documento completo · docs/foundation/identidade/visual-identity.md</a></p>
+                  <p><strong>Arquivos:</strong> <code>foundation/styles/F07-visual-identity.css</code> · <code>foundation/scripts/F07-visual-identity.js</code> · trecho <code>F07</code> em <code>foundation/index.html#visual-identity</code>.</p>
                 </div>
               </details>
               <h3>Relacionadas</h3>
@@ -1087,6 +1199,7 @@
           </div>
         </div>
       </section>
+      <!-- FIM F07 · Hierarquia, Ritmo & Troca de Marca (visual-identity) -->
 
       <footer class="colophon">
         <h2>Voltar ao portal</h2>

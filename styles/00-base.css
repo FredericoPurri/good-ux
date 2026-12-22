@@ -2,8 +2,10 @@
    00 · Chrome da página
    Isto NÃO é um gesto. É o livro: trilho, hero, palco, ficha.
    Um agente que for copiar um gesto deixa este arquivo.
-   Os gestos moram em styles/01…26 e scripts/01…26.
-   html.is-dark pinta o livro inteiro. O wipe mora no 19.
+   Cada item de Application mora no próprio CSS e no próprio JS, com o ID no nome:
+   styles/A1-NN-<slug>.css e scripts/A1-NN-<slug>.js (gestos A1-01 a A1-31),
+   styles/A2-NN-<slug>.css e scripts/A2-NN-<slug>.js (componentes A2-01 a A2-13).
+   html.is-dark pinta o livro inteiro. O wipe mora no A1-19 (dark-wipe).
    O trilho é fixo, fora do miolo. A capa recolhe,
    busca e lembra o tema. O botão de subir também é daqui.
    ============================================================ */
@@ -796,7 +798,7 @@ html.is-dark .pattern__stage {
 
 
 /* ============================================================
-   00 · Extensões Multi-Segmento (Sprint A0)
+   00 · Extensões Multi-Segmento
    Barra de segmentos, filtro de categorias, tabs de variação,
    <details class="contract">, visualização focada e Hub.
    ============================================================ */
@@ -1714,7 +1716,7 @@ html.is-dark .global-search__badge {
 
 
 /* ============================================================
-   00 · Craft, Estética & Movimento (Sprint P1)
+   00 · Craft, Estética & Movimento
    Atmosfera editorial, Hub vivo, micro-interações da casca,
    transição suave em variant-tabs / contract e 0px overflow ≥320px.
    ============================================================ */

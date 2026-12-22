@@ -1,0 +1,374 @@
+/* ============================================================
+   A2-01 · Buttons & Button Groups
+   Escopo: [data-pattern="buttons-groups"]
+   Arquivos: styles/A2-01-buttons-groups.css + scripts/A2-01-buttons-groups.js
+   HTML: <section id="buttons-groups"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-01-buttons-groups.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Hierarquia completa de botões (primário, secundário, fantasma, destrutivo, ícone + texto, desabilitado e carregando) combinada com toolbar segmentada acessível.
+   - Objetivo: Padronizar ações de tela com peso visual claro, estado de carregamento com aria-busy e alternância de modos numa toolbar navegável por setas.
+   - Casos de utilização:
+     - Rodapés de formulários e modais com ação principal, secundária e destrutiva.
+     - Barras de ferramentas compactas para alternar visualização (Lista, Grade, Quadro, Linha do tempo).
+     - Quando não usar: Usar mais de um botão primário no mesmo bloco de decisão ou esconder ações críticas dentro de links sem semântica de botão.
+
+   ESTRUTURA
+   - Anatomia:
+     - Botões .bg-btn com modificadores .bg-btn--primary, .bg-btn--secondary, .bg-btn--ghost, .bg-btn--danger e atributo disabled.
+     - Botão de carregamento [data-bg-loading] contendo .bg-btn__spinner e [data-bg-loading-label].
+     - Grupo segmentado .bg-toolbar[role="toolbar"] contendo botões .bg-seg[data-bg-seg] e separador visual .bg-sep.
+     - Legenda viva p.cue[data-bg-cue][role="status"][aria-live="polite"].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="buttons-groups"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="buttons-groups", data-bg-action, data-bg-loading, data-bg-loading-label, data-bg-seg, data-bg-cue, role="toolbar", aria-busy, aria-pressed) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="buttons-groups"] e os ganchos data-* consultados pelo módulo em scripts/A2-01-buttons-groups.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="buttons-groups">
+       <button type="button" class="bg-btn bg-btn--primary" data-bg-loading aria-busy="false">
+       <span class="bg-btn__spinner" aria-hidden="true"></span>
+       <span data-bg-loading-label>Salvar alterações</span>
+       </button>
+       <div class="bg-toolbar" role="toolbar" aria-label="Modo de visualização">
+       <button type="button" class="bg-seg" data-bg-seg aria-pressed="true" tabindex="0">Lista</button>
+       <button type="button" class="bg-seg" data-bg-seg aria-pressed="false" tabindex="-1">Grade</button>
+       </div>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --bg-surface, --bg-surface-2, --bg-ink, --bg-soft, --bg-muted, --bg-line, --bg-accent, --bg-accent-ink, --bg-danger, --bg-danger-soft, --bg-radius
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="buttons-groups"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="buttons-groups"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Padrão / Hover / Focus-visible / Active (translateY(1px)).
+   - Desabilitado (:disabled, opacidade 0.45, cursor not-allowed).
+   - Carregando (.is-loading, aria-busy="true", spinner visível, texto Salvando...).
+   - Segmento ativo na toolbar (aria-pressed="true", tabindex="0"; inativos aria-pressed="false", tabindex="-1").
+
+   COMPORTAMENTO E EVENTOS
+   - click em [data-bg-action] anuncia a ação no [data-bg-cue].
+   - click em [data-bg-loading] alterna .is-loading, aria-busy e rótulo.
+   - click ou keydown (ArrowRight, ArrowLeft, Home, End) em [data-bg-seg] move foco e atualiza aria-pressed + tabindex.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: Botões nativos <button type="button">, aria-busy dinâmico no carregamento, role="toolbar" com roving tabindex e anúncios em role="status" aria-live="polite".
+   - Responsividade (mobile <= 720px): .bg-row e .bg-toolbar usam flex-wrap: wrap e max-width: 100%, mantendo altura mínima de 36–40px e 0px de overflow horizontal.
+   ============================================================ */
+
+[data-pattern="buttons-groups"] {
+  --bg-surface: var(--white, #fffcf7);
+  --bg-paper: var(--paper, #f3eee6);
+  --bg-ink: var(--ink, #1c1714);
+  --bg-soft: var(--ink-soft, #5e564e);
+  --bg-line: var(--line, rgba(28, 23, 20, 0.14));
+  --bg-accent: var(--terracotta, #c24b32);
+  --bg-accent-deep: var(--terracotta-deep, #9a3824);
+  --bg-pine: var(--pine, #1e4a42);
+  --bg-danger: #b42318;
+  --bg-danger-deep: #8f1b12;
+  --bg-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="buttons-groups"] {
+  --bg-danger: #e56b60;
+  --bg-danger-deep: #c94e43;
+}
+
+[data-pattern="buttons-groups"] .bg-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+[data-pattern="buttons-groups"] .bg-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+[data-pattern="buttons-groups"] .bg-label {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--bg-soft);
+}
+
+[data-pattern="buttons-groups"] .bg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+[data-pattern="buttons-groups"] .bg-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 17px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.1;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 180ms var(--bg-spring),
+    background-color 180ms var(--bg-ease),
+    border-color 180ms var(--bg-ease),
+    box-shadow 200ms var(--bg-ease),
+    color 180ms var(--bg-ease);
+}
+
+[data-pattern="buttons-groups"] .bg-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+[data-pattern="buttons-groups"] .bg-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+[data-pattern="buttons-groups"] .bg-btn:focus-visible {
+  outline: 2px solid var(--bg-accent);
+  outline-offset: 2px;
+}
+
+[data-pattern="buttons-groups"] .bg-btn--primary {
+  background: var(--bg-accent);
+  color: #fffcf7;
+  box-shadow: 0 2px 6px rgba(194, 75, 50, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+[data-pattern="buttons-groups"] .bg-btn--primary:hover:not(:disabled) {
+  background: var(--bg-accent-deep);
+  box-shadow: 0 6px 16px rgba(194, 75, 50, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+html.is-dark [data-pattern="buttons-groups"] .bg-btn--primary {
+  color: #161311;
+  box-shadow: 0 2px 10px rgba(224, 138, 116, 0.24);
+}
+
+[data-pattern="buttons-groups"] .bg-btn--secondary {
+  background: var(--bg-surface);
+  color: var(--bg-ink);
+  border-color: var(--bg-line);
+  box-shadow: 0 1px 2px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="buttons-groups"] .bg-btn--secondary:hover:not(:disabled) {
+  border-color: var(--bg-accent);
+  box-shadow: 0 4px 12px rgba(28, 23, 20, 0.08);
+}
+
+[data-pattern="buttons-groups"] .bg-btn--ghost {
+  background: transparent;
+  color: var(--bg-ink);
+}
+
+[data-pattern="buttons-groups"] .bg-btn--ghost:hover:not(:disabled) {
+  background: rgba(194, 75, 50, 0.09);
+  color: var(--bg-accent);
+}
+
+[data-pattern="buttons-groups"] .bg-btn--danger {
+  background: var(--bg-danger);
+  color: #fffcf7;
+  box-shadow: 0 2px 6px rgba(180, 35, 24, 0.22);
+}
+
+[data-pattern="buttons-groups"] .bg-btn--danger:hover:not(:disabled) {
+  background: var(--bg-danger-deep);
+  box-shadow: 0 6px 14px rgba(180, 35, 24, 0.26);
+}
+
+html.is-dark [data-pattern="buttons-groups"] .bg-btn--danger {
+  color: #161311;
+}
+
+[data-pattern="buttons-groups"] .bg-btn--icon {
+  width: 40px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--bg-ink);
+  border-color: var(--bg-line);
+  box-shadow: 0 1px 2px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="buttons-groups"] .bg-btn--icon:hover:not(:disabled) {
+  border-color: var(--bg-accent);
+  color: var(--bg-accent);
+}
+
+[data-pattern="buttons-groups"] .bg-btn--icon.is-starred {
+  border-color: var(--bg-accent);
+  background: rgba(194, 75, 50, 0.1);
+  color: var(--bg-accent);
+}
+
+[data-pattern="buttons-groups"] .bg-btn--icon.is-starred svg path {
+  fill: currentColor;
+}
+
+[data-pattern="buttons-groups"] .bg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+[data-pattern="buttons-groups"] .bg-btn__icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+[data-pattern="buttons-groups"] .bg-btn--async {
+  min-width: 176px;
+}
+
+[data-pattern="buttons-groups"] .bg-btn--async.is-done {
+  background: var(--bg-pine);
+  box-shadow: 0 4px 14px rgba(30, 74, 66, 0.28);
+}
+
+html.is-dark [data-pattern="buttons-groups"] .bg-btn--async.is-done {
+  color: #161311;
+}
+
+[data-pattern="buttons-groups"] .bg-btn__spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  display: none;
+  flex-shrink: 0;
+  animation: bg-spin 650ms linear infinite;
+}
+
+[data-pattern="buttons-groups"] .bg-btn.is-loading .bg-btn__spinner {
+  display: inline-block;
+}
+
+[data-pattern="buttons-groups"] .bg-btn__check {
+  width: 16px;
+  height: 16px;
+  display: none;
+  flex-shrink: 0;
+}
+
+[data-pattern="buttons-groups"] .bg-btn.is-done .bg-btn__check {
+  display: inline-block;
+  animation: bg-pop 340ms var(--bg-spring) both;
+}
+
+[data-pattern="buttons-groups"] .bg-btn.is-done .bg-btn__check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: bg-draw 340ms var(--bg-ease) both;
+}
+
+@keyframes bg-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bg-pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bg-draw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Segmented toolbar with spring pill */
+[data-pattern="buttons-groups"] .bg-toolbar {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg-paper);
+  border: 1px solid var(--bg-line);
+  max-width: 100%;
+  box-shadow: inset 0 1px 2px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="buttons-groups"] .bg-toolbar__pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-line);
+  box-shadow: 0 2px 8px rgba(28, 23, 20, 0.08);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 340ms var(--bg-spring),
+    width 320ms var(--bg-ease),
+    height 320ms var(--bg-ease),
+    opacity 180ms ease;
+}
+
+html.is-dark [data-pattern="buttons-groups"] .bg-toolbar__pill {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+[data-pattern="buttons-groups"] .bg-seg {
+  position: relative;
+  z-index: 1;
+  min-height: 34px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--bg-soft);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 180ms var(--bg-ease), transform 140ms var(--bg-spring);
+}
+
+[data-pattern="buttons-groups"] .bg-seg:hover {
+  color: var(--bg-ink);
+}
+
+[data-pattern="buttons-groups"] .bg-seg:active {
+  transform: scale(0.97);
+}
+
+[data-pattern="buttons-groups"] .bg-seg[aria-pressed="true"] {
+  color: var(--bg-accent);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="buttons-groups"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 680px) {
+  [data-pattern="buttons-groups"] .bg-demo {
+    padding-top: 26px;
+  }
+}

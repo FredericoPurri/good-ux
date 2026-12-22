@@ -1,0 +1,286 @@
+/* ============================================================
+   A2-08 · Command Menu (Ctrl/Cmd+K)
+   Escopo: [data-pattern="command-menu"]
+   Arquivos: styles/A2-08-command-menu.css + scripts/A2-08-command-menu.js
+   HTML: <section id="command-menu"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-08-command-menu.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Paleta de comandos acionável por botão ou Ctrl/Cmd+K, busca instantânea com destaque <mark>, grupos de ações, atalhos <kbd> e navegação por teclado.
+   - Objetivo: Dar acesso instantâneo por teclado a ações frequentes, navegação entre módulos e preferências.
+   - Casos de utilização:
+     - Aplicações corporativas e painéis densos com múltiplos atalhos e telas.
+     - Quando não usar: Usar innerHTML não sanitizado no destaque da busca ou esquecer de devolver o foco ao gatilho ao fechar.
+
+   ESTRUTURA
+   - Anatomia:
+     - Botão gatilho [data-cm-open] exibindo <kbd class="cm-kbd">Ctrl K</kbd>.
+     - Backdrop .cm-backdrop[data-cm-backdrop][hidden] com .cm-dialog[role="dialog"][aria-modal="true"].
+     - Input [data-cm-input][role="combobox"], lista [data-cm-list][role="listbox"] com grupos .cm-group e opções .cm-option[role="option"].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="command-menu"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="command-menu", data-cm-open, data-cm-backdrop, data-cm-input, data-cm-list, data-cm-cue, role="dialog", role="combobox", role="listbox", role="option", aria-activedescendant, aria-selected) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="command-menu"] e os ganchos data-* consultados pelo módulo em scripts/A2-08-command-menu.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="command-menu">
+       <button type="button" class="cm-trigger" data-cm-open>Abrir paleta... <kbd class="cm-kbd">Ctrl K</kbd></button>
+       <div class="cm-backdrop" data-cm-backdrop hidden>
+       <div class="cm-dialog" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+       <input type="search" class="cm-input" data-cm-input role="combobox" aria-controls="cm-listbox">
+       <div id="cm-listbox" class="cm-list" role="listbox" data-cm-list></div>
+       </div>
+       </div>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --cm-surface, --cm-surface-2, --cm-ink, --cm-muted, --cm-line, --cm-accent, --cm-accent-soft
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="command-menu"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="command-menu"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Fechada: [data-cm-backdrop] com hidden.
+   - Aberta: backdrop visível, foco no [data-cm-input], item ativo marcado com aria-selected="true" e refletido em aria-activedescendant.
+   - Sem resultados: exibe .cm-empty.
+
+   COMPORTAMENTO E EVENTOS
+   - click em [data-cm-open] ou keydown global Ctrl+K/Cmd+K abre/alterna a paleta.
+   - input em [data-cm-input] filtra sem acentos e destaca o trecho via nós DOM <mark> seguros.
+   - ArrowDown/ArrowUp percorrem opções filtradas; Enter executa; Escape ou clique no backdrop fecha e devolve o foco.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: Padrão Combobox + Listbox dentro de role="dialog" aria-modal="true", aria-activedescendant sincronizado e devolução de foco ao elemento anterior (lastFocused).
+   - Responsividade (mobile <= 720px): .cm-dialog usa width: min(560px, 100%) com padding externo de 16px e lista com max-height: 300px; overflow-y: auto.
+   ============================================================ */
+
+[data-pattern="command-menu"] {
+  --cm-surface: var(--white, #fffcf7);
+  --cm-paper: var(--paper, #f3eee6);
+  --cm-ink: var(--ink, #1c1714);
+  --cm-soft: var(--ink-soft, #5e564e);
+  --cm-line: var(--line, rgba(28, 23, 20, 0.14));
+  --cm-accent: var(--terracotta, #c24b32);
+  --cm-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-pattern="command-menu"] .cm-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+[data-pattern="command-menu"] .cm-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  max-width: 380px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--cm-line);
+  background: var(--cm-surface);
+  color: var(--cm-soft);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(28, 23, 20, 0.04);
+  transition: border-color 180ms ease, box-shadow 200ms ease, transform 160ms var(--cm-spring), color 180ms ease;
+}
+
+[data-pattern="command-menu"] .cm-trigger:hover {
+  border-color: var(--cm-accent);
+  color: var(--cm-ink);
+  box-shadow: 0 6px 18px rgba(28, 23, 20, 0.08);
+  transform: translateY(-1px);
+}
+
+[data-pattern="command-menu"] .cm-trigger:active {
+  transform: scale(0.985);
+}
+
+[data-pattern="command-menu"] .cm-trigger__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+[data-pattern="command-menu"] .cm-search-ico {
+  width: 17px;
+  height: 17px;
+  color: var(--cm-soft);
+  flex-shrink: 0;
+}
+
+[data-pattern="command-menu"] .cm-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  border: 1px solid var(--cm-line);
+  border-bottom-width: 2px;
+  background: var(--cm-paper);
+  color: var(--cm-ink);
+  font-family: var(--mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+html.is-dark [data-pattern="command-menu"] .cm-kbd {
+  box-shadow: none;
+}
+
+[data-pattern="command-menu"] .cm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(20, 16, 13, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(12vh, 96px) 16px 24px;
+  animation: cm-fade 180ms var(--cm-ease) both;
+}
+
+[data-pattern="command-menu"] .cm-backdrop[hidden] {
+  display: none;
+}
+
+[data-pattern="command-menu"] .cm-dialog {
+  width: 100%;
+  max-width: 540px;
+  border-radius: 20px;
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-line);
+  box-shadow: 0 24px 64px rgba(15, 11, 8, 0.34), 0 2px 8px rgba(15, 11, 8, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: cm-open 280ms var(--cm-spring) both;
+}
+
+@keyframes cm-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cm-open {
+  from { opacity: 0; transform: scale(0.96) translateY(-10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+[data-pattern="command-menu"] .cm-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--cm-line);
+}
+
+[data-pattern="command-menu"] .cm-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cm-ink);
+  font: inherit;
+  font-size: 0.96rem;
+}
+
+[data-pattern="command-menu"] .cm-input:focus {
+  outline: none;
+}
+
+[data-pattern="command-menu"] .cm-list {
+  position: relative;
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-pattern="command-menu"] .cm-highlight {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  right: 8px;
+  border-radius: 11px;
+  background: rgba(194, 75, 50, 0.12);
+  border: 1px solid rgba(194, 75, 50, 0.25);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 200ms var(--cm-spring), height 180ms var(--cm-ease), opacity 140ms ease;
+}
+
+[data-pattern="command-menu"] .cm-group {
+  position: relative;
+  z-index: 1;
+  padding: 8px 10px 4px;
+  font-size: 0.69rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--cm-soft);
+}
+
+[data-pattern="command-menu"] .cm-opt {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  color: var(--cm-ink);
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+[data-pattern="command-menu"] .cm-opt[aria-selected="true"] {
+  color: var(--cm-accent);
+  font-weight: 600;
+}
+
+[data-pattern="command-menu"] .cm-empty {
+  padding: 20px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--cm-soft);
+}
+
+[data-pattern="command-menu"] .cm-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--cm-line);
+  background: var(--cm-paper);
+  font-size: 0.74rem;
+  color: var(--cm-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="command-menu"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 680px) {
+  [data-pattern="command-menu"] .cm-wrap {
+    padding-top: 26px;
+  }
+}

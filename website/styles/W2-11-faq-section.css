@@ -1,0 +1,285 @@
+/* ============================================================
+   W2-11 · FAQ Section
+   ID: W2-11 (faq-section) | Segmento: Website (Apresentação de Conteúdo)
+   Arquivos: website/styles/W2-11-faq-section.css · website/scripts/W2-11-faq-section.js
+   HTML: website/conteudo.html#faq-section ([data-pattern="faq-section"])
+   ------------------------------------------------------------
+   O que faz: Acordeão acessível com busca/filtro em tempo real sem acento, estado vazio e
+     botão Expandir/Recolher tudo.
+   Estrutura: - Hierarquia: `[data-pattern="faq-section"]` → `.faq-stage` → `.faq-controls`
+     (`input[data-faq-search]`, `button[data-faq-toggle-all]`) + `.faq-list`
+     (`article[data-faq-item]` → `h3 > button[data-faq-q]` + `.faq-a`) + `[data-faq-empty]`.
+     - Obrigatórios: `data-faq-search`, `data-faq-toggle-all`, `da…
+   Cuidados:  - Contrato ARIA e teclado: `<label class="skip">` associado ao campo de busca,
+     `<button>` dentro de `<h3>` com `aria-expanded` e `aria-controls`, foco visível de 2px
+     e região viva `[data-faq-status]`.
+   Isolamento: escopo [data-pattern="faq-section"], claro/escuro e 100% file://.
+   ============================================================ */
+/* ============================================================
+   W2-11 · FAQ SECTION (Grid Height Smooth + Ícone +→× Mola)
+   ============================================================ */
+[data-pattern="faq-section"] {
+  --faq-ink: var(--ink, #1c1714);
+  --faq-soft: var(--ink-soft, #5e564e);
+  --faq-paper: var(--white, #fffcf7);
+  --faq-surface: var(--surface, #f3ede4);
+  --faq-line: var(--line, rgba(28, 23, 20, 0.14));
+  --faq-accent: var(--accent, #b84a27);
+  --faq-accent-soft: rgba(184, 74, 39, 0.12);
+  --faq-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="faq-section"] {
+  --faq-ink: var(--ink, #f4efe8);
+  --faq-soft: var(--ink-soft, #b7aca0);
+  --faq-paper: var(--white, #1b1816);
+  --faq-surface: var(--surface, #241f1c);
+  --faq-line: var(--line, rgba(244, 239, 232, 0.14));
+  --faq-accent: var(--accent, #e07652);
+  --faq-accent-soft: rgba(224, 118, 82, 0.18);
+}
+
+[data-pattern="faq-section"] .faq-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-pattern="faq-section"] .faq-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+[data-pattern="faq-section"] .faq-search-wrap {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+/* O rótulo do filtro fica disponível para leitores de tela, sem aparecer.
+   A classe .skip da casca é o atalho "Ir para o conteúdo": ela posiciona o
+   elemento no topo e o desenha como uma pílula escura, que aqui cobria o texto. */
+[data-pattern="faq-section"] .faq-search-wrap > label.skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+}
+
+[data-pattern="faq-section"] .faq-search {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.88rem;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--faq-line);
+  background: var(--faq-paper);
+  color: var(--faq-ink);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+[data-pattern="faq-section"] .faq-search:focus {
+  outline: none;
+  border-color: var(--faq-accent);
+  box-shadow: 0 0 0 3px var(--faq-accent-soft);
+}
+
+[data-pattern="faq-section"] .faq-all {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--faq-line);
+  background: var(--faq-paper);
+  color: var(--faq-ink);
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+[data-pattern="faq-section"] .faq-all:hover {
+  border-color: var(--faq-accent);
+  color: var(--faq-accent);
+}
+
+[data-pattern="faq-section"] .faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-pattern="faq-section"] .faq-item {
+  border-radius: 14px;
+  border: 1px solid var(--faq-line);
+  background: var(--faq-paper);
+  overflow: hidden;
+  transition: border-color 240ms ease, box-shadow 260ms ease;
+}
+
+[data-pattern="faq-section"] .faq-item[hidden] {
+  display: none;
+}
+
+[data-pattern="faq-section"] .faq-item.is-match {
+  border-color: var(--faq-accent);
+  box-shadow: 0 8px 22px var(--faq-accent-soft);
+}
+
+[data-pattern="faq-section"] .faq-item h3 {
+  margin: 0;
+}
+
+[data-pattern="faq-section"] .faq-q {
+  width: 100%;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-align: left;
+  padding: 15px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--faq-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+[data-pattern="faq-section"] .faq-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--faq-surface);
+  color: var(--faq-accent);
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1), background 220ms ease, color 220ms ease;
+}
+
+[data-pattern="faq-section"] .faq-q[aria-expanded="true"] .faq-icon {
+  transform: rotate(45deg);
+  background: var(--faq-accent);
+  color: #fffcf7;
+}
+
+[data-pattern="faq-section"] .faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 340ms var(--faq-spring), opacity 240ms ease;
+}
+
+[data-pattern="faq-section"] .faq-a[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+[data-pattern="faq-section"] .faq-a-inner {
+  overflow: hidden;
+}
+
+[data-pattern="faq-section"] .faq-a-inner p {
+  margin: 0;
+  padding: 0 18px 16px;
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--faq-soft);
+}
+
+[data-pattern="faq-section"] .faq-empty {
+  margin: 0;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px dashed var(--faq-line);
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--faq-soft);
+}
+
+[data-pattern="faq-section"] .faq-empty[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="faq-section"] .faq-a, [data-pattern="faq-section"] .faq-icon { transition: none !important; }
+}
+
+/* --- Cabeçalho: título + botão Copiar ID --- */
+[data-pattern="faq-section"] .pattern__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+[data-pattern="faq-section"] .pattern__title-row h2 { margin: 0; }
+[data-pattern="faq-section"] .pattern__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(28, 23, 20, 0.16));
+  background: var(--white, #fffcf7);
+  color: var(--ink-soft, #5a524c);
+  font: 500 0.76rem/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+[data-pattern="faq-section"] .pattern__copy-btn:hover {
+  color: var(--ink, #1c1714);
+  border-color: var(--terracotta, #c2593f);
+}
+[data-pattern="faq-section"] .pattern__copy-btn:focus-visible {
+  outline: 2px solid var(--terracotta, #c2593f);
+  outline-offset: 2px;
+}
+[data-pattern="faq-section"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #2c5e4f);
+  border-color: var(--pine, #2c5e4f);
+  color: #fffcf7;
+}
+html.is-dark [data-pattern="faq-section"] .pattern__copy-btn {
+  background: rgba(255, 252, 247, 0.06);
+  color: var(--ink-soft, #c8bfb6);
+  border-color: var(--line, rgba(255, 252, 247, 0.16));
+}
+html.is-dark [data-pattern="faq-section"] .pattern__copy-btn:hover {
+  color: var(--ink, #f5efe7);
+  border-color: var(--terracotta, #e07b61);
+}
+html.is-dark [data-pattern="faq-section"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #56a38c);
+  border-color: var(--pine, #56a38c);
+  color: #12100e;
+}
+[data-pattern="faq-section"] .pattern__copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="faq-section"] .pattern__copy-btn { transition: none !important; }
+}

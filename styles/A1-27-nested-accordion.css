@@ -1,0 +1,443 @@
+/* ============================================================
+   A1-27 · Nested accordion
+   Escopo: [data-pattern="nested-accordion"]
+   Arquivos: styles/A1-27-nested-accordion.css + scripts/A1-27-nested-accordion.js
+   HTML: <section id="nested-accordion"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-27-nested-accordion.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="nested-accordion"]
+   
+   A altura é grid-template-rows, de 0fr para 1fr.
+   Não há altura fixa: o painel acompanha o que tem dentro.
+   Fechar o pai não apaga o aberto dos filhos.
+   Abrir o pai não abre os filhos.
+   Um só fecha o irmão do mesmo grupo.
+   O painel fechado fica inert, para o Tab não entrar nele.
+
+   O QUE É E QUANDO USAR
+   - Descrição: O pai abre e fecha. O que estava aberto por dentro espera, e volta junto.
+   - Objetivo: Organizar seções hierárquicas aninhadas em múltiplos níveis com animação suave de altura, preservando o estado interno dos filhos quando o pai fecha e suportando modo único ou múltiplo.
+   - Casos de utilização:
+     - FAQs estruturadas, menus de documentação, árvores de configurações ou catálogos com subgrupos.
+     - Interfaces onde o usuário precisa abrir tudo, abrir apenas o 1º nível ou fechar tudo de uma vez.
+     - Quando não usar: Navegação de caminho atual (use breadcrumb-morph A1-29) ou rolagem contínua de documento (use scrollspy A1-31).
+
+   ESTRUTURA
+   - Anatomia:
+     - div.na[data-na]: raiz com controles de modo [data-na-mode] ('Um só' / 'Vários') e ações em lote [data-na-act] (abrir tudo, 1º nível, fechar tudo).
+     - div[data-na-item][data-na-open]: cada nó da árvore contendo botão .na__trigger[aria-expanded][aria-controls] e painel [role="region"][aria-labelledby].
+     - p.cue[data-na-cue] e indicador [data-na-current].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="nested-accordion"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-na, data-na-current, data-na-mode, data-na-act, data-na-item, data-na-open, data-na-cue, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-label, aria-pressed, aria-expanded, aria-controls, aria-hidden, aria-labelledby) e papéis (role="group", role="region") mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="nested-accordion"] e os seletores data-* consultados em scripts/A1-27-nested-accordion.js (data-pattern, data-na-open, data-na, data-na-cue, data-na-item, data-na-current, data-na-mode, data-na-act).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="nested-accordion"] -->
+       <div data-pattern="nested-accordion">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="na" data-na data-na-current="many">
+       <div class="na__tools">
+       <div class="na__modes" role="group" aria-label="Quantos ficam abertos">
+       <button type="button" data-na-mode="many" aria-pressed="true">Vários</button>
+       <button type="button" data-na-mode="one" aria-pressed="false">Um só</button>
+       </div>
+       <div class="na__acts">
+       <button type="button" data-na-act="all">Abrir tudo</button>
+       <button type="button" data-na-act="first">Primeiro nível</button>
+       <button type="button" data-na-act="none">Fechar</button>
+       </div>
+       </div>
+       <div class="na__tree">
+       <div class="na__item" data-na-item data-na-open="true">
+       <div class="na__head">
+       <button type="button" class="na__trigger" id="na-casa-btn" aria-expanded="true" aria-controls="na-casa">
+       <span class="na__chev" aria-hidden="true"></span>
+       <span class="na__text"><span class="na__title">Casa</span></span>
+       <span class="na__count">5</span>
+       </button>
+       </div>
+       <div class="na__panel" id="na-casa" role="region" aria-labelledby="na-casa-btn">
+       <div class="na__clip">
+       <div class="na__body">
+       <div class="na__item" data-na-item data-na-open="true">
+       <div class="na__head">
+       <button type="button" class="na__trigger" id="na-lente-btn" aria-expanded="true" aria-controls="na-lente">
+       <span class="na__chev" aria-hidden="true"></span>
+       <span class="na__text">
+       <span class="na__title">Lente</span>
+       <span class="na__flag na__flag--wait">Pendente</span>
+       </span>
+       <span class="na__count">2</span>
+       </button>
+       </div>
+       <div class="na__panel" id="na-lente" role="region" aria-labelledby="na-lente-btn">
+       <div class="na__clip">
+       <div class="na__body">
+       <div class="na__item" data-na-item data-na-open="false">
+       <div class="na__head">
+       <button type="button" class="na__trigger" id="na-grau-btn" aria-expanded="false" aria-controls="na-grau">
+       <span class="na__chev" aria-hidden="true"></span>
+       <span class="na__text"><span class="na__title">Grau</span></span>
+       </button>
+       </div>
+       <div class="na__panel" id="na-grau" role="region" aria-labelledby="na-grau-btn">
+
+       <!-- ... demais itens/seções seguem a mesma estrutura de data-* ... -->
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: height: auto, min-height: 0, width: min(100%, 460px), min-width: 0, width: 100%, min-height: 48px, width: 7px, height: 7px, min-height: 44px, min-height: 40px
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 10px 12px, padding: 3px, padding: 6px 12px, gap: 2px, padding: 6px 8px, gap: 10px, padding: 8px 14px, gap: 8px
+   - Posicionamento: justify-content: flex-start, align-items: stretch, display: flex, align-items: center, justify-content: space-between, display: inline-flex, align-items: baseline, display: grid
+   - Tipografia: font-size: 0.86rem, font-family: var(--serif, Georgia, serif), font-size: 1.28rem, font-weight: 560, letter-spacing: -0.03em, font-size: 0.68rem, font-weight: 600, letter-spacing: 0.12em
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --na-ink, --na-soft, --na-muted, --na-paper, --na-line, --na-mark, --na-ok.
+     - Tema escuro: html.is-dark [data-pattern="nested-accordion"] .na__modes { background: rgba(244, 239, 232, 0.08); }; html.is-dark [data-pattern="nested-accordion"] .na__modes button[aria-pressed="true"] { box-shadow: none; }; html.is-dark [data-pattern="nested-accordion"] .na__acts button:hover, html.is-dark [data-pattern="nested-accordion"] .na__trigger:hover { background: rgba(244, 239, 232, 0.06); }; html.is-dark [data-pattern="nested-accordion"] .na__tree > .na__item { box-shadow: 0 0 0 1px var(--na-line); }
+   - Bordas: border-radius: 999px, border: 0, border-radius: 20px, border-radius: 16px, border-radius: 12px
+   - Sombras: box-shadow: 0 4px 10px rgba(28, 23, 20, 0.06), box-shadow: none, box-shadow: 0 0 0 1px var(--na-line)
+   - Animações: transition: rotate 280ms ease;; transition: grid-template-rows 320ms cubic-bezier(0.2, 0.8, 0.2, 1);; transition: opacity 160ms ease;; transition: opacity 220ms ease 80ms;; transition: none;
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="nested-accordion"] .pattern__stage {
+  justify-content: flex-start;
+  align-items: stretch;
+  height: auto;
+  min-height: 0;
+  padding-top: 52px;
+}
+
+[data-pattern="nested-accordion"] {
+  --na-ink: var(--ink, #1c1714);
+  --na-soft: var(--ink-soft, #5e564e);
+  --na-muted: var(--muted, #8a8178);
+  --na-paper: var(--white, #fffcf7);
+  --na-line: var(--line, rgba(28, 23, 20, 0.12));
+  --na-mark: var(--terracotta, #c24b32);
+  --na-ok: var(--pine, #1e4a42);
+}
+
+[data-pattern="nested-accordion"] .na {
+  width: min(100%, 460px);
+  min-width: 0;
+  margin-inline: auto;
+  color: var(--na-ink);
+  container-type: inline-size;
+  container-name: na;
+}
+
+[data-pattern="nested-accordion"] .na__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-bottom: 14px;
+}
+
+[data-pattern="nested-accordion"] .na__modes {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="nested-accordion"] .na__modes button,
+[data-pattern="nested-accordion"] .na__acts button {
+  border: 0;
+  background: transparent;
+  color: var(--na-soft);
+}
+
+[data-pattern="nested-accordion"] .na__modes button {
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+[data-pattern="nested-accordion"] .na__modes button[aria-pressed="true"] {
+  background: var(--na-paper);
+  color: var(--na-ink);
+  box-shadow: 0 4px 10px rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="nested-accordion"] .na__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+[data-pattern="nested-accordion"] .na__acts button {
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+}
+
+[data-pattern="nested-accordion"] .na__acts button:hover,
+[data-pattern="nested-accordion"] .na__trigger:hover {
+  background: rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="nested-accordion"] .na__tree {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-pattern="nested-accordion"] .na__tree > .na__item {
+  border-radius: 20px;
+  background: var(--na-paper);
+  box-shadow:
+    0 0 0 1px var(--na-line),
+    0 14px 30px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="nested-accordion"] .na__trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+[data-pattern="nested-accordion"] .na__tree > .na__item > .na__head .na__title {
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.28rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+[data-pattern="nested-accordion"] .na__chev {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 2px;
+  border-right: 1.5px solid var(--na-muted);
+  border-bottom: 1.5px solid var(--na-muted);
+  rotate: -45deg;
+  transition: rotate 280ms ease;
+}
+
+[data-pattern="nested-accordion"] .na__item[data-na-open="true"] > .na__head .na__chev {
+  rotate: 45deg;
+}
+
+[data-pattern="nested-accordion"] .na__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 1px;
+  min-width: 0;
+}
+
+[data-pattern="nested-accordion"] .na__title { min-width: 0; }
+
+[data-pattern="nested-accordion"] .na__flag {
+  color: var(--na-soft);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+[data-pattern="nested-accordion"] .na__flag--wait { color: var(--na-mark); }
+
+[data-pattern="nested-accordion"] .na__flag--ok { color: var(--na-ok); }
+
+[data-pattern="nested-accordion"] .na__count {
+  flex: none;
+  margin-left: auto;
+  color: var(--na-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+}
+
+[data-pattern="nested-accordion"] .na__item,
+[data-pattern="nested-accordion"] .na__panel,
+[data-pattern="nested-accordion"] .na__clip,
+[data-pattern="nested-accordion"] .na__body {
+  min-width: 0;
+}
+
+[data-pattern="nested-accordion"] .na__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="nested-accordion"] .na__item[data-na-open="true"] > .na__panel {
+  grid-template-rows: 1fr;
+}
+
+[data-pattern="nested-accordion"] .na__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+[data-pattern="nested-accordion"] .na__body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px 8px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+[data-pattern="nested-accordion"] .na__item[data-na-open="true"] > .na__panel > .na__clip > .na__body {
+  opacity: 1;
+  transition: opacity 220ms ease 80ms;
+}
+
+[data-pattern="nested-accordion"] .na__body > .na__item + .na__item {
+  border-top: 1px solid var(--na-line);
+}
+
+[data-pattern="nested-accordion"] .na__item .na__item > .na__head .na__trigger {
+  min-height: 44px;
+  padding-left: 26px;
+  border-radius: 12px;
+}
+
+[data-pattern="nested-accordion"] .na__item .na__item .na__item > .na__head .na__trigger {
+  min-height: 40px;
+  padding-left: 42px;
+  font-size: 0.92rem;
+}
+
+[data-pattern="nested-accordion"] .na__copy {
+  margin: 0;
+  padding: 0 12px 12px 42px;
+  color: var(--na-soft);
+  font-size: 0.92rem;
+}
+
+[data-pattern="nested-accordion"] .na__item .na__item .na__copy {
+  padding-left: 58px;
+}
+
+[data-pattern="nested-accordion"] .na__list {
+  margin: 0;
+  padding: 0 12px 12px 58px;
+  color: var(--na-soft);
+  font-size: 0.92rem;
+}
+
+[data-pattern="nested-accordion"] .na__list li + li { margin-top: 4px; }
+
+[data-pattern="nested-accordion"] .na__table {
+  width: calc(100% - 70px);
+  margin: 0 12px 12px 58px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--na-soft);
+  font-size: 0.88rem;
+}
+
+[data-pattern="nested-accordion"] .na__table th,
+[data-pattern="nested-accordion"] .na__table td {
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--na-line);
+  font-weight: 400;
+  text-align: left;
+}
+
+[data-pattern="nested-accordion"] .na__table th {
+  width: 38%;
+  color: var(--na-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html.is-dark [data-pattern="nested-accordion"] .na__modes {
+  background: rgba(244, 239, 232, 0.08);
+}
+
+html.is-dark [data-pattern="nested-accordion"] .na__modes button[aria-pressed="true"] {
+  box-shadow: none;
+}
+
+html.is-dark [data-pattern="nested-accordion"] .na__acts button:hover,
+html.is-dark [data-pattern="nested-accordion"] .na__trigger:hover {
+  background: rgba(244, 239, 232, 0.06);
+}
+
+html.is-dark [data-pattern="nested-accordion"] .na__tree > .na__item {
+  box-shadow: 0 0 0 1px var(--na-line);
+}
+
+@container na (max-width: 340px) {
+  [data-pattern="nested-accordion"] .na__trigger {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  [data-pattern="nested-accordion"] .na__tree > .na__item > .na__head .na__title {
+    font-size: 1.12rem;
+  }
+
+  [data-pattern="nested-accordion"] .na__item .na__item > .na__head .na__trigger {
+    padding-left: 12px;
+  }
+
+  [data-pattern="nested-accordion"] .na__item .na__item .na__item > .na__head .na__trigger {
+    padding-left: 22px;
+  }
+
+  [data-pattern="nested-accordion"] .na__copy,
+  [data-pattern="nested-accordion"] .na__item .na__item .na__copy,
+  [data-pattern="nested-accordion"] .na__list {
+    padding-left: 22px;
+    padding-right: 8px;
+  }
+
+  [data-pattern="nested-accordion"] .na__table {
+    width: calc(100% - 16px);
+    margin: 0 8px 10px;
+  }
+
+  [data-pattern="nested-accordion"] .na__table,
+  [data-pattern="nested-accordion"] .na__table tbody,
+  [data-pattern="nested-accordion"] .na__table tr,
+  [data-pattern="nested-accordion"] .na__table th,
+  [data-pattern="nested-accordion"] .na__table td {
+    display: block;
+    width: auto;
+  }
+
+  [data-pattern="nested-accordion"] .na__table tr + tr {
+    margin-top: 8px;
+  }
+
+  [data-pattern="nested-accordion"] .na__table th {
+    padding: 0;
+    border: 0;
+  }
+
+  [data-pattern="nested-accordion"] .na__table td {
+    padding: 2px 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="nested-accordion"] .na__panel,
+  [data-pattern="nested-accordion"] .na__chev,
+  [data-pattern="nested-accordion"] .na__body {
+    transition: none;
+  }
+}

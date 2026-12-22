@@ -1,0 +1,383 @@
+/* ============================================================
+   W1-10 · CTA, Full-width, Image & Split Banners
+   ID: W1-10 (banner-cta) | Segmento: Website (Banners)
+   Arquivos: website/styles/W1-10-banner-cta.css · website/scripts/W1-10-banner-cta.js
+   HTML: website/banners.html#banner-cta ([data-pattern="banner-cta"])
+   ------------------------------------------------------------
+   O que faz: Banners de chamada intermediária nas variações full-width alto contraste,
+     imagem offline com scrim e split 50/50.
+   Estrutura: - Anatomia: `.bc-full` (full-width), `.bc-img` (`svg` + `.bc-scrim`),
+     `.bc-split` (`.bc-split__media` + `.bc-split__body`), `.bc-btn` e `[data-bc-status]`. -
+     Hierarquia: `[data-pattern="banner-cta"]` → `.bc-stage` → `[data-variant-tabs]` +
+     `[data-variant-panel]` → `.bc-full` | `.bc-img` | `.bc-spli…
+   Cuidados:  - Desktop: Full-width em linha, split em 2 colunas 50/50. - Tablet: Mantém 2
+     colunas no split até `720px`. - Mobile: Em `<= 720px`, `.bc-split` empilha em 1 coluna
+     (`grid-template-columns: 1fr`) e `.bc-full` faz `flex-wrap: wrap`. - Alterações de
+     estrutura: Empilhamento vertical…
+   Isolamento: escopo [data-pattern="banner-cta"], claro/escuro e 100% file://.
+   ============================================================ */
+/* ============================================================
+   10 · BANNER CTA (3 variações distintas)
+   ============================================================ */
+[data-pattern="banner-cta"] {
+  --bc-bg: var(--white, #fffcf7);
+  --bc-surface: var(--paper, #f3eee6);
+  --bc-ink: var(--ink, #1c1714);
+  --bc-soft: var(--ink-soft, #5e564e);
+  --bc-muted: var(--muted, #8a8178);
+  --bc-line: var(--line, rgba(28, 23, 20, 0.12));
+  --bc-accent: var(--terracotta, #c24b32);
+  --bc-serif: var(--serif, "Fraunces", Georgia, serif);
+  --bc-mono: var(--mono, monospace);
+  --bc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mx: 72%;
+  --my: 38%;
+}
+
+html.is-dark [data-pattern="banner-cta"] {
+  --bc-bg: #26211e;
+  --bc-surface: #1b1715;
+}
+
+[data-pattern="banner-cta"] .bc-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: stretch;
+  padding: 24px;
+}
+
+[data-pattern="banner-cta"] .bc-banner {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--bc-line);
+  box-shadow: 0 20px 46px rgba(28, 23, 20, 0.12);
+}
+
+[data-pattern="banner-cta"] .bc-tag {
+  display: inline-block;
+  font-family: var(--bc-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f6c49f;
+  margin-bottom: 10px;
+}
+
+[data-pattern="banner-cta"] .bc-tag--dark {
+  color: var(--bc-accent);
+}
+
+[data-pattern="banner-cta"] .bc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 560;
+  transition: transform 240ms var(--bc-spring), background-color 200ms ease, border-color 200ms ease;
+}
+
+[data-pattern="banner-cta"] .bc-btn:active {
+  transform: scale(0.95);
+}
+
+[data-pattern="banner-cta"] .bc-arrow {
+  display: inline-block;
+  transition: transform 240ms var(--bc-spring);
+}
+
+[data-pattern="banner-cta"] .bc-btn:hover .bc-arrow {
+  transform: translateX(4px);
+}
+
+/* 10.1 Full-width com luz radial ao ponteiro */
+[data-pattern="banner-cta"] .bc-banner--full {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 36px 38px;
+  color: #fffcf7;
+  background: linear-gradient(132deg, #132c27 0%, #1d3f38 50%, #182328 100%);
+  border-color: rgba(255, 252, 247, 0.14);
+}
+
+[data-pattern="banner-cta"] .bc-glow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(246, 196, 159, 0.28), transparent 62%);
+  transition: opacity 260ms ease;
+}
+
+[data-pattern="banner-cta"] .bc-full-copy,
+[data-pattern="banner-cta"] .bc-full-actions {
+  position: relative;
+  z-index: 2;
+}
+
+[data-pattern="banner-cta"] .bc-full-copy {
+  max-width: 52ch;
+}
+
+[data-pattern="banner-cta"] .bc-full-copy h3 {
+  margin: 0 0 8px;
+  font-family: var(--bc-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+[data-pattern="banner-cta"] .bc-full-copy p {
+  margin: 0;
+  color: rgba(255, 252, 247, 0.8);
+  font-size: 0.94rem;
+}
+
+[data-pattern="banner-cta"] .bc-full-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+[data-pattern="banner-cta"] .bc-btn--light {
+  background: #fffcf7;
+  color: #1c1714;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+}
+
+[data-pattern="banner-cta"] .bc-btn--light:hover {
+  background: #f6c49f;
+  transform: translateY(-2px);
+}
+
+[data-pattern="banner-cta"] .bc-btn--ghost {
+  color: #fffcf7;
+  border: 1px solid rgba(255, 252, 247, 0.34);
+  background: rgba(255, 252, 247, 0.08);
+}
+
+[data-pattern="banner-cta"] .bc-btn--ghost:hover {
+  background: rgba(255, 252, 247, 0.18);
+  transform: translateY(-1px);
+}
+
+/* 10.2 Image banner com SVG editorial + scrim lateral */
+[data-pattern="banner-cta"] .bc-banner--image {
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  padding: 36px 38px;
+  color: #fffcf7;
+  border-color: rgba(255, 252, 247, 0.16);
+}
+
+[data-pattern="banner-cta"] .bc-img-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-pattern="banner-cta"] .bc-img-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(18, 14, 12, 0.9) 0%, rgba(18, 14, 12, 0.68) 50%, rgba(18, 14, 12, 0.18) 100%);
+}
+
+[data-pattern="banner-cta"] .bc-img-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 48ch;
+}
+
+[data-pattern="banner-cta"] .bc-img-copy h3 {
+  margin: 0 0 8px;
+  font-family: var(--bc-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+[data-pattern="banner-cta"] .bc-img-copy p {
+  margin: 0 0 18px;
+  color: rgba(255, 252, 247, 0.84);
+  font-size: 0.94rem;
+}
+
+[data-pattern="banner-cta"] .bc-btn--warm {
+  background: #e08a74;
+  color: #1c1714;
+  font-weight: 600;
+}
+
+[data-pattern="banner-cta"] .bc-btn--warm:hover {
+  background: #f6c49f;
+  transform: translateY(-2px);
+}
+
+/* 10.3 Split banner assimétrico */
+[data-pattern="banner-cta"] .bc-banner--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  background: var(--bc-bg);
+}
+
+[data-pattern="banner-cta"] .bc-split-copy {
+  padding: 36px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+[data-pattern="banner-cta"] .bc-split-copy h3 {
+  margin: 0 0 10px;
+  font-family: var(--bc-serif);
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 520;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--bc-ink);
+}
+
+[data-pattern="banner-cta"] .bc-split-copy h3 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--bc-accent);
+}
+
+[data-pattern="banner-cta"] .bc-split-copy p {
+  margin: 0 0 20px;
+  color: var(--bc-soft);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+[data-pattern="banner-cta"] .bc-split-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+[data-pattern="banner-cta"] .bc-btn--dark {
+  background: var(--bc-ink);
+  color: var(--bc-bg);
+}
+
+[data-pattern="banner-cta"] .bc-btn--dark:hover {
+  background: var(--bc-accent);
+  color: #fffcf7;
+  transform: translateY(-2px);
+}
+
+[data-pattern="banner-cta"] .bc-split-note {
+  font-family: var(--bc-mono);
+  font-size: 0.74rem;
+  color: var(--bc-muted);
+}
+
+[data-pattern="banner-cta"] .bc-split-art {
+  min-height: 240px;
+  overflow: hidden;
+}
+
+[data-pattern="banner-cta"] .bc-split-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 520ms var(--bc-spring);
+}
+
+[data-pattern="banner-cta"] .bc-banner--split:hover .bc-split-art svg {
+  transform: scale(1.04);
+}
+
+[data-pattern="banner-cta"] .bc-status {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--bc-muted);
+}
+
+@media (max-width: 860px) {
+  [data-pattern="banner-cta"] .bc-stage { padding: 16px; }
+  [data-pattern="banner-cta"] .bc-banner--full, [data-pattern="banner-cta"] .bc-banner--image, [data-pattern="banner-cta"] .bc-split-copy { padding: 24px 20px; }
+  [data-pattern="banner-cta"] .bc-banner--split { grid-template-columns: 1fr; }
+  [data-pattern="banner-cta"] .bc-split-art { min-height: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="banner-cta"] * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* --- Cabeçalho: título + botão Copiar ID --- */
+[data-pattern="banner-cta"] .pattern__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+[data-pattern="banner-cta"] .pattern__title-row h2 { margin: 0; }
+[data-pattern="banner-cta"] .pattern__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(28, 23, 20, 0.16));
+  background: var(--white, #fffcf7);
+  color: var(--ink-soft, #5a524c);
+  font: 500 0.76rem/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+[data-pattern="banner-cta"] .pattern__copy-btn:hover {
+  color: var(--ink, #1c1714);
+  border-color: var(--terracotta, #c2593f);
+}
+[data-pattern="banner-cta"] .pattern__copy-btn:focus-visible {
+  outline: 2px solid var(--terracotta, #c2593f);
+  outline-offset: 2px;
+}
+[data-pattern="banner-cta"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #2c5e4f);
+  border-color: var(--pine, #2c5e4f);
+  color: #fffcf7;
+}
+html.is-dark [data-pattern="banner-cta"] .pattern__copy-btn {
+  background: rgba(255, 252, 247, 0.06);
+  color: var(--ink-soft, #c8bfb6);
+  border-color: var(--line, rgba(255, 252, 247, 0.16));
+}
+html.is-dark [data-pattern="banner-cta"] .pattern__copy-btn:hover {
+  color: var(--ink, #f5efe7);
+  border-color: var(--terracotta, #e07b61);
+}
+html.is-dark [data-pattern="banner-cta"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #56a38c);
+  border-color: var(--pine, #56a38c);
+  color: #12100e;
+}
+[data-pattern="banner-cta"] .pattern__copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="banner-cta"] .pattern__copy-btn { transition: none !important; }
+}

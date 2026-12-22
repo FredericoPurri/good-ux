@@ -1,0 +1,362 @@
+/* ============================================================
+   A1-28 · Hover reveal
+   Escopo: [data-pattern="hover-reveal"]
+   Arquivos: styles/A1-28-hover-reveal.css + scripts/A1-28-hover-reveal.js
+   HTML: <section id="hover-reveal"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-28-hover-reveal.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="hover-reveal"]
+   
+   Três listas, a mesma lição em três cortes.
+   Na linha, o meta entra sem crescer a altura.
+   Embaixo, a frase abre em 0fr/1fr e as outras
+   descem só isso. Nas ações, os verbos entram
+   na direita. Hover, foco ou .is-on revelam.
+   O toque prende com .is-on. Isto não é o A1-23,
+   nem o A1-07, nem a linha que some no A1-26.
+
+   O QUE É E QUANDO USAR
+   - Descrição: O detalhe entra no item. A lista em volta fica no lugar.
+   - Objetivo: Manter linhas de lista limpas em repouso e revelar ações secundárias no hover/foco (desktop) ou toque/Enter (touch e teclado), mantendo-as inert enquanto ocultas.
+   - Casos de utilização:
+     - Listas de arquivos, mensagens, contatos ou registros onde ações repetidas em todas as linhas poluiriam a leitura.
+     - Tabelas ou feeds híbridos (desktop + touch) que exigem paridade de acesso.
+     - Quando não usar: Ações primárias que precisam ser descobertas imediatamente sem exploração ou listas puramente touch com swipe (use swipe-actions A1-23).
+
+   ESTRUTURA
+   - Anatomia:
+     - div.hr[data-hr] com seletor de estilo/modo [data-hr-kind].
+     - Linhas [data-hr-row] com gatilho principal [data-hr-hit][aria-expanded][aria-controls] e barra de ações [data-hr-acts] contendo botões [data-hr-act].
+     - p.cue[data-hr-cue].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="hover-reveal"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-hr, data-hr-kind, data-hr-row, data-hr-hit, data-hr-acts, data-hr-act, data-hr-cue, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-expanded, aria-controls) e papéis (Sem role customizado (usa semântica nativa das tags)) mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="hover-reveal"] e os seletores data-* consultados em scripts/A1-28-hover-reveal.js (data-pattern, data-hr-cue, data-hr-row, data-hr-kind, data-hr-hit, data-hr-acts, data-hr-act).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="hover-reveal"] -->
+       <div data-pattern="hover-reveal">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="hr" data-hr>
+       <div>
+       <p class="hr__kind">Na linha</p>
+       <ul class="hr__list" data-hr-kind="inline">
+       <li class="hr__row" data-hr-row>
+       <div class="hr__face">
+       <button type="button" class="hr__hit" data-hr-hit aria-expanded="false">
+       <span class="hr__title">Lente fumê</span>
+       <span class="hr__meta">4 un</span>
+       </button>
+       </div>
+       </li>
+       <li class="hr__row" data-hr-row>
+       <div class="hr__face">
+       <button type="button" class="hr__hit" data-hr-hit aria-expanded="false">
+       <span class="hr__title">Armação tartaruga</span>
+       <span class="hr__meta">pronta</span>
+       </button>
+       </div>
+       </li>
+       <li class="hr__row" data-hr-row>
+       <div class="hr__face">
+       <button type="button" class="hr__hit" data-hr-hit aria-expanded="false">
+       <span class="hr__title">Estojo rígido</span>
+       <span class="hr__meta">bancada</span>
+       </button>
+       </div>
+       </li>
+       </ul>
+       </div>
+       <div>
+       <p class="hr__kind">Embaixo</p>
+       <ul class="hr__list" data-hr-kind="below">
+       <li class="hr__row" data-hr-row>
+       <div class="hr__face">
+       <button type="button" class="hr__hit" data-hr-hit aria-expanded="false" aria-controls="hr-b1">
+       <span class="hr__title">Lente fumê</span>
+       </button>
+       </div>
+       <div class="hr__more" id="hr-b1">
+       <div class="hr__clip"><p class="hr__copy">Aro acetato. O grau ainda espera.</p></div>
+       </div>
+       </li>
+       <li class="hr__row" data-hr-row>
+       <div class="hr__face">
+       <button type="button" class="hr__hit" data-hr-hit aria-expanded="false" aria-controls="hr-b2">
+       <span class="hr__title">Armação tartaruga</span>
+       </button>
+       </div>
+       <div class="hr__more" id="hr-b2">
+       <div class="hr__clip"><p class="hr__copy">Tartaruga, ponte 18.</p></div>
+       </div>
+       </li>
+       <li class="hr__row" data-hr-row>
+       <div class="hr__face">
+       <button type="button" class="hr__hit" data-hr-hit aria-expanded="false" aria-controls="hr-b3">
+       <span class="hr__title">Estojo rígido</span>
+       </button>
+       </div>
+       <div class="hr__more" id="hr-b3">
+
+       <!-- ... demais itens/seções seguem a mesma estrutura de data-* ... -->
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: height: auto, min-height: 0, width: min(100%, 460px), min-height: 48px, min-width: 0, max-width: 0, max-width: 6.5rem, max-width: 220px, max-width: 100%
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 22px, margin: 0 0 8px 4px, margin: 0, padding: 6px, gap: 8px, padding: 6px 10px, gap: 10px, padding: 0
+   - Posicionamento: justify-content: flex-start, align-items: stretch, display: flex, align-items: center, align-items: baseline, display: grid, grid-template-rows: 0fr, grid-template-rows: 1fr
+   - Tipografia: font-size: 0.72rem, letter-spacing: 0.14em, font-weight: 500, font-size: 0.82rem, font-variant-numeric: tabular-nums, font-size: 0.78rem, font-size: 0.92rem
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --hr-ink, --hr-soft, --hr-muted, --hr-paper, --hr-line, --hr-mark, --hr-wash, --hr-wash.
+     - Tema escuro: html.is-dark [data-pattern="hover-reveal"] { --hr-wash: rgba(244, 239, 232, 0.06); }; html.is-dark [data-pattern="hover-reveal"] .hr__list { box-shadow: 0 0 0 1px var(--hr-line); }; html.is-dark [data-pattern="hover-reveal"] .hr__acts button:hover, html.is-dark [data-pattern="hover-reveal"] .hr__acts button:focus-visible { background: rgba(244, 239, 232, 0.08)
+   - Bordas: border-radius: 20px, border-radius: 14px, border: 0, border-radius: 999px
+   - Sombras: box-shadow: 0 0 0 1px var(--hr-line)
+   - Animações: transition: background-color 180ms ease;; transition: opacity 180ms ease, translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1);; transition: opacity 180ms ease, translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1), max-width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);; transition: grid-template-rows 280ms cubic-bezier(0.2, 0.8, 0.2, 1);; transition: none;
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="hover-reveal"] .pattern__stage {
+  justify-content: flex-start;
+  align-items: stretch;
+  height: auto;
+  min-height: 0;
+  padding-top: 52px;
+}
+
+[data-pattern="hover-reveal"] {
+  --hr-ink: var(--ink, #1c1714);
+  --hr-soft: var(--ink-soft, #5e564e);
+  --hr-muted: var(--muted, #8a8178);
+  --hr-paper: var(--white, #fffcf7);
+  --hr-line: var(--line, rgba(28, 23, 20, 0.12));
+  --hr-mark: var(--terracotta, #c24b32);
+  --hr-wash: rgba(28, 23, 20, 0.045);
+}
+
+[data-pattern="hover-reveal"] .hr {
+  width: min(100%, 460px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: var(--hr-ink);
+  container-type: inline-size;
+  container-name: hr;
+}
+
+[data-pattern="hover-reveal"] .hr__kind {
+  margin: 0 0 8px 4px;
+  color: var(--hr-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-pattern="hover-reveal"] .hr__list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--hr-paper);
+  box-shadow:
+    0 0 0 1px var(--hr-line),
+    0 14px 30px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="hover-reveal"] .hr__row {
+  border-radius: 14px;
+  background: transparent;
+  transition: background-color 180ms ease;
+}
+
+[data-pattern="hover-reveal"] .hr__row + .hr__row {
+  margin-top: 2px;
+}
+
+[data-pattern="hover-reveal"] .hr__row:hover,
+[data-pattern="hover-reveal"] .hr__row:focus-within,
+[data-pattern="hover-reveal"] .hr__row.is-on {
+  background: var(--hr-wash);
+}
+
+[data-pattern="hover-reveal"] .hr__face {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 10px;
+}
+
+[data-pattern="hover-reveal"] .hr__hit {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+[data-pattern="hover-reveal"] .hr__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+[data-pattern="hover-reveal"] .hr__meta,
+[data-pattern="hover-reveal"] .hr__acts,
+[data-pattern="hover-reveal"] .hr__copy {
+  opacity: 0;
+  transition: opacity 180ms ease, translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="hover-reveal"] .hr__meta {
+  flex: none;
+  margin-left: auto;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--hr-muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  translate: 6px 0;
+  transition:
+    opacity 180ms ease,
+    translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    max-width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="hover-reveal"] .hr__row:hover .hr__meta,
+[data-pattern="hover-reveal"] .hr__row:focus-within .hr__meta,
+[data-pattern="hover-reveal"] .hr__row.is-on .hr__meta {
+  max-width: 6.5rem;
+}
+
+[data-pattern="hover-reveal"] .hr__row:hover .hr__meta,
+[data-pattern="hover-reveal"] .hr__row:focus-within .hr__meta,
+[data-pattern="hover-reveal"] .hr__row.is-on .hr__meta,
+[data-pattern="hover-reveal"] .hr__row:hover .hr__acts,
+[data-pattern="hover-reveal"] .hr__row:focus-within .hr__acts,
+[data-pattern="hover-reveal"] .hr__row.is-on .hr__acts,
+[data-pattern="hover-reveal"] .hr__row:hover .hr__copy,
+[data-pattern="hover-reveal"] .hr__row:focus-within .hr__copy,
+[data-pattern="hover-reveal"] .hr__row.is-on .hr__copy {
+  opacity: 1;
+  translate: 0 0;
+}
+
+[data-pattern="hover-reveal"] .hr__acts {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  max-width: 0;
+  overflow: hidden;
+  pointer-events: none;
+  translate: 8px 0;
+  transition:
+    opacity 180ms ease,
+    translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    max-width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="hover-reveal"] .hr__row:hover .hr__acts,
+[data-pattern="hover-reveal"] .hr__row:focus-within .hr__acts,
+[data-pattern="hover-reveal"] .hr__row.is-on .hr__acts {
+  max-width: 220px;
+  pointer-events: auto;
+}
+
+[data-pattern="hover-reveal"] .hr__acts button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--hr-soft);
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+[data-pattern="hover-reveal"] .hr__acts button:hover,
+[data-pattern="hover-reveal"] .hr__acts button:focus-visible {
+  background: rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="hover-reveal"] .hr__acts button[data-hr-act="excluir"] {
+  color: var(--hr-mark);
+}
+
+[data-pattern="hover-reveal"] .hr__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="hover-reveal"] .hr__row:hover .hr__more,
+[data-pattern="hover-reveal"] .hr__row:focus-within .hr__more,
+[data-pattern="hover-reveal"] .hr__row.is-on .hr__more {
+  grid-template-rows: 1fr;
+}
+
+[data-pattern="hover-reveal"] .hr__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+[data-pattern="hover-reveal"] .hr__copy {
+  margin: 0;
+  padding: 0 12px 12px;
+  color: var(--hr-soft);
+  font-size: 0.92rem;
+  translate: 0 4px;
+}
+
+@container hr (max-width: 360px) {
+  [data-pattern="hover-reveal"] .hr__row:hover .hr__face,
+  [data-pattern="hover-reveal"] .hr__row:focus-within .hr__face,
+  [data-pattern="hover-reveal"] .hr__row.is-on .hr__face {
+    flex-wrap: wrap;
+  }
+
+  [data-pattern="hover-reveal"] .hr__row:hover .hr__acts,
+  [data-pattern="hover-reveal"] .hr__row:focus-within .hr__acts,
+  [data-pattern="hover-reveal"] .hr__row.is-on .hr__acts {
+    flex-basis: 100%;
+    max-width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+html.is-dark [data-pattern="hover-reveal"] {
+  --hr-wash: rgba(244, 239, 232, 0.06);
+}
+
+html.is-dark [data-pattern="hover-reveal"] .hr__list {
+  box-shadow: 0 0 0 1px var(--hr-line);
+}
+
+html.is-dark [data-pattern="hover-reveal"] .hr__acts button:hover,
+html.is-dark [data-pattern="hover-reveal"] .hr__acts button:focus-visible {
+  background: rgba(244, 239, 232, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="hover-reveal"] .hr__row,
+  [data-pattern="hover-reveal"] .hr__meta,
+  [data-pattern="hover-reveal"] .hr__acts,
+  [data-pattern="hover-reveal"] .hr__copy,
+  [data-pattern="hover-reveal"] .hr__more {
+    transition: none;
+  }
+}

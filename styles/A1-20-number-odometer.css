@@ -1,0 +1,115 @@
+/* ============================================================
+   A1-20 · Number odometer
+   Escopo: [data-pattern="number-odometer"]
+   Arquivos: styles/A1-20-number-odometer.css + scripts/A1-20-number-odometer.js
+   HTML: <section id="number-odometer"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-20-number-odometer.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="number-odometer"]
+   Cada casa é uma tira 0–9. O JS escreve translate em em,
+   e a transição mora na tira. Não anime --n dentro do
+   transform: a variável não interpola sozinha.
+
+   O QUE É E QUANDO USAR
+   - Descrição: O número sobe até o resultado, casa por casa. Somar acrescenta e, se passar de 999, nasce outra casa.
+   - Objetivo: Exibir variações numéricas com colunas giratórias por dígito (estilo odômetro mecânico), criando novas casas decimais automaticamente ao cruzar potências de 10.
+   - Casos de utilização:
+     - Contadores de métricas, KPIs, saldo ou totalizadores que mudam por ação do usuário ou atualização ao vivo.
+     - Números onde o sentido de crescimento deve ser percebido visualmente.
+     - Quando não usar: Valores que mudam muitas vezes por segundo (use atualização seca com font-variant-numeric: tabular-nums).
+
+   ESTRUTURA
+   - Anatomia:
+     - div.od[data-od]: contêiner do odômetro.
+     - div.od__figure[data-od-figure]: exibe as colunas de dígitos (0..9 empilhados verticalmente) + texto acessível do valor real.
+     - button[data-od-add]: botão de ação que soma STEP = 24 ao valor atual.
+     - p.cue[data-od-cue][aria-live="polite"]: anuncia o valor atualizado.
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="number-odometer"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-od, data-od-figure, data-od-add, data-od-cue, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-hidden, aria-live) e papéis (Sem role customizado (usa semântica nativa das tags)) mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="number-odometer"] e os seletores data-* consultados em scripts/A1-20-number-odometer.js (data-pattern, data-od-figure, data-od-add, data-od-cue).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="number-odometer"] -->
+       <div data-pattern="number-odometer">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="od" data-od>
+       <p class="od__figure" data-od-figure aria-hidden="true"></p>
+       <button type="button" class="od__add" data-od-add>Somar 24</button>
+       </div>
+       <p class="cue" data-od-cue aria-live="polite">128 visitas.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: height: 1, height: 1em, height: 44px
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 18px, margin: 0, padding: 0 18px
+   - Posicionamento: display: flex, align-items: center
+   - Tipografia: font-family: var(--serif, Georgia, serif), font-weight: 560, font-size: 4.6rem, font-variant-numeric: tabular-nums, letter-spacing: -0.04em, line-height: 1, font-weight: 500
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --od-ink, --od-soft.
+     - Tema escuro: Herda automaticamente os tokens globais de html.is-dark (--ink, --ink-soft, --muted, --white, --line, --pine, --terracotta) via var(--token, fallback) — e quando possui fundo claro específico (ex.: trilho ou osso), o ajuste de tema escuro fica no CSS do próprio gesto.
+   - Bordas: border: 0, border-radius: 999px
+   - Sombras: Sem elevação pesada em repouso; foco e elevação usam sombras sutis.
+   - Animações: transition: translate 720ms cubic-bezier(0.2, 0.8, 0.2, 1);; transition: none;
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="number-odometer"] {
+  --od-ink: var(--ink, #1c1714);
+  --od-soft: var(--ink-soft, #5e564e);
+}
+
+[data-pattern="number-odometer"] .od {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+[data-pattern="number-odometer"] .od__figure {
+  display: flex;
+  margin: 0;
+  color: var(--od-ink);
+  font-family: var(--serif, Georgia, serif);
+  font-weight: 560;
+  font-size: 4.6rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+[data-pattern="number-odometer"] .od__col {
+  height: 1em;
+  overflow: hidden;
+}
+
+[data-pattern="number-odometer"] .od__strip {
+  display: flex;
+  flex-direction: column;
+  transition: translate 720ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="number-odometer"] .od__strip span {
+  height: 1em;
+}
+
+[data-pattern="number-odometer"] .od__add {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink, #1c1714);
+  color: var(--white, #fffcf7);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="number-odometer"] .od__strip { transition: none; }
+}

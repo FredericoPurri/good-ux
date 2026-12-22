@@ -1,0 +1,151 @@
+/* ============================================================
+   A1-19 · Dark mode wipe
+   Escopo: [data-pattern="dark-wipe"]
+   Arquivos: styles/A1-19-dark-wipe.css + scripts/A1-19-dark-wipe.js
+   HTML: <section id="dark-wipe"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-19-dark-wipe.js.
+
+   Notas originais do arquivo:
+   O botão mora em [data-pattern="dark-wipe"].
+   O wipe é global: ::view-transition-* pertence ao root,
+   não à section. O círculo leva 1,4 s e a borda
+   leva um brilho terracota. O raio é porcentagem
+   do retrato. vmax aqui resolve minúsculo, e
+   150vmax cobriria a tela no primeiro instante.
+   Os tokens de html.is-dark moram no 00-base, porque
+   este demo pinta o livro inteiro.
+   Os ajustes de tema escuro de cada gesto ficam no CSS
+   do próprio gesto.
+
+   O QUE É E QUANDO USAR
+   - Descrição: O perfil troca a casa. O escuro nasce no centro da tela e abre até as bordas. Aqui a página inteira vira de verdade.
+   - Objetivo: Alternar o tema claro/escuro da página inteira usando View Transitions API com uma cortina circular (clip-path: circle) que nasce exatamente do centro do botão clicado.
+   - Casos de utilização:
+     - Controles de tema claro/escuro em aplicações e documentação.
+     - Qualquer troca de tema global que mereça continuidade visual a partir do ponto de clique.
+     - Quando não usar: Alternâncias locais de um único card (use toggle-squash A1-01).
+
+   ESTRUTURA
+   - Anatomia:
+     - button[data-dk-toggle][aria-pressed]: botão alternador do tema.
+     - p.cue[data-dk-cue]: indica o tema atual.
+     - Alvo global: classe html.is-dark no document.documentElement e pseudo-elementos ::view-transition-new(root) / ::view-transition-old(root).
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="dark-wipe"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-dk-toggle, data-dk-cue, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-pressed, aria-hidden) e papéis (Sem role customizado (usa semântica nativa das tags)) mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="dark-wipe"] e os seletores data-* consultados em scripts/A1-19-dark-wipe.js (data-pattern, data-dk-toggle, data-dk-cue).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="dark-wipe"] -->
+       <div data-pattern="dark-wipe">
+       <p class="stage__tag">Ao vivo</p>
+       <button type="button" class="dk__profile" data-dk-toggle aria-pressed="false">
+       <span class="dk__avatar" aria-hidden="true">A</span>
+       <span class="dk__who">
+       <strong>Ana Martins</strong>
+       <span>Aparência</span>
+       </span>
+       </button>
+       <p class="cue" data-dk-cue>A casa está clara.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: width: 44px, height: 44px, height: 1.1
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 14px, padding: 10px 18px 10px 10px, gap: 2px
+   - Posicionamento: display: flex, align-items: center, display: grid, place-items: center, align-items: flex-start
+   - Tipografia: font-family: var(--serif, Georgia, serif), font-size: 1.35rem, line-height: 1.1, font-weight: 560, font-size: 1rem, font-size: 0.78rem, letter-spacing: 0.08em
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --dk-ink, --dk-soft, --dk-paper, --dk-accent, --sq-off, --glide-track, --sk-bone, --sk-shine, --sx-mark, --dr-fill.
+     - Tema escuro: os tokens de html.is-dark moram no 00-base, porque este demo pinta a página inteira.
+   - Bordas: border: 0, border-radius: 999px, border-radius: 50%
+   - Sombras: filter: drop-shadow(0 0 22px rgba(194, 75, 50, 0.55)), box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.08), 0 16px 36px rgba(28, 23, 20, 0.08), filter: none
+   - Animações: animation: none;; animation: dk-wipe 1400ms cubic-bezier(0.45, 0.05, 0.28, 1) both;; Keyframes: @keyframes dk-wipe
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  z-index: 1;
+}
+
+/* O círculo nasce em --dk-x / --dk-y, o centro da tela.
+   110% chega nas quinas no fim, não no começo.
+   O brilho segue o recorte e marca a borda. */
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  z-index: 2;
+  animation: dk-wipe 1400ms cubic-bezier(0.45, 0.05, 0.28, 1) both;
+  filter: drop-shadow(0 0 22px rgba(194, 75, 50, 0.55));
+}
+
+@keyframes dk-wipe {
+  from { clip-path: circle(0% at var(--dk-x, 50%) var(--dk-y, 50%)); }
+  to { clip-path: circle(110% at var(--dk-x, 50%) var(--dk-y, 50%)); }
+}
+
+[data-pattern="dark-wipe"] {
+  --dk-ink: var(--ink, #1c1714);
+  --dk-soft: var(--ink-soft, #5e564e);
+  --dk-paper: var(--white, #fffcf7);
+  --dk-accent: var(--terracotta, #c24b32);
+}
+
+[data-pattern="dark-wipe"] .dk__profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px 10px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dk-paper);
+  color: var(--dk-ink);
+  box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.08), 0 16px 36px rgba(28, 23, 20, 0.08);
+}
+
+[data-pattern="dark-wipe"] .dk__avatar {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--dk-accent);
+  color: #fffcf7;
+  font-family: var(--serif, Georgia, serif);
+  font-style: italic;
+  font-size: 1.35rem;
+}
+
+[data-pattern="dark-wipe"] .dk__who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1.1;
+}
+
+[data-pattern="dark-wipe"] .dk__who strong {
+  font-weight: 560;
+  font-size: 1rem;
+}
+
+[data-pattern="dark-wipe"] .dk__who span {
+  color: var(--dk-soft);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    filter: none;
+  }
+}

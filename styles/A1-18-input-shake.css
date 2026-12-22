@@ -1,0 +1,158 @@
+/* ============================================================
+   A1-18 · Input shake
+   Escopo: [data-pattern="input-shake"]
+   Arquivos: styles/A1-18-input-shake.css + scripts/A1-18-input-shake.js
+   HTML: <section id="input-shake"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-18-input-shake.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="input-shake"]
+   
+   Vibra o campo, no envio, quando o valor é recusado.
+   A frase de erro não vibra. O botão não vibra.
+   Corrigir enquanto digita tira o vermelho sem repetir o gesto.
+   
+   .is-invalid no campo recusado
+   .is-valid no campo aceito
+   .is-shake só durante a animação
+
+   O QUE É E QUANDO USAR
+   - Descrição: O valor foi recusado. Só o campo vibra, no envio. A frase fica quieta embaixo e o botão não entra na dança.
+   - Objetivo: Comunicar erro de validação no envio com uma vibração horizontal curta e imediata no campo, acalmando-o assim que o usuário corrige o valor.
+   - Casos de utilização:
+     - Campos de código, cupom, senha ou validação curta onde o erro precisa chamar atenção sem abrir alerta modal.
+     - Formulários com feedback instantâneo de correção enquanto o usuário digita.
+     - Quando não usar: Erros de formulário extenso com múltiplos campos inválidos (prefira sumário de erros focado no topo).
+
+   ESTRUTURA
+   - Anatomia:
+     - form[data-sk]: formulário que intercepta submit.
+     - div[data-sk-field]: wrapper do campo que recebe .is-shake, .is-invalid ou .is-valid.
+     - input[data-sk-input][aria-describedby][aria-invalid]: campo de texto validado pela regra RULE (1 letra + 2 números, ex.: A12).
+     - p[data-sk-error] (referenciado por aria-describedby) e p.cue[data-sk-status].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="input-shake"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-sk, data-sk-field, data-sk-input, data-sk-error, data-sk-status, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-describedby, aria-invalid) e papéis (Sem role customizado (usa semântica nativa das tags)) mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="input-shake"] e os seletores data-* consultados em scripts/A1-18-input-shake.js (data-pattern, data-sk, data-sk-field, data-sk-input, data-sk-error, data-sk-status).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="input-shake"] -->
+       <div data-pattern="input-shake">
+       <p class="stage__tag">Ao vivo</p>
+       <form class="sk" data-sk autocomplete="off">
+       <label class="sk__label" for="sk-code">Código da mesa</label>
+       <div class="sk__row">
+       <div class="sk__field" data-sk-field>
+       <input id="sk-code" data-sk-input type="text" inputmode="text" spellcheck="false" placeholder="A12" aria-describedby="sk-error" aria-invalid="false">
+       </div>
+       <button class="sk__go" type="submit">Conferir</button>
+       </div>
+       <p class="sk__error" id="sk-error" data-sk-error></p>
+       </form>
+       <p class="cue" data-sk-status>Uma letra e dois números. A12 passa.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: width: min(100%, 380px), min-width: 0, width: 100%, height: 52px, min-height: 1.3em
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: margin: 0 0 8px 4px, gap: 10px, padding: 0 16px, padding: 0 18px, margin: 8px 0 0 4px
+   - Posicionamento: display: block, display: flex, align-items: center
+   - Tipografia: font-size: 0.72rem, letter-spacing: 0.14em, font-size: 16px, font-weight: 500, font-size: 0.92rem
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --sk-ink, --sk-paper, --sk-bad, --sk-good.
+     - Tema escuro: Herda automaticamente os tokens globais de html.is-dark (--ink, --ink-soft, --muted, --white, --line, --pine, --terracotta) via var(--token, fallback) — e quando possui fundo claro específico (ex.: trilho ou osso), o ajuste de tema escuro fica no CSS do próprio gesto.
+   - Bordas: border: 0, border-radius: 14px, border-radius: 999px
+   - Sombras: box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.12), 0 12px 28px rgba(28, 23, 20, 0.05), box-shadow: 0 0 0 1.5px var(--sk-bad), box-shadow: 0 0 0 1.5px var(--sk-good)
+   - Animações: animation: sk-shake 420ms ease;; animation: none;; Keyframes: @keyframes sk-shake
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="input-shake"] {
+  --sk-ink: var(--ink, #1c1714);
+  --sk-paper: var(--white, #fffcf7);
+  --sk-bad: var(--terracotta, #c24b32);
+  --sk-good: var(--pine, #1e4a42);
+}
+
+[data-pattern="input-shake"] .sk {
+  width: min(100%, 380px);
+}
+
+[data-pattern="input-shake"] .sk__label {
+  display: block;
+  margin: 0 0 8px 4px;
+  color: var(--muted, #8a8178);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-pattern="input-shake"] .sk__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-pattern="input-shake"] .sk__field {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-pattern="input-shake"] .sk__field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sk-paper);
+  color: var(--sk-ink);
+  font-size: 16px;
+  box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.12), 0 12px 28px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="input-shake"] .sk__field.is-invalid input {
+  box-shadow: 0 0 0 1.5px var(--sk-bad);
+}
+
+[data-pattern="input-shake"] .sk__field.is-valid input {
+  box-shadow: 0 0 0 1.5px var(--sk-good);
+}
+
+[data-pattern="input-shake"] .sk__field.is-shake {
+  animation: sk-shake 420ms ease;
+}
+
+[data-pattern="input-shake"] .sk__go {
+  height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sk-ink);
+  color: var(--sk-paper);
+  font-weight: 500;
+}
+
+[data-pattern="input-shake"] .sk__error {
+  min-height: 1.3em;
+  margin: 8px 0 0 4px;
+  color: var(--sk-bad);
+  font-size: 0.92rem;
+}
+
+@keyframes sk-shake {
+  0%, 100% { translate: 0 0; }
+  15% { translate: -6px 0; }
+  30% { translate: 5px 0; }
+  45% { translate: -4px 0; }
+  60% { translate: 3px 0; }
+  75% { translate: -2px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="input-shake"] .sk__field.is-shake { animation: none; }
+}

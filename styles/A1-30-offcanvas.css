@@ -1,0 +1,517 @@
+/* ============================================================
+   A1-30 · Offcanvas drawer
+   Escopo: [data-pattern="offcanvas"]
+   Arquivos: styles/A1-30-offcanvas.css + scripts/A1-30-offcanvas.js
+   HTML: <section id="offcanvas"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-30-offcanvas.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="offcanvas"]
+   
+   Quatro entradas, uma gaveta. Direita, esquerda,
+   baixo e a ficha. O <dialog> prende o foco. O painel
+   entra da borda e sai antes do close(). O miolo rola
+   sozinho. A largura, o véu e o clique fora são
+   controles. Isto não é o cartão do A1-13 nem o trilho.
+
+   O QUE É E QUANDO USAR
+   - Descrição: A gaveta entra pela borda. A página fica.
+   - Objetivo: Abrir uma gaveta lateral ou inferior usando <dialog> nativo (showModal()), com largura configurável, lado configurável (direita, esquerda, baixo), véu opcional e fechamento animado.
+   - Casos de utilização:
+     - Painéis de filtros, detalhes de item, menus mobile ou formulários laterais que preservam o contexto visual da página.
+     - Gavetas inferiores (bottom sheet) em telas pequenas (<= 640px).
+     - Quando não usar: Diálogos curtos centralizados (use modal-open A1-13) ou barra lateral fixa sempre visível no desktop (use sidebar-collapse A1-17).
+
+   ESTRUTURA
+   - Anatomia:
+     - Controles de configuração: [data-oc-width] (280px / 360px / 520px), [data-oc-veil], [data-oc-outside], e gatilhos [data-oc-open] (direita / esquerda / baixo).
+     - dialog.oc[data-oc][aria-labelledby] com cabeçalho ([data-oc-kicker], [data-oc-title], [data-oc-close]), painéis [data-oc-pane] e ações [data-oc-pick]/[data-oc-save].
+     - p.cue[data-oc-cue] e [data-oc-status].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="offcanvas"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-oc-width, data-oc-veil, data-oc-outside, data-oc-open, data-oc, data-oc-kicker, data-oc-title, data-oc-close, data-oc-pane, data-oc-pick, data-oc-save, data-oc-ready, data-oc-status, data-oc-cue, data-pattern, data-oc-size, data-oc-side) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-label, aria-pressed, aria-labelledby, aria-hidden, aria-live) e papéis (role="group") mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="offcanvas"] e os seletores data-* consultados em scripts/A1-30-offcanvas.js (data-pattern, data-oc, data-oc-cue, data-oc-status, data-oc-open, data-oc-pane, data-oc-kicker, data-oc-title, data-oc-size, data-oc-width, data-oc-veil, data-oc-outside, data-oc-close, data-oc-side, data-oc-pick, data-oc-save, data-oc-ready).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="offcanvas"] -->
+       <div data-pattern="offcanvas">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="oc">
+       <div class="oc__tools">
+       <div class="oc__group" role="group" aria-label="Largura">
+       <button type="button" data-oc-width="estreita">Estreita</button>
+       <button type="button" data-oc-width="media" aria-pressed="true">Média</button>
+       <button type="button" data-oc-width="larga">Larga</button>
+       </div>
+       <button type="button" class="oc__toggle" data-oc-veil aria-pressed="true">Véu</button>
+       <button type="button" class="oc__toggle" data-oc-outside aria-pressed="true">Clique fora</button>
+       </div>
+       <div class="oc__grid">
+       <article class="oc__card">
+       <p class="oc__kind">Direita</p>
+       <p>A lista de pedidos entra pela direita e o fundo escurece.</p>
+       <button type="button" class="oc__open" data-oc-open="right">Abrir direita</button>
+       </article>
+       <article class="oc__card">
+       <p class="oc__kind">Esquerda</p>
+       <p>O menu do balcão entra pela esquerda.</p>
+       <button type="button" class="oc__open" data-oc-open="left">Abrir esquerda</button>
+       </article>
+       <article class="oc__card">
+       <p class="oc__kind">Baixo</p>
+       <p>A folha sobe, como no celular.</p>
+       <button type="button" class="oc__open" data-oc-open="bottom">Abrir de baixo</button>
+       </article>
+       <article class="oc__card">
+       <p class="oc__kind">Ficha</p>
+       <p>O pedido 1842 abre largo, com campos e ações.</p>
+       <button type="button" class="oc__open" data-oc-open="detail">Abrir ficha</button>
+       </article>
+       </div>
+       <dialog class="oc__dialog" data-oc aria-labelledby="oc-title">
+       <div class="oc__panel">
+       <div class="oc__handle" aria-hidden="true"></div>
+       <div class="oc__head">
+       <div class="oc__titles">
+       <p class="oc__kicker" data-oc-kicker>Direita</p>
+       <h3 class="oc__title" id="oc-title" data-oc-title>A gaveta</h3>
+       </div>
+       <button type="button" class="oc__x" data-oc-close aria-label="Fechar">×</button>
+       </div>
+       <div class="oc__bar-tools">
+       <div class="oc__group" role="group" aria-label="Direção">
+       <button type="button" class="oc__side" data-oc-open="right" aria-pressed="true">Direita</button>
+       <button type="button" class="oc__side" data-oc-open="left" aria-pressed="false">Esquerda</button>
+       <button type="button" class="oc__side" data-oc-open="bottom" aria-pressed="false">Baixo</button>
+       <button type="button" class="oc__side" data-oc-open="detail" aria-pressed="false">Ficha</button>
+
+       <!-- ... demais itens/seções seguem a mesma estrutura de data-* ... -->
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: height: auto, min-height: 0, width: min(100%, 520px), width: 100%, height: 100%, max-width: none, max-height: none, max-height: 100%, width: min(var(--oc-w), 100%), max-height: min(78dvh, 100%)
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 14px, gap: 8px 10px, padding: 3px, padding: 6px 10px, padding: 6px 12px, gap: 12px, margin: 0, padding: 14px
+   - Posicionamento: justify-content: flex-start, align-items: stretch, display: flex, align-items: center, display: inline-flex, display: grid, grid-template-columns: 1fr 1fr, align-items: flex-start
+   - Tipografia: font-size: 0.82rem, font-size: 0.72rem, letter-spacing: 0.14em, font-size: 0.92rem, font-weight: 500, font-family: var(--serif, Georgia, serif), font-size: 1.55rem, font-weight: 520
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --oc-ink, --oc-soft, --oc-muted, --oc-paper, --oc-line, --oc-mark, --oc-w, --oc-w, --oc-w.
+     - Tema escuro: html.is-dark [data-pattern="offcanvas"] .oc__card, html.is-dark [data-pattern="offcanvas"] .oc__panel { box-shadow: 0 0 0 1px var(--oc-line); }; html.is-dark [data-pattern="offcanvas"] .oc__group, html.is-dark [data-pattern="offcanvas"] .oc__list li, html.is-dark [data-pattern="offcanvas"] .oc__menu, html.is-dark [data-patt; html.is-dark [data-pattern="offcanvas"] .oc__group button[aria-pressed="true"], html.is-dark [data-pattern="offcanvas"] .oc__toggle[aria-pressed="true"] { box-shadow: none; }; html.is-dark [data-pattern="offcanvas"] .oc__actions button[data-oc-ready], html.is-dark [data-pattern="offcanvas"] .oc__open { background: var(--oc-ink); color: var(--oc-paper); }
+   - Bordas: border-radius: 999px, border: 0, border-radius: 18px, border-radius: 22px 22px 0 0, border-radius: 99px, border-radius: 12px
+   - Sombras: box-shadow: 0 4px 10px rgba(28, 23, 20, 0.06), box-shadow: 0 0 0 1px var(--oc-line), box-shadow: 0 0 0 1px var(--oc-line), 0 18px 50px rgba(28, 23, 20, 0.16), box-shadow: inset 0 0 0 1px var(--oc-line), box-shadow: none
+   - Animações: transition: width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);; transition: none;; animation: oc-veil 280ms ease;; animation: oc-veil-out 240ms ease both;; animation: oc-right-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1);; animation: oc-left-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1);; animation: oc-bottom-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1);; animation: oc-right-out 280ms ease both;; Keyframes: @keyframes oc-right-in, @keyframes oc-right-out, @keyframes oc-left-in, @keyframes oc-left-out, @keyframes oc-bottom-in, @keyframes oc-bottom-out, @keyframes oc-veil, @keyframes oc-veil-out
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Possui media query explícita: @media (max-width: 640px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="offcanvas"] .pattern__stage {
+  justify-content: flex-start;
+  align-items: stretch;
+  height: auto;
+  min-height: 0;
+  padding-top: 52px;
+}
+
+[data-pattern="offcanvas"] {
+  --oc-ink: var(--ink, #1c1714);
+  --oc-soft: var(--ink-soft, #5e564e);
+  --oc-muted: var(--muted, #8a8178);
+  --oc-paper: var(--white, #fffcf7);
+  --oc-line: var(--line, rgba(28, 23, 20, 0.12));
+  --oc-mark: var(--terracotta, #c24b32);
+}
+
+[data-pattern="offcanvas"] .oc {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--oc-ink);
+  container-type: inline-size;
+  container-name: oc;
+}
+
+[data-pattern="offcanvas"] .oc__tools,
+[data-pattern="offcanvas"] .oc__bar-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+[data-pattern="offcanvas"] .oc__group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="offcanvas"] .oc__group button,
+[data-pattern="offcanvas"] .oc__toggle,
+[data-pattern="offcanvas"] .oc__open,
+[data-pattern="offcanvas"] .oc__text button,
+[data-pattern="offcanvas"] .oc__actions button {
+  border: 0;
+  background: transparent;
+  color: var(--oc-soft);
+  border-radius: 999px;
+}
+
+[data-pattern="offcanvas"] .oc__group button {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+[data-pattern="offcanvas"] .oc__group button[aria-pressed="true"],
+[data-pattern="offcanvas"] .oc__toggle[aria-pressed="true"] {
+  background: var(--oc-paper);
+  color: var(--oc-ink);
+  box-shadow: 0 4px 10px rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="offcanvas"] .oc__toggle {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+[data-pattern="offcanvas"] .oc__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+[data-pattern="offcanvas"] .oc__card {
+  margin: 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--oc-paper);
+  box-shadow: 0 0 0 1px var(--oc-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+[data-pattern="offcanvas"] .oc__kind {
+  margin: 0;
+  color: var(--oc-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-pattern="offcanvas"] .oc__card p {
+  margin: 0;
+  color: var(--oc-soft);
+  font-size: 0.92rem;
+}
+
+[data-pattern="offcanvas"] .oc__open {
+  margin-top: auto;
+  padding: 8px 14px;
+  background: var(--oc-ink);
+  color: var(--oc-paper);
+  font-weight: 500;
+}
+
+[data-pattern="offcanvas"] .oc__dialog {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: var(--oc-ink);
+  overflow: hidden;
+}
+
+[data-pattern="offcanvas"] .oc__dialog[data-oc-size="estreita"] { --oc-w: 280px; }
+[data-pattern="offcanvas"] .oc__dialog[data-oc-size="media"] { --oc-w: 360px; }
+[data-pattern="offcanvas"] .oc__dialog[data-oc-size="larga"] { --oc-w: 520px; }
+
+[data-pattern="offcanvas"] .oc__dialog::backdrop {
+  background: rgba(22, 18, 16, 0.42);
+}
+
+[data-pattern="offcanvas"] .oc__dialog.is-bare::backdrop {
+  background: transparent;
+}
+
+[data-pattern="offcanvas"] .oc__dialog[open]::backdrop {
+  animation: oc-veil 280ms ease;
+}
+
+[data-pattern="offcanvas"] .oc__dialog.is-closing::backdrop {
+  animation: oc-veil-out 240ms ease both;
+}
+
+[data-pattern="offcanvas"] .oc__panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  background: var(--oc-paper);
+  box-shadow: 0 0 0 1px var(--oc-line), 0 18px 50px rgba(28, 23, 20, 0.16);
+  transition: width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[data-oc-side="right"] .oc__panel,
+[data-pattern="offcanvas"] .oc__dialog[data-oc-side="detail"] .oc__panel {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(var(--oc-w), 100%);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[data-oc-side="left"] .oc__panel {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(var(--oc-w), 100%);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[data-oc-side="bottom"] .oc__panel {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  max-height: min(78dvh, 100%);
+  border-radius: 22px 22px 0 0;
+}
+
+[data-pattern="offcanvas"] .oc__dialog[open][data-oc-side="right"] .oc__panel.is-in,
+[data-pattern="offcanvas"] .oc__dialog[open][data-oc-side="detail"] .oc__panel.is-in {
+  animation: oc-right-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[open][data-oc-side="left"] .oc__panel.is-in {
+  animation: oc-left-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[open][data-oc-side="bottom"] .oc__panel.is-in {
+  animation: oc-bottom-in 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="offcanvas"] .oc__dialog.is-closing[data-oc-side="right"] .oc__panel,
+[data-pattern="offcanvas"] .oc__dialog.is-closing[data-oc-side="detail"] .oc__panel {
+  animation: oc-right-out 280ms ease both;
+}
+
+[data-pattern="offcanvas"] .oc__dialog.is-closing[data-oc-side="left"] .oc__panel {
+  animation: oc-left-out 280ms ease both;
+}
+
+[data-pattern="offcanvas"] .oc__dialog.is-closing[data-oc-side="bottom"] .oc__panel {
+  animation: oc-bottom-out 280ms ease both;
+}
+
+@keyframes oc-right-in { from { translate: 100% 0; } to { translate: 0 0; } }
+@keyframes oc-right-out { from { translate: 0 0; } to { translate: 100% 0; } }
+@keyframes oc-left-in { from { translate: -100% 0; } to { translate: 0 0; } }
+@keyframes oc-left-out { from { translate: 0 0; } to { translate: -100% 0; } }
+@keyframes oc-bottom-in { from { translate: 0 100%; } to { translate: 0 0; } }
+@keyframes oc-bottom-out { from { translate: 0 0; } to { translate: 0 100%; } }
+@keyframes oc-veil { from { opacity: 0; } to { opacity: 1; } }
+@keyframes oc-veil-out { from { opacity: 1; } to { opacity: 0; } }
+
+[data-pattern="offcanvas"] .oc__handle {
+  display: none;
+  width: 36px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 99px;
+  background: var(--oc-line);
+}
+
+[data-pattern="offcanvas"] .oc__dialog[data-oc-side="bottom"] .oc__handle {
+  display: block;
+}
+
+[data-pattern="offcanvas"] .oc__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 16px 8px;
+}
+
+[data-pattern="offcanvas"] .oc__titles { min-width: 0; flex: 1; }
+
+[data-pattern="offcanvas"] .oc__kicker {
+  margin: 0;
+  color: var(--oc-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-pattern="offcanvas"] .oc__title {
+  margin: 2px 0 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 520;
+  letter-spacing: -0.03em;
+}
+
+[data-pattern="offcanvas"] .oc__x {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--oc-ink);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+[data-pattern="offcanvas"] .oc__x:hover,
+[data-pattern="offcanvas"] .oc__x:focus-visible,
+[data-pattern="offcanvas"] .oc__text button:hover,
+[data-pattern="offcanvas"] .oc__text button:focus-visible {
+  background: rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="offcanvas"] .oc__bar-tools {
+  padding: 0 16px 10px;
+}
+
+[data-pattern="offcanvas"] .oc__body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px 16px 22px;
+}
+
+[data-pattern="offcanvas"] .oc__pane[hidden] { display: none; }
+
+[data-pattern="offcanvas"] .oc__text {
+  margin: 0 0 12px;
+  color: var(--oc-soft);
+}
+
+[data-pattern="offcanvas"] .oc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-pattern="offcanvas"] .oc__list li,
+[data-pattern="offcanvas"] .oc__menu {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(28, 23, 20, 0.04);
+}
+
+[data-pattern="offcanvas"] .oc__menu {
+  width: 100%;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  margin-bottom: 6px;
+}
+
+[data-pattern="offcanvas"] .oc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 12px;
+  color: var(--oc-soft);
+  font-size: 0.86rem;
+}
+
+[data-pattern="offcanvas"] .oc__field input,
+[data-pattern="offcanvas"] .oc__field textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(28, 23, 20, 0.04);
+  color: var(--oc-ink);
+  box-shadow: inset 0 0 0 1px var(--oc-line);
+  resize: vertical;
+}
+
+[data-pattern="offcanvas"] .oc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[data-pattern="offcanvas"] .oc__actions button {
+  padding: 8px 14px;
+  background: rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="offcanvas"] .oc__actions button[data-oc-ready] {
+  background: var(--oc-ink);
+  color: var(--oc-paper);
+}
+
+[data-pattern="offcanvas"] .oc__status {
+  margin: 14px 0 0;
+  color: var(--oc-muted);
+  font-size: 0.88rem;
+}
+
+@container oc (max-width: 460px) {
+  [data-pattern="offcanvas"] .oc__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  [data-pattern="offcanvas"] .oc__dialog[data-oc-side="right"] .oc__panel,
+  [data-pattern="offcanvas"] .oc__dialog[data-oc-side="left"] .oc__panel,
+  [data-pattern="offcanvas"] .oc__dialog[data-oc-side="detail"] .oc__panel {
+    width: 100%;
+  }
+}
+
+html.is-dark [data-pattern="offcanvas"] .oc__card,
+html.is-dark [data-pattern="offcanvas"] .oc__panel {
+  box-shadow: 0 0 0 1px var(--oc-line);
+}
+
+html.is-dark [data-pattern="offcanvas"] .oc__group,
+html.is-dark [data-pattern="offcanvas"] .oc__list li,
+html.is-dark [data-pattern="offcanvas"] .oc__menu,
+html.is-dark [data-pattern="offcanvas"] .oc__field input,
+html.is-dark [data-pattern="offcanvas"] .oc__field textarea,
+html.is-dark [data-pattern="offcanvas"] .oc__actions button {
+  background: rgba(244, 239, 232, 0.06);
+}
+
+html.is-dark [data-pattern="offcanvas"] .oc__group button[aria-pressed="true"],
+html.is-dark [data-pattern="offcanvas"] .oc__toggle[aria-pressed="true"] {
+  box-shadow: none;
+}
+
+html.is-dark [data-pattern="offcanvas"] .oc__actions button[data-oc-ready],
+html.is-dark [data-pattern="offcanvas"] .oc__open {
+  background: var(--oc-ink);
+  color: var(--oc-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="offcanvas"] .oc__panel,
+  [data-pattern="offcanvas"] .oc__dialog[open] .oc__panel,
+  [data-pattern="offcanvas"] .oc__dialog.is-closing .oc__panel,
+  [data-pattern="offcanvas"] .oc__dialog[open]::backdrop,
+  [data-pattern="offcanvas"] .oc__dialog.is-closing::backdrop {
+    animation: none;
+    transition: none;
+  }
+}

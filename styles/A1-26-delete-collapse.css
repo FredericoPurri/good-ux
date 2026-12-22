@@ -1,0 +1,166 @@
+/* ============================================================
+   A1-26 · Delete collapse
+   Escopo: [data-pattern="delete-collapse"]
+   Arquivos: styles/A1-26-delete-collapse.css + scripts/A1-26-delete-collapse.js
+   HTML: <section id="delete-collapse"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-26-delete-collapse.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="delete-collapse"]
+   A linha é um grid 1fr. Ao sair, vira 0fr e o miolo,
+   com overflow hidden, não deixa buraco. O JS só remove
+   depois da transição.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Apagar recolhe a linha e a lista fecha o vão. Vazia, ela descansa. Repor devolve os itens.
+   - Objetivo: Remover um item de lista colapsando sua altura suavemente antes de retirá-lo do DOM, evitando saltos bruscos, com estado vazio claro e opção de repor.
+   - Casos de utilização:
+     - Listas de tarefas, anexos, itens de carrinho ou registros removíveis individualmente.
+     - Qualquer lista onde a exclusão imediata sem colapso dificulta acompanhar o que sumiu.
+     - Quando não usar: Exclusão crítica irreversível que exige confirmação prolongada (combine com hold-to-confirm A1-02).
+
+   ESTRUTURA
+   - Anatomia:
+     - ul[data-dc-list] contendo itens [data-dc-item] com botão [data-dc-del].
+     - p[data-dc-empty] (estado vazio, inicialmente hidden).
+     - button[data-dc-reset] (repor itens guardados) e p.cue[data-dc-cue].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="delete-collapse"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-dc-list, data-dc-item, data-dc-del, data-dc-empty, data-dc-reset, data-dc-cue, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (Sem ARIA adicional além da semântica HTML nativa) e papéis (Sem role customizado (usa semântica nativa das tags)) mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="delete-collapse"] e os seletores data-* consultados em scripts/A1-26-delete-collapse.js (data-pattern, data-dc-list, data-dc-empty, data-dc-reset, data-dc-cue, data-dc-del, data-dc-item).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="delete-collapse"] -->
+       <div data-pattern="delete-collapse">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="dc">
+       <ul class="dc__list" data-dc-list>
+       <li class="dc__item" data-dc-item>
+       <div class="dc__clip">
+       <div class="dc__row"><span>Manteiga</span><button type="button" class="dc__del" data-dc-del>Apagar</button></div>
+       </div>
+       </li>
+       <li class="dc__item" data-dc-item>
+       <div class="dc__clip">
+       <div class="dc__row"><span>Pão</span><button type="button" class="dc__del" data-dc-del>Apagar</button></div>
+       </div>
+       </li>
+       <li class="dc__item" data-dc-item>
+       <div class="dc__clip">
+       <div class="dc__row"><span>Café</span><button type="button" class="dc__del" data-dc-del>Apagar</button></div>
+       </div>
+       </li>
+       <li class="dc__item" data-dc-item>
+       <div class="dc__clip">
+       <div class="dc__row"><span>Geleia</span><button type="button" class="dc__del" data-dc-del>Apagar</button></div>
+       </div>
+       </li>
+       </ul>
+       <p class="dc__empty" data-dc-empty hidden>A lista descansou.</p>
+       <button type="button" class="dc__reset" data-dc-reset>Repor a lista</button>
+       </div>
+       <p class="cue" data-dc-cue>4 itens na mesa.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: width: min(100%, 320px), min-height: 0, min-height: 52px, height: 36px
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 12px, margin: 0, padding: 0, gap: 8px, padding: 0 8px 0 16px, padding: 0 12px
+   - Posicionamento: display: flex, align-items: stretch, display: grid, grid-template-rows: 1fr, grid-template-rows: 0fr, align-items: center, justify-content: space-between, display: none
+   - Tipografia: font-size: 0.85rem, font-family: var(--serif, Georgia, serif), font-size: 1.35rem
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --dc-ink, --dc-paper, --dc-soft, --dc-bad.
+     - Tema escuro: Herda automaticamente os tokens globais de html.is-dark (--ink, --ink-soft, --muted, --white, --line, --pine, --terracotta) via var(--token, fallback) — e quando possui fundo claro específico (ex.: trilho ou osso), o ajuste de tema escuro fica no CSS do próprio gesto.
+   - Bordas: border-radius: 16px, border: 0, border-radius: 999px
+   - Sombras: box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.08)
+   - Animações: transition: grid-template-rows 280ms ease;; transition: none;
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="delete-collapse"] {
+  --dc-ink: var(--ink, #1c1714);
+  --dc-paper: var(--white, #fffcf7);
+  --dc-soft: var(--ink-soft, #5e564e);
+  --dc-bad: var(--terracotta, #c24b32);
+}
+
+[data-pattern="delete-collapse"] .dc {
+  width: min(100%, 320px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+[data-pattern="delete-collapse"] .dc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-pattern="delete-collapse"] .dc__item {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 280ms ease;
+}
+
+[data-pattern="delete-collapse"] .dc__item.is-leaving { grid-template-rows: 0fr; }
+
+[data-pattern="delete-collapse"] .dc__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+[data-pattern="delete-collapse"] .dc__row {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 8px 0 16px;
+  border-radius: 16px;
+  background: var(--dc-paper);
+  color: var(--dc-ink);
+  box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.08);
+}
+
+[data-pattern="delete-collapse"] .dc__del {
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dc-bad);
+  font-size: 0.85rem;
+}
+
+[data-pattern="delete-collapse"] .dc__empty {
+  margin: 0;
+  text-align: center;
+  color: var(--dc-soft);
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.35rem;
+}
+
+[data-pattern="delete-collapse"] .dc__empty[hidden] { display: none; }
+
+[data-pattern="delete-collapse"] .dc__reset {
+  align-self: center;
+  border: 0;
+  background: transparent;
+  color: var(--dc-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="delete-collapse"] .dc__item { transition: none; }
+}

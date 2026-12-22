@@ -1,0 +1,426 @@
+/* ============================================================
+   A2-02 · Checkboxes, Radio Buttons & Range Slider
+   Escopo: [data-pattern="choice-controls"]
+   Arquivos: styles/A2-02-choice-controls.css + scripts/A2-02-choice-controls.js
+   HTML: <section id="choice-controls"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-02-choice-controls.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Checkbox pai com estado indeterminado real (selecionar todos), grupo de radio buttons com descrição e range slider duplo mínimo/máximo acessível.
+   - Objetivo: Resolver seleção hierárquica, escolha exclusiva descritiva e filtro por faixa numérica sem cruzamento de limites.
+   - Casos de utilização:
+     - Matriz de permissões com «Selecionar todas» refletindo seleção parcial.
+     - Filtros de preço, orçamento ou faixa de medida em painéis de busca.
+     - Quando não usar: Usar checkboxes para escolhas mutuamente exclusivas ou permitir que o polegar mínimo ultrapasse o máximo.
+
+   ESTRUTURA
+   - Anatomia:
+     - Grupo de checkboxes em <fieldset> com pai [data-cc-all] e filhos [data-cc-child].
+     - Grupo de radio buttons .cc-radio com input[name="cc-plan"], .cc-radio__title e .cc-radio__desc.
+     - Slider duplo .cc-slider[data-cc-slider] com .cc-slider__track, .cc-slider__fill, [data-cc-min], [data-cc-max] e <output data-cc-range-out>.
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="choice-controls"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="choice-controls", data-cc-all, data-cc-child, data-cc-slider, data-cc-min, data-cc-max, data-cc-range-out, data-cc-cue, aria-checked, aria-valuetext) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="choice-controls"] e os ganchos data-* consultados pelo módulo em scripts/A2-02-choice-controls.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="choice-controls">
+       <input type="checkbox" data-cc-all>
+       <input type="checkbox" data-cc-child checked>
+       <div class="cc-slider" data-cc-slider>
+       <div class="cc-slider__track"></div>
+       <div class="cc-slider__fill"></div>
+       <input type="range" min="0" max="1000" step="10" value="200" data-cc-min aria-label="Valor mínimo">
+       <input type="range" min="0" max="1000" step="10" value="750" data-cc-max aria-label="Valor máximo">
+       </div>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --cc-surface, --cc-surface-2, --cc-ink, --cc-soft, --cc-muted, --cc-line, --cc-accent, --cc-accent-soft, --cc-min-pct, --cc-max-pct
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="choice-controls"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="choice-controls"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Checkbox pai: desmarcado (checked=false, indeterminate=false, aria-checked="false"), parcial (indeterminate=true, aria-checked="mixed") e total (checked=true, aria-checked="true").
+   - Radio selecionado destacado via :has(input:checked).
+   - Trilha preenchida atualizada via --cc-min-pct e --cc-max-pct com distância mínima de 50 unidades.
+
+   COMPORTAMENTO E EVENTOS
+   - change em [data-cc-all] propaga o booleano para todos [data-cc-child] e sincroniza.
+   - change em [data-cc-child] recalcula a contagem e define indeterminate + aria-checked="mixed" quando parcial.
+   - input em [data-cc-min] e [data-cc-max] aplica trava min <= max - 50, atualiza CSS vars, aria-valuetext e <output>.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: <fieldset>/<legend> para grupos, aria-checked="mixed" no checkbox pai, aria-label e aria-valuetext dinâmicos em ambos os <input type="range"> e role="status" para feedback.
+   - Responsividade (mobile <= 720px): Em <= 720px, .cc-grid colapsa de 2 colunas para 1 coluna e os polegares do range têm 20×20px dentro de faixa de 36px de altura.
+   ============================================================ */
+
+[data-pattern="choice-controls"] {
+  --cc-surface: var(--white, #fffcf7);
+  --cc-paper: var(--paper, #f3eee6);
+  --cc-ink: var(--ink, #1c1714);
+  --cc-soft: var(--ink-soft, #5e564e);
+  --cc-line: var(--line, rgba(28, 23, 20, 0.14));
+  --cc-accent: var(--terracotta, #c24b32);
+  --cc-pine: var(--pine, #1e4a42);
+  --cc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-pattern="choice-controls"] .cc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+[data-pattern="choice-controls"] .cc-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-line);
+  box-shadow: 0 2px 8px rgba(28, 23, 20, 0.04);
+  min-width: 0;
+}
+
+[data-pattern="choice-controls"] .cc-card--full {
+  grid-column: 1 / -1;
+}
+
+[data-pattern="choice-controls"] fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+[data-pattern="choice-controls"] legend {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--cc-soft);
+  margin-bottom: 6px;
+}
+
+[data-pattern="choice-controls"] .cc-native {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+[data-pattern="choice-controls"] .cc-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px 8px;
+  margin: 0 -8px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--cc-ink);
+  transition: background-color 160ms var(--cc-ease);
+}
+
+[data-pattern="choice-controls"] .cc-check:hover {
+  background: rgba(194, 75, 50, 0.06);
+}
+
+[data-pattern="choice-controls"] .cc-check--parent {
+  font-weight: 600;
+}
+
+[data-pattern="choice-controls"] .cc-children {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 24px;
+  border-left: 2px solid var(--cc-line);
+  margin-left: 9px;
+}
+
+[data-pattern="choice-controls"] .cc-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.6px solid var(--cc-line);
+  background: var(--cc-paper);
+  color: #fffcf7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background-color 200ms var(--cc-ease),
+    border-color 200ms var(--cc-ease),
+    transform 200ms var(--cc-spring),
+    box-shadow 180ms var(--cc-ease);
+}
+
+html.is-dark [data-pattern="choice-controls"] .cc-box {
+  color: #161311;
+}
+
+[data-pattern="choice-controls"] .cc-svg {
+  width: 15px;
+  height: 15px;
+}
+
+[data-pattern="choice-controls"] .cc-tick {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 280ms var(--cc-ease);
+}
+
+[data-pattern="choice-controls"] .cc-dash {
+  stroke-dasharray: 12;
+  stroke-dashoffset: 12;
+  transition: stroke-dashoffset 240ms var(--cc-ease);
+}
+
+[data-pattern="choice-controls"] .cc-native:checked + .cc-box {
+  background: var(--cc-accent);
+  border-color: var(--cc-accent);
+  transform: scale(1.04);
+  box-shadow: 0 2px 8px rgba(194, 75, 50, 0.25);
+}
+
+[data-pattern="choice-controls"] .cc-native:checked + .cc-box .cc-tick {
+  stroke-dashoffset: 0;
+}
+
+[data-pattern="choice-controls"] .cc-native:indeterminate + .cc-box {
+  background: var(--cc-pine);
+  border-color: var(--cc-pine);
+  box-shadow: 0 2px 8px rgba(30, 74, 66, 0.22);
+}
+
+[data-pattern="choice-controls"] .cc-native:indeterminate + .cc-box .cc-dash {
+  stroke-dashoffset: 0;
+}
+
+[data-pattern="choice-controls"] .cc-native:focus-visible + .cc-box,
+[data-pattern="choice-controls"] .cc-native:focus-visible + .cc-dot-ring {
+  outline: 2px solid var(--cc-accent);
+  outline-offset: 3px;
+}
+
+/* Radio choice cards with luminous border + spring dot */
+[data-pattern="choice-controls"] .cc-radio {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1.5px solid var(--cc-line);
+  background: var(--cc-paper);
+  cursor: pointer;
+  transition:
+    border-color 200ms var(--cc-ease),
+    background-color 200ms var(--cc-ease),
+    box-shadow 220ms var(--cc-ease),
+    transform 180ms var(--cc-spring);
+}
+
+[data-pattern="choice-controls"] .cc-radio:hover {
+  border-color: rgba(194, 75, 50, 0.45);
+}
+
+[data-pattern="choice-controls"] .cc-radio:active {
+  transform: scale(0.985);
+}
+
+[data-pattern="choice-controls"] .cc-radio.is-selected {
+  border-color: var(--cc-accent);
+  background: var(--cc-surface);
+  box-shadow: 0 0 0 3px rgba(194, 75, 50, 0.14), 0 6px 16px rgba(28, 23, 20, 0.06);
+}
+
+html.is-dark [data-pattern="choice-controls"] .cc-radio.is-selected {
+  box-shadow: 0 0 0 3px rgba(224, 138, 116, 0.18), 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+[data-pattern="choice-controls"] .cc-dot-ring {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.6px solid var(--cc-line);
+  background: var(--cc-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 180ms var(--cc-ease);
+}
+
+[data-pattern="choice-controls"] .cc-radio.is-selected .cc-dot-ring {
+  border-color: var(--cc-accent);
+}
+
+[data-pattern="choice-controls"] .cc-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cc-accent);
+  transform: scale(0);
+  transition: transform 300ms var(--cc-spring);
+}
+
+[data-pattern="choice-controls"] .cc-native:checked + .cc-dot-ring .cc-dot {
+  transform: scale(1);
+}
+
+[data-pattern="choice-controls"] .cc-radio__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+[data-pattern="choice-controls"] .cc-radio__title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--cc-ink);
+}
+
+[data-pattern="choice-controls"] .cc-radio__desc {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--cc-soft);
+  line-height: 1.35;
+}
+
+/* Dual range slider */
+[data-pattern="choice-controls"] .cc-range-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+[data-pattern="choice-controls"] .cc-range-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--cc-soft);
+}
+
+[data-pattern="choice-controls"] .cc-range-val {
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--cc-accent);
+}
+
+[data-pattern="choice-controls"] .cc-slider {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+[data-pattern="choice-controls"] .cc-slider__track,
+[data-pattern="choice-controls"] .cc-slider__fill {
+  position: absolute;
+  height: 6px;
+  border-radius: 999px;
+}
+
+[data-pattern="choice-controls"] .cc-slider__track {
+  left: 0;
+  right: 0;
+  background: var(--cc-line);
+}
+
+[data-pattern="choice-controls"] .cc-slider__fill {
+  left: var(--cc-min-pct, 20%);
+  right: calc(100% - var(--cc-max-pct, 75%));
+  background: linear-gradient(90deg, var(--cc-accent), var(--cc-pine));
+}
+
+[data-pattern="choice-controls"] .cc-slider input[type="range"] {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 36px;
+}
+
+[data-pattern="choice-controls"] .cc-slider input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cc-surface);
+  border: 2.5px solid var(--cc-accent);
+  box-shadow: 0 2px 8px rgba(28, 23, 20, 0.18);
+  cursor: grab;
+  transition: transform 180ms var(--cc-spring), box-shadow 180ms var(--cc-ease);
+}
+
+[data-pattern="choice-controls"] .cc-slider input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  box-shadow: 0 4px 12px rgba(194, 75, 50, 0.28);
+}
+
+[data-pattern="choice-controls"] .cc-slider input[type="range"]::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.06);
+}
+
+[data-pattern="choice-controls"] .cc-slider input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cc-surface);
+  border: 2.5px solid var(--cc-accent);
+  box-shadow: 0 2px 8px rgba(28, 23, 20, 0.18);
+  cursor: grab;
+}
+
+[data-pattern="choice-controls"] .cc-range-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--cc-soft);
+  margin-top: 4px;
+}
+
+@media (max-width: 680px) {
+  [data-pattern="choice-controls"] .cc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="choice-controls"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 680px) {
+  [data-pattern="choice-controls"] .cc-grid {
+    padding-top: 26px;
+  }
+}

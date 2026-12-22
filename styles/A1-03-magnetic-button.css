@@ -1,0 +1,105 @@
+/* ============================================================
+   A1-03 · Magnetic button
+   Escopo: [data-pattern="magnetic-button"]
+   Arquivos: styles/A1-03-magnetic-button.css + scripts/A1-03-magnetic-button.js
+   HTML: <section id="magnetic-button"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-03-magnetic-button.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="magnetic-button"]
+   
+   Markup:
+   div.mag-field[data-mag-field]   o tracejado É o raio
+   button.mag[data-mag]
+   span.mag__label
+   
+   O JS escreve translate no botão a partir do centro do
+   campo em repouso (o campo não se move). O rótulo recebe
+   um translate menor, na mesma direção: parallax curto.
+   Não usamos rotate: a área de clique continua previsível.
+
+   O QUE É E QUANDO USAR
+   - Descrição: O botão anda uma fração do caminho até o ponteiro e volta com mola quando o ponteiro sai.
+   - Objetivo: Criar atração tátil sutil entre o ponteiro e um CTA principal, devolvendo o botão ao centro com amortecimento quando o cursor sai.
+   - Casos de utilização:
+     - Botões de ação principal (CTAs) em áreas de destaque com respiro ao redor.
+     - Controles interativos de desktop onde o hover merece presença física.
+     - Quando não usar: Grupos densos de botões adjacentes (o deslocamento causaria colisão visual) ou interfaces exclusivamente touch.
+
+   ESTRUTURA
+   - Anatomia:
+     - div.mag-field[data-mag-field]: zona de detecção fixa (sem transform) que serve de referência estável para o centro de repouso.
+     - button.mag[data-mag]: botão que recebe transform: translate3d(x, y, 0) interpolado em requestAnimationFrame.
+     - p.cue[data-mag-cue]: legenda de feedback de clique/interação.
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="magnetic-button"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-mag-field, data-mag, data-mag-cue, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (Sem ARIA adicional além da semântica HTML nativa) e papéis (Sem role customizado (usa semântica nativa das tags)) mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="magnetic-button"] e os seletores data-* consultados em scripts/A1-03-magnetic-button.js (data-pattern, data-mag-field, data-mag, data-mag-cue).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="magnetic-button"] -->
+       <div data-pattern="magnetic-button">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="mag-field" data-mag-field>
+       <button type="button" class="mag" data-mag>
+       <span class="mag__label">Chegue perto</span>
+       </button>
+       </div>
+       <p class="cue" data-mag-cue>O tracejado é o alcance. O rótulo anda um pouco menos.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: width: min(300px, 100%), aspect-ratio: 1, height: auto, height: 64px
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: padding: 0 32px
+   - Posicionamento: display: grid, place-items: center, display: block
+   - Tipografia: font-weight: 500, letter-spacing: 0.01em
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --mag-ink, --mag-paper.
+     - Tema escuro: Herda automaticamente os tokens globais de html.is-dark (--ink, --ink-soft, --muted, --white, --line, --pine, --terracotta) via var(--token, fallback) — e quando possui fundo claro específico (ex.: trilho ou osso), o ajuste de tema escuro fica no CSS do próprio gesto.
+   - Bordas: border-radius: 999px, border: 1px dashed rgba(28, 23, 20, 0.22), border: 0
+   - Sombras: box-shadow: 0 16px 36px rgba(28, 23, 20, 0.16)
+   - Animações: Animação conduzida via JavaScript (requestAnimationFrame / setInterval / View Transition).
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="magnetic-button"] {
+  --mag-ink: var(--ink, #1c1714);
+  --mag-paper: var(--white, #fffcf7);
+}
+
+[data-pattern="magnetic-button"] .mag-field {
+  width: min(300px, 100%);
+  aspect-ratio: 1;
+  height: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px dashed rgba(28, 23, 20, 0.22);
+}
+
+[data-pattern="magnetic-button"] .mag {
+  height: 64px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--mag-ink);
+  color: var(--mag-paper);
+  box-shadow: 0 16px 36px rgba(28, 23, 20, 0.16);
+}
+
+[data-pattern="magnetic-button"] .mag__label {
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="magnetic-button"] .mag-field { border-style: solid; }
+}

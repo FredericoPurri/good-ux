@@ -1,0 +1,278 @@
+/* ============================================================
+   A2-09 · Popovers, Tooltips & Contextual Dialog
+   Escopo: [data-pattern="popovers-tooltips"]
+   Arquivos: styles/A2-09-popovers-tooltips.css + scripts/A2-09-popovers-tooltips.js
+   HTML: <section id="popovers-tooltips"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-09-popovers-tooltips.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Tooltip acessível por hover e foco (Escape fecha), popover clicável com ações e dialog de confirmação leve role="alertdialog" com foco preso e devolvido.
+   - Objetivo: Separar corretamente informação passiva (tooltip), ação ancorada (popover) e confirmação bloqueante (alertdialog).
+   - Casos de utilização:
+     - Dicas de atalhos em botões de ícone, ajustes rápidos em linhas de tabela e confirmação de exclusão.
+     - Quando não usar: Colocar botões clicáveis dentro de um tooltip ou abrir um alertdialog sem prender e devolver o foco.
+
+   ESTRUTURA
+   - Anatomia:
+     - Tooltip: [data-pt-tip-btn][aria-describedby] + <span role="tooltip" data-pt-tip hidden>.
+     - Popover: [data-pt-pop-btn][aria-expanded] + <div role="dialog" data-pt-pop hidden> com [data-pt-pop-close] e [data-pt-pop-apply].
+     - Alertdialog: [data-pt-dlg-btn] + backdrop [data-pt-dlg-backdrop][hidden] contendo [role="alertdialog"] com [data-pt-dlg-cancel] e [data-pt-dlg-confirm].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="popovers-tooltips"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="popovers-tooltips", data-pt-tip-btn, data-pt-tip, data-pt-pop-btn, data-pt-pop, data-pt-pop-close, data-pt-pop-apply, data-pt-dlg-btn, data-pt-dlg-backdrop, data-pt-dlg-cancel, data-pt-dlg-confirm, data-pt-cue) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="popovers-tooltips"] e os ganchos data-* consultados pelo módulo em scripts/A2-09-popovers-tooltips.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="popovers-tooltips">
+       <span class="pt-anchor">
+       <button type="button" class="pt-btn" data-pt-tip-btn aria-describedby="pt-tip-id">Tooltip</button>
+       <span id="pt-tip-id" class="pt-tooltip" role="tooltip" data-pt-tip hidden>Dica rápida</span>
+       </span>
+       <button type="button" class="pt-btn" data-pt-dlg-btn>Confirmar</button>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --pt-surface, --pt-surface-2, --pt-ink, --pt-muted, --pt-line, --pt-accent, --pt-tip-bg, --pt-tip-ink
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="popovers-tooltips"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="popovers-tooltips"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Tooltip visível em hover/focus e oculto em blur/mouseleave/Escape.
+   - Popover alterna hidden e aria-expanded="true|false"; fecha em clique fora ou Escape.
+   - Alertdialog alterna hidden, prende foco (Tab/Shift+Tab) entre Cancelar e Confirmar e devolve foco a [data-pt-dlg-btn].
+
+   COMPORTAMENTO E EVENTOS
+   - mouseenter/mouseleave/focus/blur/Escape no tooltip.
+   - click no gatilho, nos botões internos, fora do popover ou Escape para o popover.
+   - click no gatilho, Cancelar, Confirmar, backdrop ou Escape/Tab no alertdialog.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: role="tooltip" ligado por aria-describedby, aria-expanded/aria-controls no popover e role="alertdialog" aria-modal="true" aria-labelledby aria-describedby com focus trap.
+   - Responsividade (mobile <= 720px): Tooltip usa max-width: min(260px, 80vw), popover width: min(270px, 84vw) e dialog width: min(400px, 100%) sem overflow.
+   ============================================================ */
+
+[data-pattern="popovers-tooltips"] {
+  --pt-surface: var(--white, #fffcf7);
+  --pt-paper: var(--paper, #f3eee6);
+  --pt-ink: var(--ink, #1c1714);
+  --pt-soft: var(--ink-soft, #5e564e);
+  --pt-line: var(--line, rgba(28, 23, 20, 0.14));
+  --pt-accent: var(--terracotta, #c24b32);
+  --pt-danger: #b42318;
+  --pt-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="popovers-tooltips"] {
+  --pt-danger: #e56b60;
+}
+
+[data-pattern="popovers-tooltips"] .pt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+[data-pattern="popovers-tooltips"] .pt-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+[data-pattern="popovers-tooltips"] .pt-btn {
+  padding: 9px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--pt-line);
+  background: var(--pt-surface);
+  color: var(--pt-ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(28, 23, 20, 0.05);
+  transition: transform 170ms var(--pt-spring), border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+[data-pattern="popovers-tooltips"] .pt-btn:hover {
+  border-color: var(--pt-accent);
+  transform: translateY(-1px);
+}
+
+[data-pattern="popovers-tooltips"] .pt-btn:active {
+  transform: scale(0.97);
+}
+
+[data-pattern="popovers-tooltips"] .pt-btn--primary {
+  background: var(--pt-accent);
+  border-color: var(--pt-accent);
+  color: #fffcf7;
+}
+
+html.is-dark [data-pattern="popovers-tooltips"] .pt-btn--primary {
+  color: #161311;
+}
+
+[data-pattern="popovers-tooltips"] .pt-btn--ghost {
+  background: transparent;
+}
+
+[data-pattern="popovers-tooltips"] .pt-btn--danger {
+  background: var(--pt-danger);
+  border-color: var(--pt-danger);
+  color: #fffcf7;
+}
+
+html.is-dark [data-pattern="popovers-tooltips"] .pt-btn--danger {
+  color: #161311;
+}
+
+[data-pattern="popovers-tooltips"] .pt-tooltip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 40;
+  width: max-content;
+  max-width: min(260px, 80vw);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--pt-ink);
+  color: var(--pt-surface);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  box-shadow: 0 10px 26px rgba(15, 11, 8, 0.24), 0 2px 6px rgba(15, 11, 8, 0.12);
+  transform-origin: 24px bottom;
+  animation: pt-tip-in 220ms var(--pt-spring) both;
+}
+
+[data-pattern="popovers-tooltips"] .pt-tooltip[hidden] {
+  display: none;
+}
+
+[data-pattern="popovers-tooltips"] .pt-tooltip .pt-arrow {
+  position: absolute;
+  left: 18px;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: var(--pt-ink);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+[data-pattern="popovers-tooltips"] .pt-popover {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 12px);
+  z-index: 50;
+  width: min(290px, calc(100vw - 48px));
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--pt-surface);
+  border: 1px solid var(--pt-line);
+  box-shadow: 0 18px 42px rgba(15, 11, 8, 0.16), 0 2px 8px rgba(15, 11, 8, 0.06);
+  transform-origin: 24px top;
+  animation: pt-pop-in 260ms var(--pt-spring) both;
+}
+
+[data-pattern="popovers-tooltips"] .pt-popover[hidden] {
+  display: none;
+}
+
+[data-pattern="popovers-tooltips"] .pt-popover .pt-arrow {
+  position: absolute;
+  left: 20px;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  background: var(--pt-surface);
+  border-top: 1px solid var(--pt-line);
+  border-left: 1px solid var(--pt-line);
+  transform: rotate(45deg);
+}
+
+[data-pattern="popovers-tooltips"] .pt-popover h4 {
+  margin: 0 0 5px;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 0.98rem;
+  color: var(--pt-ink);
+}
+
+[data-pattern="popovers-tooltips"] .pt-popover p {
+  margin: 0 0 12px;
+  font-size: 0.83rem;
+  color: var(--pt-soft);
+  line-height: 1.45;
+}
+
+[data-pattern="popovers-tooltips"] .pt-popover__acts,
+[data-pattern="popovers-tooltips"] .pt-dialog__acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+[data-pattern="popovers-tooltips"] .pt-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 910;
+  background: rgba(20, 16, 13, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: cm-fade 180ms var(--pt-ease) both;
+}
+
+[data-pattern="popovers-tooltips"] .pt-backdrop[hidden] {
+  display: none;
+}
+
+[data-pattern="popovers-tooltips"] .pt-dialog {
+  width: 100%;
+  max-width: 420px;
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--pt-surface);
+  border: 1px solid var(--pt-line);
+  box-shadow: 0 24px 60px rgba(15, 11, 8, 0.32);
+  animation: cm-open 280ms var(--pt-spring) both;
+}
+
+[data-pattern="popovers-tooltips"] .pt-dialog h4 {
+  margin: 0 0 8px;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.15rem;
+  color: var(--pt-ink);
+}
+
+[data-pattern="popovers-tooltips"] .pt-dialog p {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  color: var(--pt-soft);
+  line-height: 1.5;
+}
+
+@keyframes pt-tip-in {
+  from { opacity: 0; transform: scale(0.92) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pt-pop-in {
+  from { opacity: 0; transform: scale(0.94) translateY(-6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="popovers-tooltips"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 680px) {
+  [data-pattern="popovers-tooltips"] .pt-row {
+    padding-top: 26px;
+  }
+}

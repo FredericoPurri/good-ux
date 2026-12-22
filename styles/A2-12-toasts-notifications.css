@@ -1,0 +1,267 @@
+/* ============================================================
+   A2-12 · Toast Messages, Notifications & Inline Alerts
+   Escopo: [data-pattern="toasts-notifications"]
+   Arquivos: styles/A2-12-toasts-notifications.css + scripts/A2-12-toasts-notifications.js
+   HTML: <section id="toasts-notifications"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-12-toasts-notifications.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Pilha de toasts disparáveis (sucesso, aviso, erro, info) com auto-fechamento pausável em hover/foco, botão Desfazer, aria-live adequada e alertas inline dispensáveis.
+   - Objetivo: Entregar feedback transitório não bloqueante com oportunidade de desfazer, combinado com alertas inline persistentes quando a atenção precisa permanecer na tela.
+   - Casos de utilização:
+     - Confirmação de salvamento, aviso de fila offline, falha de validação de lote e alertas no topo de formulários.
+     - Quando não usar: Fechar automaticamente um toast enquanto o usuário está com o mouse ou foco sobre o botão Desfazer.
+
+   ESTRUTURA
+   - Anatomia:
+     - Botões disparadores [data-tn-fire="success|warning|error|info"].
+     - Pilha .tn-stack[data-tn-stack] recebendo .tn-toast com [data-tn-undo] e botão Fechar.
+     - Alertas inline .tn-alerts com .tn-alert e botão [data-tn-dismiss].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="toasts-notifications"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="toasts-notifications", data-tn-fire, data-tn-stack, data-tn-undo, data-tn-dismiss, data-tn-cue, role="status", role="alert", aria-live) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="toasts-notifications"] e os ganchos data-* consultados pelo módulo em scripts/A2-12-toasts-notifications.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="toasts-notifications">
+       <button type="button" class="tn-btn" data-tn-fire="success">Toast Sucesso</button>
+       <div class="tn-stack" data-tn-stack></div>
+       <div class="tn-alert tn-alert--success" role="status"><span>Sincronizado</span><button type="button" data-tn-dismiss>Dispensar</button></div>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --tn-surface, --tn-surface-2, --tn-ink, --tn-muted, --tn-line, --tn-ok, --tn-warn, --tn-err, --tn-info
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="toasts-notifications"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="toasts-notifications"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Toast ativo empilhado no topo com borda semântica (--success, --warning, --error, --info).
+   - Timer pausado durante mouseenter/focusin e retomado em mouseleave/focusout.
+   - Alerta inline dispensado recebe hidden.
+
+   COMPORTAMENTO E EVENTOS
+   - click em [data-tn-fire] cria toast no topo de [data-tn-stack] e inicia timer de 5000ms.
+   - click em [data-tn-undo] cancela timer, remove toast e anuncia «Ação desfeita».
+   - click em [data-tn-dismiss] oculta o alerta inline.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: Toasts de erro usam role="alert" aria-live="assertive"; demais usam role="status" aria-live="polite"; pausa em focusin protege usuários de teclado.
+   - Responsividade (mobile <= 720px): .tn-triggers e .tn-toast usam flex-wrap: wrap para manter botões legíveis em 390px sem overflow.
+   ============================================================ */
+
+[data-pattern="toasts-notifications"] {
+  --tn-surface: var(--white, #fffcf7);
+  --tn-paper: var(--paper, #f3eee6);
+  --tn-ink: var(--ink, #1c1714);
+  --tn-soft: var(--ink-soft, #5e564e);
+  --tn-line: var(--line, rgba(28, 23, 20, 0.14));
+  --tn-accent: var(--terracotta, #c24b32);
+  --tn-pine: var(--pine, #1e4a42);
+  --tn-warn: #9a6700;
+  --tn-err: #b42318;
+  --tn-info: #2563eb;
+  --tn-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --tn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="toasts-notifications"] {
+  --tn-warn: #e5b557;
+  --tn-err: #f08378;
+  --tn-info: #7cb0ff;
+}
+
+[data-pattern="toasts-notifications"] .tn-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+[data-pattern="toasts-notifications"] .tn-triggers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[data-pattern="toasts-notifications"] .tn-btn {
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--tn-line);
+  background: var(--tn-surface);
+  color: var(--tn-ink);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 170ms var(--tn-spring), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+[data-pattern="toasts-notifications"] .tn-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--tn-accent);
+  box-shadow: 0 4px 12px rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="toasts-notifications"] .tn-btn:active {
+  transform: scale(0.96);
+}
+
+[data-pattern="toasts-notifications"] .tn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 12px;
+}
+
+[data-pattern="toasts-notifications"] .tn-toast {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--tn-line);
+  border-left: 4px solid var(--tn-pine);
+  background: var(--tn-surface);
+  box-shadow: 0 10px 26px rgba(20, 16, 13, 0.1), 0 2px 6px rgba(20, 16, 13, 0.05);
+  animation: tn-in 300ms var(--tn-spring) both;
+  max-height: 140px;
+  transition: opacity 220ms var(--tn-ease), transform 220ms var(--tn-ease), max-height 240ms var(--tn-ease), margin 240ms var(--tn-ease), border-width 240ms var(--tn-ease);
+}
+
+[data-pattern="toasts-notifications"] .tn-toast.is-leaving {
+  opacity: 0;
+  transform: translateX(18px) scale(0.96);
+  max-height: 0;
+  margin: 0;
+  border-width: 0;
+}
+
+[data-pattern="toasts-notifications"] .tn-toast--success { border-left-color: var(--tn-pine); --tn-bar: var(--tn-pine); }
+[data-pattern="toasts-notifications"] .tn-toast--warning { border-left-color: var(--tn-warn); --tn-bar: var(--tn-warn); }
+[data-pattern="toasts-notifications"] .tn-toast--error { border-left-color: var(--tn-err); --tn-bar: var(--tn-err); }
+[data-pattern="toasts-notifications"] .tn-toast--info { border-left-color: var(--tn-info); --tn-bar: var(--tn-info); }
+
+[data-pattern="toasts-notifications"] .tn-toast__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px 13px;
+  font-size: 0.85rem;
+  color: var(--tn-ink);
+}
+
+[data-pattern="toasts-notifications"] .tn-toast__msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+[data-pattern="toasts-notifications"] .tn-toast__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tn-bar, var(--tn-pine));
+  flex-shrink: 0;
+}
+
+[data-pattern="toasts-notifications"] .tn-toast__acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-pattern="toasts-notifications"] .tn-toast__timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--tn-bar, var(--tn-pine));
+  transform-origin: left center;
+  animation: tn-countdown 4500ms linear forwards;
+}
+
+[data-pattern="toasts-notifications"] .tn-toast:hover .tn-toast__timer,
+[data-pattern="toasts-notifications"] .tn-toast:focus-within .tn-toast__timer {
+  animation-play-state: paused;
+}
+
+@keyframes tn-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tn-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+[data-pattern="toasts-notifications"] .tn-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-pattern="toasts-notifications"] .tn-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--tn-line);
+  background: var(--tn-surface);
+  font-size: 0.84rem;
+  color: var(--tn-ink);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+[data-pattern="toasts-notifications"] .tn-alert--success {
+  border-left: 4px solid var(--tn-pine);
+}
+
+[data-pattern="toasts-notifications"] .tn-alert--error {
+  border-left: 4px solid var(--tn-err);
+}
+
+[data-pattern="toasts-notifications"] .tn-mini {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--tn-line);
+  background: var(--tn-paper);
+  color: var(--tn-ink);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, transform 140ms var(--tn-spring);
+}
+
+[data-pattern="toasts-notifications"] .tn-mini:hover {
+  border-color: var(--tn-accent);
+  color: var(--tn-accent);
+}
+
+[data-pattern="toasts-notifications"] .tn-mini:active {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="toasts-notifications"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-pattern="toasts-notifications"] .tn-wrap {
+  padding-top: 12px;
+}
+
+@media (max-width: 680px) {
+  [data-pattern="toasts-notifications"] .tn-wrap {
+    padding-top: 28px;
+  }
+}

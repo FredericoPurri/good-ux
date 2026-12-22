@@ -1,0 +1,421 @@
+/* ============================================================
+   A2-04 · Multi-step Form Wizard
+   Escopo: [data-pattern="multi-step-form"]
+   Arquivos: styles/A2-04-multi-step-form.css + scripts/A2-04-multi-step-form.js
+   HTML: <section id="multi-step-form"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-04-multi-step-form.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Formulário assistido em 3 etapas com barra de progresso, validação obrigatória por passo, preservação de dados ao voltar e resumo final com confirmação e reinício.
+   - Objetivo: Dividir cadastros extensos em etapas curtas, impedindo avanço com dados incompletos e oferecendo revisão clara antes do envio.
+   - Casos de utilização:
+     - Onboarding de usuários, abertura de pedidos complexos e assistentes de configuração.
+     - Quando não usar: Usar wizard para formulários com menos de 4 campos simples ou perder valores preenchidos ao clicar em Voltar.
+
+   ESTRUTURA
+   - Anatomia:
+     - Lista ordenada .ms-steps com indicadores [data-ms-ind="1..3"] e barra .ms-progress ([data-ms-bar]).
+     - Painéis [data-ms-pane="1..3"] (Identificação, Equipe e Revisão <dl class="ms-summary">).
+     - Mensagem de erro [data-ms-err][role="alert"], barra de ações [data-ms-actions] ([data-ms-prev], [data-ms-next], [data-ms-submit]) e cartão concluído [data-ms-done] com [data-ms-reset].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="multi-step-form"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="multi-step-form", data-ms-ind, data-ms-bar, data-ms-pane, data-ms-name, data-ms-email, data-ms-team, data-ms-role, data-ms-out, data-ms-err, data-ms-prev, data-ms-next, data-ms-submit, data-ms-done, data-ms-reset, data-ms-cue) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="multi-step-form"] e os ganchos data-* consultados pelo módulo em scripts/A2-04-multi-step-form.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="multi-step-form">
+       <div class="ms-wizard">
+       <ol class="ms-steps"><li class="ms-step-ind is-active" data-ms-ind="1">1. Identificação</li></ol>
+       <div class="ms-progress"><div class="ms-progress__bar" data-ms-bar></div></div>
+       <div class="ms-pane" data-ms-pane="1"><input data-ms-name><input data-ms-email></div>
+       <p class="ms-err" data-ms-err role="alert"></p>
+       <div class="ms-actions" data-ms-actions><button data-ms-prev>Voltar</button><button data-ms-next>Avançar</button></div>
+       </div>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --ms-surface, --ms-surface-2, --ms-ink, --ms-muted, --ms-line, --ms-accent, --ms-err, --ms-ok
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="multi-step-form"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="multi-step-form"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Etapa ativa: .is-active + aria-current="step"; concluídas: .is-done; painel atual visível e demais com hidden.
+   - Erro de validação: aria-invalid="true" no primeiro campo inválido + texto em [data-ms-err].
+   - Concluído: painéis e [data-ms-actions] recebem hidden, [data-ms-done] fica visível e barra vai a 100%.
+
+   COMPORTAMENTO E EVENTOS
+   - click em [data-ms-next] executa validateStep(step) e avança se válido.
+   - click em [data-ms-prev] limpa erro e retorna preservando todos os valores nos inputs.
+   - click em [data-ms-submit] atualiza o resumo e exibe [data-ms-done].
+   - click em [data-ms-reset] limpa os campos e retorna à etapa 1.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: aria-current="step" no indicador atual, role="alert" na mensagem de erro, foco movido automaticamente para o campo inválido e role="status" no painel concluído.
+   - Responsividade (mobile <= 720px): Abaixo de 720px, .ms-steps empilha em 1 coluna; botões de ação quebram linha via flex-wrap: wrap.
+   ============================================================ */
+
+[data-pattern="multi-step-form"] {
+  --ms-surface: var(--white, #fffcf7);
+  --ms-paper: var(--paper, #f3eee6);
+  --ms-ink: var(--ink, #1c1714);
+  --ms-soft: var(--ink-soft, #5e564e);
+  --ms-line: var(--line, rgba(28, 23, 20, 0.14));
+  --ms-accent: var(--terracotta, #c24b32);
+  --ms-pine: var(--pine, #1e4a42);
+  --ms-error: #b42318;
+  --ms-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="multi-step-form"] {
+  --ms-error: #f08378;
+}
+
+[data-pattern="multi-step-form"] .ms-wizard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+[data-pattern="multi-step-form"] .ms-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-pattern="multi-step-form"] .ms-step-ind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--ms-line);
+  background: var(--ms-paper);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ms-soft);
+  min-width: 0;
+  transition: border-color 220ms var(--ms-ease), background-color 220ms var(--ms-ease), color 220ms var(--ms-ease), box-shadow 220ms var(--ms-ease);
+}
+
+[data-pattern="multi-step-form"] .ms-step-ind > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-pattern="multi-step-form"] .ms-step-ind.is-active {
+  border-color: var(--ms-accent);
+  background: var(--ms-surface);
+  color: var(--ms-ink);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(194, 75, 50, 0.1);
+}
+
+[data-pattern="multi-step-form"] .ms-step-ind.is-done {
+  border-color: var(--ms-pine);
+  background: var(--ms-surface);
+  color: var(--ms-pine);
+}
+
+[data-pattern="multi-step-form"] .ms-step-num {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ms-line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background-color 220ms var(--ms-ease), color 220ms var(--ms-ease), transform 260ms var(--ms-spring);
+}
+
+[data-pattern="multi-step-form"] .ms-step-ind.is-active .ms-step-num {
+  background: var(--ms-accent);
+  color: #fffcf7;
+  transform: scale(1.06);
+}
+
+[data-pattern="multi-step-form"] .ms-step-ind.is-done .ms-step-num {
+  background: var(--ms-pine);
+  color: #fffcf7;
+}
+
+html.is-dark [data-pattern="multi-step-form"] .ms-step-ind.is-active .ms-step-num,
+html.is-dark [data-pattern="multi-step-form"] .ms-step-ind.is-done .ms-step-num {
+  color: #161311;
+}
+
+[data-pattern="multi-step-form"] .ms-step-check {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: transform 280ms var(--ms-spring), opacity 180ms ease;
+}
+
+[data-pattern="multi-step-form"] .ms-step-ind.is-done .ms-step-digit {
+  opacity: 0;
+}
+
+[data-pattern="multi-step-form"] .ms-step-ind.is-done .ms-step-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+[data-pattern="multi-step-form"] .ms-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ms-line);
+  overflow: hidden;
+}
+
+[data-pattern="multi-step-form"] .ms-progress__bar {
+  height: 100%;
+  width: 33.33%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ms-accent), var(--ms-pine));
+  transition: width 380ms var(--ms-ease);
+}
+
+[data-pattern="multi-step-form"] .ms-stage {
+  position: relative;
+  overflow: hidden;
+  padding: 2px;
+  margin: -2px;
+}
+
+[data-pattern="multi-step-form"] .ms-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+[data-pattern="multi-step-form"] .ms-pane[hidden] {
+  display: none;
+}
+
+[data-pattern="multi-step-form"] .ms-pane.is-enter-next {
+  animation: ms-slide-next 300ms var(--ms-ease) both;
+}
+
+[data-pattern="multi-step-form"] .ms-pane.is-enter-prev {
+  animation: ms-slide-prev 300ms var(--ms-ease) both;
+}
+
+@keyframes ms-slide-next {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ms-slide-prev {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+[data-pattern="multi-step-form"] .ms-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-pattern="multi-step-form"] .ms-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ms-ink);
+}
+
+[data-pattern="multi-step-form"] .ms-field input,
+[data-pattern="multi-step-form"] .ms-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--ms-line);
+  background: var(--ms-surface);
+  color: var(--ms-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color 180ms ease, box-shadow 200ms ease;
+}
+
+[data-pattern="multi-step-form"] .ms-field input:focus,
+[data-pattern="multi-step-form"] .ms-field select:focus {
+  outline: none;
+  border-color: var(--ms-accent);
+  box-shadow: 0 0 0 4px rgba(194, 75, 50, 0.14);
+}
+
+[data-pattern="multi-step-form"] .ms-receipt {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--ms-surface);
+  border: 1px solid var(--ms-line);
+  box-shadow: 0 4px 16px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="multi-step-form"] .ms-receipt__eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ms-accent);
+}
+
+[data-pattern="multi-step-form"] .ms-summary {
+  display: grid;
+  grid-template-columns: minmax(84px, auto) 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+[data-pattern="multi-step-form"] .ms-summary dt {
+  color: var(--ms-soft);
+  font-weight: 500;
+}
+
+[data-pattern="multi-step-form"] .ms-summary dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ms-ink);
+  overflow-wrap: anywhere;
+}
+
+[data-pattern="multi-step-form"] .ms-err {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ms-error);
+  font-weight: 500;
+  min-height: 1.15em;
+}
+
+[data-pattern="multi-step-form"] .ms-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-pattern="multi-step-form"] .ms-actions__right {
+  display: flex;
+  gap: 8px;
+}
+
+[data-pattern="multi-step-form"] .ms-btn {
+  padding: 9px 18px;
+  border-radius: 11px;
+  border: 1px solid var(--ms-line);
+  background: var(--ms-surface);
+  color: var(--ms-ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 170ms var(--ms-spring), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+[data-pattern="multi-step-form"] .ms-btn:hover:not(:disabled) {
+  border-color: var(--ms-accent);
+  transform: translateY(-1px);
+}
+
+[data-pattern="multi-step-form"] .ms-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+[data-pattern="multi-step-form"] .ms-btn--primary {
+  background: var(--ms-accent);
+  border-color: var(--ms-accent);
+  color: #fffcf7;
+  box-shadow: 0 3px 10px rgba(194, 75, 50, 0.24);
+}
+
+html.is-dark [data-pattern="multi-step-form"] .ms-btn--primary {
+  color: #161311;
+}
+
+[data-pattern="multi-step-form"] .ms-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+[data-pattern="multi-step-form"] .ms-done {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--ms-surface);
+  border: 1.5px solid var(--ms-pine);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  animation: ms-slide-next 320ms var(--ms-ease) both;
+}
+
+[data-pattern="multi-step-form"] .ms-done[hidden] {
+  display: none;
+}
+
+[data-pattern="multi-step-form"] .ms-done__badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ms-pine);
+  color: #fffcf7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: bg-pop 380ms var(--ms-spring) both;
+}
+
+html.is-dark [data-pattern="multi-step-form"] .ms-done__badge {
+  color: #161311;
+}
+
+[data-pattern="multi-step-form"] .ms-done__badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+[data-pattern="multi-step-form"] .ms-done h4 {
+  margin: 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.15rem;
+  color: var(--ms-pine);
+}
+
+[data-pattern="multi-step-form"] .ms-done p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ms-soft);
+}
+
+@media (max-width: 520px) {
+  [data-pattern="multi-step-form"] .ms-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="multi-step-form"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 680px) {
+  [data-pattern="multi-step-form"] .ms-wizard {
+    padding-top: 26px;
+  }
+}

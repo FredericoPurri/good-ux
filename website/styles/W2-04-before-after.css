@@ -1,0 +1,280 @@
+/* ============================================================
+   W2-04 · Before and After Gallery
+   ID: W2-04 (before-after) | Segmento: Website (Carousels e Galerias)
+   Arquivos: website/styles/W2-04-before-after.css · website/scripts/W2-04-before-after.js
+   HTML: website/galerias.html#before-after ([data-pattern="before-after"])
+   ------------------------------------------------------------
+   O que faz: Comparador visual interativo com recorte por clip-path e alça arrastável por
+     ponteiro e teclado (role=slider).
+   Estrutura: - Hierarquia: `[data-pattern="before-after"]` → `.ba-stage-wrap` →
+     `.ba-toolbar` (`.ba-presets`, `[data-ba-readout]`) + `.ba-stage[data-ba-stage]`
+     (`.ba-layer--before`, `.ba-layer--after`, `.ba-divider`, `button[data-ba-handle]`). -
+     Obrigatórios: `data-ba-stage`, `data-ba-handle`, `role="slider"`,…
+   Cuidados:  - Contrato ARIA e teclado: `role="slider"`, `aria-label`, `aria-valuemin`,
+     `aria-valuemax`, `aria-valuenow`, `aria-valuetext`, foco visível de 2px na alça e
+     região viva `[data-ba-status]`.
+   Isolamento: escopo [data-pattern="before-after"], claro/escuro e 100% file://.
+   ============================================================ */
+/* ============================================================
+   W2-04 · BEFORE & AFTER GALLERY
+   ============================================================ */
+[data-pattern="before-after"] {
+  --ba-ink: var(--ink, #1c1714);
+  --ba-soft: var(--ink-soft, #5e564e);
+  --ba-paper: var(--white, #fffcf7);
+  --ba-line: var(--line, rgba(28, 23, 20, 0.14));
+  --ba-accent: var(--accent, #b84a27);
+  --ba-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="before-after"] {
+  --ba-ink: var(--ink, #f4efe8);
+  --ba-soft: var(--ink-soft, #b7aca0);
+  --ba-paper: var(--white, #1b1816);
+  --ba-line: var(--line, rgba(244, 239, 232, 0.14));
+  --ba-accent: var(--accent, #e07652);
+}
+
+[data-pattern="before-after"] .ba-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-pattern="before-after"] .ba-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-pattern="before-after"] .ba-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+[data-pattern="before-after"] .ba-preset {
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--ba-line);
+  background: var(--ba-paper);
+  color: var(--ba-soft);
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 220ms var(--ba-spring);
+}
+
+[data-pattern="before-after"] .ba-preset:hover {
+  color: var(--ba-ink);
+  border-color: var(--ba-accent);
+  transform: translateY(-1px);
+}
+
+[data-pattern="before-after"] .ba-preset.is-active {
+  background: var(--ba-accent);
+  border-color: var(--ba-accent);
+  color: #fffcf7;
+}
+
+[data-pattern="before-after"] .ba-readout {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ba-soft);
+}
+
+[data-pattern="before-after"] .ba-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--ba-line);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 16px 38px rgba(28, 23, 20, 0.12);
+}
+
+[data-pattern="before-after"] .ba-layer {
+  position: absolute;
+  inset: 0;
+}
+
+[data-pattern="before-after"] .ba-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+[data-pattern="before-after"] .ba-layer--after {
+  clip-path: inset(0 calc(100% - var(--ba-pos, 50%)) 0 0);
+}
+
+[data-pattern="before-after"] .ba-stage.is-animated .ba-layer--after {
+  transition: clip-path 380ms var(--ba-spring);
+}
+
+[data-pattern="before-after"] .ba-tag {
+  position: absolute;
+  top: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+}
+
+[data-pattern="before-after"] .ba-tag--before {
+  right: 14px;
+  background: rgba(28, 35, 43, 0.78);
+  color: #f4f7fa;
+}
+
+[data-pattern="before-after"] .ba-tag--after {
+  left: 14px;
+  background: rgba(184, 74, 39, 0.88);
+  color: #fffcf7;
+}
+
+[data-pattern="before-after"] .ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ba-pos, 50%);
+  width: 2px;
+  transform: translateX(-50%);
+  background: #fffcf7;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+[data-pattern="before-after"] .ba-stage.is-animated .ba-divider,
+[data-pattern="before-after"] .ba-stage.is-animated .ba-handle {
+  transition: left 380ms var(--ba-spring);
+}
+
+[data-pattern="before-after"] .ba-handle {
+  position: absolute;
+  top: 50%;
+  left: var(--ba-pos, 50%);
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid #fffcf7;
+  background: var(--ba-accent);
+  color: #fffcf7;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: ew-resize;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+  z-index: 3;
+}
+
+[data-pattern="before-after"] .ba-handle:focus-visible {
+  outline: 2px solid #fffcf7;
+  outline-offset: 3px;
+}
+
+[data-pattern="before-after"] .ba-handle-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 252, 247, 0.65);
+  animation: ba-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+[data-pattern="before-after"] .ba-stage.is-dragging .ba-handle-ring {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes ba-pulse {
+  0% { transform: scale(0.92); opacity: 0.75; }
+  70% { transform: scale(1.28); opacity: 0; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="before-after"] .ba-layer--after, [data-pattern="before-after"] .ba-divider, [data-pattern="before-after"] .ba-handle { transition: none !important; }
+  [data-pattern="before-after"] .ba-handle-ring { animation: none !important; }
+}
+
+/* --- Cabeçalho: título + botão Copiar ID --- */
+[data-pattern="before-after"] .pattern__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+[data-pattern="before-after"] .pattern__title-row h2 { margin: 0; }
+[data-pattern="before-after"] .pattern__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(28, 23, 20, 0.16));
+  background: var(--white, #fffcf7);
+  color: var(--ink-soft, #5a524c);
+  font: 500 0.76rem/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+[data-pattern="before-after"] .pattern__copy-btn:hover {
+  color: var(--ink, #1c1714);
+  border-color: var(--terracotta, #c2593f);
+}
+[data-pattern="before-after"] .pattern__copy-btn:focus-visible {
+  outline: 2px solid var(--terracotta, #c2593f);
+  outline-offset: 2px;
+}
+[data-pattern="before-after"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #2c5e4f);
+  border-color: var(--pine, #2c5e4f);
+  color: #fffcf7;
+}
+html.is-dark [data-pattern="before-after"] .pattern__copy-btn {
+  background: rgba(255, 252, 247, 0.06);
+  color: var(--ink-soft, #c8bfb6);
+  border-color: var(--line, rgba(255, 252, 247, 0.16));
+}
+html.is-dark [data-pattern="before-after"] .pattern__copy-btn:hover {
+  color: var(--ink, #f5efe7);
+  border-color: var(--terracotta, #e07b61);
+}
+html.is-dark [data-pattern="before-after"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #56a38c);
+  border-color: var(--pine, #56a38c);
+  color: #12100e;
+}
+[data-pattern="before-after"] .pattern__copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="before-after"] .pattern__copy-btn { transition: none !important; }
+}

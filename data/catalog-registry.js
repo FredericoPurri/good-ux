@@ -13,7 +13,6 @@
       subtitle: "Narrativa, marca e conversão",
       description: "Seções e padrões de páginas públicas: navegação editorial, heróis, banners, galerias, conteúdo, conversão e recursos visuais.",
       href: "website/index.html",
-      plannedSprints: ["W1", "W2", "W3"],
       categories: [
         { id: "navegacao", label: "Navegação", description: "Cabeçalhos, menus mega, barras fixas e rodapés." },
         { id: "hero", label: "Hero", description: "Aberturas editoriais, split-screen e chamadas principais." },
@@ -30,7 +29,6 @@
       subtitle: "Gestos e componentes funcionais",
       description: "Interações táteis e componentes de produto web: controles, formulários, navegação interna, sobreposições, dados, feedback e microinterações.",
       href: "application/index.html",
-      plannedSprints: ["A0", "A1", "A2"],
       categories: [
         { id: "controles", label: "Controles", description: "Botões, interruptores, pílulas de opção e alternadores de estado." },
         { id: "formularios", label: "Formulários", description: "Campos de busca, seleção, datas, dropdowns e validação." },
@@ -47,7 +45,6 @@
       subtitle: "Tokens, ritmo e linguagem base",
       description: "Alicerce visual e comportamental reutilizável: cores, tipografia, espaçamento, elevação, movimento, grade e ícones.",
       href: "foundation/index.html",
-      plannedSprints: ["F1"],
       categories: [
         { id: "cores", label: "Cores", description: "Paleta editorial, contraste claro/escuro e tokens semânticos." },
         { id: "tipografia", label: "Tipografia", description: "Escala Fraunces + Outfit, medidas e hierarquia de leitura." },

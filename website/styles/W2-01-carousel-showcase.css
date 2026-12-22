@@ -1,0 +1,528 @@
+/* ============================================================
+   W2-01 · Image, Product, Content & Testimonial Carousels
+   ID: W2-01 (carousel-showcase) | Segmento: Website (Carousels e Galerias)
+   Arquivos: website/styles/W2-01-carousel-showcase.css · website/scripts/W2-01-carousel-showcase.js
+   HTML: website/galerias.html#carousel-showcase ([data-pattern="carousel-showcase"])
+   ------------------------------------------------------------
+   O que faz: Carrossel multi-modo (Imagem, Produto, Depoimento) com setas, indicadores
+     clicáveis, autoplay pausável, arraste por ponteiro e loop infinito.
+   Estrutura: - Hierarquia: `[data-pattern="carousel-showcase"]` → `.cs-stage` →
+     `.cs-toolbar` + `.cs-shell` (`[data-cs-viewport]` → `[data-cs-track]` →
+     `article[data-cs-slide]`) + `.cs-nav`. - Obrigatórios: `data-cs-viewport`,
+     `data-cs-track`, `data-cs-slide`, `data-cs-prev`, `data-cs-next`, `data-cs-dot`, `dat…
+   Cuidados:  - Contrato ARIA e teclado: `role="region" aria-roledescription="carousel"`,
+     slides com `role="group" aria-roledescription="slide"`, indicadores com `aria-current`,
+     foco visível de 2px e região viva `[data-cs-status]` (`role="status"
+     aria-live="polite"`).
+   Isolamento: escopo [data-pattern="carousel-showcase"], claro/escuro e 100% file://.
+   ============================================================ */
+/* ============================================================
+   W2-01 · CAROUSEL SHOWCASE
+   ============================================================ */
+[data-pattern="carousel-showcase"] {
+  --cs-ink: var(--ink, #1c1714);
+  --cs-soft: var(--ink-soft, #5e564e);
+  --cs-paper: var(--white, #fffcf7);
+  --cs-surface: var(--surface, #f3ede4);
+  --cs-line: var(--line, rgba(28, 23, 20, 0.14));
+  --cs-accent: var(--accent, #b84a27);
+  --cs-accent-soft: rgba(184, 74, 39, 0.13);
+  --cs-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --cs-radius: 18px;
+}
+
+html.is-dark [data-pattern="carousel-showcase"] {
+  --cs-ink: var(--ink, #f4efe8);
+  --cs-soft: var(--ink-soft, #b7aca0);
+  --cs-paper: var(--white, #1b1816);
+  --cs-surface: var(--surface, #241f1c);
+  --cs-line: var(--line, rgba(244, 239, 232, 0.14));
+  --cs-accent: var(--accent, #e07652);
+  --cs-accent-soft: rgba(224, 118, 82, 0.18);
+}
+
+[data-pattern="carousel-showcase"] .cs-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-pattern="carousel-showcase"] .cs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-pattern="carousel-showcase"] .cs-modes,
+[data-pattern="carousel-showcase"] .cs-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+[data-pattern="carousel-showcase"] .cs-chip,
+[data-pattern="carousel-showcase"] .cs-ctrl {
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--cs-line);
+  background: var(--cs-paper);
+  color: var(--cs-soft);
+  cursor: pointer;
+  transition: background 220ms ease, color 220ms ease, border-color 220ms ease, transform 240ms var(--cs-spring), box-shadow 220ms ease;
+}
+
+[data-pattern="carousel-showcase"] .cs-chip:hover,
+[data-pattern="carousel-showcase"] .cs-ctrl:hover {
+  color: var(--cs-ink);
+  border-color: var(--cs-accent);
+  transform: translateY(-1px);
+}
+
+[data-pattern="carousel-showcase"] .cs-chip.is-active,
+[data-pattern="carousel-showcase"] .cs-ctrl.is-on {
+  background: var(--cs-accent);
+  color: #fffcf7;
+  border-color: var(--cs-accent);
+  box-shadow: 0 6px 16px rgba(184, 74, 39, 0.24);
+}
+
+[data-pattern="carousel-showcase"] .cs-shell {
+  position: relative;
+  border-radius: var(--cs-radius);
+  border: 1px solid var(--cs-line);
+  background: var(--cs-paper);
+  overflow: hidden;
+  box-shadow: 0 16px 38px rgba(28, 23, 20, 0.08);
+}
+
+html.is-dark [data-pattern="carousel-showcase"] .cs-shell {
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+}
+
+[data-pattern="carousel-showcase"] .cs-progress {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: var(--cs-line);
+  overflow: hidden;
+}
+
+[data-pattern="carousel-showcase"] .cs-progress-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--cs-accent), #e39a65);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+[data-pattern="carousel-showcase"] .cs-progress-bar.is-running {
+  animation: cs-progress-fill 4500ms linear forwards;
+}
+
+[data-pattern="carousel-showcase"] .cs-progress-bar.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes cs-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+[data-pattern="carousel-showcase"] .cs-viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-pattern="carousel-showcase"] .cs-viewport:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--cs-accent);
+}
+
+[data-pattern="carousel-showcase"] .cs-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+[data-pattern="carousel-showcase"] .cs-track {
+  display: flex;
+  will-change: transform;
+  transition: transform 540ms var(--cs-spring);
+}
+
+[data-pattern="carousel-showcase"] .cs-viewport.is-dragging .cs-track {
+  transition: none;
+}
+
+[data-pattern="carousel-showcase"] .cs-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  padding: 18px;
+  box-sizing: border-box;
+  transform: scale(0.955);
+  opacity: 0.7;
+  filter: saturate(0.84);
+  transition: transform 520ms var(--cs-spring), opacity 420ms ease, filter 420ms ease;
+}
+
+[data-pattern="carousel-showcase"] .cs-slide.is-active {
+  transform: scale(1);
+  opacity: 1;
+  filter: saturate(1);
+}
+
+[data-pattern="carousel-showcase"] .cs-card[hidden] {
+  display: none;
+}
+
+[data-pattern="carousel-showcase"] .cs-card--image {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  background: #1c1714;
+  box-shadow: 0 14px 32px rgba(28, 23, 20, 0.14);
+}
+
+[data-pattern="carousel-showcase"] .cs-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 700ms var(--cs-spring);
+}
+
+[data-pattern="carousel-showcase"] .cs-slide.is-active .cs-card--image:hover .cs-art {
+  transform: scale(1.03);
+}
+
+[data-pattern="carousel-showcase"] .cs-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 22px 18px;
+  background: linear-gradient(180deg, rgba(16, 13, 11, 0) 0%, rgba(16, 13, 11, 0.74) 48%, rgba(16, 13, 11, 0.92) 100%);
+  color: #fffcf7;
+}
+
+[data-pattern="carousel-showcase"] .cs-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 252, 247, 0.16);
+  backdrop-filter: blur(6px);
+  color: #fff7ec;
+  margin-bottom: 6px;
+}
+
+[data-pattern="carousel-showcase"] .cs-card--product .cs-badge {
+  background: var(--cs-accent-soft);
+  color: var(--cs-accent);
+  backdrop-filter: none;
+}
+
+[data-pattern="carousel-showcase"] .cs-caption h3 {
+  margin: 0 0 4px;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1.38rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  color: #fffcf7;
+}
+
+[data-pattern="carousel-showcase"] .cs-caption p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(255, 252, 247, 0.86);
+  max-width: 52ch;
+}
+
+[data-pattern="carousel-showcase"] .cs-card--product {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-line);
+}
+
+[data-pattern="carousel-showcase"] .cs-prod-media svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+[data-pattern="carousel-showcase"] .cs-prod-info h3 {
+  margin: 4px 0 8px;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1.35rem;
+  color: var(--cs-ink);
+}
+
+[data-pattern="carousel-showcase"] .cs-prod-info p {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--cs-soft);
+}
+
+[data-pattern="carousel-showcase"] .cs-prod-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cs-line);
+}
+
+[data-pattern="carousel-showcase"] .cs-prod-foot strong {
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1.25rem;
+  color: var(--cs-ink);
+}
+
+[data-pattern="carousel-showcase"] .cs-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(45, 99, 79, 0.14);
+  color: #215945;
+}
+
+html.is-dark [data-pattern="carousel-showcase"] .cs-pill {
+  background: rgba(126, 201, 171, 0.16);
+  color: #8fd8bc;
+}
+
+[data-pattern="carousel-showcase"] .cs-card--quote {
+  position: relative;
+  padding: 26px 24px 22px;
+  border-radius: 14px;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-line);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+[data-pattern="carousel-showcase"] .cs-quote-mark {
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--cs-accent);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+[data-pattern="carousel-showcase"] .cs-card--quote blockquote {
+  margin: 0;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--cs-ink);
+  max-width: 56ch;
+}
+
+[data-pattern="carousel-showcase"] .cs-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+[data-pattern="carousel-showcase"] .cs-author svg {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+[data-pattern="carousel-showcase"] .cs-author strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--cs-ink);
+}
+
+[data-pattern="carousel-showcase"] .cs-author span {
+  font-size: 0.8rem;
+  color: var(--cs-soft);
+}
+
+[data-pattern="carousel-showcase"] .cs-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--cs-line);
+}
+
+[data-pattern="carousel-showcase"] .cs-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+[data-pattern="carousel-showcase"] .cs-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--cs-line);
+  background: var(--cs-paper);
+  color: var(--cs-ink);
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 240ms var(--cs-spring);
+}
+
+[data-pattern="carousel-showcase"] .cs-arrow:hover:not(:disabled) {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: #fffcf7;
+  transform: scale(1.06);
+}
+
+[data-pattern="carousel-showcase"] .cs-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+[data-pattern="carousel-showcase"] .cs-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-pattern="carousel-showcase"] .cs-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cs-line);
+  cursor: pointer;
+  transition: width 360ms var(--cs-spring), background 240ms ease, transform 240ms var(--cs-spring);
+}
+
+[data-pattern="carousel-showcase"] .cs-dot:hover {
+  background: var(--cs-soft);
+}
+
+[data-pattern="carousel-showcase"] .cs-dot[aria-current="true"] {
+  width: 30px;
+  background: var(--cs-accent);
+}
+
+[data-pattern="carousel-showcase"] .cs-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cs-soft);
+  min-width: 52px;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  [data-pattern="carousel-showcase"] .cs-card--product {
+    grid-template-columns: 1fr;
+  }
+  [data-pattern="carousel-showcase"] .cs-slide {
+    padding: 12px;
+  }
+  [data-pattern="carousel-showcase"] .cs-caption {
+    padding: 18px 14px 14px;
+  }
+  [data-pattern="carousel-showcase"] .cs-caption h3 {
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="carousel-showcase"] .cs-track, [data-pattern="carousel-showcase"] .cs-slide, [data-pattern="carousel-showcase"] .cs-dot, [data-pattern="carousel-showcase"] .cs-art { transition: none !important; }
+  [data-pattern="carousel-showcase"] .cs-progress-bar.is-running { animation: none !important; }
+}
+
+/* --- Cabeçalho: título + botão Copiar ID --- */
+[data-pattern="carousel-showcase"] .pattern__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+[data-pattern="carousel-showcase"] .pattern__title-row h2 { margin: 0; }
+[data-pattern="carousel-showcase"] .pattern__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(28, 23, 20, 0.16));
+  background: var(--white, #fffcf7);
+  color: var(--ink-soft, #5a524c);
+  font: 500 0.76rem/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+[data-pattern="carousel-showcase"] .pattern__copy-btn:hover {
+  color: var(--ink, #1c1714);
+  border-color: var(--terracotta, #c2593f);
+}
+[data-pattern="carousel-showcase"] .pattern__copy-btn:focus-visible {
+  outline: 2px solid var(--terracotta, #c2593f);
+  outline-offset: 2px;
+}
+[data-pattern="carousel-showcase"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #2c5e4f);
+  border-color: var(--pine, #2c5e4f);
+  color: #fffcf7;
+}
+html.is-dark [data-pattern="carousel-showcase"] .pattern__copy-btn {
+  background: rgba(255, 252, 247, 0.06);
+  color: var(--ink-soft, #c8bfb6);
+  border-color: var(--line, rgba(255, 252, 247, 0.16));
+}
+html.is-dark [data-pattern="carousel-showcase"] .pattern__copy-btn:hover {
+  color: var(--ink, #f5efe7);
+  border-color: var(--terracotta, #e07b61);
+}
+html.is-dark [data-pattern="carousel-showcase"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #56a38c);
+  border-color: var(--pine, #56a38c);
+  color: #12100e;
+}
+[data-pattern="carousel-showcase"] .pattern__copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="carousel-showcase"] .pattern__copy-btn { transition: none !important; }
+}

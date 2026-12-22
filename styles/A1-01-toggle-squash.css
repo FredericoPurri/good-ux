@@ -1,0 +1,156 @@
+/* ============================================================
+   A1-01 · Toggle squash
+   Escopo: [data-pattern="toggle-squash"]
+   Arquivos: styles/A1-01-toggle-squash.css + scripts/A1-01-toggle-squash.js
+   HTML: <section id="toggle-squash"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-01-toggle-squash.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="toggle-squash"]
+   Não estiliza nada fora desse container.
+   
+   Markup:
+   button.sq[role="switch"][aria-checked]
+   span.sq__track
+   span.sq__knob
+   p.cue[data-sq-state]
+   
+   Estados:
+   .is-on         ligado (aria-checked="true")
+   .is-squashing  um ciclo da animação sq-squash, posto pelo JS
+   
+   O knob NÃO tem scale próprio. Ele herda o esmagamento do trilho
+   e só anima translate. scale e translate são propriedades
+   separadas, então uma não apaga a outra.
+
+   O QUE É E QUANDO USAR
+   - Descrição: O interruptor esmaga no clique e o knob viaja como borracha, sem sair do trilho.
+   - Objetivo: Confirmar visualmente uma alternância booleana frequente com resposta tátil orgânica (esmagamento elástico do trilho) sem atrasar a troca de estado.
+   - Casos de utilização:
+     - Preferências imediatas de liga/desliga (ex.: notificações, som, modo compacto).
+     - Configurações reversíveis acionadas com alta frequência em painéis de aplicação.
+     - Quando não usar: Ações destrutivas ou difíceis de desfazer — prefira hold-to-confirm (A1-02).
+
+   ESTRUTURA
+   - Anatomia:
+     - .sq: contêiner vertical centralizado do controle e da legenda.
+     - button.sq__button[role="switch"][aria-checked][data-sq-toggle]: gatilho acessível do interruptor.
+     - span.sq__track: trilho de 96×52px com padding: 6px que recebe o scale da animação sq-squash.
+     - span.sq__knob: pino circular de 40×40px que desliza 44px apenas em translate.
+     - p.cue[data-sq-state]: legenda auxiliar de estado (opcional).
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="toggle-squash"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-sq-toggle, data-sq-state, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-checked) e papéis (role="switch") mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="toggle-squash"] e os seletores data-* consultados em scripts/A1-01-toggle-squash.js (data-pattern, data-sq-toggle, data-sq-state).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="toggle-squash"] -->
+       <div data-pattern="toggle-squash">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="sq">
+       <button type="button" class="sq__button" data-sq-toggle role="switch" aria-checked="false">
+       <span class="sq__track">
+       <span class="sq__knob"></span>
+       </span>
+       <span class="sq__name">Notificações</span>
+       </button>
+       </div>
+       <p class="cue" data-sq-state>Desligadas. Clique e o trilho esmaga.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: width: 96px, height: 52px, width: 40px, height: 40px
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 14px, padding: 0, padding: 6px
+   - Posicionamento: display: flex, align-items: center, display: inline-flex, display: block
+   - Tipografia: font-size: 1.05rem
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --sq-off, --sq-on, --sq-knob, --sq-ink.
+     - Tema escuro: Herda automaticamente os tokens globais de html.is-dark (--ink, --ink-soft, --muted, --white, --line, --pine, --terracotta) via var(--token, fallback) — e quando possui fundo claro específico (ex.: trilho ou osso), o ajuste de tema escuro fica no CSS do próprio gesto.
+   - Bordas: border: 0, border-radius: 999px, border-radius: 50%
+   - Sombras: box-shadow: inset 0 0 0 1px rgba(28, 23, 20, 0.06), box-shadow: 0 6px 14px rgba(28, 23, 20, 0.16)
+   - Animações: transition: background-color 280ms ease;; transition: translate 520ms cubic-bezier(0.34, 1.4, 0.64, 1);; transition: none;; animation: sq-squash 560ms linear;; animation: none;; Keyframes: @keyframes sq-squash
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="toggle-squash"] {
+  --sq-off: #e4dcd0;
+  --sq-on: var(--pine, #1e4a42);
+  --sq-knob: var(--white, #fffcf7);
+  --sq-ink: var(--ink, #1c1714);
+}
+
+[data-pattern="toggle-squash"] .sq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+[data-pattern="toggle-squash"] .sq__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sq-ink);
+}
+
+[data-pattern="toggle-squash"] .sq__name {
+  font-size: 1.05rem;
+}
+
+[data-pattern="toggle-squash"] .sq__track {
+  width: 96px;
+  height: 52px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--sq-off);
+  box-shadow: inset 0 0 0 1px rgba(28, 23, 20, 0.06);
+  transition: background-color 280ms ease;
+}
+
+[data-pattern="toggle-squash"] .sq__knob {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sq-knob);
+  box-shadow: 0 6px 14px rgba(28, 23, 20, 0.16);
+  translate: 0 0;
+  transition: translate 520ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+[data-pattern="toggle-squash"] .sq__button.is-on .sq__track {
+  background: var(--sq-on);
+}
+
+/* 96 de largura − 6 − 6 de padding − 40 do knob = 44 */
+[data-pattern="toggle-squash"] .sq__button.is-on .sq__knob {
+  translate: 44px 0;
+}
+
+[data-pattern="toggle-squash"] .sq__button.is-squashing .sq__track {
+  animation: sq-squash 560ms linear;
+}
+
+@keyframes sq-squash {
+  0% { scale: 1 1; }
+  26% { scale: 1.14 0.78; }
+  58% { scale: 0.97 1.07; }
+  100% { scale: 1 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="toggle-squash"] .sq__knob { transition: none; }
+  [data-pattern="toggle-squash"] .sq__button.is-squashing .sq__track { animation: none; }
+}
+
+/* Tema escuro de toggle-squash (antes em styles/A1-19-dark-wipe.css). */
+html.is-dark [data-pattern="toggle-squash"] { --sq-off: #3a332e; }

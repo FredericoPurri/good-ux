@@ -8,6 +8,7 @@
      dados (5):          11, 20, 21, 25, 28
      feedback (3):       05, 15, 24
      interacoes (4):     09, 22, 23, 26
+   Documentação de cada item: comentários no CSS e no JS dele (doc = CSS, docPath = JS).
    ============================================================ */
 (function () {
   "use strict";
@@ -16,7 +17,7 @@
   window.registerAtelierItems([
     {
       "id": "toggle-squash",
-      "number": "01",
+      "number": "A1-01",
       "name": "Toggle squash",
       "segment": "application",
       "category": "controles",
@@ -36,11 +37,11 @@
         "booleano",
         "aria-checked"
       ],
-      "css": "styles/01-toggle-squash.css",
-      "js": "scripts/01-toggle-squash.js",
+      "css": "styles/A1-01-toggle-squash.css",
+      "js": "scripts/A1-01-toggle-squash.js",
       "href": "application/index.html#toggle-squash",
-      "doc": "docs/application/controles/toggle-squash.md",
-      "docPath": "docs/application/controles/toggle-squash.md",
+      "doc": "styles/A1-01-toggle-squash.css",
+      "docPath": "scripts/A1-01-toggle-squash.js",
       "status": "ready",
       "variations": [
         "Desligado (repouso)",
@@ -56,7 +57,7 @@
     },
     {
       "id": "hold-to-confirm",
-      "number": "02",
+      "number": "A1-02",
       "name": "Hold to confirm",
       "segment": "application",
       "category": "controles",
@@ -77,11 +78,11 @@
         "raf",
         "long-press"
       ],
-      "css": "styles/02-hold-to-confirm.css",
-      "js": "scripts/02-hold-to-confirm.js",
+      "css": "styles/A1-02-hold-to-confirm.css",
+      "js": "scripts/A1-02-hold-to-confirm.js",
       "href": "application/index.html#hold-to-confirm",
-      "doc": "docs/application/controles/hold-to-confirm.md",
-      "docPath": "docs/application/controles/hold-to-confirm.md",
+      "doc": "styles/A1-02-hold-to-confirm.css",
+      "docPath": "scripts/A1-02-hold-to-confirm.js",
       "status": "ready",
       "variations": [
         "Repouso",
@@ -97,7 +98,7 @@
     },
     {
       "id": "magnetic-button",
-      "number": "03",
+      "number": "A1-03",
       "name": "Magnetic button",
       "segment": "application",
       "category": "controles",
@@ -119,11 +120,11 @@
         "lerp",
         "translate3d"
       ],
-      "css": "styles/03-magnetic-button.css",
-      "js": "scripts/03-magnetic-button.js",
+      "css": "styles/A1-03-magnetic-button.css",
+      "js": "scripts/A1-03-magnetic-button.js",
       "href": "application/index.html#magnetic-button",
-      "doc": "docs/application/controles/magnetic-button.md",
-      "docPath": "docs/application/controles/magnetic-button.md",
+      "doc": "styles/A1-03-magnetic-button.css",
+      "docPath": "scripts/A1-03-magnetic-button.js",
       "status": "ready",
       "variations": [
         "Repouso centralizado",
@@ -138,7 +139,7 @@
     },
     {
       "id": "tap-pill-glide",
-      "number": "04",
+      "number": "A1-04",
       "name": "Tap pill glide",
       "segment": "application",
       "category": "controles",
@@ -160,11 +161,11 @@
         "roving-tabindex",
         "offsetLeft"
       ],
-      "css": "styles/04-tap-pill-glide.css",
-      "js": "scripts/04-tap-pill-glide.js",
+      "css": "styles/A1-04-tap-pill-glide.css",
+      "js": "scripts/A1-04-tap-pill-glide.js",
       "href": "application/index.html#tap-pill-glide",
-      "doc": "docs/application/controles/tap-pill-glide.md",
-      "docPath": "docs/application/controles/tap-pill-glide.md",
+      "doc": "styles/A1-04-tap-pill-glide.css",
+      "docPath": "scripts/A1-04-tap-pill-glide.js",
       "status": "ready",
       "variations": [
         "Segmento ativo com pílula deslizante",
@@ -179,7 +180,7 @@
     },
     {
       "id": "skeleton-handoff",
-      "number": "05",
+      "number": "A1-05",
       "name": "Skeleton handoff",
       "segment": "application",
       "category": "feedback",
@@ -199,11 +200,11 @@
         "aria-busy",
         "intersection-observer"
       ],
-      "css": "styles/05-skeleton-handoff.css",
-      "js": "scripts/05-skeleton-handoff.js",
+      "css": "styles/A1-05-skeleton-handoff.css",
+      "js": "scripts/A1-05-skeleton-handoff.js",
       "href": "application/index.html#skeleton-handoff",
-      "doc": "docs/application/feedback/skeleton-handoff.md",
-      "docPath": "docs/application/feedback/skeleton-handoff.md",
+      "doc": "styles/A1-05-skeleton-handoff.css",
+      "docPath": "scripts/A1-05-skeleton-handoff.js",
       "status": "ready",
       "variations": [
         "Carregando com shimmer (aria-busy=true)",
@@ -218,7 +219,7 @@
     },
     {
       "id": "button-to-progress",
-      "number": "06",
+      "number": "A1-06",
       "name": "Button to progress",
       "segment": "application",
       "category": "controles",
@@ -239,11 +240,11 @@
         "stroke-dashoffset",
         "aria-busy"
       ],
-      "css": "styles/06-button-to-progress.css",
-      "js": "scripts/06-button-to-progress.js",
+      "css": "styles/A1-06-button-to-progress.css",
+      "js": "scripts/A1-06-button-to-progress.js",
       "href": "application/index.html#button-to-progress",
-      "doc": "docs/application/controles/button-to-progress.md",
-      "docPath": "docs/application/controles/button-to-progress.md",
+      "doc": "styles/A1-06-button-to-progress.css",
+      "docPath": "scripts/A1-06-button-to-progress.js",
       "status": "ready",
       "variations": [
         "Idle (repouso)",
@@ -259,7 +260,7 @@
     },
     {
       "id": "origin-aware-menu",
-      "number": "07",
+      "number": "A1-07",
       "name": "Origin aware menu",
       "segment": "application",
       "category": "sobreposicoes",
@@ -282,11 +283,11 @@
         "aria-haspopup",
         "floating"
       ],
-      "css": "styles/07-origin-aware-menu.css",
-      "js": "scripts/07-origin-aware-menu.js",
+      "css": "styles/A1-07-origin-aware-menu.css",
+      "js": "scripts/A1-07-origin-aware-menu.js",
       "href": "application/index.html#origin-aware-menu",
-      "doc": "docs/application/sobreposicoes/origin-aware-menu.md",
-      "docPath": "docs/application/sobreposicoes/origin-aware-menu.md",
+      "doc": "styles/A1-07-origin-aware-menu.css",
+      "docPath": "scripts/A1-07-origin-aware-menu.js",
       "status": "ready",
       "variations": [
         "Abertura por ponteiro (transform-origin dinâmico)",
@@ -301,7 +302,7 @@
     },
     {
       "id": "search-expand",
-      "number": "08",
+      "number": "A1-08",
       "name": "Search expand",
       "segment": "application",
       "category": "formularios",
@@ -322,11 +323,11 @@
         "highlight",
         "accent-insensitive"
       ],
-      "css": "styles/08-search-expand.css",
-      "js": "scripts/08-search-expand.js",
+      "css": "styles/A1-08-search-expand.css",
+      "js": "scripts/A1-08-search-expand.js",
       "href": "application/index.html#search-expand",
-      "doc": "docs/application/formularios/search-expand.md",
-      "docPath": "docs/application/formularios/search-expand.md",
+      "doc": "styles/A1-08-search-expand.css",
+      "docPath": "scripts/A1-08-search-expand.js",
       "status": "ready",
       "variations": [
         "Recolhido (ícone)",
@@ -342,7 +343,7 @@
     },
     {
       "id": "velocity-tilt",
-      "number": "09",
+      "number": "A1-09",
       "name": "Velocity tilt",
       "segment": "application",
       "category": "interacoes",
@@ -364,11 +365,11 @@
         "inercia",
         "raf"
       ],
-      "css": "styles/09-velocity-tilt.css",
-      "js": "scripts/09-velocity-tilt.js",
+      "css": "styles/A1-09-velocity-tilt.css",
+      "js": "scripts/A1-09-velocity-tilt.js",
       "href": "application/index.html#velocity-tilt",
-      "doc": "docs/application/interacoes/velocity-tilt.md",
-      "docPath": "docs/application/interacoes/velocity-tilt.md",
+      "doc": "styles/A1-09-velocity-tilt.css",
+      "docPath": "scripts/A1-09-velocity-tilt.js",
       "status": "ready",
       "variations": [
         "Repouso plano",
@@ -383,7 +384,7 @@
     },
     {
       "id": "liquid-heart",
-      "number": "10",
+      "number": "A1-10",
       "name": "Liquid heart",
       "segment": "application",
       "category": "controles",
@@ -405,11 +406,11 @@
         "onda",
         "aria-pressed"
       ],
-      "css": "styles/10-liquid-heart.css",
-      "js": "scripts/10-liquid-heart.js",
+      "css": "styles/A1-10-liquid-heart.css",
+      "js": "scripts/A1-10-liquid-heart.js",
       "href": "application/index.html#liquid-heart",
-      "doc": "docs/application/controles/liquid-heart.md",
-      "docPath": "docs/application/controles/liquid-heart.md",
+      "doc": "styles/A1-10-liquid-heart.css",
+      "docPath": "scripts/A1-10-liquid-heart.js",
       "status": "ready",
       "variations": [
         "Não curtido (vazio)",
@@ -424,7 +425,7 @@
     },
     {
       "id": "charts",
-      "number": "11",
+      "number": "A1-11",
       "name": "Charts",
       "segment": "application",
       "category": "dados",
@@ -446,11 +447,11 @@
         "tooltip",
         "pathLength"
       ],
-      "css": "styles/11-charts.css",
-      "js": "scripts/11-charts.js",
+      "css": "styles/A1-11-charts.css",
+      "js": "scripts/A1-11-charts.js",
       "href": "application/index.html#charts",
-      "doc": "docs/application/dados/charts.md",
-      "docPath": "docs/application/dados/charts.md",
+      "doc": "styles/A1-11-charts.css",
+      "docPath": "scripts/A1-11-charts.js",
       "status": "ready",
       "variations": [
         "Modo Linha (.is-line)",
@@ -465,7 +466,7 @@
     },
     {
       "id": "date-range",
-      "number": "12",
+      "number": "A1-12",
       "name": "Date range",
       "segment": "application",
       "category": "formularios",
@@ -487,11 +488,11 @@
         "date-picker",
         "popover"
       ],
-      "css": "styles/12-date-range.css",
-      "js": "scripts/12-date-range.js",
+      "css": "styles/A1-12-date-range.css",
+      "js": "scripts/A1-12-date-range.js",
       "href": "application/index.html#date-range",
-      "doc": "docs/application/formularios/date-range.md",
-      "docPath": "docs/application/formularios/date-range.md",
+      "doc": "styles/A1-12-date-range.css",
+      "docPath": "scripts/A1-12-date-range.js",
       "status": "ready",
       "variations": [
         "Sem seleção",
@@ -506,7 +507,7 @@
     },
     {
       "id": "modal-open",
-      "number": "13",
+      "number": "A1-13",
       "name": "Modal open",
       "segment": "application",
       "category": "sobreposicoes",
@@ -526,11 +527,11 @@
         "showModal",
         "escape"
       ],
-      "css": "styles/13-modal-open.css",
-      "js": "scripts/13-modal-open.js",
+      "css": "styles/A1-13-modal-open.css",
+      "js": "scripts/A1-13-modal-open.js",
       "href": "application/index.html#modal-open",
-      "doc": "docs/application/sobreposicoes/modal-open.md",
-      "docPath": "docs/application/sobreposicoes/modal-open.md",
+      "doc": "styles/A1-13-modal-open.css",
+      "docPath": "scripts/A1-13-modal-open.js",
       "status": "ready",
       "variations": [
         "Entrada do gatilho (md-in)",
@@ -545,7 +546,7 @@
     },
     {
       "id": "dropdown",
-      "number": "14",
+      "number": "A1-14",
       "name": "Dropdown",
       "segment": "application",
       "category": "formularios",
@@ -563,11 +564,11 @@
         "typeahead",
         "option"
       ],
-      "css": "styles/14-dropdown.css",
-      "js": "scripts/14-dropdown.js",
+      "css": "styles/A1-14-dropdown.css",
+      "js": "scripts/A1-14-dropdown.js",
       "href": "application/index.html#dropdown",
-      "doc": "docs/application/formularios/dropdown.md",
-      "docPath": "docs/application/formularios/dropdown.md",
+      "doc": "styles/A1-14-dropdown.css",
+      "docPath": "scripts/A1-14-dropdown.js",
       "status": "ready",
       "variations": [
         "Fechado",
@@ -583,7 +584,7 @@
     },
     {
       "id": "loading-screen",
-      "number": "15",
+      "number": "A1-15",
       "name": "Loading screen",
       "segment": "application",
       "category": "feedback",
@@ -605,11 +606,11 @@
         "clip-path",
         "barra-de-progresso"
       ],
-      "css": "styles/15-loading-screen.css",
-      "js": "scripts/15-loading-screen.js",
+      "css": "styles/A1-15-loading-screen.css",
+      "js": "scripts/A1-15-loading-screen.js",
       "href": "application/index.html#loading-screen",
-      "doc": "docs/application/feedback/loading-screen.md",
-      "docPath": "docs/application/feedback/loading-screen.md",
+      "doc": "styles/A1-15-loading-screen.css",
+      "docPath": "scripts/A1-15-loading-screen.js",
       "status": "ready",
       "variations": [
         "Véu abrindo (.is-cover)",
@@ -624,7 +625,7 @@
     },
     {
       "id": "select-modes",
-      "number": "16",
+      "number": "A1-16",
       "name": "Select modes",
       "segment": "application",
       "category": "formularios",
@@ -643,11 +644,11 @@
         "listbox",
         "aria-multiselectable"
       ],
-      "css": "styles/16-select-modes.css",
-      "js": "scripts/16-select-modes.js",
+      "css": "styles/A1-16-select-modes.css",
+      "js": "scripts/A1-16-select-modes.js",
       "href": "application/index.html#select-modes",
-      "doc": "docs/application/formularios/select-modes.md",
-      "docPath": "docs/application/formularios/select-modes.md",
+      "doc": "styles/A1-16-select-modes.css",
+      "docPath": "scripts/A1-16-select-modes.js",
       "status": "ready",
       "variations": [
         "Modo Simples (.is-single)",
@@ -663,7 +664,7 @@
     },
     {
       "id": "sidebar-collapse",
-      "number": "17",
+      "number": "A1-17",
       "name": "Sidebar collapse",
       "segment": "application",
       "category": "navegacao",
@@ -682,11 +683,11 @@
         "menu-lateral",
         "aria-current"
       ],
-      "css": "styles/17-sidebar-collapse.css",
-      "js": "scripts/17-sidebar-collapse.js",
+      "css": "styles/A1-17-sidebar-collapse.css",
+      "js": "scripts/A1-17-sidebar-collapse.js",
       "href": "application/index.html#sidebar-collapse",
-      "doc": "docs/application/navegacao/sidebar-collapse.md",
-      "docPath": "docs/application/navegacao/sidebar-collapse.md",
+      "doc": "styles/A1-17-sidebar-collapse.css",
+      "docPath": "scripts/A1-17-sidebar-collapse.js",
       "status": "ready",
       "variations": [
         "Expandida (160px)",
@@ -702,7 +703,7 @@
     },
     {
       "id": "input-shake",
-      "number": "18",
+      "number": "A1-18",
       "name": "Input shake",
       "segment": "application",
       "category": "formularios",
@@ -722,11 +723,11 @@
         "aria-invalid",
         "aria-describedby"
       ],
-      "css": "styles/18-input-shake.css",
-      "js": "scripts/18-input-shake.js",
+      "css": "styles/A1-18-input-shake.css",
+      "js": "scripts/A1-18-input-shake.js",
       "href": "application/index.html#input-shake",
-      "doc": "docs/application/formularios/input-shake.md",
-      "docPath": "docs/application/formularios/input-shake.md",
+      "doc": "styles/A1-18-input-shake.css",
+      "docPath": "scripts/A1-18-input-shake.js",
       "status": "ready",
       "variations": [
         "Neutro",
@@ -741,7 +742,7 @@
     },
     {
       "id": "dark-wipe",
-      "number": "19",
+      "number": "A1-19",
       "name": "Dark mode wipe",
       "segment": "application",
       "category": "controles",
@@ -764,11 +765,11 @@
         "circle",
         "mutation-observer"
       ],
-      "css": "styles/19-dark-wipe.css",
-      "js": "scripts/19-dark-wipe.js",
+      "css": "styles/A1-19-dark-wipe.css",
+      "js": "scripts/A1-19-dark-wipe.js",
       "href": "application/index.html#dark-wipe",
-      "doc": "docs/application/controles/dark-wipe.md",
-      "docPath": "docs/application/controles/dark-wipe.md",
+      "doc": "styles/A1-19-dark-wipe.css",
+      "docPath": "scripts/A1-19-dark-wipe.js",
       "status": "ready",
       "variations": [
         "Tema claro",
@@ -782,7 +783,7 @@
     },
     {
       "id": "number-odometer",
-      "number": "20",
+      "number": "A1-20",
       "name": "Number odometer",
       "segment": "application",
       "category": "dados",
@@ -801,11 +802,11 @@
         "digitos",
         "tabular-nums"
       ],
-      "css": "styles/20-number-odometer.css",
-      "js": "scripts/20-number-odometer.js",
+      "css": "styles/A1-20-number-odometer.css",
+      "js": "scripts/A1-20-number-odometer.js",
       "href": "application/index.html#number-odometer",
-      "doc": "docs/application/dados/number-odometer.md",
-      "docPath": "docs/application/dados/number-odometer.md",
+      "doc": "styles/A1-20-number-odometer.css",
+      "docPath": "scripts/A1-20-number-odometer.js",
       "status": "ready",
       "variations": [
         "Revelação inicial (0 → 128)",
@@ -820,7 +821,7 @@
     },
     {
       "id": "text-decode",
-      "number": "21",
+      "number": "A1-21",
       "name": "Text decode",
       "segment": "application",
       "category": "dados",
@@ -841,11 +842,11 @@
         "interval",
         "textContent"
       ],
-      "css": "styles/21-text-decode.css",
-      "js": "scripts/21-text-decode.js",
+      "css": "styles/A1-21-text-decode.css",
+      "js": "scripts/A1-21-text-decode.js",
       "href": "application/index.html#text-decode",
-      "doc": "docs/application/dados/text-decode.md",
-      "docPath": "docs/application/dados/text-decode.md",
+      "doc": "styles/A1-21-text-decode.css",
+      "docPath": "scripts/A1-21-text-decode.js",
       "status": "ready",
       "variations": [
         "Revelação progressiva (70ms/char)",
@@ -859,7 +860,7 @@
     },
     {
       "id": "drag-lift",
-      "number": "22",
+      "number": "A1-22",
       "name": "Drag lift",
       "segment": "application",
       "category": "interacoes",
@@ -881,11 +882,11 @@
         "pointer-capture",
         "kanban"
       ],
-      "css": "styles/22-drag-lift.css",
-      "js": "scripts/22-drag-lift.js",
+      "css": "styles/A1-22-drag-lift.css",
+      "js": "scripts/A1-22-drag-lift.js",
       "href": "application/index.html#drag-lift",
-      "doc": "docs/application/interacoes/drag-lift.md",
-      "docPath": "docs/application/interacoes/drag-lift.md",
+      "doc": "styles/A1-22-drag-lift.css",
+      "docPath": "scripts/A1-22-drag-lift.js",
       "status": "ready",
       "variations": [
         "Arraste por ponteiro (.is-lifted)",
@@ -900,7 +901,7 @@
     },
     {
       "id": "swipe-actions",
-      "number": "23",
+      "number": "A1-23",
       "name": "Swipe actions",
       "segment": "application",
       "category": "interacoes",
@@ -919,11 +920,11 @@
         "arrastar",
         "pointer-capture"
       ],
-      "css": "styles/23-swipe-actions.css",
-      "js": "scripts/23-swipe-actions.js",
+      "css": "styles/A1-23-swipe-actions.css",
+      "js": "scripts/A1-23-swipe-actions.js",
       "href": "application/index.html#swipe-actions",
-      "doc": "docs/application/interacoes/swipe-actions.md",
-      "docPath": "docs/application/interacoes/swipe-actions.md",
+      "doc": "styles/A1-23-swipe-actions.css",
+      "docPath": "scripts/A1-23-swipe-actions.js",
       "status": "ready",
       "variations": [
         "Swipe horizontal (.is-open)",
@@ -938,7 +939,7 @@
     },
     {
       "id": "checkmark-draw",
-      "number": "24",
+      "number": "A1-24",
       "name": "Checkmark draw",
       "segment": "application",
       "category": "feedback",
@@ -958,11 +959,11 @@
         "stroke-dashoffset",
         "xis"
       ],
-      "css": "styles/24-checkmark-draw.css",
-      "js": "scripts/24-checkmark-draw.js",
+      "css": "styles/A1-24-checkmark-draw.css",
+      "js": "scripts/A1-24-checkmark-draw.js",
       "href": "application/index.html#checkmark-draw",
-      "doc": "docs/application/feedback/checkmark-draw.md",
-      "docPath": "docs/application/feedback/checkmark-draw.md",
+      "doc": "styles/A1-24-checkmark-draw.css",
+      "docPath": "scripts/A1-24-checkmark-draw.js",
       "status": "ready",
       "variations": [
         "Sucesso — visto verde (.is-ok + .is-dyed)",
@@ -978,7 +979,7 @@
     },
     {
       "id": "carousel-depth",
-      "number": "25",
+      "number": "A1-25",
       "name": "Carousel depth",
       "segment": "application",
       "category": "dados",
@@ -996,11 +997,11 @@
         "dados",
         "deck"
       ],
-      "css": "styles/25-carousel-depth.css",
-      "js": "scripts/25-carousel-depth.js",
+      "css": "styles/A1-25-carousel-depth.css",
+      "js": "scripts/A1-25-carousel-depth.js",
       "href": "application/index.html#carousel-depth",
-      "doc": "docs/application/dados/carousel-depth.md",
-      "docPath": "docs/application/dados/carousel-depth.md",
+      "doc": "styles/A1-25-carousel-depth.css",
+      "docPath": "scripts/A1-25-carousel-depth.js",
       "status": "ready",
       "variations": [
         "Card central em foco (delta=0)",
@@ -1015,7 +1016,7 @@
     },
     {
       "id": "delete-collapse",
-      "number": "26",
+      "number": "A1-26",
       "name": "Delete collapse",
       "segment": "application",
       "category": "interacoes",
@@ -1034,11 +1035,11 @@
         "empty-state",
         "transitionend"
       ],
-      "css": "styles/26-delete-collapse.css",
-      "js": "scripts/26-delete-collapse.js",
+      "css": "styles/A1-26-delete-collapse.css",
+      "js": "scripts/A1-26-delete-collapse.js",
       "href": "application/index.html#delete-collapse",
-      "doc": "docs/application/interacoes/delete-collapse.md",
-      "docPath": "docs/application/interacoes/delete-collapse.md",
+      "doc": "styles/A1-26-delete-collapse.css",
+      "docPath": "scripts/A1-26-delete-collapse.js",
       "status": "ready",
       "variations": [
         "Remoção com colapso (.is-leaving)",
@@ -1054,7 +1055,7 @@
     },
     {
       "id": "nested-accordion",
-      "number": "27",
+      "number": "A1-27",
       "name": "Nested accordion",
       "segment": "application",
       "category": "navegacao",
@@ -1073,11 +1074,11 @@
         "aria-expanded",
         "region"
       ],
-      "css": "styles/27-nested-accordion.css",
-      "js": "scripts/27-nested-accordion.js",
+      "css": "styles/A1-27-nested-accordion.css",
+      "js": "scripts/A1-27-nested-accordion.js",
       "href": "application/index.html#nested-accordion",
-      "doc": "docs/application/navegacao/nested-accordion.md",
-      "docPath": "docs/application/navegacao/nested-accordion.md",
+      "doc": "styles/A1-27-nested-accordion.css",
+      "docPath": "scripts/A1-27-nested-accordion.js",
       "status": "ready",
       "variations": [
         "Modo Vários abertos",
@@ -1093,7 +1094,7 @@
     },
     {
       "id": "hover-reveal",
-      "number": "28",
+      "number": "A1-28",
       "name": "Hover reveal",
       "segment": "application",
       "category": "dados",
@@ -1113,11 +1114,11 @@
         "touch",
         "focus-within"
       ],
-      "css": "styles/28-hover-reveal.css",
-      "js": "scripts/28-hover-reveal.js",
+      "css": "styles/A1-28-hover-reveal.css",
+      "js": "scripts/A1-28-hover-reveal.js",
       "href": "application/index.html#hover-reveal",
-      "doc": "docs/application/dados/hover-reveal.md",
-      "docPath": "docs/application/dados/hover-reveal.md",
+      "doc": "styles/A1-28-hover-reveal.css",
+      "docPath": "scripts/A1-28-hover-reveal.js",
       "status": "ready",
       "variations": [
         "Repouso (ações inert)",
@@ -1132,7 +1133,7 @@
     },
     {
       "id": "breadcrumb-morph",
-      "number": "29",
+      "number": "A1-29",
       "name": "Breadcrumb morph",
       "segment": "application",
       "category": "navegacao",
@@ -1152,11 +1153,11 @@
         "ellipsis",
         "overflow"
       ],
-      "css": "styles/29-breadcrumb-morph.css",
-      "js": "scripts/29-breadcrumb-morph.js",
+      "css": "styles/A1-29-breadcrumb-morph.css",
+      "js": "scripts/A1-29-breadcrumb-morph.js",
       "href": "application/index.html#breadcrumb-morph",
-      "doc": "docs/application/navegacao/breadcrumb-morph.md",
-      "docPath": "docs/application/navegacao/breadcrumb-morph.md",
+      "doc": "styles/A1-29-breadcrumb-morph.css",
+      "docPath": "scripts/A1-29-breadcrumb-morph.js",
       "status": "ready",
       "variations": [
         "Trilha expandida",
@@ -1172,7 +1173,7 @@
     },
     {
       "id": "offcanvas",
-      "number": "30",
+      "number": "A1-30",
       "name": "Offcanvas drawer",
       "segment": "application",
       "category": "navegacao",
@@ -1192,11 +1193,11 @@
         "showModal",
         "sidebar-mobile"
       ],
-      "css": "styles/30-offcanvas.css",
-      "js": "scripts/30-offcanvas.js",
+      "css": "styles/A1-30-offcanvas.css",
+      "js": "scripts/A1-30-offcanvas.js",
       "href": "application/index.html#offcanvas",
-      "doc": "docs/application/navegacao/offcanvas.md",
-      "docPath": "docs/application/navegacao/offcanvas.md",
+      "doc": "styles/A1-30-offcanvas.css",
+      "docPath": "scripts/A1-30-offcanvas.js",
       "status": "ready",
       "variations": [
         "Lado direito (oc-right)",
@@ -1213,7 +1214,7 @@
     },
     {
       "id": "scrollspy",
-      "number": "31",
+      "number": "A1-31",
       "name": "Scrollspy navigation",
       "segment": "application",
       "category": "navegacao",
@@ -1232,11 +1233,11 @@
         "aria-current",
         "scrollend"
       ],
-      "css": "styles/31-scrollspy.css",
-      "js": "scripts/31-scrollspy.js",
+      "css": "styles/A1-31-scrollspy.css",
+      "js": "scripts/A1-31-scrollspy.js",
       "href": "application/index.html#scrollspy",
-      "doc": "docs/application/navegacao/scrollspy.md",
-      "docPath": "docs/application/navegacao/scrollspy.md",
+      "doc": "styles/A1-31-scrollspy.css",
+      "docPath": "scripts/A1-31-scrollspy.js",
       "status": "ready",
       "variations": [
         "Nav sticky (.is-sticky)",

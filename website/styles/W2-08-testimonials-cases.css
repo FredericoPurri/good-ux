@@ -1,0 +1,323 @@
+/* ============================================================
+   W2-08 · Testimonials & Case Studies
+   ID: W2-08 (testimonials-cases) | Segmento: Website (Apresentação de Conteúdo)
+   Arquivos: website/styles/W2-08-testimonials-cases.css · website/scripts/W2-08-testimonials-cases.js
+   HTML: website/conteudo.html#testimonials-cases ([data-pattern="testimonials-cases"])
+   ------------------------------------------------------------
+   O que faz: Grade de depoimentos filtrável por perfil e estudo de caso estruturado em
+     Desafio, Solução e Resultado com métricas.
+   Estrutura: - Hierarquia: `[data-pattern="testimonials-cases"]` → `.tc-stage` → painéis
+     `tc-quotes` (`.tc-filters`, `.tc-grid` → `article[data-tc-role]`) e `tc-case`
+     (`.tc-case-steps` + `dl.tc-case-metrics`). - Obrigatórios: `data-tc-filter`,
+     `data-tc-role`, `data-tc-status`, `aria-pressed`. - HTML mínimo: <di…
+   Cuidados:  - Contrato ARIA e teclado: `<blockquote>` + `<footer>` nos depoimentos,
+     `aria-pressed` nos filtros, `<dl>` nas métricas do estudo de caso e `[data-tc-status]`
+     (`role="status" aria-live="polite"`).
+   Isolamento: escopo [data-pattern="testimonials-cases"], claro/escuro e 100% file://.
+   ============================================================ */
+/* ============================================================
+   W2-08 · TESTIMONIALS & CASE STUDIES
+   ============================================================ */
+[data-pattern="testimonials-cases"] {
+  --tc-ink: var(--ink, #1c1714);
+  --tc-soft: var(--ink-soft, #5e564e);
+  --tc-paper: var(--white, #fffcf7);
+  --tc-surface: var(--surface, #f3ede4);
+  --tc-line: var(--line, rgba(28, 23, 20, 0.14));
+  --tc-accent: var(--accent, #b84a27);
+  --tc-accent-soft: rgba(184, 74, 39, 0.12);
+  --tc-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="testimonials-cases"] {
+  --tc-ink: var(--ink, #f4efe8);
+  --tc-soft: var(--ink-soft, #b7aca0);
+  --tc-paper: var(--white, #1b1816);
+  --tc-surface: var(--surface, #241f1c);
+  --tc-line: var(--line, rgba(244, 239, 232, 0.14));
+  --tc-accent: var(--accent, #e07652);
+  --tc-accent-soft: rgba(224, 118, 82, 0.18);
+}
+
+[data-pattern="testimonials-cases"] .tc-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-pattern="testimonials-cases"] .tc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+[data-pattern="testimonials-cases"] .tc-filter {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--tc-line);
+  background: var(--tc-paper);
+  color: var(--tc-soft);
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 220ms var(--tc-spring);
+}
+
+[data-pattern="testimonials-cases"] .tc-filter:hover {
+  color: var(--tc-ink);
+  border-color: var(--tc-accent);
+  transform: translateY(-1px);
+}
+
+[data-pattern="testimonials-cases"] .tc-filter.is-active {
+  background: var(--tc-accent);
+  border-color: var(--tc-accent);
+  color: #fffcf7;
+}
+
+[data-pattern="testimonials-cases"] .tc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+[data-pattern="testimonials-cases"] .tc-quote {
+  position: relative;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--tc-line);
+  background: var(--tc-paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 320ms var(--tc-spring), border-color 240ms ease, box-shadow 320ms ease;
+}
+
+[data-pattern="testimonials-cases"] .tc-quote[hidden] {
+  display: none;
+}
+
+[data-pattern="testimonials-cases"] .tc-quote.is-entering {
+  animation: tc-in 360ms var(--tc-spring) both;
+}
+
+@keyframes tc-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+[data-pattern="testimonials-cases"] .tc-quote::after {
+  content: "“";
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 3.6rem;
+  line-height: 1;
+  color: var(--tc-accent);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+[data-pattern="testimonials-cases"] .tc-quote:hover {
+  transform: translateY(-3px);
+  border-color: var(--tc-accent);
+  box-shadow: 0 14px 28px rgba(28, 23, 20, 0.09);
+}
+
+[data-pattern="testimonials-cases"] .tc-tag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--tc-accent-soft);
+  color: var(--tc-accent);
+}
+
+[data-pattern="testimonials-cases"] .tc-quote blockquote {
+  margin: 0;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1rem;
+  line-height: 1.56;
+  color: var(--tc-ink);
+}
+
+[data-pattern="testimonials-cases"] .tc-quote footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--tc-line);
+}
+
+[data-pattern="testimonials-cases"] .tc-quote footer strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--tc-ink);
+}
+
+[data-pattern="testimonials-cases"] .tc-quote footer span {
+  font-size: 0.78rem;
+  color: var(--tc-soft);
+}
+
+[data-pattern="testimonials-cases"] .tc-case {
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid var(--tc-line);
+  background: var(--tc-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+[data-pattern="testimonials-cases"] .tc-case-head h3 {
+  margin: 8px 0 6px;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1.32rem;
+  color: var(--tc-ink);
+}
+
+[data-pattern="testimonials-cases"] .tc-case-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--tc-soft);
+}
+
+[data-pattern="testimonials-cases"] .tc-case-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+[data-pattern="testimonials-cases"] .tc-case-metrics > div {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--tc-surface);
+  border: 1px solid var(--tc-line);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+[data-pattern="testimonials-cases"] .tc-case-metrics dt {
+  font-size: 0.78rem;
+  color: var(--tc-soft);
+}
+
+[data-pattern="testimonials-cases"] .tc-case-metrics dd {
+  margin: 0;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--tc-accent);
+}
+
+[data-pattern="testimonials-cases"] .tc-case-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+[data-pattern="testimonials-cases"] .tc-step {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--tc-line);
+  background: var(--tc-surface);
+}
+
+[data-pattern="testimonials-cases"] .tc-step h4 {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  color: var(--tc-ink);
+}
+
+[data-pattern="testimonials-cases"] .tc-step p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--tc-soft);
+}
+
+@media (max-width: 720px) {
+  [data-pattern="testimonials-cases"] .tc-grid,
+  [data-pattern="testimonials-cases"] .tc-case-metrics,
+  [data-pattern="testimonials-cases"] .tc-case-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="testimonials-cases"] .tc-quote { transition: none !important; }
+  [data-pattern="testimonials-cases"] .tc-quote.is-entering { animation: none !important; }
+}
+
+/* --- Cabeçalho: título + botão Copiar ID --- */
+[data-pattern="testimonials-cases"] .pattern__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+[data-pattern="testimonials-cases"] .pattern__title-row h2 { margin: 0; }
+[data-pattern="testimonials-cases"] .pattern__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(28, 23, 20, 0.16));
+  background: var(--white, #fffcf7);
+  color: var(--ink-soft, #5a524c);
+  font: 500 0.76rem/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+[data-pattern="testimonials-cases"] .pattern__copy-btn:hover {
+  color: var(--ink, #1c1714);
+  border-color: var(--terracotta, #c2593f);
+}
+[data-pattern="testimonials-cases"] .pattern__copy-btn:focus-visible {
+  outline: 2px solid var(--terracotta, #c2593f);
+  outline-offset: 2px;
+}
+[data-pattern="testimonials-cases"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #2c5e4f);
+  border-color: var(--pine, #2c5e4f);
+  color: #fffcf7;
+}
+html.is-dark [data-pattern="testimonials-cases"] .pattern__copy-btn {
+  background: rgba(255, 252, 247, 0.06);
+  color: var(--ink-soft, #c8bfb6);
+  border-color: var(--line, rgba(255, 252, 247, 0.16));
+}
+html.is-dark [data-pattern="testimonials-cases"] .pattern__copy-btn:hover {
+  color: var(--ink, #f5efe7);
+  border-color: var(--terracotta, #e07b61);
+}
+html.is-dark [data-pattern="testimonials-cases"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #56a38c);
+  border-color: var(--pine, #56a38c);
+  color: #12100e;
+}
+[data-pattern="testimonials-cases"] .pattern__copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="testimonials-cases"] .pattern__copy-btn { transition: none !important; }
+}

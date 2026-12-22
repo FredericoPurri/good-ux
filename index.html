@@ -31,7 +31,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Atelier — Biblioteca Viva de UI &amp; UX</title>
-  <meta name="description" content="Portal multi-segmento do Ateliê: Website, Application e Foundation com busca global offline e contratos de reprodução para agentes.">
+  <meta name="description" content="Portal multi-segmento do Ateliê: Website, Application e Foundation com busca global offline e documentação nos comentários do CSS e do JS de cada referência, para agentes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -108,7 +108,7 @@
           </span>
         </div>
         <h1>Referências prontas para <em>estudar e copiar.</em></h1>
-        <p class="lede">Três segmentos independentes — Website, Application e Foundation — com física de mola, contraste editorial, código isolado em <code>file://</code> e contrato de reprodução para agentes.</p>
+        <p class="lede">Três segmentos independentes — Website, Application e Foundation — com física de mola, contraste editorial, código isolado em <code>file://</code> e documentação nos comentários do CSS e do JS de cada referência, para agentes.</p>
         <div class="hero__metrics" aria-label="Destaques técnicos">
           <div class="hero__metric">
             <span class="hero__metric-num" data-catalog-count="website">29</span>
@@ -271,11 +271,10 @@
 
       <section class="agent-box" id="agentes" aria-label="Orientação para agentes de desenvolvimento">
         <h2>Orientação para agentes de desenvolvimento</h2>
-        <p>Cada referência do Ateliê é isolada por <code>[data-pattern="&lt;id&gt;"]</code>, usa CSS custom properties locais com fallback, abre direto em <code>file://</code> sem build nem <code>fetch()</code> e acompanha um contrato de reprodução de 10 perguntas.</p>
+        <p>Cada referência do Ateliê é isolada por <code>[data-pattern="&lt;id&gt;"]</code>, usa CSS custom properties locais com fallback, abre direto em <code>file://</code> sem build nem <code>fetch()</code>. Cada referência tem um ID (como <code>W2-06</code>) no título e no nome dos seus arquivos CSS e JS; buscar o ID no diretório encontra esses arquivos. A documentação de cada item está nos comentários bem explicados do CSS e do JS dele. O botão <strong>Copiar ID</strong> ao lado do título copia o ID e o título juntos.</p>
         <div class="agent-box__links">
           <a class="agent-box__link" href="docs/INDEX.md" data-root-href="docs/INDEX.md">Índice mestre · <code>docs/INDEX.md</code></a>
-          <a class="agent-box__link" href="docs/_MODELO-COMPONENTE.md" data-root-href="docs/_MODELO-COMPONENTE.md">Template obrigatório · <code>docs/_MODELO-COMPONENTE.md</code></a>
-          <a class="agent-box__link" href="application/index.html" data-root-href="application/index.html">Explorar os 31 gestos · <code>application/index.html</code></a>
+          <a class="agent-box__link" href="application/index.html" data-root-href="application/index.html">Explorar Application (44 referências) · <code>application/index.html</code></a>
         </div>
       </section>
 

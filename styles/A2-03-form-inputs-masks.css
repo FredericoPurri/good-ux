@@ -1,0 +1,279 @@
+/* ============================================================
+   A2-03 · Text Inputs, Textarea, Masks & Validation States
+   Escopo: [data-pattern="form-inputs-masks"]
+   Arquivos: styles/A2-03-form-inputs-masks.css + scripts/A2-03-form-inputs-masks.js
+   HTML: <section id="form-inputs-masks"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-03-form-inputs-masks.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Campos de texto com máscaras reais ao digitar (CPF, telefone e moeda BRL), textarea com contador de caracteres e estados de validação (neutro, foco, erro e sucesso).
+   - Objetivo: Formatar entradas brasileiras comuns em tempo real sem bibliotecas externas e comunicar estados de erro/sucesso de forma acessível.
+   - Casos de utilização:
+     - Formulários de cadastro de cliente, cobrança e observações de pedidos.
+     - Validação inline imediata com aria-invalid e mensagem associada por aria-describedby.
+     - Quando não usar: Exibir erro somente pela cor da borda sem texto explicativo ou bloquear colagem de números já formatados.
+
+   ESTRUTURA
+   - Anatomia:
+     - Seletor de demonstração de estados [data-fm-demo-state="neutral|focus|error|success"].
+     - Campos .fm-field com <label>, <input> ([data-fm-cpf], [data-fm-phone], [data-fm-money]) e <p class="fm-help"> ligada por aria-describedby.
+     - Textarea [data-fm-notes] com maxlength="160" e contador vivo [data-fm-counter].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="form-inputs-masks"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="form-inputs-masks", data-fm-cpf, data-fm-cpf-help, data-fm-phone, data-fm-money, data-fm-notes, data-fm-counter, data-fm-demo-state, data-fm-cue, aria-invalid, aria-describedby) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="form-inputs-masks"] e os ganchos data-* consultados pelo módulo em scripts/A2-03-form-inputs-masks.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="form-inputs-masks">
+       <div class="fm-field">
+       <label class="fm-label" for="fm-cpf">CPF</label>
+       <input id="fm-cpf" class="fm-input" type="text" inputmode="numeric" data-fm-cpf aria-describedby="fm-cpf-help">
+       <p id="fm-cpf-help" class="fm-help" data-fm-cpf-help>Formato esperado: 000.000.000-00.</p>
+       </div>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --fm-surface, --fm-surface-2, --fm-ink, --fm-muted, --fm-line, --fm-accent, --fm-err, --fm-ok
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="form-inputs-masks"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="form-inputs-masks"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Neutro (sem classe extra, sem aria-invalid).
+   - Foco (.is-focus ou :focus, anel de destaque --fm-accent).
+   - Erro (.is-error, aria-invalid="true", borda e mensagem em --fm-err).
+   - Sucesso (.is-success, borda e mensagem em --fm-ok).
+
+   COMPORTAMENTO E EVENTOS
+   - input em [data-fm-cpf] limpa não-dígitos, formata 000.000.000-00 e atualiza estado (vazio=neutro, <11=erro, 11=sucesso).
+   - input em [data-fm-phone] formata (00) 00000-0000.
+   - input em [data-fm-money] formata R$ 0,00 com separador de milhar.
+   - input em [data-fm-notes] atualiza [data-fm-counter] (N/160).
+   - click em [data-fm-demo-state] alterna a demonstração de estado e aria-pressed.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: <label for> em todos os campos, inputmode="numeric", aria-invalid="true" no erro e aria-describedby apontando para a ajuda/erro.
+   - Responsividade (mobile <= 720px): .fm-grid passa de 2 colunas para 1 coluna abaixo de 720px; inputs com width: 100%; box-sizing: border-box.
+   ============================================================ */
+
+[data-pattern="form-inputs-masks"] {
+  --fm-surface: var(--white, #fffcf7);
+  --fm-paper: var(--paper, #f3eee6);
+  --fm-ink: var(--ink, #1c1714);
+  --fm-soft: var(--ink-soft, #5e564e);
+  --fm-line: var(--line, rgba(28, 23, 20, 0.16));
+  --fm-accent: var(--terracotta, #c24b32);
+  --fm-error: #b42318;
+  --fm-ok: var(--pine, #1e4a42);
+  --fm-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="form-inputs-masks"] {
+  --fm-error: #f08378;
+}
+
+[data-pattern="form-inputs-masks"] .fm-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+[data-pattern="form-inputs-masks"] .fm-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+[data-pattern="form-inputs-masks"] .fm-state-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--fm-line);
+  background: var(--fm-surface);
+  color: var(--fm-soft);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 160ms var(--fm-spring), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+[data-pattern="form-inputs-masks"] .fm-state-btn:active {
+  transform: scale(0.96);
+}
+
+[data-pattern="form-inputs-masks"] .fm-state-btn[aria-pressed="true"] {
+  background: var(--fm-accent);
+  border-color: var(--fm-accent);
+  color: #fffcf7;
+}
+
+html.is-dark [data-pattern="form-inputs-masks"] .fm-state-btn[aria-pressed="true"] {
+  color: #161311;
+}
+
+[data-pattern="form-inputs-masks"] .fm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+[data-pattern="form-inputs-masks"] .fm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+[data-pattern="form-inputs-masks"] .fm-field--full {
+  grid-column: 1 / -1;
+}
+
+[data-pattern="form-inputs-masks"] .fm-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fm-ink);
+}
+
+[data-pattern="form-inputs-masks"] .fm-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+[data-pattern="form-inputs-masks"] .fm-input,
+[data-pattern="form-inputs-masks"] .fm-textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 36px 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--fm-line);
+  background: var(--fm-surface);
+  color: var(--fm-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 180ms var(--fm-ease),
+    box-shadow 220ms var(--fm-ease),
+    background-color 180ms var(--fm-ease);
+}
+
+[data-pattern="form-inputs-masks"] .fm-textarea {
+  min-height: 82px;
+  padding-right: 12px;
+  resize: vertical;
+}
+
+[data-pattern="form-inputs-masks"] .fm-input:focus,
+[data-pattern="form-inputs-masks"] .fm-textarea:focus,
+[data-pattern="form-inputs-masks"] .fm-input.is-focus-demo {
+  outline: none;
+  border-color: var(--fm-accent);
+  box-shadow: 0 0 0 4px rgba(194, 75, 50, 0.16), 0 4px 12px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="form-inputs-masks"] .fm-input.is-error {
+  border-color: var(--fm-error);
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.14);
+}
+
+[data-pattern="form-inputs-masks"] .fm-input.is-shaking {
+  animation: fm-shake 360ms var(--fm-ease);
+}
+
+[data-pattern="form-inputs-masks"] .fm-input.is-success {
+  border-color: var(--fm-ok);
+  box-shadow: 0 0 0 3px rgba(30, 74, 66, 0.13);
+}
+
+[data-pattern="form-inputs-masks"] .fm-valid-mark {
+  position: absolute;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--fm-ok);
+  color: #fffcf7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+  transition: transform 280ms var(--fm-spring), opacity 200ms var(--fm-ease);
+}
+
+html.is-dark [data-pattern="form-inputs-masks"] .fm-valid-mark {
+  color: #161311;
+}
+
+[data-pattern="form-inputs-masks"] .fm-valid-mark svg {
+  width: 13px;
+  height: 13px;
+}
+
+[data-pattern="form-inputs-masks"] .fm-input.is-success + .fm-valid-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+[data-pattern="form-inputs-masks"] .fm-help {
+  margin: 0;
+  font-size: 0.77rem;
+  color: var(--fm-soft);
+  min-height: 1.15em;
+  transition: color 180ms ease;
+}
+
+[data-pattern="form-inputs-masks"] .fm-help.is-error {
+  color: var(--fm-error);
+  font-weight: 500;
+}
+
+[data-pattern="form-inputs-masks"] .fm-help.is-success {
+  color: var(--fm-ok);
+  font-weight: 500;
+}
+
+[data-pattern="form-inputs-masks"] .fm-counter {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--fm-soft);
+}
+
+[data-pattern="form-inputs-masks"] .fm-counter.is-near {
+  color: var(--fm-accent);
+  font-weight: 600;
+}
+
+@keyframes fm-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  88% { transform: translateX(2px); }
+}
+
+@media (max-width: 640px) {
+  [data-pattern="form-inputs-masks"] .fm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="form-inputs-masks"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 680px) {
+  [data-pattern="form-inputs-masks"] .fm-wrap {
+    padding-top: 26px;
+  }
+}

@@ -33,7 +33,11 @@
   <meta name="description" content="Estrutura e Navegação de Website: site-header, mega-menu, floating-nav, announcement-bar e site-footer.">
 
   <link rel="stylesheet" href="../styles/00-base.css">
-  <link rel="stylesheet" href="styles/w1-navegacao.css">
+  <link rel="stylesheet" href="styles/W1-01-site-header.css">
+  <link rel="stylesheet" href="styles/W1-02-mega-menu.css">
+  <link rel="stylesheet" href="styles/W1-03-floating-nav.css">
+  <link rel="stylesheet" href="styles/W1-04-announcement-bar.css">
+  <link rel="stylesheet" href="styles/W1-05-site-footer.css">
 
   <script defer src="../data/catalog-registry.js"></script>
   <script defer src="../data/catalog-foundation.js"></script>
@@ -44,7 +48,11 @@
   <script defer src="../data/catalog-website-w3.js"></script>
   <script defer src="../data/catalog-loader.js"></script>
   <script defer src="../scripts/00-shell.js"></script>
-  <script defer src="scripts/w1-navegacao.js"></script>
+  <script defer src="scripts/W1-01-site-header.js"></script>
+  <script defer src="scripts/W1-02-mega-menu.js"></script>
+  <script defer src="scripts/W1-03-floating-nav.js"></script>
+  <script defer src="scripts/W1-04-announcement-bar.js"></script>
+  <script defer src="scripts/W1-05-site-footer.js"></script>
 </head>
 <body data-root=".." data-segment="website">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -79,13 +87,13 @@
       <a class="rail__seg-link" href="visuais.html"><span class="rail__seg-badge" aria-hidden="true">07</span><span class="rail__seg-label">Visuais</span></a>
     </div>
     <ol id="rail-list">
-      <li><a href="#site-header"><span>01</span> <span class="rail__name" data-label="Site header">Site header</span></a></li>
-      <li><a href="#mega-menu"><span>02</span> <span class="rail__name" data-label="Mega menu">Mega menu</span></a></li>
-      <li><a href="#floating-nav"><span>03</span> <span class="rail__name" data-label="Floating nav">Floating nav</span></a></li>
-      <li><a href="#announcement-bar"><span>04</span> <span class="rail__name" data-label="Announcement bar">Announcement bar</span></a></li>
-      <li><a href="#site-footer"><span>05</span> <span class="rail__name" data-label="Site footer">Site footer</span></a></li>
+      <li><a href="#site-header"><span>W1-01</span> <span class="rail__name" data-label="Site header">Site header</span></a></li>
+      <li><a href="#mega-menu"><span>W1-02</span> <span class="rail__name" data-label="Mega menu">Mega menu</span></a></li>
+      <li><a href="#floating-nav"><span>W1-03</span> <span class="rail__name" data-label="Floating nav">Floating nav</span></a></li>
+      <li><a href="#announcement-bar"><span>W1-04</span> <span class="rail__name" data-label="Announcement bar">Announcement bar</span></a></li>
+      <li><a href="#site-footer"><span>W1-05</span> <span class="rail__name" data-label="Site footer">Site footer</span></a></li>
     </ol>
-    <p class="rail__foot">Sprint W1 · Craft P2 · file://</p>
+    <p class="rail__foot">Website · file://</p>
     <div class="rail__tools">
       <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
         <span class="rail__dark-mark" aria-hidden="true"></span>
@@ -125,12 +133,13 @@
       <!-- ============================================================
            W1-01 · SITE HEADER
            ============================================================ -->
+      <!-- W1-01 · Website Header & Navigation Bar | CSS: website/styles/W1-01-site-header.css | JS: website/scripts/W1-01-site-header.js -->
       <section class="pattern" id="site-header" data-pattern="site-header">
-        <p class="pattern__index">01</p>
+        <p class="pattern__index">W1-01</p>
         <div class="pattern__main">
           <div class="pattern__head">
-            <h2>Site header</h2>
-            <p>O cabeçalho dita o tom editorial do site inteiro. Alterna entre padrão, sticky com vidro fosco e barra de leitura, transparente sobre cena arquitetônica e drawer mobile com stagger elástico. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/w1-navegacao.css</code> · <code>website/scripts/w1-navegacao.js</code></span></p>
+            <div class="pattern__title-row"><h2>W1-01 · Website Header &amp; Navigation Bar</h2><button type="button" class="pattern__copy-btn" data-copy-ref="W1-01 Website Header &amp; Navigation Bar" aria-label="Copiar ID e título: W1-01 Website Header &amp; Navigation Bar"><span data-copy-label>Copiar ID</span></button><span class="pattern__copy-status" role="status" aria-live="polite" data-copy-status></span></div>
+            <p>O cabeçalho dita o tom editorial do site inteiro. Alterna entre padrão, sticky com vidro fosco e barra de leitura, transparente sobre cena arquitetônica e drawer mobile com stagger elástico. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/W1-01-site-header.css</code> · <code>website/scripts/W1-01-site-header.js</code></span></p>
           </div>
           <div class="pattern__stage sh-stage">
           <div class="sh-toolbar" role="tablist" aria-label="Variações de Site header">
@@ -345,12 +354,13 @@
       <!-- ============================================================
            W1-02 · MEGA MENU
            ============================================================ -->
+      <!-- W1-02 · Mega Menu & Navigation Variations | CSS: website/styles/W1-02-mega-menu.css | JS: website/scripts/W1-02-mega-menu.js -->
       <section class="pattern" id="mega-menu" data-pattern="mega-menu">
-        <p class="pattern__index">02</p>
+        <p class="pattern__index">W1-02</p>
         <div class="pattern__main">
           <div class="pattern__head">
-            <h2>Mega menu</h2>
-            <p>Menu suspenso origin-aware que nasce a partir do gatilho clicado, troca de categoria sem piscar, desloca as setas no hover e traz um destaque editorial ilustrado ao lado. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/w1-navegacao.css</code> · <code>website/scripts/w1-navegacao.js</code></span></p>
+            <div class="pattern__title-row"><h2>W1-02 · Mega Menu &amp; Navigation Variations</h2><button type="button" class="pattern__copy-btn" data-copy-ref="W1-02 Mega Menu &amp; Navigation Variations" aria-label="Copiar ID e título: W1-02 Mega Menu &amp; Navigation Variations"><span data-copy-label>Copiar ID</span></button><span class="pattern__copy-status" role="status" aria-live="polite" data-copy-status></span></div>
+            <p>Menu suspenso origin-aware que nasce a partir do gatilho clicado, troca de categoria sem piscar, desloca as setas no hover e traz um destaque editorial ilustrado ao lado. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/W1-02-mega-menu.css</code> · <code>website/scripts/W1-02-mega-menu.js</code></span></p>
           </div>
           <div class="pattern__stage mm-stage">
           <div class="mm-shell" data-mm-shell>
@@ -409,12 +419,13 @@
       <!-- ============================================================
            W1-03 · FLOATING NAV
            ============================================================ -->
+      <!-- W1-03 · Floating Navigation | CSS: website/styles/W1-03-floating-nav.css | JS: website/scripts/W1-03-floating-nav.js -->
       <section class="pattern" id="floating-nav" data-pattern="floating-nav">
-        <p class="pattern__index">03</p>
+        <p class="pattern__index">W1-03</p>
         <div class="pattern__main">
           <div class="pattern__head">
-            <h2>Floating nav</h2>
-            <p>Pílula suspensa em vidro fosco com borda especular e indicador ativo que desliza com curva de mola real entre as seções, acompanhando clique e rolagem. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/w1-navegacao.css</code> · <code>website/scripts/w1-navegacao.js</code></span></p>
+            <div class="pattern__title-row"><h2>W1-03 · Floating Navigation</h2><button type="button" class="pattern__copy-btn" data-copy-ref="W1-03 Floating Navigation" aria-label="Copiar ID e título: W1-03 Floating Navigation"><span data-copy-label>Copiar ID</span></button><span class="pattern__copy-status" role="status" aria-live="polite" data-copy-status></span></div>
+            <p>Pílula suspensa em vidro fosco com borda especular e indicador ativo que desliza com curva de mola real entre as seções, acompanhando clique e rolagem. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/W1-03-floating-nav.css</code> · <code>website/scripts/W1-03-floating-nav.js</code></span></p>
           </div>
           <div class="pattern__stage fn-stage">
           <div class="fn-viewport">
@@ -457,12 +468,13 @@
       <!-- ============================================================
            W1-04 · ANNOUNCEMENT BAR
            ============================================================ -->
+      <!-- W1-04 · Announcement Bar | CSS: website/styles/W1-04-announcement-bar.css | JS: website/scripts/W1-04-announcement-bar.js -->
       <section class="pattern" id="announcement-bar" data-pattern="announcement-bar">
-        <p class="pattern__index">04</p>
+        <p class="pattern__index">W1-04</p>
         <div class="pattern__main">
           <div class="pattern__head">
-            <h2>Announcement bar</h2>
-            <p>Faixa de aviso editorial com brilho shimmer delicado, ticker em slide + fade, pausa acessível e fechamento em colapso suave de altura sem salto brusco. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/w1-navegacao.css</code> · <code>website/scripts/w1-navegacao.js</code></span></p>
+            <div class="pattern__title-row"><h2>W1-04 · Announcement Bar</h2><button type="button" class="pattern__copy-btn" data-copy-ref="W1-04 Announcement Bar" aria-label="Copiar ID e título: W1-04 Announcement Bar"><span data-copy-label>Copiar ID</span></button><span class="pattern__copy-status" role="status" aria-live="polite" data-copy-status></span></div>
+            <p>Faixa de aviso editorial com brilho shimmer delicado, ticker em slide + fade, pausa acessível e fechamento em colapso suave de altura sem salto brusco. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/W1-04-announcement-bar.css</code> · <code>website/scripts/W1-04-announcement-bar.js</code></span></p>
           </div>
           <div class="pattern__stage ab-stage">
           <div class="ab-frame">
@@ -513,12 +525,13 @@
       <!-- ============================================================
            W1-05 · SITE FOOTER
            ============================================================ -->
+      <!-- W1-05 · Website Footer | CSS: website/styles/W1-05-site-footer.css | JS: website/scripts/W1-05-site-footer.js -->
       <section class="pattern" id="site-footer" data-pattern="site-footer">
-        <p class="pattern__index">05</p>
+        <p class="pattern__index">W1-05</p>
         <div class="pattern__main">
           <div class="pattern__head">
-            <h2>Site footer</h2>
-            <p>Fechamento editorial com hierarquia tipográfica em Fraunces, divisórias hairline, micro-hover nos links e newsletter com visto SVG desenhado no envio. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/w1-navegacao.css</code> · <code>website/scripts/w1-navegacao.js</code></span></p>
+            <div class="pattern__title-row"><h2>W1-05 · Website Footer</h2><button type="button" class="pattern__copy-btn" data-copy-ref="W1-05 Website Footer" aria-label="Copiar ID e título: W1-05 Website Footer"><span data-copy-label>Copiar ID</span></button><span class="pattern__copy-status" role="status" aria-live="polite" data-copy-status></span></div>
+            <p>Fechamento editorial com hierarquia tipográfica em Fraunces, divisórias hairline, micro-hover nos links e newsletter com visto SVG desenhado no envio. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/W1-05-site-footer.css</code> · <code>website/scripts/W1-05-site-footer.js</code></span></p>
           </div>
           <div class="pattern__stage sf-stage">
           <footer class="sf-footer" aria-label="Rodapé editorial de demonstração">
@@ -607,7 +620,7 @@
       </section>
 
       <footer class="colophon">
-        <h2>Próximas categorias da Sprint W1</h2>
+        <h2>Próximas categorias de Website</h2>
         <p>Continue para <a href="hero.html">02 · Hero (3 componentes)</a>, <a href="banners.html">03 · Banners (2 componentes)</a> ou volte ao <a href="../website/index.html" data-root-href="website/index.html">Mapa de Website</a>.</p>
       </footer>
     </main>

@@ -37,7 +37,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../styles/00-base.css">
-  <link rel="stylesheet" href="styles/w2-galerias.css">
+  <link rel="stylesheet" href="styles/W2-01-carousel-showcase.css">
+  <link rel="stylesheet" href="styles/W2-02-fullscreen-slider.css">
+  <link rel="stylesheet" href="styles/W2-03-image-gallery.css">
+  <link rel="stylesheet" href="styles/W2-04-before-after.css">
 
   <script defer src="../data/catalog-registry.js"></script>
   <script defer src="../data/catalog-foundation.js"></script>
@@ -48,7 +51,10 @@
   <script defer src="../data/catalog-website-w3.js"></script>
   <script defer src="../data/catalog-loader.js"></script>
   <script defer src="../scripts/00-shell.js"></script>
-  <script defer src="scripts/w2-galerias.js"></script>
+  <script defer src="scripts/W2-01-carousel-showcase.js"></script>
+  <script defer src="scripts/W2-02-fullscreen-slider.js"></script>
+  <script defer src="scripts/W2-03-image-gallery.js"></script>
+  <script defer src="scripts/W2-04-before-after.js"></script>
 </head>
 <body data-root=".." data-segment="website">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -83,12 +89,12 @@
       <a class="rail__seg-link" href="visuais.html"><span class="rail__seg-badge" aria-hidden="true">07</span><span class="rail__seg-label">Visuais</span></a>
     </div>
     <ol id="rail-list">
-      <li><a href="#carousel-showcase"><span>01</span> <span class="rail__name" data-label="Carousel showcase">Carousel showcase</span></a></li>
-      <li><a href="#fullscreen-slider"><span>02</span> <span class="rail__name" data-label="Fullscreen slider">Fullscreen slider</span></a></li>
-      <li><a href="#image-gallery"><span>03</span> <span class="rail__name" data-label="Image gallery">Image gallery</span></a></li>
-      <li><a href="#before-after"><span>04</span> <span class="rail__name" data-label="Before and after">Before and after</span></a></li>
+      <li><a href="#carousel-showcase"><span>W2-01</span> <span class="rail__name" data-label="Carousel showcase">Carousel showcase</span></a></li>
+      <li><a href="#fullscreen-slider"><span>W2-02</span> <span class="rail__name" data-label="Fullscreen slider">Fullscreen slider</span></a></li>
+      <li><a href="#image-gallery"><span>W2-03</span> <span class="rail__name" data-label="Image gallery">Image gallery</span></a></li>
+      <li><a href="#before-after"><span>W2-04</span> <span class="rail__name" data-label="Before and after">Before and after</span></a></li>
     </ol>
-    <p class="rail__foot">Sprint W2 · 100% file://</p>
+    <p class="rail__foot">Website · 100% file://</p>
     <div class="rail__tools">
       <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
         <span class="rail__dark-mark" aria-hidden="true"></span>
@@ -128,12 +134,13 @@
       <!-- ============================================================
            W2-01 · CAROUSEL SHOWCASE
            ============================================================ -->
+      <!-- W2-01 · Image, Product, Content & Testimonial Carousels | CSS: website/styles/W2-01-carousel-showcase.css | JS: website/scripts/W2-01-carousel-showcase.js -->
       <section class="pattern" id="carousel-showcase" data-category="galerias" data-pattern="carousel-showcase">
         <p class="pattern__index">W2-01</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Image, Product, Content &amp; Testimonial Carousels</h2>
+              <div class="pattern__title-row"><h2>W2-01 · Image, Product, Content &amp; Testimonial Carousels</h2><button type="button" class="pattern__copy-btn" data-copy-ref="W2-01 Image, Product, Content &amp; Testimonial Carousels" aria-label="Copiar ID e título: W2-01 Image, Product, Content &amp; Testimonial Carousels"><span data-copy-label>Copiar ID</span></button><span class="pattern__copy-status" role="status" aria-live="polite" data-copy-status></span></div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Galerias</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -485,8 +492,8 @@
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>website/styles/w2-galerias.css</code>
-                <code>website/scripts/w2-galerias.js</code>
+                <code>website/styles/W2-01-carousel-showcase.css</code>
+                <code>website/scripts/W2-01-carousel-showcase.js</code>
               </p>
               <h3>Quando</h3>
               <p>Vitrines sequenciais de fotos, produtos ou depoimentos onde o leitor precisa navegar por toque, clique ou teclado sem perder o controle do tempo.</p>
@@ -506,9 +513,9 @@
                   <ul>
                     <li><strong>Escopo:</strong> <code>[data-pattern="carousel-showcase"]</code></li>
                     <li><strong>Tokens:</strong> <code>--cs-bg</code>, <code>--cs-surface</code>, <code>--cs-ink</code>, <code>--cs-accent</code></li>
-                    <li><strong>Extração:</strong> <code>website/styles/w2-galerias.css</code> + <code>website/scripts/w2-galerias.js</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/W2-01-carousel-showcase.css</code> + <code>website/scripts/W2-01-carousel-showcase.js</code></li>
                   </ul>
-                  <p><a href="../docs/website/galerias/carousel-showcase.md">Abrir contrato completo (carousel-showcase.md)</a></p>
+                  <p>Documentação técnica nos comentários de <code>website/styles/W2-01-carousel-showcase.css</code> e <code>website/scripts/W2-01-carousel-showcase.js</code>.</p>
                 </div>
               </details>
               <div class="related-chips" aria-label="Componentes relacionados">
@@ -523,12 +530,13 @@
       <!-- ============================================================
            W2-02 · FULLSCREEN SLIDER
            ============================================================ -->
+      <!-- W2-02 · Fullscreen Slider | CSS: website/styles/W2-02-fullscreen-slider.css | JS: website/scripts/W2-02-fullscreen-slider.js -->
       <section class="pattern" id="fullscreen-slider" data-category="galerias" data-pattern="fullscreen-slider">
         <p class="pattern__index">W2-02</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Fullscreen Slider</h2>
+              <div class="pattern__title-row"><h2>W2-02 · Fullscreen Slider</h2><button type="button" class="pattern__copy-btn" data-copy-ref="W2-02 Fullscreen Slider" aria-label="Copiar ID e título: W2-02 Fullscreen Slider"><span data-copy-label>Copiar ID</span></button><span class="pattern__copy-status" role="status" aria-live="polite" data-copy-status></span></div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Galerias</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -678,8 +686,8 @@
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>website/styles/w2-galerias.css</code>
-                <code>website/scripts/w2-galerias.js</code>
+                <code>website/styles/W2-02-fullscreen-slider.css</code>
+                <code>website/scripts/W2-02-fullscreen-slider.js</code>
               </p>
               <h3>Quando</h3>
               <p>Portfólios fotográficos, campanhas visuais e lançamentos imobiliários onde uma imagem por vez merece palco amplo.</p>
@@ -699,9 +707,9 @@
                   <ul>
                     <li><strong>Escopo:</strong> <code>[data-pattern="fullscreen-slider"]</code></li>
                     <li><strong>Tokens:</strong> <code>--fs-bg</code>, <code>--fs-ink</code>, <code>--fs-accent</code>, <code>--fs-scrim</code></li>
-                    <li><strong>Extração:</strong> <code>website/styles/w2-galerias.css</code> + <code>website/scripts/w2-galerias.js</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/W2-02-fullscreen-slider.css</code> + <code>website/scripts/W2-02-fullscreen-slider.js</code></li>
                   </ul>
-                  <p><a href="../docs/website/galerias/fullscreen-slider.md">Abrir contrato completo (fullscreen-slider.md)</a></p>
+                  <p>Documentação técnica nos comentários de <code>website/styles/W2-02-fullscreen-slider.css</code> e <code>website/scripts/W2-02-fullscreen-slider.js</code>.</p>
                 </div>
               </details>
               <div class="related-chips" aria-label="Componentes relacionados">
@@ -716,12 +724,13 @@
       <!-- ============================================================
            W2-03 · IMAGE GALLERY & MASONRY + LIGHTBOX
            ============================================================ -->
+      <!-- W2-03 · Image Galleries & Masonry Galleries | CSS: website/styles/W2-03-image-gallery.css | JS: website/scripts/W2-03-image-gallery.js -->
       <section class="pattern" id="image-gallery" data-category="galerias" data-pattern="image-gallery">
         <p class="pattern__index">W2-03</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Image Galleries &amp; Masonry Galleries</h2>
+              <div class="pattern__title-row"><h2>W2-03 · Image Galleries &amp; Masonry Galleries</h2><button type="button" class="pattern__copy-btn" data-copy-ref="W2-03 Image Galleries &amp; Masonry Galleries" aria-label="Copiar ID e título: W2-03 Image Galleries &amp; Masonry Galleries"><span data-copy-label>Copiar ID</span></button><span class="pattern__copy-status" role="status" aria-live="polite" data-copy-status></span></div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Galerias</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -924,8 +933,8 @@
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>website/styles/w2-galerias.css</code>
-                <code>website/scripts/w2-galerias.js</code>
+                <code>website/styles/W2-03-image-gallery.css</code>
+                <code>website/scripts/W2-03-image-gallery.js</code>
               </p>
               <h3>Quando</h3>
               <p>Acervos visuais, portfólios e catálogos editoriais que precisam tanto de grade filtrável uniforme quanto de ritmo Masonry com ampliação acessível.</p>
@@ -945,9 +954,9 @@
                   <ul>
                     <li><strong>Escopo:</strong> <code>[data-pattern="image-gallery"]</code></li>
                     <li><strong>Tokens:</strong> <code>--ig-bg</code>, <code>--ig-surface</code>, <code>--ig-ink</code>, <code>--ig-accent</code></li>
-                    <li><strong>Extração:</strong> <code>website/styles/w2-galerias.css</code> + <code>website/scripts/w2-galerias.js</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/W2-03-image-gallery.css</code> + <code>website/scripts/W2-03-image-gallery.js</code></li>
                   </ul>
-                  <p><a href="../docs/website/galerias/image-gallery.md">Abrir contrato completo (image-gallery.md)</a></p>
+                  <p>Documentação técnica nos comentários de <code>website/styles/W2-03-image-gallery.css</code> e <code>website/scripts/W2-03-image-gallery.js</code>.</p>
                 </div>
               </details>
               <div class="related-chips" aria-label="Componentes relacionados">
@@ -962,12 +971,13 @@
       <!-- ============================================================
            W2-04 · BEFORE AND AFTER GALLERY
            ============================================================ -->
+      <!-- W2-04 · Before and After Gallery | CSS: website/styles/W2-04-before-after.css | JS: website/scripts/W2-04-before-after.js -->
       <section class="pattern" id="before-after" data-category="galerias" data-pattern="before-after">
         <p class="pattern__index">W2-04</p>
         <div class="pattern__main">
           <header class="pattern__head">
             <div class="pattern__head-top">
-              <h2>Before and After Gallery</h2>
+              <div class="pattern__title-row"><h2>W2-04 · Before and After Gallery</h2><button type="button" class="pattern__copy-btn" data-copy-ref="W2-04 Before and After Gallery" aria-label="Copiar ID e título: W2-04 Before and After Gallery"><span data-copy-label>Copiar ID</span></button><span class="pattern__copy-status" role="status" aria-live="polite" data-copy-status></span></div>
               <div class="pattern__actions">
                 <span class="pattern__cat-tag">Galerias</span>
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
@@ -1095,8 +1105,8 @@
             </div>
             <aside class="notes">
               <p class="notes__files">
-                <code>website/styles/w2-galerias.css</code>
-                <code>website/scripts/w2-galerias.js</code>
+                <code>website/styles/W2-04-before-after.css</code>
+                <code>website/scripts/W2-04-before-after.js</code>
               </p>
               <h3>Quando</h3>
               <p>Redesigns, tratamento de imagem, comparações arquitetônicas ou melhorias de interface onde o contraste direto explica mais que um parágrafo.</p>
@@ -1116,9 +1126,9 @@
                   <ul>
                     <li><strong>Escopo:</strong> <code>[data-pattern="before-after"]</code></li>
                     <li><strong>Tokens:</strong> <code>--ba-bg</code>, <code>--ba-ink</code>, <code>--ba-accent</code>, <code>--ba-pos</code></li>
-                    <li><strong>Extração:</strong> <code>website/styles/w2-galerias.css</code> + <code>website/scripts/w2-galerias.js</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/W2-04-before-after.css</code> + <code>website/scripts/W2-04-before-after.js</code></li>
                   </ul>
-                  <p><a href="../docs/website/galerias/before-after.md">Abrir contrato completo (before-after.md)</a></p>
+                  <p>Documentação técnica nos comentários de <code>website/styles/W2-04-before-after.css</code> e <code>website/scripts/W2-04-before-after.js</code>.</p>
                 </div>
               </details>
               <div class="related-chips" aria-label="Componentes relacionados">
@@ -1131,7 +1141,7 @@
       </section>
 
       <footer class="colophon">
-        <h2>Próxima categoria da Sprint W2</h2>
+        <h2>Próxima categoria de Website</h2>
         <p>Continue para <a href="conteudo.html">05 · Apresentação de Conteúdo (7 componentes)</a> ou volte ao <a href="../website/index.html" data-root-href="website/index.html">Mapa de Website</a>.</p>
       </footer>
     </main>

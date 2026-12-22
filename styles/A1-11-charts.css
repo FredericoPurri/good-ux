@@ -1,0 +1,243 @@
+/* ============================================================
+   A1-11 · Charts
+   Escopo: [data-pattern="charts"]
+   Arquivos: styles/A1-11-charts.css + scripts/A1-11-charts.js
+   HTML: <section id="charts"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-11-charts.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="charts"]
+   
+   Um cartão, uma série, duas leituras. Linha e barras dividem
+   o mesmo eixo. Trocar o tipo não muda o lugar da escala.
+   O SVG é desenhado pelo JS a partir de SERIES. Sem biblioteca.
+   
+   .is-line / .is-bar   qual grupo está visível
+   .is-drawn            a linha corre e as barras crescem
+   .is-hot              o ponto sob o ponteiro ou o teclado
+   
+   A pílula que desliza mora no gesto A1-04. Aqui o miolo é o gráfico.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Uma série, dois jeitos de ler. Linha para a tendência, barras para o tamanho de cada dia. O eixo não se mexe.
+   - Objetivo: Apresentar a mesma série numérica como linha ou barras em SVG puro, desenhada com traço progressivo e inspeção interativa por ponteiro ou teclado.
+   - Casos de utilização:
+     - Gráficos leves de tendência semanal/mensal sem depender de bibliotecas externas.
+     - Comparação entre visão de tendência (linha) e magnitude discreta (barras) sobre os mesmos dados.
+     - Quando não usar: Grandes volumes de pontos, zoom/pan ou múltiplas séries complexas (use biblioteca de charts dedicada).
+
+   ESTRUTURA
+   - Anatomia:
+     - div.ch[data-ch]: contêiner principal que recebe .is-line ou .is-bar e .is-drawn.
+     - Alternador [role="tablist"] com botões [role="tab"][data-ch-kind] (line / bar).
+     - svg[data-ch-svg] (viewBox="0 0 320 168", CEILING = 36): gerado programaticamente via document.createElementNS.
+     - div.ch__tip[data-ch-tip]: tooltip flutuante posicionada sobre o ponto destacado (.is-hot).
+     - p.cue[data-ch-cue]: anúncio textual do ponto focado.
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="charts"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-ch, data-ch-kind, data-ch-svg, data-ch-tip, data-ch-cue, data-pattern, data-index) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-label, aria-selected) e papéis (role="tablist", role="tab") mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="charts"] e os seletores data-* consultados em scripts/A1-11-charts.js (data-pattern, data-ch, data-ch-svg, data-ch-tip, data-ch-cue, data-ch-kind, data-index).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="charts"] -->
+       <div data-pattern="charts">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="ch is-line" data-ch>
+       <header class="ch__top">
+       <h3 class="ch__title">Visitas <span>nesta semana</span></h3>
+       <div class="ch__switch" role="tablist" aria-label="Tipo do gráfico">
+       <button type="button" role="tab" data-ch-kind="line" aria-selected="true">Linha</button>
+       <button type="button" role="tab" data-ch-kind="bar" aria-selected="false" tabindex="-1">Barras</button>
+       </div>
+       </header>
+       <div class="ch__plot">
+       <svg class="ch__svg" data-ch-svg viewBox="0 0 320 168"></svg>
+       <p class="ch__tip" data-ch-tip hidden></p>
+       </div>
+       </div>
+       <p class="cue" data-ch-cue>Passe o ponteiro ou use as setas no gráfico.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: width: min(100%, 400px), width: 100%, height: auto, width: 2.4, width: 2
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: padding: 16px 16px 12px, gap: 12px, padding: 0 4px 8px, margin: 0, padding: 3px, padding: 6px 12px, padding: 4px 8px
+   - Posicionamento: display: flex, align-items: center, justify-content: space-between, display: block, display: inline-flex, position: relative, transform-origin: center bottom, position: absolute
+   - Tipografia: font-family: var(--serif, Georgia, serif), font-size: 1.35rem, letter-spacing: -0.03em, font-family: var(--sans, "Segoe UI", sans-serif), font-size: 0.78rem, letter-spacing: 0.08em, font-size: 11px
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --ch-ink, --ch-soft, --ch-muted, --ch-line, --ch-bar, --ch-paper, --ch-grid.
+     - Tema escuro: Herda automaticamente os tokens globais de html.is-dark (--ink, --ink-soft, --muted, --white, --line, --pine, --terracotta) via var(--token, fallback) — e quando possui fundo claro específico (ex.: trilho ou osso), o ajuste de tema escuro fica no CSS do próprio gesto.
+   - Bordas: border-radius: 22px, border-radius: 999px, border: 0
+   - Sombras: box-shadow: 0 18px 44px rgba(28, 23, 20, 0.08), box-shadow: 0 4px 10px rgba(28, 23, 20, 0.06)
+   - Animações: transition: scale 520ms cubic-bezier(0.2, 0.8, 0.2, 1);; transition: stroke-dashoffset 800ms ease;; transition: opacity 200ms ease;; transition: none;
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="charts"] {
+  --ch-ink: var(--ink, #1c1714);
+  --ch-soft: var(--ink-soft, #5e564e);
+  --ch-muted: var(--muted, #8a8178);
+  --ch-line: var(--pine, #1e4a42);
+  --ch-bar: var(--terracotta, #c24b32);
+  --ch-paper: var(--white, #fffcf7);
+  --ch-grid: rgba(28, 23, 20, 0.1);
+}
+
+[data-pattern="charts"] .ch {
+  width: min(100%, 400px);
+  padding: 16px 16px 12px;
+  border-radius: 22px;
+  background: var(--ch-paper);
+  box-shadow: 0 18px 44px rgba(28, 23, 20, 0.08);
+}
+
+[data-pattern="charts"] .ch__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 8px;
+}
+
+[data-pattern="charts"] .ch__title {
+  margin: 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+[data-pattern="charts"] .ch__title span {
+  display: block;
+  margin-top: 2px;
+  color: var(--ch-soft);
+  font-family: var(--sans, "Segoe UI", sans-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-pattern="charts"] .ch__switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #efe7db;
+}
+
+[data-pattern="charts"] .ch__switch button {
+  border: 0;
+  background: transparent;
+  color: var(--ch-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+[data-pattern="charts"] .ch__switch button[aria-selected="true"] {
+  background: var(--ch-paper);
+  color: var(--ch-ink);
+  box-shadow: 0 4px 10px rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="charts"] .ch__plot {
+  position: relative;
+}
+
+[data-pattern="charts"] .ch__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-pattern="charts"] .ch__grid line { stroke: var(--ch-grid); }
+[data-pattern="charts"] .ch__grid text {
+  fill: var(--ch-muted);
+  font-size: 11px;
+  font-family: var(--sans, "Segoe UI", sans-serif);
+}
+
+[data-pattern="charts"] .ch__bar { fill: var(--ch-bar); opacity: 0.88; }
+[data-pattern="charts"] .ch__bar.is-hot { opacity: 1; }
+
+[data-pattern="charts"] .ch__bars path {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  scale: 1 0;
+}
+
+[data-pattern="charts"] .ch.is-drawn .ch__bars path {
+  scale: 1 1;
+  transition: scale 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(2) { transition-delay: 40ms; }
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(3) { transition-delay: 80ms; }
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(4) { transition-delay: 120ms; }
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(5) { transition-delay: 160ms; }
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(6) { transition-delay: 200ms; }
+[data-pattern="charts"] .ch.is-drawn .ch__bars path:nth-child(7) { transition-delay: 240ms; }
+
+[data-pattern="charts"] .ch__area { fill: var(--ch-line); opacity: 0.12; }
+[data-pattern="charts"] .ch__stroke {
+  fill: none;
+  stroke: var(--ch-line);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-pattern="charts"] .ch.is-drawn .ch__stroke {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 800ms ease;
+}
+[data-pattern="charts"] .ch__dot {
+  fill: var(--ch-paper);
+  stroke: var(--ch-line);
+  stroke-width: 2;
+}
+[data-pattern="charts"] .ch__dot.is-hot { fill: var(--ch-line); }
+
+[data-pattern="charts"] .ch.is-bar .ch__line,
+[data-pattern="charts"] .ch.is-line .ch__bars {
+  opacity: 0;
+}
+[data-pattern="charts"] .ch__line,
+[data-pattern="charts"] .ch__bars {
+  transition: opacity 200ms ease;
+}
+
+[data-pattern="charts"] .ch__tip {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--ch-ink);
+  color: var(--ch-paper);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% -130%;
+}
+
+[data-pattern="charts"] .ch__tip[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="charts"] .ch__bars path,
+  [data-pattern="charts"] .ch__stroke,
+  [data-pattern="charts"] .ch__line,
+  [data-pattern="charts"] .ch__bars {
+    transition: none;
+    scale: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Tema escuro de charts (antes em styles/A1-19-dark-wipe.css). */
+html.is-dark [data-pattern="charts"] .ch__switch {
+  background: #3a332e;
+}

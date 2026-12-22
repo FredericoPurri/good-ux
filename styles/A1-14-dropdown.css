@@ -1,0 +1,265 @@
+/* ============================================================
+   A1-14 · Dropdown
+   Escopo: [data-pattern="dropdown"]
+   Arquivos: styles/A1-14-dropdown.css + scripts/A1-14-dropdown.js
+   HTML: <section id="dropdown"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-14-dropdown.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="dropdown"]
+   
+   Campo que mostra o valor escolhido. A lista tem a mesma
+   largura do campo e abre embaixo. Não é um menu de ações:
+   menu de verbo mora no gesto A1-07 e nasce no clique.
+   Aqui a escolha substitui o texto do campo.
+   
+   .is-open no .dd
+   aria-expanded no botão
+   aria-selected na opção corrente
+   
+   O box abre de cima para baixo e fecha de baixo para cima.
+   O recorte mora na regra de repouso, para a volta animar.
+   Os itens continuam empilhando por cima desse movimento.
+
+   O QUE É E QUANDO USAR
+   - Descrição: O campo mostra o substantivo escolhido. A lista tem a mesma largura e um visto no item atual.
+   - Objetivo: Oferecer um seletor customizado de valor único com abertura suave, navegação completa por teclado e busca rápida por digitação (typeahead).
+   - Casos de utilização:
+     - Campos de formulário que escolhem uma opção de uma lista curta/média e exibem o valor selecionado no botão.
+     - Substituição estilizada de <select> quando é preciso controle total sobre tipografia e animação.
+     - Quando não usar: Ações/comandos (use origin-aware-menu A1-07) ou seleção múltipla com pastilhas (use select-modes A1-16).
+
+   ESTRUTURA
+   - Anatomia:
+     - div.dd[data-dd]: contêiner que recebe .is-open e .is-closing.
+     - button[data-dd-button][aria-haspopup="listbox"][aria-expanded][aria-controls]: gatilho com [data-dd-value].
+     - ul[role="listbox"][data-dd-list][aria-labelledby][aria-hidden]: lista de opções [role="option"][aria-selected].
+     - p.cue[data-dd-status]: confirmação da escolha.
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="dropdown"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-dd, data-dd-button, data-dd-value, data-dd-list, data-dd-status, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-haspopup, aria-expanded, aria-controls, aria-labelledby, aria-hidden, aria-selected) e papéis (role="listbox", role="option") mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="dropdown"] e os seletores data-* consultados em scripts/A1-14-dropdown.js (data-pattern, data-dd, data-dd-button, data-dd-value, data-dd-list, data-dd-status).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="dropdown"] -->
+       <div data-pattern="dropdown">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="dd" data-dd>
+       <p class="dd__label" id="dd-label">Lugar</p>
+       <button type="button" class="dd__button" data-dd-button aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-list" aria-labelledby="dd-label dd-value">
+       <strong id="dd-value" data-dd-value>Janela</strong>
+       <span class="dd__chev" aria-hidden="true"></span>
+       </button>
+       <ul class="dd__list" id="dd-list" data-dd-list role="listbox" aria-labelledby="dd-label" hidden>
+       <li><button type="button" role="option" aria-selected="true">Janela</button></li>
+       <li><button type="button" role="option" aria-selected="false">Balcão</button></li>
+       <li><button type="button" role="option" aria-selected="false">Calçada</button></li>
+       <li><button type="button" role="option" aria-selected="false">Salão</button></li>
+       </ul>
+       </div>
+       <p class="cue" data-dd-status>Lugar: Janela.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: width: min(100%, 280px), width: 100%, height: 56px, width: 8px, height: 8px, height: 5px
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: margin: 0 0 8px 4px, padding: 0 16px 0 18px, margin: 0, padding: 6px, gap: 12px, padding: 10px 12px
+   - Posicionamento: justify-content: flex-start, position: relative, display: flex, align-items: center, justify-content: space-between, position: absolute, display: none
+   - Tipografia: font-size: 0.72rem, letter-spacing: 0.14em, font-weight: 500
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --dd-ink, --dd-soft, --dd-muted, --dd-paper.
+     - Tema escuro: Herda automaticamente os tokens globais de html.is-dark (--ink, --ink-soft, --muted, --white, --line, --pine, --terracotta) via var(--token, fallback) — e quando possui fundo claro específico (ex.: trilho ou osso), o ajuste de tema escuro fica no CSS do próprio gesto.
+   - Bordas: border: 0, border-radius: 16px, border-radius: 10px
+   - Sombras: box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.1), 0 10px 24px rgba(28, 23, 20, 0.05), box-shadow: 0 18px 40px rgba(28, 23, 20, 0.12), 0 0 0 1px rgba(28, 23, 20, 0.06)
+   - Animações: transition: box-shadow 220ms ease;; transition: rotate 180ms ease, translate 180ms ease;; transition: clip-path 320ms cubic-bezier(0.2, 0.8, 0.2, 1);; transition: opacity 180ms ease, translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1);; transition: none;
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="dropdown"] .pattern__stage {
+  justify-content: flex-start;
+  padding-top: 96px;
+}
+
+[data-pattern="dropdown"]:has(.dd.is-open),
+[data-pattern="dropdown"]:has(.dd.is-closing) {
+  position: relative;
+  z-index: 4;
+}
+
+[data-pattern="dropdown"] {
+  --dd-ink: var(--ink, #1c1714);
+  --dd-soft: var(--ink-soft, #5e564e);
+  --dd-muted: var(--muted, #8a8178);
+  --dd-paper: var(--white, #fffcf7);
+}
+
+[data-pattern="dropdown"] .dd {
+  position: relative;
+  width: min(100%, 280px);
+}
+
+[data-pattern="dropdown"] .dd__label {
+  margin: 0 0 8px 4px;
+  color: var(--dd-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+[data-pattern="dropdown"] .dd__button {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 16px;
+  background: var(--dd-paper);
+  color: var(--dd-ink);
+  box-shadow:
+    0 0 0 1px rgba(28, 23, 20, 0.1),
+    0 10px 24px rgba(28, 23, 20, 0.05),
+    0 5px 0 -2px var(--dd-paper),
+    0 6px 0 0 rgba(28, 23, 20, 0.08),
+    0 9px 0 -2px var(--dd-paper),
+    0 10px 0 0 rgba(28, 23, 20, 0.05);
+  font-weight: 500;
+  transition: box-shadow 220ms ease;
+}
+
+[data-pattern="dropdown"] .dd.is-open .dd__button,
+[data-pattern="dropdown"] .dd.is-closing .dd__button {
+  box-shadow: 0 0 0 1px rgba(28, 23, 20, 0.1), 0 10px 24px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="dropdown"] .dd__chev {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate 180ms ease, translate 180ms ease;
+}
+
+[data-pattern="dropdown"] .dd.is-open .dd__chev {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+[data-pattern="dropdown"] .dd__list {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--dd-paper);
+  box-shadow: 0 18px 40px rgba(28, 23, 20, 0.12), 0 0 0 1px rgba(28, 23, 20, 0.06);
+  clip-path: inset(0 0 100% 0 round 16px);
+  transition: clip-path 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="dropdown"] .dd.is-open .dd__list {
+  clip-path: inset(0 round 16px);
+}
+
+[data-pattern="dropdown"] .dd.is-closing .dd__list {
+  transition-duration: 400ms;
+  transition-timing-function: cubic-bezier(0.45, 0, 0.85, 0.4);
+}
+
+[data-pattern="dropdown"] .dd__list[hidden] { display: none; }
+
+[data-pattern="dropdown"] .dd__list li {
+  opacity: 0;
+  translate: 0 -16px;
+}
+
+[data-pattern="dropdown"] .dd.is-open .dd__list li,
+[data-pattern="dropdown"] .dd.is-closing .dd__list li {
+  transition: opacity 180ms ease, translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-pattern="dropdown"] .dd.is-open .dd__list li {
+  opacity: 1;
+  translate: 0 0;
+}
+
+[data-pattern="dropdown"] .dd.is-open .dd__list li:nth-child(1) { transition-delay: 0ms; }
+[data-pattern="dropdown"] .dd.is-open .dd__list li:nth-child(2) { transition-delay: 45ms; }
+[data-pattern="dropdown"] .dd.is-open .dd__list li:nth-child(3) { transition-delay: 90ms; }
+[data-pattern="dropdown"] .dd.is-open .dd__list li:nth-child(4) { transition-delay: 135ms; }
+
+[data-pattern="dropdown"] .dd.is-closing .dd__list li {
+  opacity: 0;
+  translate: 0 -16px;
+}
+
+[data-pattern="dropdown"] .dd.is-closing .dd__list li:nth-child(1) { transition-delay: 135ms; }
+[data-pattern="dropdown"] .dd.is-closing .dd__list li:nth-child(2) { transition-delay: 90ms; }
+[data-pattern="dropdown"] .dd.is-closing .dd__list li:nth-child(3) { transition-delay: 45ms; }
+[data-pattern="dropdown"] .dd.is-closing .dd__list li:nth-child(4) { transition-delay: 0ms; }
+
+[data-pattern="dropdown"] .dd__list button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--dd-ink);
+  text-align: left;
+}
+
+[data-pattern="dropdown"] .dd__list button:hover,
+[data-pattern="dropdown"] .dd__list button:focus-visible,
+[data-pattern="dropdown"] .dd__list button[aria-selected="true"] {
+  background: #f3eee6;
+}
+
+[data-pattern="dropdown"] .dd__list button[aria-selected="true"]::after {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-left: 1.6px solid var(--terracotta, #c24b32);
+  border-bottom: 1.6px solid var(--terracotta, #c24b32);
+  rotate: -45deg;
+  translate: 0 -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="dropdown"] .dd__chev,
+  [data-pattern="dropdown"] .dd__button,
+  [data-pattern="dropdown"] .dd__list,
+  [data-pattern="dropdown"] .dd__list li { transition: none; }
+  [data-pattern="dropdown"] .dd__list li {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Tema escuro de dropdown (antes em styles/A1-19-dark-wipe.css). */
+html.is-dark [data-pattern="dropdown"] .dd__list button:hover {
+  background: #3a332e;
+}
+
+html.is-dark [data-pattern="dropdown"] .dd__list button:focus-visible {
+  background: #3a332e;
+}
+
+html.is-dark [data-pattern="dropdown"] .dd__list button[aria-selected="true"] {
+  background: #3a332e;
+}

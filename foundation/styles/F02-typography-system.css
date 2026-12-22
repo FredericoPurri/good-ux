@@ -1,0 +1,742 @@
+/* ============================================================
+   F02 · Sistema Tipográfico (typography-system)
+   HTML: foundation/index.html#typography-system (trecho INÍCIO/FIM F02)
+   JS:   foundation/scripts/F02-typography-system.js
+   Escopo: [data-pattern="typography-system"]
+
+   O QUE FAZ (visual)
+   - Espécime editorial com display, corpo e mono, hierarquia e grade de baseline.
+
+   COMPORTAMENTO E ESTADOS
+   - Variáveis do espécime (--ty-display, --ty-body, --ty-mono, --ty-scale, --ty-lh,
+     --ty-ls, --ty-w) mudam quando o script troca pareamento, escala ou viewport.
+   - .f1-specimen.has-baseline mostra a grade de linhas de base.
+   - .f1-viewport-sizer recorta a moldura simulada, que é reduzida por scale para caber.
+   - Botão de referência .f1-copy-ref: .is-copied fica verde; na linha do título no
+     desktop, pode quebrar abaixo só até 720px.
+
+   ESTRUTURA HTML NECESSÁRIA
+   - Raiz [data-pattern="typography-system"] > .pattern__stage > .f1, com o trecho
+     delimitado por INÍCIO/FIM F02 em foundation/index.html.
+   - Título dentro de .f1-title-group com o botão .f1-copy-ref ao lado.
+
+   DESIGN E TOKENS
+   - Tokens locais --f1-* (claro/escuro via html.is-dark).
+
+   CUIDADOS
+   - Até 720px os cabeçalhos empilham em 1 coluna sem quebrar palavras;
+     prefers-reduced-motion zera transições; manter o escopo do item.
+   ============================================================ */
+
+[data-pattern="typography-system"] {
+  --f1-ink: var(--ink, #1c1714);
+  --f1-ink-soft: var(--ink-soft, #5e564e);
+  --f1-muted: #6f665d;
+  --f1-surface: var(--white, #fffcf7);
+  --f1-surface-2: #f6f1e9;
+  --f1-line: rgba(28, 23, 20, 0.14);
+  --f1-line-strong: rgba(28, 23, 20, 0.28);
+  --f1-accent: var(--terracotta, #c24b32);
+  --f1-accent-ink: #ffffff;
+  --f1-accent-soft: rgba(194, 75, 50, 0.12);
+  --f1-second: var(--pine, #1e4a42);
+  --f1-ok: #1f6b45;
+  --f1-ok-soft: #dcefe3;
+  --f1-bad: #9d2f22;
+  --f1-bad-soft: #f6ded9;
+  --f1-serif: var(--serif, Georgia, "Times New Roman", serif);
+  --f1-sans: var(--sans, "Segoe UI", system-ui, sans-serif);
+  --f1-mono: var(--mono, Consolas, "Courier New", monospace);
+  --f1-r: 14px;
+  --f1-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html.is-dark [data-pattern="typography-system"] {
+  --f1-ink: var(--ink, #f4efe8);
+  --f1-ink-soft: var(--ink-soft, #c9c0b6);
+  --f1-muted: #a89e94;
+  --f1-surface: #2a2420;
+  --f1-surface-2: #332c27;
+  --f1-line: rgba(244, 239, 232, 0.16);
+  --f1-line-strong: rgba(244, 239, 232, 0.32);
+  --f1-accent: var(--terracotta, #e08a74);
+  --f1-accent-ink: #1c1714;
+  --f1-accent-soft: rgba(224, 138, 116, 0.16);
+  --f1-second: var(--pine, #8fc7b6);
+  --f1-ok: #8fd3ab;
+  --f1-ok-soft: rgba(80, 170, 120, 0.18);
+  --f1-bad: #f0a193;
+  --f1-bad-soft: rgba(200, 80, 60, 0.2);
+}
+
+/* ---------- primitivas compartilhadas ---------- */
+[data-pattern="typography-system"] .pattern__stage {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+[data-pattern="typography-system"] .f1 {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+  color: var(--f1-ink);
+  font-family: var(--f1-sans);
+  text-align: left;
+}
+
+[data-pattern="typography-system"] .f1 *,
+[data-pattern="typography-system"] .f1 *::before,
+[data-pattern="typography-system"] .f1 *::after {
+  box-sizing: border-box;
+}
+
+[data-pattern="typography-system"] .f1-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+[data-pattern="typography-system"] .f1-toolbar--sub {
+  margin-top: -6px;
+}
+
+[data-pattern="typography-system"] .f1-toolbar__label {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--f1-muted);
+  font-weight: 600;
+}
+
+[data-pattern="typography-system"] .f1-hint {
+  margin: 0 0 0 auto;
+  font-size: 0.8rem;
+  color: var(--f1-muted);
+}
+
+[data-pattern="typography-system"] .f1-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--f1-line);
+  background: rgba(28, 23, 20, 0.05);
+  max-width: 100%;
+}
+
+html.is-dark [data-pattern="typography-system"] .f1-seg {
+  background: rgba(244, 239, 232, 0.06);
+}
+
+[data-pattern="typography-system"] .f1-seg__btn {
+  min-height: 34px;
+  padding: 5px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--f1-ink-soft);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 160ms var(--f1-ease), color 160ms var(--f1-ease), box-shadow 160ms var(--f1-ease);
+}
+
+[data-pattern="typography-system"] .f1-seg__btn:hover {
+  color: var(--f1-ink);
+}
+
+[data-pattern="typography-system"] .f1-seg__btn[aria-pressed="true"] {
+  background: var(--f1-surface);
+  color: var(--f1-ink);
+  box-shadow: 0 1px 0 rgba(28, 23, 20, 0.04), 0 3px 8px rgba(28, 23, 20, 0.1);
+}
+
+html.is-dark [data-pattern="typography-system"] .f1-seg__btn[aria-pressed="true"] {
+  background: #453b34;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+[data-pattern="typography-system"] .f1 :focus-visible {
+  outline: 2px solid var(--f1-accent);
+  outline-offset: 3px;
+}
+
+[data-pattern="typography-system"] .f1-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+[data-pattern="typography-system"] .f1-controls--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 12px 16px;
+  align-items: end;
+}
+
+[data-pattern="typography-system"] .f1-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+[data-pattern="typography-system"] .f1-field label,
+[data-pattern="typography-system"] .f1-field__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--f1-muted);
+}
+
+[data-pattern="typography-system"] .f1-field output {
+  font-family: var(--f1-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--f1-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-pattern="typography-system"] .f1-field select,
+[data-pattern="typography-system"] .f1-field input[type="text"] {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--f1-line-strong);
+  background: var(--f1-surface);
+  color: var(--f1-ink);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+[data-pattern="typography-system"] .f1-field input[type="range"] {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  accent-color: var(--f1-accent);
+  cursor: pointer;
+}
+
+[data-pattern="typography-system"] .f1-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--f1-ink);
+  background: var(--f1-ink);
+  color: var(--f1-surface);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 160ms var(--f1-ease), background-color 160ms var(--f1-ease);
+}
+
+[data-pattern="typography-system"] .f1-btn--ghost {
+  background: transparent;
+  color: var(--f1-ink);
+  border-color: var(--f1-line-strong);
+}
+
+[data-pattern="typography-system"] .f1-btn:hover {
+  transform: translateY(-1px);
+}
+
+[data-pattern="typography-system"] .f1-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  font-size: 0.84rem;
+  color: var(--f1-ink-soft);
+  cursor: pointer;
+}
+
+[data-pattern="typography-system"] .f1-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--f1-accent);
+}
+
+[data-pattern="typography-system"] .f1-sub {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+[data-pattern="typography-system"] .f1-sub__title {
+  margin: 0;
+  font-family: var(--f1-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--f1-muted);
+}
+
+[data-pattern="typography-system"] .f1-status {
+  margin: 0;
+  min-height: 1.3em;
+  font-size: 0.82rem;
+  color: var(--f1-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-pattern="typography-system"] .f1-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+[data-pattern="typography-system"] .f1-card__kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--f1-accent);
+  font-weight: 600;
+}
+
+[data-pattern="typography-system"] .f1-card__text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--f1-ink-soft);
+  line-height: 1.5;
+}
+
+[data-pattern="typography-system"] .f1-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+
+/* ============================================================
+   02 · typography-system
+   ============================================================ */
+[data-pattern="typography-system"] .f1-viewport {
+  --ty-display: Georgia, "Times New Roman", serif;
+  --ty-body: "Segoe UI", system-ui, sans-serif;
+  --ty-mono: Consolas, "Courier New", monospace;
+  width: min(100%, var(--ty-w, 960px));
+  margin-inline: auto;
+  border-radius: 18px;
+  border: 1px solid var(--f1-line-strong);
+  background: var(--f1-surface);
+  overflow: hidden;
+  transition: width 260ms var(--f1-ease);
+}
+[data-pattern="typography-system"] .f1-viewport[data-pair="produto"] {
+  --ty-display: "Segoe UI", system-ui, sans-serif;
+  --ty-body: "Segoe UI", system-ui, sans-serif;
+}
+[data-pattern="typography-system"] .f1-viewport[data-pair="classico"] {
+  --ty-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ty-body: Cambria, "Times New Roman", serif;
+}
+[data-pattern="typography-system"] .f1-viewport__bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--f1-line);
+  background: var(--f1-surface-2);
+  font-family: var(--f1-mono);
+  font-size: 0.72rem;
+  color: var(--f1-ink-soft);
+}
+[data-pattern="typography-system"] .f1-specimen {
+  display: grid;
+  gap: 10px;
+  padding: clamp(14px, 4%, 28px);
+  --ty-lh: 1.55;
+  --ty-ls: -0.02em;
+}
+[data-pattern="typography-system"] .f1-specimen__kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--f1-accent);
+  font-weight: 600;
+}
+[data-pattern="typography-system"] .f1-specimen__display {
+  margin: 0;
+  font-family: var(--ty-display);
+  font-weight: 560;
+  font-size: var(--ty-display-size, 3.8rem);
+  line-height: 1;
+  letter-spacing: var(--ty-ls);
+  overflow-wrap: anywhere;
+}
+[data-pattern="typography-system"] .f1-specimen__heads {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+[data-pattern="typography-system"] .f1-specimen__heads li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--f1-line);
+}
+[data-pattern="typography-system"] .f1-specimen__heads code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.68rem;
+  color: var(--f1-muted);
+  white-space: nowrap;
+}
+[data-pattern="typography-system"] .f1-specimen__heads span {
+  font-family: var(--ty-display);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: var(--ty-ls);
+  font-size: var(--size);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-pattern="typography-system"] .f1-specimen__body {
+  margin: 6px 0 0;
+  max-width: 68ch;
+  font-family: var(--ty-body);
+  font-size: var(--ty-body-size, 1rem);
+  line-height: var(--ty-lh);
+  color: var(--f1-ink-soft);
+}
+[data-pattern="typography-system"] .f1-specimen__mono {
+  margin: 0;
+  font-family: var(--ty-mono);
+  font-size: 0.78rem;
+  color: var(--f1-ink);
+  overflow-wrap: anywhere;
+}
+[data-pattern="typography-system"] .f1-weights {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--f1-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-family: var(--ty-body);
+}
+[data-pattern="typography-system"] .f1-weights li { font-weight: var(--w); font-size: 0.95rem; }
+
+
+[data-pattern="typography-system"] .f1-viewport-sizer { position: relative; width: 100%; overflow: hidden; }
+[data-pattern="typography-system"] .f1-viewport-sizer .f1-viewport {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--ty-w, 960px);
+  max-width: none;
+  translate: -50% 0;
+  transform-origin: top center;
+  transition: transform 260ms var(--f1-ease), width 260ms var(--f1-ease);
+}
+@media (max-width: 720px) {
+  [data-pattern="typography-system"] .f1-specimen__heads li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 8px 0; }
+  [data-pattern="typography-system"] .f1-specimen__heads span,
+  [data-pattern="typography-system"] .f1-specimen__display { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+  [data-pattern="typography-system"] .f1-hint { margin-left: 0; width: 100%; }
+  [data-pattern="typography-system"] .pattern__stage { padding-inline: 14px; }
+}
+@media (pointer: coarse) {
+  [data-pattern="typography-system"] .f1-seg__btn,
+  [data-pattern="typography-system"] .f1-btn { min-height: 44px; }
+}
+
+/* Palco de sistema em largura total: palco em cima, coluna de notas embaixo em leitura. */
+@media (min-width: 721px) {
+  section.pattern[data-pattern="typography-system"] .pattern__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  section.pattern[data-pattern="typography-system"] .notes {
+    position: static;
+    display: block;
+    max-width: none;
+    padding: 6px 24px 20px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(255, 252, 247, 0.45);
+  }
+  html.is-dark section.pattern[data-pattern="typography-system"] .notes {
+    background: rgba(244, 239, 232, 0.03);
+  }
+  section.pattern[data-pattern="typography-system"] .notes > * {
+    min-width: 0;
+  }
+}
+
+/* ---------- Craft, Estética & Movimento ---------- */
+[data-pattern="typography-system"] .f1 {
+  --f1-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --f1-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+[data-pattern="typography-system"] .f1-seg__btn,
+[data-pattern="typography-system"] .f1-btn {
+  transition:
+    background-color 220ms var(--f1-spring),
+    color 220ms var(--f1-spring),
+    border-color 220ms var(--f1-spring),
+    transform 240ms var(--f1-spring),
+    box-shadow 260ms var(--f1-spring);
+}
+
+[data-pattern="typography-system"] .f1-seg__btn:hover,
+[data-pattern="typography-system"] .f1-btn:hover {
+  transform: translateY(-1px);
+}
+
+[data-pattern="typography-system"] .f1-seg__btn:active,
+[data-pattern="typography-system"] .f1-btn:active {
+  transform: scale(0.96);
+}
+
+/* --- 02 · Tipografia: espécime editorial + grade de baseline --- */
+[data-pattern="typography-system"] .f1-viewport {
+  transition: max-width 420ms var(--f1-spring), box-shadow 260ms ease;
+}
+
+[data-pattern="typography-system"] .f1-viewport__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+[data-pattern="typography-system"] .f1-mini-toggle {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition:
+    background-color 200ms var(--f1-spring),
+    color 200ms var(--f1-spring),
+    border-color 200ms var(--f1-spring),
+    transform 200ms var(--f1-spring);
+}
+
+[data-pattern="typography-system"] .f1-mini-toggle:hover {
+  border-color: var(--terracotta);
+  color: var(--ink);
+}
+
+[data-pattern="typography-system"] .f1-mini-toggle[aria-pressed="true"] {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #fffcf7;
+}
+
+html.is-dark [data-pattern="typography-system"] .f1-mini-toggle[aria-pressed="true"] {
+  color: #161311;
+}
+
+[data-pattern="typography-system"] .f1-specimen {
+  position: relative;
+  transition: background-size 260ms ease;
+}
+
+[data-pattern="typography-system"] .f1-specimen.has-baseline {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 23px,
+    rgba(194, 75, 50, 0.22) 23px,
+    rgba(194, 75, 50, 0.22) 24px
+  );
+  background-position: 0 12px;
+}
+
+html.is-dark [data-pattern="typography-system"] .f1-specimen.has-baseline {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 23px,
+    rgba(224, 138, 116, 0.24) 23px,
+    rgba(224, 138, 116, 0.24) 24px
+  );
+}
+
+[data-pattern="typography-system"] .f1-specimen__folio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-pattern="typography-system"] .f1-specimen__issue {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+[data-pattern="typography-system"] .f1-specimen__display,
+[data-pattern="typography-system"] .f1-specimen__body {
+  transition:
+    font-size 260ms var(--f1-spring),
+    line-height 260ms var(--f1-spring),
+    letter-spacing 260ms var(--f1-spring);
+}
+
+[data-pattern="typography-system"] .f1-specimen__deck {
+  margin: 6px 0 14px;
+  max-width: 52ch;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.48;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="typography-system"] .f1 *,
+  [data-pattern="typography-system"] .f1 *::before,
+  [data-pattern="typography-system"] .f1 *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  [data-pattern="typography-system"] .f1-btn:hover { transform: none; }
+  [data-pattern="typography-system"] .f1-viewport,
+  [data-pattern="typography-system"] .f1-specimen__display,
+  [data-pattern="typography-system"] .f1-specimen__body { transition: none !important; }
+}
+
+/* ---------- Botão copiar ID + título ---------- */
+[data-pattern="typography-system"] .f1-title-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center; /* botão na mesma linha do título no desktop */
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+[data-pattern="typography-system"] .f1-copy-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--f1-line);
+  border-radius: 999px;
+  background: var(--f1-surface);
+  color: var(--f1-ink-soft);
+  font-family: var(--f1-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 200ms var(--f1-spring, ease),
+    color 200ms var(--f1-spring, ease),
+    border-color 200ms var(--f1-spring, ease),
+    transform 200ms var(--f1-spring, ease);
+}
+
+[data-pattern="typography-system"] .f1-copy-ref:hover {
+  border-color: var(--f1-line-strong);
+  color: var(--f1-ink);
+  transform: translateY(-1px);
+}
+
+[data-pattern="typography-system"] .f1-copy-ref:active {
+  transform: scale(0.96);
+}
+
+[data-pattern="typography-system"] .f1-copy-ref:focus-visible {
+  outline: 2px solid var(--f1-accent);
+  outline-offset: 2px;
+}
+
+[data-pattern="typography-system"] .f1-copy-ref.is-copied {
+  border-color: var(--f1-ok);
+  background: var(--f1-ok-soft);
+  color: var(--f1-ok);
+}
+
+[data-pattern="typography-system"] .f1-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (pointer: coarse) {
+  [data-pattern="typography-system"] .f1-copy-ref {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+}
+
+/* Mobile: se não couber, o botão pode quebrar para baixo do título. */
+@media (max-width: 720px) {
+  [data-pattern="typography-system"] .f1-title-group {
+    flex-wrap: wrap;
+  }
+}
+
+/* Cabeçalho: botão logo após o texto do título; etiqueta e Focar à direita, sem descer.
+   O grupo do título encolhe em vez de ocupar a linha inteira; as ações ficam à direita.
+   Quando o título quebra, o script do item ajusta a largura do h2 à linha mais longa,
+   para o botão ficar logo depois do texto (mesmo espaço de F01). */
+@media (min-width: 721px) {
+  [data-pattern="typography-system"] .pattern__head-top {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  [data-pattern="typography-system"] .f1-title-group {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  [data-pattern="typography-system"] .f1-title-group h2 {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  [data-pattern="typography-system"] .f1-copy-ref {
+    flex: 0 0 auto;
+    margin-left: 0;
+    vertical-align: baseline;
+    position: static;
+    top: auto;
+  }
+  [data-pattern="typography-system"] .pattern__actions {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+}

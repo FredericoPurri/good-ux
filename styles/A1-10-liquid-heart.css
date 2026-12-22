@@ -1,0 +1,204 @@
+/* ============================================================
+   A1-10 · Liquid heart
+   Escopo: [data-pattern="liquid-heart"]
+   Arquivos: styles/A1-10-liquid-heart.css + scripts/A1-10-liquid-heart.js
+   HTML: <section id="liquid-heart"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-10-liquid-heart.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="liquid-heart"]
+   
+   Markup:
+   button.lh[aria-pressed]
+   span.lh__drops > i * 3
+   svg
+   clipPath#liquid-heart-clip   o miolo tem a forma do coração
+   g[data-lh-fill]               o JS faz translate(0 y)
+   path[data-lh-wave]          a crista é um seno
+   path.lh__outline              o mesmo contorno, por cima
+   
+   .is-liked  cor do traço (currentColor) vai para o terracota
+   .is-squashing  esmaga o botão inteiro
+   .is-pop    dispara as três gotas, só ao guardar
+   
+   O id do clip é único nesta página. Se o coração se repetir,
+   gere um id por instância, senão todos cortam no primeiro.
+
+   O QUE É E QUANDO USAR
+   - Descrição: O coração esmaga, o líquido sobe dentro do contorno e três gotas saltam. Clicar de novo esvazia.
+   - Objetivo: Transformar um botão de curtir/favoritar em um gesto físico memorável onde o coração se enche de líquido com onda viva, gotas e contador animado.
+   - Casos de utilização:
+     - Ações de curtir, favoritar ou salvar com feedback emocional positivo.
+     - Contadores de reação onde o clique merece micro-recompensa visual.
+     - Quando não usar: Ações administrativas ou utilitárias sérias (use toggle-squash A1-01).
+
+   ESTRUTURA
+   - Anatomia:
+     - button.lh[data-lh][aria-pressed][aria-label]: botão principal.
+     - SVG com <clipPath> em formato de coração, <g data-lh-fill> transladado verticalmente (EMPTY_Y = 50 a FULL_Y = -8) e <path data-lh-wave> redesenhado em senoide.
+     - Gotas decorativas animadas por lh-drop-a, lh-drop-b, lh-drop-c quando .is-pop é aplicada.
+     - span[data-lh-count]: contador numérico com animação lh-tick (.is-tick).
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="liquid-heart"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-lh, data-lh-fill, data-lh-wave, data-lh-count, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-pressed, aria-label, aria-hidden) e papéis (Sem role customizado (usa semântica nativa das tags)) mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="liquid-heart"] e os seletores data-* consultados em scripts/A1-10-liquid-heart.js (data-pattern, data-lh-fill, data-lh, data-lh-wave, data-lh-count).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="liquid-heart"] -->
+       <div data-pattern="liquid-heart">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="lh-demo">
+       <button type="button" class="lh" data-lh aria-pressed="false" aria-label="Guardar. 128 pessoas guardaram">
+       <span class="lh__drops" aria-hidden="true"><i></i><i></i><i></i></span>
+       <svg class="lh__svg" viewBox="0 0 64 64" aria-hidden="true">
+       <defs>
+       <clipPath id="liquid-heart-clip" clipPathUnits="userSpaceOnUse">
+       <path d="M32.2 54.8C18.2 45.4 8 36.2 8 25.4 8 17.6 13.9 12 21.2 12 25.6 12 29.2 14.3 32.2 18.4 35.2 14.3 38.8 12 43.2 12 50.5 12 56.2 17.6 56.2 25.4 56.2 36.2 46.2 45.4 32.2 54.8Z"></path>
+       </clipPath>
+       </defs>
+       <g clip-path="url(#liquid-heart-clip)">
+       <g data-lh-fill transform="translate(0 50)">
+       <path data-lh-wave></path>
+       </g>
+       </g>
+       <path class="lh__outline" d="M32.2 54.8C18.2 45.4 8 36.2 8 25.4 8 17.6 13.9 12 21.2 12 25.6 12 29.2 14.3 32.2 18.4 35.2 14.3 38.8 12 43.2 12 50.5 12 56.2 17.6 56.2 25.4 56.2 36.2 46.2 45.4 32.2 54.8Z"></path>
+       </svg>
+       </button>
+       <p class="lh__count"><span data-lh-count>128</span> guardaram</p>
+       </div>
+       <p class="cue">Clique para encher. Clique de novo para esvaziar.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: width: 104px, height: 104px, width: 100%, height: 100%, width: 2.4, width: 7px, height: 10px
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 8px, padding: 8px, inset: 0, margin: 0
+   - Posicionamento: display: flex, align-items: center, position: relative, position: absolute, display: inline-block
+   - Tipografia: font-variant-numeric: tabular-nums
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --lh-ink, --lh-fill.
+     - Tema escuro: Herda automaticamente os tokens globais de html.is-dark (--ink, --ink-soft, --muted, --white, --line, --pine, --terracotta) via var(--token, fallback) — e quando possui fundo claro específico (ex.: trilho ou osso), o ajuste de tema escuro fica no CSS do próprio gesto.
+   - Bordas: border: 0, border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%
+   - Sombras: Sem elevação pesada em repouso; foco e elevação usam sombras sutis.
+   - Animações: animation: lh-squash 520ms linear;; animation: lh-drop-a 680ms ease-out;; animation: lh-drop-b 700ms ease-out;; animation: lh-drop-c 660ms ease-out;; animation: lh-tick 320ms ease;; animation: none;; Keyframes: @keyframes lh-squash, @keyframes lh-drop-a, @keyframes lh-drop-b, @keyframes lh-drop-c, @keyframes lh-tick
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="liquid-heart"] {
+  --lh-ink: var(--ink, #1c1714);
+  --lh-fill: var(--terracotta, #c24b32);
+}
+
+[data-pattern="liquid-heart"] .lh-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-pattern="liquid-heart"] .lh {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--lh-ink);
+}
+
+[data-pattern="liquid-heart"] .lh.is-liked { color: var(--lh-fill); }
+
+[data-pattern="liquid-heart"] .lh.is-squashing {
+  animation: lh-squash 520ms linear;
+}
+
+@keyframes lh-squash {
+  0% { scale: 1 1; }
+  24% { scale: 1.16 0.82; }
+  52% { scale: 0.94 1.1; }
+  100% { scale: 1 1; }
+}
+
+[data-pattern="liquid-heart"] .lh__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+[data-pattern="liquid-heart"] [data-lh-wave] { fill: var(--lh-fill); }
+
+[data-pattern="liquid-heart"] .lh__outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+[data-pattern="liquid-heart"] .lh__drops {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-pattern="liquid-heart"] .lh__drops i {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 7px;
+  height: 10px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--lh-fill);
+  opacity: 0;
+}
+
+[data-pattern="liquid-heart"] .lh.is-pop .lh__drops i:nth-child(1) {
+  animation: lh-drop-a 680ms ease-out;
+}
+[data-pattern="liquid-heart"] .lh.is-pop .lh__drops i:nth-child(2) {
+  animation: lh-drop-b 700ms ease-out;
+}
+[data-pattern="liquid-heart"] .lh.is-pop .lh__drops i:nth-child(3) {
+  animation: lh-drop-c 660ms ease-out;
+}
+
+@keyframes lh-drop-a {
+  0% { opacity: 1; transform: translate(-4px, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-22px, -30px) scale(0.35); }
+}
+@keyframes lh-drop-b {
+  0% { opacity: 1; transform: translate(0, -4px) scale(1); }
+  100% { opacity: 0; transform: translate(4px, -38px) scale(0.3); }
+}
+@keyframes lh-drop-c {
+  0% { opacity: 1; transform: translate(4px, 0) scale(1); }
+  100% { opacity: 0; transform: translate(24px, -26px) scale(0.35); }
+}
+
+[data-pattern="liquid-heart"] .lh__count {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft, #5e564e);
+}
+
+[data-pattern="liquid-heart"] .lh__count span.is-tick {
+  display: inline-block;
+  animation: lh-tick 320ms ease;
+}
+
+@keyframes lh-tick {
+  0% { translate: 0 5px; opacity: 0.3; }
+  100% { translate: 0 0; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="liquid-heart"] .lh.is-squashing,
+  [data-pattern="liquid-heart"] .lh.is-pop .lh__drops i,
+  [data-pattern="liquid-heart"] .lh__count span.is-tick {
+    animation: none;
+  }
+}

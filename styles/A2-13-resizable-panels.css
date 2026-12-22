@@ -1,0 +1,266 @@
+/* ============================================================
+   A2-13 · Resizable Panels & Keyboard Shortcuts
+   Escopo: [data-pattern="resizable-panels"]
+   Arquivos: styles/A2-13-resizable-panels.css + scripts/A2-13-resizable-panels.js
+   HTML: <section id="resizable-panels"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-13-resizable-panels.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Dois painéis redimensionáveis por divisória arrastável via PointerEvents e teclado (role="separator", limites 22%–78% e duplo clique para 50/50) com guia de atalhos.
+   - Objetivo: Permitir que cada operador ajuste a proporção entre lista e detalhe usando mouse, toque ou teclado com o mesmo nível de precisão.
+   - Casos de utilização:
+     - Interfaces mestre-detalhe, editores lado a lado e painéis de inspeção.
+     - Quando não usar: Permitir colapso total de um painel até 0% por arraste acidental ou implementar arraste apenas por mouse sem suporte a teclado.
+
+   ESTRUTURA
+   - Anatomia:
+     - Grid .rp-split[data-rp-split] com grid-template-columns: minmax(0, var(--rp-left, 50%)) 12px minmax(0, 1fr).
+     - Divisória .rp-handle[data-rp-handle][role="separator"][tabindex="0"] com aria-valuemin="22", aria-valuemax="78" e aria-valuenow.
+     - Indicadores [data-rp-left-out]/[data-rp-right-out] e legenda .rp-shortcuts com <kbd>.
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="resizable-panels"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="resizable-panels", data-rp-split, data-rp-handle, data-rp-left-out, data-rp-right-out, data-rp-cue, role="separator", aria-orientation="vertical", aria-valuemin, aria-valuemax, aria-valuenow) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="resizable-panels"] e os ganchos data-* consultados pelo módulo em scripts/A2-13-resizable-panels.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="resizable-panels">
+       <div class="rp-split" data-rp-split>
+       <div class="rp-pane"><span data-rp-left-out>50%</span></div>
+       <div class="rp-handle" data-rp-handle role="separator" tabindex="0" aria-orientation="vertical" aria-valuemin="22" aria-valuemax="78" aria-valuenow="50"></div>
+       <div class="rp-pane"><span data-rp-right-out>50%</span></div>
+       </div>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --rp-surface, --rp-surface-2, --rp-ink, --rp-muted, --rp-line, --rp-accent, --rp-left
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="resizable-panels"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="resizable-panels"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Proporção contínua entre 22% e 78% refletida em --rp-left e aria-valuenow.
+   - Arraste ativo: .rp-handle.is-dragging destaca a alça em --rp-accent.
+
+   COMPORTAMENTO E EVENTOS
+   - pointerdown ativa captura de ponteiro (setPointerCapture) e .is-dragging; pointermove recalcula porcentagem; pointerup/pointercancel encerram.
+   - dblclick na divisória reseta para 50%.
+   - keydown: ArrowLeft/ArrowRight (±4%, ou ±10% com Shift), Home (22%), End (78%), Enter/0 (50%).
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: role="separator", tabindex="0", aria-orientation="vertical", aria-valuemin/aria-valuemax/aria-valuenow sincronizados e anúncio em [data-rp-cue].
+   - Responsividade (mobile <= 720px): touch-action: none na alça de 12px evita conflito com scroll horizontal; painéis usam min-width: 0 e padding reduzido abaixo de 720px.
+   ============================================================ */
+
+[data-pattern="resizable-panels"] {
+  --rp-surface: var(--white, #fffcf7);
+  --rp-paper: var(--paper, #f3eee6);
+  --rp-ink: var(--ink, #1c1714);
+  --rp-soft: var(--ink-soft, #5e564e);
+  --rp-line: var(--line, rgba(28, 23, 20, 0.14));
+  --rp-accent: var(--terracotta, #c24b32);
+  --rp-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --rp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-pattern="resizable-panels"] .rp-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+[data-pattern="resizable-panels"] .rp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+[data-pattern="resizable-panels"] .rp-toolbar__label {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--rp-soft);
+}
+
+[data-pattern="resizable-panels"] .rp-presets {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+[data-pattern="resizable-panels"] .rp-preset {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rp-line);
+  background: var(--rp-surface);
+  color: var(--rp-soft);
+  font: inherit;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 160ms var(--rp-spring), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+[data-pattern="resizable-panels"] .rp-preset:active {
+  transform: scale(0.95);
+}
+
+[data-pattern="resizable-panels"] .rp-preset[aria-pressed="true"] {
+  background: var(--rp-accent);
+  border-color: var(--rp-accent);
+  color: #fffcf7;
+}
+
+html.is-dark [data-pattern="resizable-panels"] .rp-preset[aria-pressed="true"] {
+  color: #161311;
+}
+
+[data-pattern="resizable-panels"] .rp-split {
+  display: grid;
+  grid-template-columns: minmax(0, var(--rp-left, 50%)) 14px minmax(0, 1fr);
+  min-height: 170px;
+  border-radius: 16px;
+  border: 1px solid var(--rp-line);
+  background: var(--rp-surface);
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(28, 23, 20, 0.04);
+}
+
+[data-pattern="resizable-panels"] .rp-split.is-smooth {
+  transition: grid-template-columns 280ms var(--rp-ease);
+}
+
+[data-pattern="resizable-panels"] .rp-pane {
+  padding: 16px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+[data-pattern="resizable-panels"] .rp-pane--right {
+  background: var(--rp-paper);
+}
+
+[data-pattern="resizable-panels"] .rp-pane h4 {
+  margin: 0 0 6px;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--rp-ink);
+}
+
+[data-pattern="resizable-panels"] .rp-pane p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--rp-soft);
+  line-height: 1.45;
+}
+
+[data-pattern="resizable-panels"] .rp-handle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rp-paper);
+  border-left: 1px solid var(--rp-line);
+  border-right: 1px solid var(--rp-line);
+  cursor: col-resize;
+  touch-action: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+[data-pattern="resizable-panels"] .rp-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%) scaleY(0);
+  background: var(--rp-accent);
+  transition: transform 200ms var(--rp-ease);
+}
+
+[data-pattern="resizable-panels"] .rp-handle:hover,
+[data-pattern="resizable-panels"] .rp-handle:focus-visible,
+[data-pattern="resizable-panels"] .rp-handle.is-dragging {
+  background: rgba(194, 75, 50, 0.12);
+  border-color: rgba(194, 75, 50, 0.45);
+  outline: none;
+}
+
+[data-pattern="resizable-panels"] .rp-handle:hover::before,
+[data-pattern="resizable-panels"] .rp-handle:focus-visible::before,
+[data-pattern="resizable-panels"] .rp-handle.is-dragging::before {
+  transform: translateX(-50%) scaleY(1);
+}
+
+[data-pattern="resizable-panels"] .rp-grip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 2px;
+  border-radius: 999px;
+  background: var(--rp-surface);
+  border: 1px solid var(--rp-line);
+  box-shadow: 0 1px 4px rgba(28, 23, 20, 0.1);
+  transition: transform 180ms var(--rp-spring), border-color 180ms ease;
+}
+
+[data-pattern="resizable-panels"] .rp-grip span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--rp-soft);
+}
+
+[data-pattern="resizable-panels"] .rp-handle:hover .rp-grip,
+[data-pattern="resizable-panels"] .rp-handle.is-dragging .rp-grip {
+  border-color: var(--rp-accent);
+  transform: scale(1.12);
+}
+
+[data-pattern="resizable-panels"] .rp-handle:hover .rp-grip span,
+[data-pattern="resizable-panels"] .rp-handle.is-dragging .rp-grip span {
+  background: var(--rp-accent);
+}
+
+[data-pattern="resizable-panels"] .rp-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.75rem;
+  color: var(--rp-soft);
+}
+
+[data-pattern="resizable-panels"] .rp-shortcuts kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--rp-line);
+  background: var(--rp-surface);
+  font-family: var(--mono, monospace);
+  font-size: 0.72rem;
+  color: var(--rp-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="resizable-panels"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-pattern="resizable-panels"] .rp-wrap {
+  padding-top: 12px;
+}
+
+@media (max-width: 680px) {
+  [data-pattern="resizable-panels"] .rp-wrap {
+    padding-top: 28px;
+  }
+}

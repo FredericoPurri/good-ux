@@ -300,19 +300,21 @@
         filtered.forEach(function (it) {
           var card = document.createElement("article");
           card.className = "whub-item";
-          var docHref = toLocalDoc(it.doc);
+          var code = it.number || it.code || it.id;
+          var slug = (it.number ? it.number + "-" : "") + it.id;
           card.innerHTML =
             '<div>' +
               '<div class="whub-item__meta">' +
-                '<span class="whub-item__code">' + escapeHtml(it.code || it.id) + '</span>' +
+                '<span class="whub-item__code">' + escapeHtml(code) + '</span>' +
                 '<span>' + escapeHtml(it.categoryLabel || it.category) + '</span>' +
               '</div>' +
-              '<h3>' + escapeHtml(it.name) + '</h3>' +
+              '<h3>' + escapeHtml(code + " · " + it.name) + '</h3>' +
               '<p>' + escapeHtml(it.summary || "") + '</p>' +
             '</div>' +
             '<div class="whub-item__actions">' +
               '<a class="whub-item__link whub-item__link--primary" href="' + toLocalHref(it.href) + '">Abrir demo →</a>' +
-              (docHref ? '<a class="whub-item__link" href="' + docHref + '">Contrato .md</a>' : '') +
+              '<a class="whub-item__link" href="styles/' + escapeHtml(slug) + '.css">CSS</a>' +
+              '<a class="whub-item__link" href="scripts/' + escapeHtml(slug) + '.js">JS</a>' +
             '</div>';
           listWrap.appendChild(card);
         });

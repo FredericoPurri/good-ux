@@ -1,5 +1,5 @@
 /* ============================================================
-   00 · Shell (Multi-Segmento — Sprint A0)
+   00 · Shell (Multi-Segmento)
    Capa do Ateliê. Não é um gesto e não faz parte dos 31 scripts.
    - Trilho lateral (recolhe, busca local, scrollspy, tema escuro)
    - Barra de segmentos com suporte a data-root (100% file://)
@@ -278,7 +278,7 @@
 
   setCollapsed(collapsed());
 
-  /* --- 3. Tema claro/escuro sincronizado com gesto 19 (dark-wipe) --- */
+  /* --- 3. Tema claro/escuro sincronizado com gesto A1-19 (dark-wipe) --- */
   function themeDark() {
     return root.classList.contains("is-dark");
   }

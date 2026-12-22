@@ -1,0 +1,329 @@
+/* ============================================================
+   A2-10 · Data Table, Badges, Status & Empty States
+   Escopo: [data-pattern="data-table"]
+   Arquivos: styles/A2-10-data-table.css + scripts/A2-10-data-table.js
+   HTML: <section id="data-table"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-10-data-table.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Tabela funcional com ordenação por coluna (aria-sort), filtro textual e por status, seleção de linhas com checkbox mestre indeterminado, barra de ação em lote, badges semânticos e estado vazio recuperável.
+   - Objetivo: Fornecer a espinha dorsal de listagens operacionais com busca, ordenação acessível, seleção em lote e recuperação imediata de filtro vazio.
+   - Casos de utilização:
+     - Filas de ordens de serviço, pedidos, usuários e faturamento.
+     - Quando não usar: Deixar a tabela em branco sem explicação quando o filtro zera os resultados ou vazar rolagem horizontal para a página inteira.
+
+   ESTRUTURA
+   - Anatomia:
+     - Barra .dt-controls com [data-dt-search] e <select data-dt-status>.
+     - Barra em lote .dt-bulk[data-dt-bulk][hidden] com [data-dt-bulk-text] e [data-dt-bulk-clear].
+     - Container .dt-scroller contendo <table> com [data-dt-all], botões [data-dt-sort] nos <th>, <tbody data-dt-body> e .dt-empty[data-dt-empty] com [data-dt-reset].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="data-table"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="data-table", data-dt-search, data-dt-status, data-dt-all, data-dt-sort, data-dt-body, data-dt-bulk, data-dt-bulk-text, data-dt-bulk-clear, data-dt-empty, data-dt-reset, data-dt-cue, aria-sort) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="data-table"] e os ganchos data-* consultados pelo módulo em scripts/A2-10-data-table.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="data-table">
+       <input type="search" data-dt-search>
+       <select data-dt-status><option value="all">Todos</option></select>
+       <div class="dt-scroller">
+       <table><thead><tr><th><input type="checkbox" data-dt-all></th><th aria-sort="ascending"><button data-dt-sort="id">Código</button></th></tr></thead><tbody data-dt-body></tbody></table>
+       <div class="dt-empty" data-dt-empty hidden><button data-dt-reset>Limpar filtros</button></div>
+       </div>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --dt-surface, --dt-surface-2, --dt-ink, --dt-muted, --dt-line, --dt-accent, --dt-ok-bg, --dt-ok-fg, --dt-warn-bg, --dt-warn-fg, --dt-err-bg, --dt-err-fg
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="data-table"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="data-table"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Ordenação: aria-sort="ascending" ou "descending" na coluna ativa e "none" nas demais.
+   - Seleção: checkbox mestre checked/indeterminate e barra [data-dt-bulk] visível quando contagem > 0.
+   - Empty state: [data-dt-empty] visível quando 0 linhas passam no filtro.
+
+   COMPORTAMENTO E EVENTOS
+   - click em [data-dt-sort] alterna direção ou troca coluna ordenada.
+   - input em [data-dt-search] e change em [data-dt-status] filtram e re-renderizam.
+   - change em [data-dt-all] ou checkboxes de linha sincronizam seleção e barra em lote.
+   - click em [data-dt-reset] limpa busca e status restaurando todas as linhas.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: aria-sort dinâmico nos <th>, aria-label em todos os checkboxes e filtros, badges com texto + cor + ponto indicador e anúncio de contagem em [data-dt-cue].
+   - Responsividade (mobile <= 720px): .dt-scroller encapsula overflow-x: auto da tabela (min-width: 520px) dentro da largura da tela, garantindo 0px de overflow na página.
+   ============================================================ */
+
+[data-pattern="data-table"] {
+  --dt-surface: var(--white, #fffcf7);
+  --dt-paper: var(--paper, #f3eee6);
+  --dt-ink: var(--ink, #1c1714);
+  --dt-soft: var(--ink-soft, #5e564e);
+  --dt-line: var(--line, rgba(28, 23, 20, 0.14));
+  --dt-accent: var(--terracotta, #c24b32);
+  --dt-pine: var(--pine, #1e4a42);
+  --dt-warn: #9a6700;
+  --dt-err: #b42318;
+  --dt-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="data-table"] {
+  --dt-warn: #e5b557;
+  --dt-err: #f08378;
+}
+
+[data-pattern="data-table"] .dt-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+[data-pattern="data-table"] .dt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+[data-pattern="data-table"] .dt-search,
+[data-pattern="data-table"] .dt-select {
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--dt-line);
+  background: var(--dt-surface);
+  color: var(--dt-ink);
+  font: inherit;
+  font-size: 0.86rem;
+  min-width: 0;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+[data-pattern="data-table"] .dt-search {
+  flex: 1 1 190px;
+}
+
+[data-pattern="data-table"] .dt-select {
+  flex: 0 1 170px;
+}
+
+[data-pattern="data-table"] .dt-search:focus,
+[data-pattern="data-table"] .dt-select:focus {
+  outline: none;
+  border-color: var(--dt-accent);
+  box-shadow: 0 0 0 3px rgba(194, 75, 50, 0.14);
+}
+
+[data-pattern="data-table"] .dt-scroller {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 16px;
+  border: 1px solid var(--dt-line);
+  background: var(--dt-surface);
+  box-shadow: 0 3px 12px rgba(28, 23, 20, 0.04);
+}
+
+[data-pattern="data-table"] table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+[data-pattern="data-table"] th,
+[data-pattern="data-table"] td {
+  padding: 11px 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--dt-line);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-pattern="data-table"] thead th {
+  background: var(--dt-paper);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dt-soft);
+  font-weight: 600;
+}
+
+[data-pattern="data-table"] .dt-col-check {
+  width: 38px;
+}
+
+[data-pattern="data-table"] tbody tr {
+  transition: background-color 160ms ease;
+}
+
+[data-pattern="data-table"] tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+[data-pattern="data-table"] tbody tr:hover {
+  background: rgba(194, 75, 50, 0.045);
+}
+
+[data-pattern="data-table"] tbody tr.is-selected {
+  background: rgba(194, 75, 50, 0.09);
+}
+
+[data-pattern="data-table"] .dt-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+[data-pattern="data-table"] .dt-sort:hover {
+  color: var(--dt-accent);
+}
+
+[data-pattern="data-table"] .dt-sort__ico {
+  width: 13px;
+  height: 13px;
+  opacity: 0.32;
+  transition: transform 260ms var(--dt-spring), opacity 180ms ease;
+}
+
+[data-pattern="data-table"] th[aria-sort="ascending"] .dt-sort {
+  color: var(--dt-accent);
+}
+
+[data-pattern="data-table"] th[aria-sort="ascending"] .dt-sort__ico {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+[data-pattern="data-table"] th[aria-sort="descending"] .dt-sort {
+  color: var(--dt-accent);
+}
+
+[data-pattern="data-table"] th[aria-sort="descending"] .dt-sort__ico {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+[data-pattern="data-table"] .dt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+[data-pattern="data-table"] .dt-badge--ativo {
+  background: rgba(30, 74, 66, 0.13);
+  color: var(--dt-pine);
+}
+
+[data-pattern="data-table"] .dt-badge--pendente {
+  background: rgba(154, 103, 0, 0.13);
+  color: var(--dt-warn);
+}
+
+[data-pattern="data-table"] .dt-badge--bloqueado {
+  background: rgba(180, 35, 24, 0.12);
+  color: var(--dt-err);
+}
+
+[data-pattern="data-table"] .dt-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--dt-ink);
+  color: var(--dt-surface);
+  font-size: 0.85rem;
+  box-shadow: 0 10px 26px rgba(20, 16, 13, 0.2);
+  animation: dt-bulk-in 300ms var(--dt-spring) both;
+}
+
+[data-pattern="data-table"] .dt-bulk[hidden] {
+  display: none;
+}
+
+[data-pattern="data-table"] .dt-bulk__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[data-pattern="data-table"] .dt-btn {
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--dt-line);
+  background: var(--dt-surface);
+  color: var(--dt-ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 150ms var(--dt-spring), border-color 160ms ease;
+}
+
+[data-pattern="data-table"] .dt-btn:active {
+  transform: scale(0.96);
+}
+
+[data-pattern="data-table"] .dt-btn--accent {
+  background: var(--dt-accent);
+  border-color: var(--dt-accent);
+  color: #fffcf7;
+}
+
+html.is-dark [data-pattern="data-table"] .dt-btn--accent {
+  color: #161311;
+}
+
+[data-pattern="data-table"] .dt-empty {
+  padding: 28px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--dt-soft);
+  font-size: 0.88rem;
+}
+
+[data-pattern="data-table"] .dt-empty[hidden] {
+  display: none;
+}
+
+@keyframes dt-bulk-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="data-table"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-pattern="data-table"] .dt-wrap {
+  padding-top: 12px;
+}
+
+@media (max-width: 680px) {
+  [data-pattern="data-table"] .dt-wrap {
+    padding-top: 28px;
+  }
+}

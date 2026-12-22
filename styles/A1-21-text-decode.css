@@ -1,0 +1,93 @@
+/* ============================================================
+   A1-21 · Text decode
+   Escopo: [data-pattern="text-decode"]
+   Arquivos: styles/A1-21-text-decode.css + scripts/A1-21-text-decode.js
+   HTML: <section id="text-decode"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-21-text-decode.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="text-decode"]
+   O título é texto do próprio componente. O JS só troca
+   textContent. Espaço fica parado. Reduced motion mostra
+   a frase pronta.
+
+   O QUE É E QUANDO USAR
+   - Descrição: O título chega embaralhado e as letras vão caindo no lugar. Serve para um nome de abertura.
+   - Objetivo: Revelar uma frase curta travando uma letra por vez a cada 70ms enquanto embaralha o restante com glifos, sem nunca usar innerHTML e sem salto de largura.
+   - Casos de utilização:
+     - Títulos curtos, códigos de confirmação ou status técnicos em telas de dados/terminais.
+     - Revelação pontual de destaque que chama atenção para uma única frase.
+     - Quando não usar: Parágrafos longos ou texto de leitura contínua (cansa e atrasa a leitura).
+
+   ESTRUTURA
+   - Anatomia:
+     - p[data-tx]: elemento de texto (fonte monoespaçada/estável) que exibe os quadros de decodificação.
+     - button[data-tx-again]: botão para repetir o efeito.
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="text-decode"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-tx, data-tx-again, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (Sem ARIA adicional além da semântica HTML nativa) e papéis (Sem role customizado (usa semântica nativa das tags)) mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="text-decode"] e os seletores data-* consultados em scripts/A1-21-text-decode.js (data-pattern, data-tx, data-tx-again).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="text-decode"] -->
+       <div data-pattern="text-decode">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="tx">
+       <p class="tx__title" data-tx>Atelier aberto</p>
+       <button type="button" class="tx__again" data-tx-again>De novo</button>
+       </div>
+       <p class="cue">As letras se resolvem quando o título entra na tela.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: min-height: 1.15em, height: 1.05
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 18px, margin: 0
+   - Posicionamento: display: flex, align-items: center
+   - Tipografia: font-family: var(--serif, Georgia, serif), font-weight: 560, font-size: clamp(2.4rem, 5vw, 3.6rem), font-variant-numeric: tabular-nums, letter-spacing: -0.04em, line-height: 1.05
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --tx-ink, --tx-soft.
+     - Tema escuro: Herda automaticamente os tokens globais de html.is-dark (--ink, --ink-soft, --muted, --white, --line, --pine, --terracotta) via var(--token, fallback) — e quando possui fundo claro específico (ex.: trilho ou osso), o ajuste de tema escuro fica no CSS do próprio gesto.
+   - Bordas: border: 0
+   - Sombras: Sem elevação pesada em repouso; foco e elevação usam sombras sutis.
+   - Animações: Animação conduzida via JavaScript (requestAnimationFrame / setInterval / View Transition).
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="text-decode"] {
+  --tx-ink: var(--ink, #1c1714);
+  --tx-soft: var(--ink-soft, #5e564e);
+}
+
+[data-pattern="text-decode"] .tx {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+[data-pattern="text-decode"] .tx__title {
+  margin: 0;
+  min-height: 1.15em;
+  color: var(--tx-ink);
+  font-family: var(--serif, Georgia, serif);
+  font-weight: 560;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-align: center;
+}
+
+[data-pattern="text-decode"] .tx__again {
+  border: 0;
+  background: transparent;
+  color: var(--tx-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

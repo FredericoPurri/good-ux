@@ -1,0 +1,62 @@
+/* ============================================================
+   Application · ID no título, botão "Copiar ID" e índice largo
+   para IDs A1-xx / A2-xx. Só a página do Application carrega isto.
+   ============================================================ */
+
+.pattern {
+  grid-template-columns: 84px minmax(0, 1fr);
+}
+
+.pattern__index {
+  font-size: 1.55rem;
+  white-space: nowrap;
+}
+
+.pattern__head-top h2 {
+  margin-right: auto;
+}
+
+.copy-id {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.copy-id:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+.copy-id:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.copy-id.is-copied {
+  color: var(--pine);
+  border-color: var(--pine);
+}
+
+.copy-id__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.solo__head .copy-id {
+  margin-left: 4px;
+}

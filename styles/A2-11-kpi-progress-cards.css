@@ -1,0 +1,398 @@
+/* ============================================================
+   A2-11 · Statistics Cards & Progress Indicators
+   Escopo: [data-pattern="kpi-progress-cards"]
+   Arquivos: styles/A2-11-kpi-progress-cards.css + scripts/A2-11-kpi-progress-cards.js
+   HTML: <section id="kpi-progress-cards"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-11-kpi-progress-cards.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Cartões de KPI com tendência (alta/baixa/estável) e troca de período (7d/30d/90d), barras lineares, anel circular SVG com stroke-dashoffset e indicador de passos.
+   - Objetivo: Resumir métricas operacionais e avanço de metas em um painel compacto 100% offline sem biblioteca de gráficos.
+   - Casos de utilização:
+     - Topo de dashboards gerenciais, acompanhamento de SLA e metas de produção.
+     - Quando não usar: Misturar períodos diferentes no mesmo bloco sem indicar claramente qual janela está ativa.
+
+   ESTRUTURA
+   - Anatomia:
+     - Alternador de período [data-kp-period="7d|30d|90d"].
+     - Grade .kp-cards com 3 <article class="kp-card"> ([data-kp-val], [data-kp-delta], [data-kp-bar]).
+     - Bloco inferior .kp-lower com anel SVG .kp-ring ([data-kp-ring], [data-kp-ring-pct]) e stepper <ol class="kp-stepper"> ([data-kp-step="1..4"]).
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="kpi-progress-cards"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="kpi-progress-cards", data-kp-period, data-kp-val, data-kp-delta, data-kp-bar, data-kp-ring, data-kp-ring-pct, data-kp-step, data-kp-cue, aria-pressed) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="kpi-progress-cards"] e os ganchos data-* consultados pelo módulo em scripts/A2-11-kpi-progress-cards.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="kpi-progress-cards">
+       <button type="button" data-kp-period="7d" aria-pressed="true">7 dias</button>
+       <article class="kp-card"><span data-kp-val="orders">148</span><span data-kp-delta="orders">+12%</span><div class="kp-linear"><div class="kp-linear__fill" data-kp-bar="orders"></div></div></article>
+       <svg viewBox="0 0 78 78"><circle class="kp-ring__fill" cx="39" cy="39" r="31" data-kp-ring></circle></svg>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --kp-surface, --kp-surface-2, --kp-ink, --kp-muted, --kp-line, --kp-accent, --kp-up, --kp-down
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="kpi-progress-cards"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="kpi-progress-cards"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Período ativo: aria-pressed="true".
+   - Tendência: .kp-delta--up, .kp-delta--down ou .kp-delta--flat.
+   - Passos: .is-done para marcos concluídos e .is-active para o marco atual.
+
+   COMPORTAMENTO E EVENTOS
+   - click em [data-kp-period] atualiza os 3 KPIs, larguras das barras, stroke-dashoffset do anel SVG (2 * π * 31) e classes dos 4 passos.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: aria-pressed no seletor de período, aria-label no grupo, no anel e no stepper, e resumo anunciado via [data-kp-cue].
+   - Responsividade (mobile <= 720px): Abaixo de 720px, .kp-cards e .kp-lower passam para 1 coluna e .kp-stepper usa 2 colunas.
+   ============================================================ */
+
+[data-pattern="kpi-progress-cards"] {
+  --kp-surface: var(--white, #fffcf7);
+  --kp-paper: var(--paper, #f3eee6);
+  --kp-ink: var(--ink, #1c1714);
+  --kp-soft: var(--ink-soft, #5e564e);
+  --kp-line: var(--line, rgba(28, 23, 20, 0.14));
+  --kp-accent: var(--terracotta, #c24b32);
+  --kp-pine: var(--pine, #1e4a42);
+  --kp-err: #b42318;
+  --kp-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --kp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="kpi-progress-cards"] {
+  --kp-err: #f08378;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-periods {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--kp-paper);
+  border: 1px solid var(--kp-line);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-periods__pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9px;
+  background: var(--kp-surface);
+  border: 1px solid var(--kp-line);
+  box-shadow: 0 2px 6px rgba(28, 23, 20, 0.08);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 320ms var(--kp-spring), width 280ms var(--kp-ease), height 280ms var(--kp-ease);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-period {
+  position: relative;
+  z-index: 1;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--kp-soft);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-period[aria-pressed="true"] {
+  color: var(--kp-accent);
+  font-weight: 600;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--kp-line);
+  background: var(--kp-surface);
+  color: var(--kp-ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 170ms var(--kp-spring), border-color 180ms ease, color 180ms ease;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-refresh:hover {
+  border-color: var(--kp-accent);
+  color: var(--kp-accent);
+  transform: translateY(-1px);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-refresh:active {
+  transform: scale(0.96);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-refresh svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 420ms var(--kp-ease);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-refresh.is-spinning svg {
+  transform: rotate(360deg);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-card {
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: var(--kp-surface);
+  border: 1px solid var(--kp-line);
+  box-shadow: 0 2px 8px rgba(28, 23, 20, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  transition: transform 220ms var(--kp-spring), box-shadow 220ms var(--kp-ease), border-color 200ms ease;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(194, 75, 50, 0.35);
+  box-shadow: 0 12px 26px rgba(28, 23, 20, 0.08);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-card__label {
+  font-size: 0.76rem;
+  color: var(--kp-soft);
+  font-weight: 500;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-card__val {
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--kp-ink);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-delta {
+  font-size: 0.73rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-delta--up {
+  background: rgba(30, 74, 66, 0.13);
+  color: var(--kp-pine);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-delta--down {
+  background: rgba(180, 35, 24, 0.12);
+  color: var(--kp-err);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-delta--flat {
+  background: var(--kp-paper);
+  color: var(--kp-soft);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-spark {
+  width: 100%;
+  height: 28px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-spark__line {
+  fill: none;
+  stroke: var(--kp-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-spark__area {
+  fill: var(--kp-accent);
+  opacity: 0.12;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-spark--pine .kp-spark__line {
+  stroke: var(--kp-pine);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-spark--pine .kp-spark__area {
+  fill: var(--kp-pine);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-linear {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--kp-line);
+  overflow: hidden;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-linear__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--kp-accent);
+  transition: width 460ms var(--kp-ease);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-linear__fill--pine {
+  background: var(--kp-pine);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-lower {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 18px;
+  border-radius: 16px;
+  background: var(--kp-surface);
+  border: 1px solid var(--kp-line);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-ring {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-ring__track {
+  fill: none;
+  stroke: var(--kp-line);
+  stroke-width: 7;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-ring__fill {
+  fill: none;
+  stroke: var(--kp-pine);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 207.35;
+  stroke-dashoffset: 45;
+  transition: stroke-dashoffset 520ms var(--kp-ease);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-ring__pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--kp-ink);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-stepper {
+  flex: 1 1 220px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--kp-soft);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-step__bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--kp-line);
+  transition: background-color 280ms ease;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-step.is-done {
+  color: var(--kp-pine);
+  font-weight: 600;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-step.is-done .kp-step__bar {
+  background: var(--kp-pine);
+}
+
+[data-pattern="kpi-progress-cards"] .kp-step.is-active {
+  color: var(--kp-accent);
+  font-weight: 600;
+}
+
+[data-pattern="kpi-progress-cards"] .kp-step.is-active .kp-step__bar {
+  background: var(--kp-accent);
+}
+
+@media (max-width: 720px) {
+  [data-pattern="kpi-progress-cards"] .kp-cards {
+    grid-template-columns: 1fr;
+  }
+  [data-pattern="kpi-progress-cards"] .kp-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="kpi-progress-cards"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-pattern="kpi-progress-cards"] .kp-wrap {
+  padding-top: 12px;
+}
+
+@media (max-width: 680px) {
+  [data-pattern="kpi-progress-cards"] .kp-wrap {
+    padding-top: 28px;
+  }
+}

@@ -1,0 +1,375 @@
+/* ============================================================
+   W2-07 · Team, Statistics, Logo Wall & Client Showcases
+   ID: W2-07 (team-stats-logos) | Segmento: Website (Apresentação de Conteúdo)
+   Arquivos: website/styles/W2-07-team-stats-logos.css · website/scripts/W2-07-team-stats-logos.js
+   HTML: website/conteudo.html#team-stats-logos ([data-pattern="team-stats-logos"])
+   ------------------------------------------------------------
+   O que faz: Grade de equipe com avatares SVG, faixa de métricas, parede de logos (estática
+     e marquee pausável) e vitrine de clientes.
+   Estrutura: - Hierarquia: `[data-pattern="team-stats-logos"]` → `.ts-stage` → painéis
+     `ts-team` (`dl.ts-stats` + `.ts-team-grid`), `ts-logos` (`.ts-logo-controls`,
+     `[data-ts-logo-static]`, `[data-ts-logo-marquee]` → `[data-ts-marquee-track]`) e
+     `ts-clients`. - Obrigatórios: `data-ts-logo-mode`, `data-ts-logo-s…
+   Cuidados:  - Contrato ARIA e teclado: `<dl>` para estatísticas, segunda metade dos itens
+     do marquee marcada com `aria-hidden="true"` para evitar leitura duplicada, botão de
+     pausa explícito (WCAG 2.2.2) e `[data-ts-status]`.
+   Isolamento: escopo [data-pattern="team-stats-logos"], claro/escuro e 100% file://.
+   ============================================================ */
+/* ============================================================
+   W2-07 · TEAM, STATS & LOGO WALL
+   ============================================================ */
+[data-pattern="team-stats-logos"] {
+  --ts-ink: var(--ink, #1c1714);
+  --ts-soft: var(--ink-soft, #5e564e);
+  --ts-paper: var(--white, #fffcf7);
+  --ts-surface: var(--surface, #f3ede4);
+  --ts-line: var(--line, rgba(28, 23, 20, 0.14));
+  --ts-accent: var(--accent, #b84a27);
+  --ts-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="team-stats-logos"] {
+  --ts-ink: var(--ink, #f4efe8);
+  --ts-soft: var(--ink-soft, #b7aca0);
+  --ts-paper: var(--white, #1b1816);
+  --ts-surface: var(--surface, #241f1c);
+  --ts-line: var(--line, rgba(244, 239, 232, 0.14));
+  --ts-accent: var(--accent, #e07652);
+}
+
+[data-pattern="team-stats-logos"] .ts-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-pattern="team-stats-logos"] .ts-stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+[data-pattern="team-stats-logos"] .ts-stats-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ts-soft);
+}
+
+[data-pattern="team-stats-logos"] .ts-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+[data-pattern="team-stats-logos"] .ts-stat {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ts-line);
+  background: var(--ts-paper);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+[data-pattern="team-stats-logos"] .ts-stat dt {
+  font-size: 0.78rem;
+  color: var(--ts-soft);
+}
+
+[data-pattern="team-stats-logos"] .ts-stat dd {
+  margin: 0;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ts-accent);
+  line-height: 1.1;
+}
+
+[data-pattern="team-stats-logos"] .ts-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+[data-pattern="team-stats-logos"] .ts-member {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--ts-line);
+  background: var(--ts-paper);
+  text-align: center;
+  transition: transform 340ms var(--ts-spring), border-color 240ms ease, box-shadow 340ms ease;
+}
+
+[data-pattern="team-stats-logos"] .ts-member:hover {
+  transform: translateY(-4px);
+  border-color: var(--ts-accent);
+  box-shadow: 0 16px 32px rgba(28, 23, 20, 0.1);
+}
+
+[data-pattern="team-stats-logos"] .ts-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: block;
+  box-shadow: 0 8px 18px rgba(28, 23, 20, 0.14);
+  transition: transform 360ms var(--ts-spring);
+}
+
+[data-pattern="team-stats-logos"] .ts-member:hover .ts-avatar {
+  transform: scale(1.06);
+}
+
+[data-pattern="team-stats-logos"] .ts-member h3 {
+  margin: 0 0 2px;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1.08rem;
+  color: var(--ts-ink);
+}
+
+[data-pattern="team-stats-logos"] .ts-role {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ts-accent);
+}
+
+[data-pattern="team-stats-logos"] .ts-bio {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--ts-soft);
+}
+
+[data-pattern="team-stats-logos"] .ts-logo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+[data-pattern="team-stats-logos"] .ts-btn {
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ts-line);
+  background: var(--ts-paper);
+  color: var(--ts-soft);
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 220ms var(--ts-spring);
+}
+
+[data-pattern="team-stats-logos"] .ts-btn:hover {
+  color: var(--ts-ink);
+  border-color: var(--ts-accent);
+  transform: translateY(-1px);
+}
+
+[data-pattern="team-stats-logos"] .ts-btn.is-active {
+  background: var(--ts-accent);
+  border-color: var(--ts-accent);
+  color: #fffcf7;
+}
+
+[data-pattern="team-stats-logos"] .ts-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+[data-pattern="team-stats-logos"] .ts-logo-grid[hidden],
+[data-pattern="team-stats-logos"] .ts-marquee[hidden] {
+  display: none;
+}
+
+[data-pattern="team-stats-logos"] .ts-logo {
+  padding: 18px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--ts-line);
+  background: var(--ts-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ts-ink);
+  transition: border-color 220ms ease, transform 260ms var(--ts-spring);
+}
+
+[data-pattern="team-stats-logos"] .ts-logo:hover {
+  border-color: var(--ts-accent);
+  transform: translateY(-2px);
+}
+
+[data-pattern="team-stats-logos"] .ts-logo svg {
+  width: 112px;
+  height: 28px;
+}
+
+[data-pattern="team-stats-logos"] .ts-marquee {
+  overflow: hidden;
+  padding: 18px 0;
+  border-radius: 16px;
+  border: 1px solid var(--ts-line);
+  background: var(--ts-paper);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+[data-pattern="team-stats-logos"] .ts-marquee-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: ts-marquee-scroll 20s linear infinite;
+}
+
+[data-pattern="team-stats-logos"] .ts-marquee:hover .ts-marquee-track,
+[data-pattern="team-stats-logos"] .ts-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes ts-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+[data-pattern="team-stats-logos"] .ts-m-item {
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--ts-surface);
+  color: var(--ts-ink);
+  border: 1px solid var(--ts-line);
+  white-space: nowrap;
+}
+
+[data-pattern="team-stats-logos"] .ts-clients {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+[data-pattern="team-stats-logos"] .ts-client {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--ts-line);
+  background: var(--ts-paper);
+  transition: transform 300ms var(--ts-spring), border-color 220ms ease;
+}
+
+[data-pattern="team-stats-logos"] .ts-client:hover {
+  transform: translateY(-3px);
+  border-color: var(--ts-accent);
+}
+
+[data-pattern="team-stats-logos"] .ts-client-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ts-accent);
+  margin-bottom: 6px;
+}
+
+[data-pattern="team-stats-logos"] .ts-client h3 {
+  margin: 0 0 6px;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 1.08rem;
+  color: var(--ts-ink);
+}
+
+[data-pattern="team-stats-logos"] .ts-client p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ts-soft);
+}
+
+@media (max-width: 760px) {
+  [data-pattern="team-stats-logos"] .ts-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-pattern="team-stats-logos"] .ts-team-grid,
+  [data-pattern="team-stats-logos"] .ts-logo-grid,
+  [data-pattern="team-stats-logos"] .ts-clients { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="team-stats-logos"] .ts-member, [data-pattern="team-stats-logos"] .ts-avatar { transition: none !important; }
+  [data-pattern="team-stats-logos"] .ts-marquee-track { animation: none !important; }
+}
+
+/* --- Cabeçalho: título + botão Copiar ID --- */
+[data-pattern="team-stats-logos"] .pattern__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+[data-pattern="team-stats-logos"] .pattern__title-row h2 { margin: 0; }
+[data-pattern="team-stats-logos"] .pattern__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(28, 23, 20, 0.16));
+  background: var(--white, #fffcf7);
+  color: var(--ink-soft, #5a524c);
+  font: 500 0.76rem/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+[data-pattern="team-stats-logos"] .pattern__copy-btn:hover {
+  color: var(--ink, #1c1714);
+  border-color: var(--terracotta, #c2593f);
+}
+[data-pattern="team-stats-logos"] .pattern__copy-btn:focus-visible {
+  outline: 2px solid var(--terracotta, #c2593f);
+  outline-offset: 2px;
+}
+[data-pattern="team-stats-logos"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #2c5e4f);
+  border-color: var(--pine, #2c5e4f);
+  color: #fffcf7;
+}
+html.is-dark [data-pattern="team-stats-logos"] .pattern__copy-btn {
+  background: rgba(255, 252, 247, 0.06);
+  color: var(--ink-soft, #c8bfb6);
+  border-color: var(--line, rgba(255, 252, 247, 0.16));
+}
+html.is-dark [data-pattern="team-stats-logos"] .pattern__copy-btn:hover {
+  color: var(--ink, #f5efe7);
+  border-color: var(--terracotta, #e07b61);
+}
+html.is-dark [data-pattern="team-stats-logos"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #56a38c);
+  border-color: var(--pine, #56a38c);
+  color: #12100e;
+}
+[data-pattern="team-stats-logos"] .pattern__copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="team-stats-logos"] .pattern__copy-btn { transition: none !important; }
+}

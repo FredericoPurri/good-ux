@@ -1,0 +1,278 @@
+/* ============================================================
+   A1-08 · Search expand
+   Escopo: [data-pattern="search-expand"]
+   Arquivos: styles/A1-08-search-expand.css + scripts/A1-08-search-expand.js
+   HTML: <section id="search-expand"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-08-search-expand.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="search-expand"]
+   
+   Markup:
+   div.sx-demo          largura final já reservada
+   form.sx[role="search"]
+   button.sx__icon[aria-expanded]
+   input.sx__input
+   button.sx__clear          só com texto. Limpa e deixa aberto
+   ul.sx__list[role="listbox"]
+   li > button[role="option"][data-label]
+   
+   A form cresce de 52px até 100% do .sx-demo, para a direita.
+   O demo está alinhado à esquerda do palco: o ícone não salta
+   quando a largura muda. A lista fica no fluxo e empurra
+   o palco, em vez de cobrir o gesto de baixo.
+   Input a 16px: no iOS, menos que isso dá zoom no foco.
+
+   O QUE É E QUANDO USAR
+   - Descrição: O campo cresce a partir do ícone, para a direita. A lista filtra os gestos daqui.
+   - Objetivo: Manter a busca compacta como um ícone quando inativa e expandi-la suavemente em campo com filtragem instantânea, destaque de trecho e navegação por teclado.
+   - Casos de utilização:
+     - Barras de ferramentas e cabeçalhos de aplicação onde espaço horizontal é precioso.
+     - Busca rápida local com lista filtrável de resultados e destaque do termo.
+     - Quando não usar: Quando a busca é o elemento central permanente da página (mantenha o input sempre expandido).
+
+   ESTRUTURA
+   - Anatomia:
+     - form.sx[role="search"][data-sx]: formulário que recebe .is-open ao expandir.
+     - button[data-sx-open][aria-expanded]: botão-lupa que abre o campo.
+     - input[data-sx-input]: campo de digitação com filtragem em tempo real.
+     - button[data-sx-clear]: botão × que limpa o texto mantendo a busca aberta.
+     - ul[role="listbox"][data-sx-list] + itens button[role="option"][data-label] + estado vazio [data-sx-empty] + [data-sx-status].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="search-expand"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-sx, data-sx-open, data-sx-input, data-sx-clear, data-sx-list, data-label, data-sx-empty, data-sx-status, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-expanded, aria-label, aria-hidden, aria-selected, aria-activedescendant) e papéis (role="search", role="listbox", role="option") mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="search-expand"] e os seletores data-* consultados em scripts/A1-08-search-expand.js (data-pattern, data-label, data-sx, data-sx-open, data-sx-input, data-sx-clear, data-sx-list, data-sx-empty, data-sx-status).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="search-expand"] -->
+       <div data-pattern="search-expand">
+       <p class="stage__tag">Ao vivo</p>
+       <div class="sx-demo">
+       <form class="sx" data-sx role="search" autocomplete="off">
+       <button type="button" class="sx__icon" data-sx-open aria-expanded="false" aria-label="Abrir busca">
+       <svg viewBox="0 0 24 24" aria-hidden="true">
+       <circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+       <path d="M16 16.5 L20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+       </svg>
+       </button>
+       <input class="sx__input" data-sx-input type="search" placeholder="Buscar um gesto" aria-label="Buscar um gesto" tabindex="-1">
+       <button type="button" class="sx__clear" data-sx-clear hidden aria-label="Limpar busca">
+       <svg viewBox="0 0 24 24" aria-hidden="true">
+       <path d="M7 7 L17 17 M17 7 L7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+       </svg>
+       </button>
+       </form>
+       <ul class="sx__list" data-sx-list role="listbox" aria-label="Gestos" hidden>
+       <li><button type="button" role="option" data-label="Toggle squash">Toggle squash</button></li>
+       <li><button type="button" role="option" data-label="Hold to confirm">Hold to confirm</button></li>
+       <li><button type="button" role="option" data-label="Magnetic button">Magnetic button</button></li>
+       <li><button type="button" role="option" data-label="Tap pill glide">Tap pill glide</button></li>
+       <li><button type="button" role="option" data-label="Skeleton handoff">Skeleton handoff</button></li>
+       <li><button type="button" role="option" data-label="Button to progress">Button to progress</button></li>
+       <li><button type="button" role="option" data-label="Origin aware menu">Origin aware menu</button></li>
+       <li><button type="button" role="option" data-label="Search expand">Search expand</button></li>
+       <li><button type="button" role="option" data-label="Velocity tilt">Velocity tilt</button></li>
+       <li><button type="button" role="option" data-label="Liquid heart">Liquid heart</button></li>
+       <li><button type="button" role="option" data-label="Charts">Charts</button></li>
+       <li><button type="button" role="option" data-label="Date range">Date range</button></li>
+       <li><button type="button" role="option" data-label="Modal open">Modal open</button></li>
+       <li><button type="button" role="option" data-label="Dropdown">Dropdown</button></li>
+       <li><button type="button" role="option" data-label="Loading screen">Loading screen</button></li>
+       <li><button type="button" role="option" data-label="Select modes">Select modes</button></li>
+       <li><button type="button" role="option" data-label="Sidebar collapse">Sidebar collapse</button></li>
+
+       <!-- ... demais itens/seções seguem a mesma estrutura de data-* ... -->
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: width: min(100%, 380px), width: 52px, height: 52px, width: 100%, width: 20px, height: 20px, width: 0, min-width: 0, width: auto, width: 32px
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: gap: 10px, padding: 0, padding: 0 4px 0 0, margin: 0, padding: 6px, padding: 10px 12px, padding: 0 2px, padding: 12px
+   - Posicionamento: justify-content: flex-start, align-items: stretch, display: flex, align-items: center, display: grid, place-items: center, display: none
+   - Tipografia: font-size: 16px
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --sx-ink, --sx-paper, --sx-soft, --sx-mark.
+     - Tema escuro: html.is-dark [data-pattern="search-expand"] .sx__clear:hover { background: rgba(244, 239, 232, 0.08); }
+   - Bordas: border-radius: 999px, border: 0, outline: none, border-radius: 18px, border-radius: 12px, border-radius: 4px
+   - Sombras: box-shadow: 0 16px 36px rgba(28, 23, 20, 0.08)
+   - Animações: transition: width 480ms cubic-bezier(0.2, 0.85, 0.2, 1), background-color 240ms ease, color 240ms ease, box-shadow 240ms ease;; transition: opacity 180ms ease 140ms;; transition: none;
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="search-expand"] .pattern__stage {
+  justify-content: flex-start;
+  align-items: stretch;
+  padding-top: 92px;
+}
+
+[data-pattern="search-expand"] {
+  --sx-ink: var(--ink, #1c1714);
+  --sx-paper: var(--white, #fffcf7);
+  --sx-soft: var(--ink-soft, #5e564e);
+  --sx-mark: #f0cfc6;
+}
+
+[data-pattern="search-expand"] .sx-demo {
+  width: min(100%, 380px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+[data-pattern="search-expand"] .sx {
+  display: flex;
+  align-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--sx-ink);
+  color: var(--sx-paper);
+  transition:
+    width 480ms cubic-bezier(0.2, 0.85, 0.2, 1),
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+[data-pattern="search-expand"] .sx.is-open {
+  width: 100%;
+  background: var(--sx-paper);
+  color: var(--sx-ink);
+  box-shadow:
+    0 0 0 1px rgba(28, 23, 20, 0.1),
+    0 16px 36px rgba(28, 23, 20, 0.06);
+}
+
+[data-pattern="search-expand"] .sx__icon {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+[data-pattern="search-expand"] .sx__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+[data-pattern="search-expand"] .sx__input {
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  padding: 0;
+  opacity: 0;
+}
+
+[data-pattern="search-expand"] .sx.is-open .sx__input {
+  width: auto;
+  padding: 0 4px 0 0;
+  opacity: 1;
+  transition: opacity 180ms ease 140ms;
+}
+
+[data-pattern="search-expand"] .sx__clear {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+}
+
+[data-pattern="search-expand"] .sx__clear[hidden],
+[data-pattern="search-expand"] .sx:not(.is-open) .sx__clear {
+  display: none;
+}
+
+[data-pattern="search-expand"] .sx__clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+[data-pattern="search-expand"] .sx__clear:hover {
+  background: rgba(28, 23, 20, 0.06);
+}
+
+html.is-dark [data-pattern="search-expand"] .sx__clear:hover {
+  background: rgba(244, 239, 232, 0.08);
+}
+
+[data-pattern="search-expand"] .sx__input::-webkit-search-cancel-button,
+[data-pattern="search-expand"] .sx__input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+[data-pattern="search-expand"] .sx__list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--sx-paper);
+  box-shadow: 0 16px 36px rgba(28, 23, 20, 0.08);
+}
+
+[data-pattern="search-expand"] .sx__list[hidden] { display: none; }
+
+[data-pattern="search-expand"] .sx__list button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+[data-pattern="search-expand"] .sx__list button:hover,
+[data-pattern="search-expand"] .sx__list button[aria-selected="true"] {
+  background: #f3eee6;
+}
+
+[data-pattern="search-expand"] .sx__list mark {
+  background: var(--sx-mark);
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+[data-pattern="search-expand"] .sx__empty {
+  padding: 12px;
+  color: var(--sx-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="search-expand"] .sx,
+  [data-pattern="search-expand"] .sx__input { transition: none; }
+}
+
+/* Tema escuro de search-expand (antes em styles/A1-19-dark-wipe.css). */
+html.is-dark [data-pattern="search-expand"] { --sx-mark: #5a332c; }
+
+html.is-dark [data-pattern="search-expand"] .sx__list button:hover {
+  background: #3a332e;
+}
+
+html.is-dark [data-pattern="search-expand"] .sx__list button[aria-selected="true"] {
+  background: #3a332e;
+}

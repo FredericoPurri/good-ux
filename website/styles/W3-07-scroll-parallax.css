@@ -1,0 +1,384 @@
+/* ============================================================
+   W3-07 · Scroll Reveals & Parallax
+   ID: W3-07 (scroll-parallax) | Segmento: Website (Elementos Visuais Complementares)
+   Arquivos: website/styles/W3-07-scroll-parallax.css · website/scripts/W3-07-scroll-parallax.js
+   HTML: website/visuais.html#scroll-parallax ([data-pattern="scroll-parallax"])
+   ------------------------------------------------------------
+   O que faz: Palco rolável interno com revelação progressiva via IntersectionObserver
+     (fade-up, stagger, barra de progresso), parallax suave em camadas e botão Reiniciar.
+   Estrutura: - Raiz `[data-pattern="scroll-parallax"]` com barra `.sp-toolbar` contendo
+     progresso `[data-sp-bar]` e botão `[data-sp-reset]` («Reiniciar»). - Painel
+     `sp-reveal`: contêiner rolável `[data-sp-scroller]` (`tabindex="0"`) com 5 cartões
+     `[data-sp-card]` escalonados via `--sp-delay`. - Painel `sp-paral…
+   Cuidados:  - Palcos têm altura fixa confortável (`270px`) com `overflow-y: auto` e zero
+     overflow horizontal em desktop e mobile (`390px`).
+   Isolamento: escopo [data-pattern="scroll-parallax"], claro/escuro e 100% file://.
+   ============================================================ */
+[data-pattern="scroll-parallax"] {
+  --w3-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --w3-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-pattern="scroll-parallax"] .w3-files {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  opacity: 0.82;
+}
+
+[data-pattern="scroll-parallax"] .w3-stage {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  min-height: 0;
+  height: auto;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: var(--stage);
+}
+
+[data-pattern="scroll-parallax"] .w3-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+[data-pattern="scroll-parallax"] .variant-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 252, 247, 0.72);
+}
+
+html.is-dark [data-pattern="scroll-parallax"] .variant-tabs {
+  background: rgba(22, 19, 17, 0.55);
+}
+
+[data-pattern="scroll-parallax"] .variant-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 240ms var(--w3-spring), background 200ms ease, color 200ms ease;
+}
+
+[data-pattern="scroll-parallax"] .variant-tab:hover {
+  color: var(--ink);
+}
+
+[data-pattern="scroll-parallax"] .variant-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(28, 23, 20, 0.14);
+}
+
+html.is-dark [data-pattern="scroll-parallax"] .variant-tab[aria-selected="true"] {
+  background: var(--terracotta);
+  color: #161311;
+}
+
+[data-pattern="scroll-parallax"] .bp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+[data-pattern="scroll-parallax"] .bp-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 240ms var(--w3-spring), background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+[data-pattern="scroll-parallax"] .bp-pill:hover {
+  color: var(--ink);
+  border-color: var(--terracotta);
+}
+
+[data-pattern="scroll-parallax"] .bp-pill[aria-pressed="true"] {
+  background: var(--pine);
+  color: #fffcf7;
+  border-color: var(--pine);
+}
+
+html.is-dark [data-pattern="scroll-parallax"] .bp-pill[aria-pressed="true"] {
+  background: var(--pine);
+  color: #12100e;
+}
+
+[data-pattern="scroll-parallax"] .bp-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+[data-pattern="scroll-parallax"] .bp-tag--inv {
+  color: #f3c4b3;
+}
+
+[data-pattern="scroll-parallax"] .bp-tag--glass {
+  color: #ffdfca;
+}
+
+/* ============================================================
+   W3-07 · SCROLL REVEAL & PARALLAX
+   ============================================================ */
+[data-pattern="scroll-parallax"] .sp-reset {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 240ms var(--w3-spring), border-color 180ms ease;
+}
+
+[data-pattern="scroll-parallax"] .sp-reset:hover {
+  transform: translateY(-1px);
+  border-color: var(--terracotta);
+}
+
+[data-pattern="scroll-parallax"] .sp-shell {
+  position: relative;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  overflow: hidden;
+}
+
+[data-pattern="scroll-parallax"] .sp-progress {
+  position: relative;
+  height: 4px;
+  background: var(--line);
+}
+
+[data-pattern="scroll-parallax"] .sp-progress__bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pine), var(--terracotta));
+  transition: width 80ms linear;
+}
+
+[data-pattern="scroll-parallax"] .sp-scrollbox {
+  height: 310px;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+[data-pattern="scroll-parallax"] .sp-intro {
+  padding: 18px 0 28px;
+}
+
+[data-pattern="scroll-parallax"] .sp-intro h3 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  font-weight: 560;
+}
+
+[data-pattern="scroll-parallax"] .sp-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: 190px;
+}
+
+[data-pattern="scroll-parallax"] .sp-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 460ms var(--w3-smooth) var(--sp-delay, 0ms),
+    transform 520ms var(--w3-spring) var(--sp-delay, 0ms);
+}
+
+[data-pattern="scroll-parallax"] .sp-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-pattern="scroll-parallax"] .sp-num {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--terracotta);
+  font-size: 0.95rem;
+}
+
+[data-pattern="scroll-parallax"] .sp-card h4 {
+  margin: 6px 0 6px;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 560;
+}
+
+[data-pattern="scroll-parallax"] .sp-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+[data-pattern="scroll-parallax"] .sp-scrollbox--px {
+  padding: 0;
+}
+
+[data-pattern="scroll-parallax"] .sp-px-sticky {
+  position: sticky;
+  top: 0;
+  height: 356px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #1a2422;
+}
+
+[data-pattern="scroll-parallax"] .sp-px-layer {
+  position: absolute;
+  inset: -40px 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+[data-pattern="scroll-parallax"] .sp-px-layer--sky {
+  background: linear-gradient(180deg, #162624 0%, #4b352d 55%, #b85639 100%);
+}
+
+[data-pattern="scroll-parallax"] .sp-px-layer--sun {
+  width: 140px;
+  height: 140px;
+  border-radius: 999px;
+  top: 48px;
+  left: 62%;
+  inset: auto;
+  background: radial-gradient(circle, #ffeed4 0%, rgba(242, 165, 114, 0.45) 55%, transparent 72%);
+}
+
+[data-pattern="scroll-parallax"] .sp-px-layer--far,
+[data-pattern="scroll-parallax"] .sp-px-layer--near {
+  inset: auto 0 -30px 0;
+  width: 100%;
+  height: 220px;
+}
+
+[data-pattern="scroll-parallax"] .sp-px-caption {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 18px 24px;
+  border-radius: 18px;
+  background: rgba(20, 17, 15, 0.48);
+  border: 1px solid rgba(255, 252, 247, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fffcf7;
+}
+
+[data-pattern="scroll-parallax"] .sp-px-caption h3 {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 560;
+}
+
+[data-pattern="scroll-parallax"] .sp-px-spacer {
+  height: 440px;
+}
+
+@media (max-width: 800px) {
+  [data-pattern="scroll-parallax"] .sp-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  [data-pattern="scroll-parallax"] .variant-tabs { border-radius: 18px; width: 100%; }
+  [data-pattern="scroll-parallax"] .w3-stage { padding: 16px 14px; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="scroll-parallax"] * { transition: none !important; animation: none !important; }
+}
+
+/* --- Cabeçalho: título + botão Copiar ID --- */
+[data-pattern="scroll-parallax"] .pattern__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+[data-pattern="scroll-parallax"] .pattern__title-row h2 { margin: 0; }
+[data-pattern="scroll-parallax"] .pattern__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(28, 23, 20, 0.16));
+  background: var(--white, #fffcf7);
+  color: var(--ink-soft, #5a524c);
+  font: 500 0.76rem/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+[data-pattern="scroll-parallax"] .pattern__copy-btn:hover {
+  color: var(--ink, #1c1714);
+  border-color: var(--terracotta, #c2593f);
+}
+[data-pattern="scroll-parallax"] .pattern__copy-btn:focus-visible {
+  outline: 2px solid var(--terracotta, #c2593f);
+  outline-offset: 2px;
+}
+[data-pattern="scroll-parallax"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #2c5e4f);
+  border-color: var(--pine, #2c5e4f);
+  color: #fffcf7;
+}
+html.is-dark [data-pattern="scroll-parallax"] .pattern__copy-btn {
+  background: rgba(255, 252, 247, 0.06);
+  color: var(--ink-soft, #c8bfb6);
+  border-color: var(--line, rgba(255, 252, 247, 0.16));
+}
+html.is-dark [data-pattern="scroll-parallax"] .pattern__copy-btn:hover {
+  color: var(--ink, #f5efe7);
+  border-color: var(--terracotta, #e07b61);
+}
+html.is-dark [data-pattern="scroll-parallax"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #56a38c);
+  border-color: var(--pine, #56a38c);
+  color: #12100e;
+}
+[data-pattern="scroll-parallax"] .pattern__copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="scroll-parallax"] .pattern__copy-btn { transition: none !important; }
+}

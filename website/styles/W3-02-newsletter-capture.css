@@ -1,0 +1,456 @@
+/* ============================================================
+   W3-02 · Newsletter Capture
+   ID: W3-02 (newsletter-capture) | Segmento: Website (Conversão e Comunicação)
+   Arquivos: website/styles/W3-02-newsletter-capture.css · website/scripts/W3-02-newsletter-capture.js
+   HTML: website/conversao.html#newsletter-capture ([data-pattern="newsletter-capture"])
+   ------------------------------------------------------------
+   O que faz: Captura de newsletter e geração de leads com validação em tempo real,
+     aria-invalid, consentimento opcional e feedback sem reload.
+   Estrutura: - Raiz `[data-pattern="newsletter-capture"]` com abas `[data-variant-tabs]`
+     para `nl-simple` e `nl-lead`. - Formulário `[data-nl-simple]` com `novalidate`, campo
+     `[data-nl-email]`, erro `[data-nl-email-err]`, checkbox opcional `[data-nl-consent]` e
+     retorno `[data-nl-feedback]`. - Formulário `[data-…
+   Cuidados:  - Em `<= 720px`, `.nl-inline` e `.nl-grid` viram `1fr`, padding do cartão cai
+     para `18px 14px` e `.nl-submit` ocupa `width: 100%`.
+   Isolamento: escopo [data-pattern="newsletter-capture"], claro/escuro e 100% file://.
+   ============================================================ */
+[data-pattern="newsletter-capture"] {
+  --w3-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --w3-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-pattern="newsletter-capture"] .w3-files {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  opacity: 0.82;
+}
+
+[data-pattern="newsletter-capture"] .w3-stage {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  min-height: 0;
+  height: auto;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: var(--stage);
+}
+
+[data-pattern="newsletter-capture"] .w3-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+/* --- Abas de variação táteis --- */
+[data-pattern="newsletter-capture"] .variant-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 252, 247, 0.72);
+}
+
+html.is-dark [data-pattern="newsletter-capture"] .variant-tabs {
+  background: rgba(22, 19, 17, 0.55);
+}
+
+[data-pattern="newsletter-capture"] .variant-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 240ms var(--w3-spring),
+    background 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+[data-pattern="newsletter-capture"] .variant-tab:hover {
+  color: var(--ink);
+}
+
+[data-pattern="newsletter-capture"] .variant-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(28, 23, 20, 0.14);
+}
+
+html.is-dark [data-pattern="newsletter-capture"] .variant-tab[aria-selected="true"] {
+  background: var(--terracotta);
+  color: #161311;
+}
+
+/* ============================================================
+   W3-02 · NEWSLETTER & LEAD CAPTURE (compartilhado com Contact)
+   ============================================================ */
+[data-pattern="newsletter-capture"] .nl-card {
+  padding: clamp(22px, 3.5vw, 34px);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  display: grid;
+  gap: 20px;
+}
+
+[data-pattern="newsletter-capture"] .nl-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+[data-pattern="newsletter-capture"] .nl-card__head h3 {
+  margin: 8px 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 560;
+  line-height: 1.1;
+}
+
+[data-pattern="newsletter-capture"] .nl-card__head p {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+[data-pattern="newsletter-capture"] .nl-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+[data-pattern="newsletter-capture"] .nl-field {
+  display: grid;
+  gap: 6px;
+}
+
+[data-pattern="newsletter-capture"] .nl-field--grow {
+  flex: 1 1 240px;
+}
+
+[data-pattern="newsletter-capture"] .nl-field--full {
+  grid-column: 1 / -1;
+}
+
+[data-pattern="newsletter-capture"] .nl-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+[data-pattern="newsletter-capture"] .nl-input,
+.nl-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.93rem;
+  transition: border-color 180ms ease, box-shadow 200ms ease, background 180ms ease;
+}
+
+[data-pattern="newsletter-capture"] .nl-input:focus,
+.nl-select:focus {
+  outline: none;
+  border-color: var(--terracotta);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(194, 75, 50, 0.14);
+}
+
+[data-pattern="newsletter-capture"] .nl-input.is-valid,
+.nl-select.is-valid {
+  border-color: #2f7d57;
+  box-shadow: 0 0 0 3px rgba(47, 125, 87, 0.14);
+}
+
+html.is-dark [data-pattern="newsletter-capture"] .nl-input.is-valid,
+html.is-dark .nl-select.is-valid {
+  border-color: #6bc49a;
+  box-shadow: 0 0 0 3px rgba(107, 196, 154, 0.16);
+}
+
+[data-pattern="newsletter-capture"] .nl-input[aria-invalid="true"],
+.nl-select[aria-invalid="true"] {
+  border-color: #c6362b;
+  box-shadow: 0 0 0 3px rgba(198, 54, 43, 0.14);
+}
+
+.is-shaking {
+  animation: w3-shake 360ms var(--w3-smooth);
+}
+
+[data-pattern="newsletter-capture"] .nl-error {
+  margin: 0;
+  min-height: 1.15em;
+  font-size: 0.78rem;
+  color: #c6362b;
+}
+
+html.is-dark [data-pattern="newsletter-capture"] .nl-error {
+  color: #f49389;
+}
+
+[data-pattern="newsletter-capture"] .nl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+[data-pattern="newsletter-capture"] .nl-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.84rem;
+  font-weight: 400 !important;
+  color: var(--ink-soft) !important;
+  cursor: pointer;
+}
+
+[data-pattern="newsletter-capture"] .nl-check input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--terracotta);
+}
+
+[data-pattern="newsletter-capture"] .nl-inline .nl-submit {
+  margin-top: 25px;
+}
+
+[data-pattern="newsletter-capture"] .nl-submit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--terracotta);
+  color: #fffcf7;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 260ms var(--w3-spring), background 200ms ease, box-shadow 220ms ease;
+}
+
+[data-pattern="newsletter-capture"] .nl-submit:hover {
+  transform: translateY(-2px);
+  background: var(--terracotta-deep);
+  box-shadow: 0 10px 22px rgba(194, 75, 50, 0.28);
+}
+
+html.is-dark [data-pattern="newsletter-capture"] .nl-submit {
+  color: #161311;
+}
+
+[data-pattern="newsletter-capture"] .nl-submit:active {
+  transform: scale(0.96);
+}
+
+[data-pattern="newsletter-capture"] .nl-submit__check {
+  display: none;
+  width: 20px;
+  height: 20px;
+}
+
+[data-pattern="newsletter-capture"] .nl-submit.is-done {
+  background: #2f7d57;
+  color: #fffcf7;
+}
+
+[data-pattern="newsletter-capture"] .nl-submit.is-done .nl-submit__label {
+  display: none;
+}
+
+[data-pattern="newsletter-capture"] .nl-submit.is-done .nl-submit__check {
+  display: inline-flex;
+}
+
+[data-pattern="newsletter-capture"] .nl-check-path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+}
+
+.is-done .nl-check-path,
+[data-pattern="newsletter-capture"] .nl-success:not([hidden]) .nl-check-path {
+  animation: w3-draw-check 420ms var(--w3-smooth) 60ms forwards;
+}
+
+[data-pattern="newsletter-capture"] .nl-lead-foot {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-pattern="newsletter-capture"] .nl-privacy {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+[data-pattern="newsletter-capture"] .nl-success {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(47, 125, 87, 0.35);
+  background: rgba(47, 125, 87, 0.09);
+  animation: w3-pop 340ms var(--w3-spring);
+}
+
+[data-pattern="newsletter-capture"] .nl-success[hidden] {
+  display: none;
+}
+
+[data-pattern="newsletter-capture"] .nl-success__badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #2f7d57;
+  color: #fffcf7;
+  flex-shrink: 0;
+}
+
+[data-pattern="newsletter-capture"] .nl-success__badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+[data-pattern="newsletter-capture"] .nl-success__copy {
+  flex: 1 1 200px;
+}
+
+[data-pattern="newsletter-capture"] .nl-success__copy strong {
+  display: block;
+  font-size: 0.96rem;
+}
+
+[data-pattern="newsletter-capture"] .nl-success__copy p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+[data-pattern="newsletter-capture"] .nl-reset {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 240ms var(--w3-spring), border-color 180ms ease;
+}
+
+[data-pattern="newsletter-capture"] .nl-reset:hover {
+  transform: translateY(-1px);
+  border-color: var(--terracotta);
+}
+
+@keyframes w3-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
+@keyframes w3-draw-check { to { stroke-dashoffset: 0; } }
+@keyframes w3-pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 600px) {
+  [data-pattern="newsletter-capture"] .variant-tabs { border-radius: 18px; width: 100%; }
+  [data-pattern="newsletter-capture"] .w3-stage { padding: 16px 14px; border-radius: 20px; }
+  [data-pattern="newsletter-capture"] .nl-grid { grid-template-columns: 1fr; }
+  [data-pattern="newsletter-capture"] .nl-inline .nl-submit { margin-top: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="newsletter-capture"] .is-shaking, [data-pattern="newsletter-capture"] .nl-success, [data-pattern="newsletter-capture"] .nl-check-path { animation: none !important; }
+  [data-pattern="newsletter-capture"] .nl-check-path { stroke-dashoffset: 0 !important; }
+  [data-pattern="newsletter-capture"] .nl-submit, [data-pattern="newsletter-capture"] .variant-tab { transition: none !important; }
+}
+
+/* --- Cabeçalho: título + botão Copiar ID --- */
+[data-pattern="newsletter-capture"] .pattern__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+[data-pattern="newsletter-capture"] .pattern__title-row h2 { margin: 0; }
+[data-pattern="newsletter-capture"] .pattern__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(28, 23, 20, 0.16));
+  background: var(--white, #fffcf7);
+  color: var(--ink-soft, #5a524c);
+  font: 500 0.76rem/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+[data-pattern="newsletter-capture"] .pattern__copy-btn:hover {
+  color: var(--ink, #1c1714);
+  border-color: var(--terracotta, #c2593f);
+}
+[data-pattern="newsletter-capture"] .pattern__copy-btn:focus-visible {
+  outline: 2px solid var(--terracotta, #c2593f);
+  outline-offset: 2px;
+}
+[data-pattern="newsletter-capture"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #2c5e4f);
+  border-color: var(--pine, #2c5e4f);
+  color: #fffcf7;
+}
+html.is-dark [data-pattern="newsletter-capture"] .pattern__copy-btn {
+  background: rgba(255, 252, 247, 0.06);
+  color: var(--ink-soft, #c8bfb6);
+  border-color: var(--line, rgba(255, 252, 247, 0.16));
+}
+html.is-dark [data-pattern="newsletter-capture"] .pattern__copy-btn:hover {
+  color: var(--ink, #f5efe7);
+  border-color: var(--terracotta, #e07b61);
+}
+html.is-dark [data-pattern="newsletter-capture"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #56a38c);
+  border-color: var(--pine, #56a38c);
+  color: #12100e;
+}
+[data-pattern="newsletter-capture"] .pattern__copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="newsletter-capture"] .pattern__copy-btn { transition: none !important; }
+}

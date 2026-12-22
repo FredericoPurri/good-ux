@@ -1,0 +1,259 @@
+/* ============================================================
+   W1-03 · Floating Navigation
+   ID: W1-03 (floating-nav) | Segmento: Website (Navegação)
+   Arquivos: website/styles/W1-03-floating-nav.css · website/scripts/W1-03-floating-nav.js
+   HTML: website/navegacao.html#floating-nav ([data-pattern="floating-nav"])
+   ------------------------------------------------------------
+   O que faz: Barra flutuante em pílula centrada no topo ou base com indicador ativo
+     deslizante (pill glide).
+   Estrutura: - Anatomia: `.fn-controls` + `button[data-fn-pos]` (alternar topo/base),
+     `.fn-viewport[data-fn-viewport]`, `nav.fn-pillbar[data-fn-bar]`,
+     `span.fn-indicator[data-fn-indicator]`, `button.fn-btn[data-fn-item]`, `.fn-view` e
+     `[data-fn-status]`. - Hierarquia: `[data-pattern="floating-nav"]` → `.fn-stag…
+   Cuidados:  - Desktop: Pílula centrada com folga lateral sobre o conteúdo. - Tablet: Mesmo
+     comportamento sem quebras. - Mobile: Em `390px`, `max-width: 100%` + `overflow-x: auto`
+     evita qualquer overflow da página; modo `.is-bottom` facilita o uso com polegar. -
+     Alterações de estrutura: `.fn…
+   Isolamento: escopo [data-pattern="floating-nav"], claro/escuro e 100% file://.
+   ============================================================ */
+/* ============================================================
+   03 · FLOATING NAV
+   ============================================================ */
+[data-pattern="floating-nav"] {
+  --fn-bg: var(--white, #fffcf7);
+  --fn-surface: var(--paper, #f3eee6);
+  --fn-ink: var(--ink, #1c1714);
+  --fn-soft: var(--ink-soft, #5e564e);
+  --fn-muted: var(--muted, #8a8178);
+  --fn-line: var(--line, rgba(28, 23, 20, 0.12));
+  --fn-accent: var(--terracotta, #c24b32);
+  --fn-pill-bg: rgba(255, 252, 247, 0.78);
+  --fn-pill-border: rgba(255, 255, 255, 0.72);
+  --fn-ind-bg: var(--ink, #1c1714);
+  --fn-ind-ink: var(--white, #fffcf7);
+  --fn-serif: var(--serif, "Fraunces", Georgia, serif);
+  --fn-mono: var(--mono, monospace);
+  --fn-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+html.is-dark [data-pattern="floating-nav"] {
+  --fn-bg: #26211e;
+  --fn-surface: #1b1715;
+  --fn-pill-bg: rgba(36, 31, 28, 0.78);
+  --fn-pill-border: rgba(244, 239, 232, 0.18);
+  --fn-ind-bg: #f4efe8;
+  --fn-ind-ink: #1c1714;
+}
+
+[data-pattern="floating-nav"] .fn-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+  padding: 24px;
+}
+
+[data-pattern="floating-nav"] .fn-viewport {
+  position: relative;
+  height: 350px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--fn-line);
+  background:
+    radial-gradient(560px 260px at 85% 10%, rgba(194, 75, 50, 0.1), transparent 60%),
+    radial-gradient(480px 260px at 10% 90%, rgba(30, 74, 66, 0.09), transparent 60%),
+    var(--fn-surface);
+  box-shadow: 0 20px 44px rgba(28, 23, 20, 0.08);
+}
+
+[data-pattern="floating-nav"] .fn-scroll {
+  height: 100%;
+  overflow-y: auto;
+  padding: 26px 26px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scroll-behavior: smooth;
+}
+
+[data-pattern="floating-nav"] .fn-sec {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--fn-bg);
+  border: 1px solid var(--fn-line);
+  transition: border-color 240ms ease, box-shadow 260ms ease;
+}
+
+[data-pattern="floating-nav"] .fn-sec.is-active {
+  border-color: rgba(194, 75, 50, 0.34);
+  box-shadow: 0 12px 28px rgba(194, 75, 50, 0.08);
+}
+
+[data-pattern="floating-nav"] .fn-sec-num {
+  display: inline-block;
+  font-family: var(--fn-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fn-accent);
+  margin-bottom: 6px;
+}
+
+[data-pattern="floating-nav"] .fn-sec h4 {
+  margin: 0 0 6px;
+  font-family: var(--fn-serif);
+  font-size: 1.24rem;
+  font-weight: 540;
+  letter-spacing: -0.02em;
+  color: var(--fn-ink);
+}
+
+[data-pattern="floating-nav"] .fn-sec p {
+  margin: 0;
+  color: var(--fn-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+[data-pattern="floating-nav"] .fn-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  max-width: calc(100% - 24px);
+  background: var(--fn-pill-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
+  border: 1px solid var(--fn-pill-border);
+  box-shadow:
+    0 16px 38px rgba(28, 23, 20, 0.18),
+    0 3px 8px rgba(28, 23, 20, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+[data-pattern="floating-nav"] .fn-indicator {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: calc(100% - 12px);
+  border-radius: 999px;
+  background: var(--fn-ind-bg);
+  box-shadow: 0 6px 14px rgba(28, 23, 20, 0.22);
+  transition: transform 420ms var(--fn-spring), width 420ms var(--fn-spring);
+  will-change: transform, width;
+}
+
+[data-pattern="floating-nav"] .fn-item {
+  position: relative;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  color: var(--fn-soft);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 220ms ease, transform 200ms var(--fn-spring);
+}
+
+[data-pattern="floating-nav"] .fn-item:hover {
+  color: var(--fn-ink);
+}
+
+[data-pattern="floating-nav"] .fn-item:active {
+  transform: scale(0.93);
+}
+
+[data-pattern="floating-nav"] .fn-item.is-active {
+  color: var(--fn-ind-ink);
+}
+
+[data-pattern="floating-nav"] .fn-status {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--fn-muted);
+}
+
+@media (max-width: 820px) {
+  [data-pattern="floating-nav"] .fn-stage { padding: 16px; }
+  [data-pattern="floating-nav"] .fn-item { padding: 8px 11px; font-size: 0.78rem; }
+}
+@media (max-width: 520px) {
+  [data-pattern="floating-nav"] .fn-pill { gap: 2px; padding: 4px; max-width: calc(100% - 14px); }
+  [data-pattern="floating-nav"] .fn-indicator { top: 4px; height: calc(100% - 8px); }
+  [data-pattern="floating-nav"] .fn-item { padding: 7px 9px; font-size: 0.72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="floating-nav"] * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* --- Cabeçalho: título + botão Copiar ID --- */
+[data-pattern="floating-nav"] .pattern__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+[data-pattern="floating-nav"] .pattern__title-row h2 { margin: 0; }
+[data-pattern="floating-nav"] .pattern__copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(28, 23, 20, 0.16));
+  background: var(--white, #fffcf7);
+  color: var(--ink-soft, #5a524c);
+  font: 500 0.76rem/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+[data-pattern="floating-nav"] .pattern__copy-btn:hover {
+  color: var(--ink, #1c1714);
+  border-color: var(--terracotta, #c2593f);
+}
+[data-pattern="floating-nav"] .pattern__copy-btn:focus-visible {
+  outline: 2px solid var(--terracotta, #c2593f);
+  outline-offset: 2px;
+}
+[data-pattern="floating-nav"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #2c5e4f);
+  border-color: var(--pine, #2c5e4f);
+  color: #fffcf7;
+}
+html.is-dark [data-pattern="floating-nav"] .pattern__copy-btn {
+  background: rgba(255, 252, 247, 0.06);
+  color: var(--ink-soft, #c8bfb6);
+  border-color: var(--line, rgba(255, 252, 247, 0.16));
+}
+html.is-dark [data-pattern="floating-nav"] .pattern__copy-btn:hover {
+  color: var(--ink, #f5efe7);
+  border-color: var(--terracotta, #e07b61);
+}
+html.is-dark [data-pattern="floating-nav"] .pattern__copy-btn.is-copied {
+  background: var(--pine, #56a38c);
+  border-color: var(--pine, #56a38c);
+  color: #12100e;
+}
+[data-pattern="floating-nav"] .pattern__copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="floating-nav"] .pattern__copy-btn { transition: none !important; }
+}

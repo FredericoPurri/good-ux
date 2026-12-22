@@ -1,0 +1,119 @@
+/* ============================================================
+   A1-02 · Hold to confirm
+   Escopo: [data-pattern="hold-to-confirm"]
+   Arquivos: styles/A1-02-hold-to-confirm.css + scripts/A1-02-hold-to-confirm.js
+   HTML: <section id="hold-to-confirm"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A1-02-hold-to-confirm.js.
+
+   Notas originais do arquivo:
+   Escopo: [data-pattern="hold-to-confirm"]
+   
+   Markup:
+   button.hc
+   span.hc__fill
+   span.hc__label
+   p.cue[data-hc-status]
+   
+   Estados:
+   .is-holding  o dedo (ou Space) está preso. O JS escreve
+   transform: scaleX(p) no fill, sem transição.
+   .is-done     segurou até o fim.
+   
+   O fill usa transform direto, não var(--p). Transição de
+   transform não corre quando só uma custom property muda,
+   a menos que ela esteja registrada com @property.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Segurar até encher confirma. Soltar antes devolve o botão e não faz nada.
+   - Objetivo: Exigir intenção contínua (900ms) antes de confirmar uma ação irreversível, substituindo modais de confirmação burocráticos.
+   - Casos de utilização:
+     - Apagar item crítico, cancelar assinatura ou revogar acesso sem abrir diálogo extra.
+     - Ações em que um clique acidental teria custo alto para o usuário.
+     - Quando não usar: Alternâncias reversíveis do dia a dia (use toggle-squash A1-01) ou envio com carregamento de servidor (use button-to-progress A1-06).
+
+   ESTRUTURA
+   - Anatomia:
+     - button.hc[data-hc]: botão principal com overflow: hidden e user-select: none.
+     - span.hc__fill[data-hc-fill]: camada de preenchimento terracota posicionada em inset: 0, escalada horizontalmente (scaleX(0→1) com transform-origin: 0 50%).
+     - span.hc__label[data-hc-label]: rótulo em position: relative; z-index: 1 com mix-blend-mode: normal.
+     - p.cue[data-hc-status][aria-live="polite"]: feedback textual de progresso, cancelamento ou confirmação.
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="hold-to-confirm"], garantindo isolamento total de seletores CSS e buscas DOM (root.querySelector).
+   - Relação: Atributos data-* (data-hc, data-hc-fill, data-hc-label, data-hc-status, data-pattern) conectam o script aos nós sem acoplar a lógica a classes puramente visuais; atributos ARIA (aria-live) e papéis (Sem role customizado (usa semântica nativa das tags)) mantêm acessibilidade sincronizada.
+   - Obrigatórios: Container [data-pattern="hold-to-confirm"] e os seletores data-* consultados em scripts/A1-02-hold-to-confirm.js (data-pattern, data-hc, data-hc-fill, data-hc-label, data-hc-status).
+   - Opcionais: Legendas auxiliares .cue (o script verifica existência antes de escrever textContent) e botões de replay/demonstração do palco.
+
+       <!-- Estrutura mínima real dentro de [data-pattern="hold-to-confirm"] -->
+       <div data-pattern="hold-to-confirm">
+       <p class="stage__tag">Ao vivo</p>
+       <button type="button" class="hc" data-hc>
+       <span class="hc__fill" data-hc-fill></span>
+       <span class="hc__label" data-hc-label>Segure para apagar</span>
+       </button>
+       <p class="cue" data-hc-status aria-live="polite">Segure até encher. Soltar antes cancela.</p>
+       </div>
+
+   CONTRATO VISUAL
+   - Dimensões: min-width: 248px, height: 58px
+   - Proporções: Mantém área clicável confortável (>= 40px nos controles principais) e alinhamento interno sem salto de layout durante transições.
+   - Espaçamentos: padding: 0 28px, inset: 0
+   - Posicionamento: position: relative, position: absolute, transform-origin: left center
+   - Tipografia: font-weight: 500
+   - Cores (claro e html.is-dark):
+     - Tokens locais definidos no CSS: --hc-ink, --hc-fill, --hc-paper.
+     - Tema escuro: Herda automaticamente os tokens globais de html.is-dark (--ink, --ink-soft, --muted, --white, --line, --pine, --terracotta) via var(--token, fallback) — e quando possui fundo claro específico (ex.: trilho ou osso), o ajuste de tema escuro fica no CSS do próprio gesto.
+   - Bordas: border: 0, border-radius: 999px
+   - Sombras: Sem elevação pesada em repouso; foco e elevação usam sombras sutis.
+   - Animações: transition: scale 160ms ease;; transition: none;
+
+   RESPONSIVIDADE
+   - Desktop (> 980px): Layout e interações completas (incluindo hover/ponteiro fino quando aplicável) dentro do palco de demonstração ou container da aplicação.
+   - Tablet (721px–980px): Mantém estrutura e espaçamentos sem comprimir áreas clicáveis.
+   - Mobile (<= 720px e pointer: coarse): Sem media query de largura dedicada no CSS do componente — adapta-se por largura fluida (max-width: 100% / layout flex-grid) e pela casca responsiva do Ateliê (<= 720px).
+   - Alterações de estrutura: Containers respeitam max-width: 100% para impedir overflow-x em telas estreitas.
+   - Comportamentos em telas menores: Gestos dependentes de ponteiro fino (hover/magnetismo/tilt) degradam limpo em touch; controles de lista/menu preservam alternativas clicáveis e por teclado.
+   ============================================================ */
+
+[data-pattern="hold-to-confirm"] {
+  --hc-ink: var(--ink, #1c1714);
+  --hc-fill: var(--terracotta, #c24b32);
+  --hc-paper: var(--white, #fffcf7);
+}
+
+[data-pattern="hold-to-confirm"] .hc {
+  position: relative;
+  isolation: isolate;
+  min-width: 248px;
+  height: 58px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--hc-ink);
+  color: var(--hc-paper);
+  user-select: none;
+  touch-action: none;
+  scale: 1;
+  transition: scale 160ms ease;
+}
+
+[data-pattern="hold-to-confirm"] .hc.is-holding { scale: 0.985; }
+
+[data-pattern="hold-to-confirm"] .hc__fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--hc-fill);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+[data-pattern="hold-to-confirm"] .hc__label {
+  position: relative;
+  z-index: 1;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="hold-to-confirm"] .hc { transition: none; }
+}

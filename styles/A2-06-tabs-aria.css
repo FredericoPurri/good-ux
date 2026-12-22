@@ -1,0 +1,248 @@
+/* ============================================================
+   A2-06 · Tabs ARIA
+   Escopo: [data-pattern="tabs-aria"]
+   Arquivos: styles/A2-06-tabs-aria.css + scripts/A2-06-tabs-aria.js
+   HTML: <section id="tabs-aria"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-06-tabs-aria.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Abas horizontais e verticais com semântica ARIA completa (tablist/tab/tabpanel), roving tabindex e navegação por setas, Home e End.
+   - Objetivo: Organizar visões paralelas da mesma entidade respeitando rigorosamente o padrão WAI-ARIA Tabs.
+   - Casos de utilização:
+     - Detalhes de registro divididos em Visão geral, Especificações e Histórico.
+     - Painéis de configuração com navegação lateral vertical.
+     - Quando não usar: Usar abas quando o usuário precisa comparar dois painéis lado a lado simultaneamente.
+
+   ESTRUTURA
+   - Anatomia:
+     - Alternador de orientação [data-ta-orient="horizontal|vertical"].
+     - Container .ta-shell[data-ta-shell] contendo [role="tablist"], botões [role="tab"] e painéis [role="tabpanel"].
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="tabs-aria"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="tabs-aria", data-ta-orient, data-ta-shell, data-ta-cue, role="tablist", role="tab", role="tabpanel", aria-orientation, aria-selected, aria-controls, aria-labelledby) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="tabs-aria"] e os ganchos data-* consultados pelo módulo em scripts/A2-06-tabs-aria.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="tabs-aria">
+       <div class="ta-shell" data-ta-shell>
+       <div role="tablist" aria-orientation="horizontal">
+       <button type="button" role="tab" id="ta-tab-1" aria-selected="true" aria-controls="ta-panel-1" tabindex="0">Visão geral</button>
+       <button type="button" role="tab" id="ta-tab-2" aria-selected="false" aria-controls="ta-panel-2" tabindex="-1">Especificações</button>
+       </div>
+       <div role="tabpanel" id="ta-panel-1" aria-labelledby="ta-tab-1">...</div>
+       <div role="tabpanel" id="ta-panel-2" aria-labelledby="ta-tab-2" hidden>...</div>
+       </div>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --ta-surface, --ta-surface-2, --ta-ink, --ta-muted, --ta-line, --ta-accent
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="tabs-aria"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="tabs-aria"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Aba ativa: aria-selected="true", tabindex="0", painel correspondente sem hidden.
+   - Abas inativas: aria-selected="false", tabindex="-1", painéis com hidden.
+   - Orientação vertical: .ta-shell.is-vertical + aria-orientation="vertical".
+
+   COMPORTAMENTO E EVENTOS
+   - click em [role="tab"] ativa a aba e exibe seu painel.
+   - keydown com ArrowRight/ArrowLeft (ou ArrowDown/ArrowUp em vertical), Home e End ativa a aba alvo com wrap-around e move o foco.
+   - click em [data-ta-orient] alterna horizontal/vertical.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: Implementa integralmente o padrão WAI-ARIA Tabs: aria-controls, aria-labelledby, aria-selected, aria-orientation, roving tabindex e hidden nos painéis inativos.
+   - Responsividade (mobile <= 720px): Abaixo de 720px, o modo .is-vertical colapsa para layout em pilha horizontal para evitar estreitamento excessivo do painel.
+   ============================================================ */
+
+[data-pattern="tabs-aria"] {
+  --ta-surface: var(--white, #fffcf7);
+  --ta-paper: var(--paper, #f3eee6);
+  --ta-ink: var(--ink, #1c1714);
+  --ta-soft: var(--ink-soft, #5e564e);
+  --ta-line: var(--line, rgba(28, 23, 20, 0.14));
+  --ta-accent: var(--terracotta, #c24b32);
+  --ta-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ta-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-pattern="tabs-aria"] .ta-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+[data-pattern="tabs-aria"] .ta-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+[data-pattern="tabs-aria"] .ta-mode {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--ta-line);
+  background: var(--ta-surface);
+  color: var(--ta-soft);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 160ms var(--ta-spring), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+[data-pattern="tabs-aria"] .ta-mode:active {
+  transform: scale(0.96);
+}
+
+[data-pattern="tabs-aria"] .ta-mode[aria-pressed="true"] {
+  background: var(--ta-accent);
+  border-color: var(--ta-accent);
+  color: #fffcf7;
+}
+
+html.is-dark [data-pattern="tabs-aria"] .ta-mode[aria-pressed="true"] {
+  color: #161311;
+}
+
+[data-pattern="tabs-aria"] .ta-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+[data-pattern="tabs-aria"] .ta-shell.is-vertical {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+[data-pattern="tabs-aria"] [role="tablist"] {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--ta-paper);
+  border: 1px solid var(--ta-line);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+[data-pattern="tabs-aria"] [role="tablist"]::-webkit-scrollbar {
+  display: none;
+}
+
+[data-pattern="tabs-aria"] .ta-shell.is-vertical [role="tablist"] {
+  flex-direction: column;
+  min-width: 156px;
+  flex-shrink: 0;
+}
+
+[data-pattern="tabs-aria"] .ta-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 10px;
+  background: var(--ta-surface);
+  border: 1px solid var(--ta-line);
+  box-shadow: 0 2px 8px rgba(28, 23, 20, 0.08);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 340ms var(--ta-spring),
+    width 300ms var(--ta-ease),
+    height 300ms var(--ta-ease);
+}
+
+html.is-dark [data-pattern="tabs-aria"] .ta-indicator {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+[data-pattern="tabs-aria"] [role="tab"] {
+  position: relative;
+  z-index: 1;
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ta-soft);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  text-align: left;
+  transition: color 180ms var(--ta-ease), transform 140ms var(--ta-spring);
+}
+
+[data-pattern="tabs-aria"] [role="tab"]:hover {
+  color: var(--ta-ink);
+}
+
+[data-pattern="tabs-aria"] [role="tab"][aria-selected="true"] {
+  color: var(--ta-accent);
+  font-weight: 600;
+}
+
+[data-pattern="tabs-aria"] .ta-panels {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-pattern="tabs-aria"] [role="tabpanel"] {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--ta-surface);
+  border: 1px solid var(--ta-line);
+  box-shadow: 0 3px 12px rgba(28, 23, 20, 0.04);
+}
+
+[data-pattern="tabs-aria"] [role="tabpanel"].is-entering {
+  animation: ta-panel-in 260ms var(--ta-ease) both;
+}
+
+[data-pattern="tabs-aria"] [role="tabpanel"] h4 {
+  margin: 0 0 6px;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.05rem;
+  color: var(--ta-ink);
+}
+
+[data-pattern="tabs-aria"] [role="tabpanel"] p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ta-soft);
+  line-height: 1.5;
+}
+
+@keyframes ta-panel-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 560px) {
+  [data-pattern="tabs-aria"] .ta-shell.is-vertical {
+    flex-direction: column;
+  }
+  [data-pattern="tabs-aria"] .ta-shell.is-vertical [role="tablist"] {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="tabs-aria"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 680px) {
+  [data-pattern="tabs-aria"] .ta-wrap {
+    padding-top: 26px;
+  }
+}

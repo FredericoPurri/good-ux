@@ -1,0 +1,223 @@
+/* ============================================================
+   A2-07 · Pagination
+   Escopo: [data-pattern="pagination-bar"]
+   Arquivos: styles/A2-07-pagination-bar.css + scripts/A2-07-pagination-bar.js
+   HTML: <section id="pagination-bar"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-07-pagination-bar.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Paginação numerada com reticências inteligentes, botões anterior/próxima, seletor de itens por página (10/25/50) e resumo vivo «Mostrando X–Y de Z».
+   - Objetivo: Navegar grandes volumes de registros com salto direto por página e controle explícito de densidade.
+   - Casos de utilização:
+     - Rodapé de tabelas de dados, resultados de busca e logs auditáveis.
+     - Quando não usar: Renderizar dezenas de botões de página simultâneos sem reticências ou esquecer de recalcular a página atual ao aumentar o tamanho da página.
+
+   ESTRUTURA
+   - Anatomia:
+     - Cabeçalho .pg-top com resumo [data-pg-summary] e <select data-pg-size> (10, 25, 50).
+     - Navegação <nav class="pg-nav" data-pg-nav aria-label="Paginação de registros"> com botões .pg-btn e .pg-ellipsis.
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="pagination-bar"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="pagination-bar", data-pg-summary, data-pg-size, data-pg-nav, data-pg-cue, aria-current="page") conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="pagination-bar"] e os ganchos data-* consultados pelo módulo em scripts/A2-07-pagination-bar.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="pagination-bar">
+       <div class="pg-box">
+       <p class="pg-summary" data-pg-summary>Mostrando 1–10 de 128 registros</p>
+       <select data-pg-size><option value="10">10</option><option value="25">25</option><option value="50">50</option></select>
+       <nav class="pg-nav" data-pg-nav aria-label="Paginação de registros"></nav>
+       </div>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --pg-surface, --pg-surface-2, --pg-ink, --pg-muted, --pg-line, --pg-accent
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="pagination-bar"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="pagination-bar"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Página atual marcada com aria-current="page" e destaque --pg-accent.
+   - Botão Anterior desabilitado na página 1; Próxima desabilitado na última página.
+   - Reticências … inseridas automaticamente quando totalPages > 7.
+
+   COMPORTAMENTO E EVENTOS
+   - click nos botões de número, Anterior ou Próxima altera current e re-renderiza.
+   - change em [data-pg-size] atualiza pageSize, reseta current = 1 e recalcula faixa e total de páginas.
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: <nav aria-label>, aria-current="page", aria-label="Página N" em cada número, aria-hidden="true" nas reticências e anúncio vivo em [data-pg-cue].
+   - Responsividade (mobile <= 720px): .pg-top e .pg-nav usam flex-wrap: wrap; botões mantêm área mínima de 36×36px.
+   ============================================================ */
+
+[data-pattern="pagination-bar"] {
+  --pg-surface: var(--white, #fffcf7);
+  --pg-paper: var(--paper, #f3eee6);
+  --pg-ink: var(--ink, #1c1714);
+  --pg-soft: var(--ink-soft, #5e564e);
+  --pg-line: var(--line, rgba(28, 23, 20, 0.14));
+  --pg-accent: var(--terracotta, #c24b32);
+  --pg-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-pattern="pagination-bar"] .pg-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+[data-pattern="pagination-bar"] .pg-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+[data-pattern="pagination-bar"] .pg-summary {
+  margin: 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--pg-soft);
+}
+
+[data-pattern="pagination-bar"] .pg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+[data-pattern="pagination-bar"] .pg-jump,
+[data-pattern="pagination-bar"] .pg-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--pg-soft);
+}
+
+[data-pattern="pagination-bar"] .pg-jump input {
+  width: 54px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--pg-line);
+  background: var(--pg-surface);
+  color: var(--pg-ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+[data-pattern="pagination-bar"] .pg-jump-btn {
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--pg-line);
+  background: var(--pg-surface);
+  color: var(--pg-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 150ms var(--pg-spring), border-color 160ms ease, color 160ms ease;
+}
+
+[data-pattern="pagination-bar"] .pg-jump-btn:hover {
+  border-color: var(--pg-accent);
+  color: var(--pg-accent);
+}
+
+[data-pattern="pagination-bar"] .pg-jump-btn:active {
+  transform: scale(0.95);
+}
+
+[data-pattern="pagination-bar"] .pg-size select {
+  padding: 5px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--pg-line);
+  background: var(--pg-surface);
+  color: var(--pg-ink);
+  font: inherit;
+}
+
+[data-pattern="pagination-bar"] .pg-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-pattern="pagination-bar"] .pg-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--pg-line);
+  background: var(--pg-surface);
+  color: var(--pg-ink);
+  font: inherit;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 180ms var(--pg-spring),
+    background-color 180ms var(--pg-ease),
+    border-color 180ms var(--pg-ease),
+    box-shadow 180ms var(--pg-ease),
+    color 180ms var(--pg-ease);
+}
+
+[data-pattern="pagination-bar"] .pg-btn:hover:not(:disabled) {
+  border-color: var(--pg-accent);
+  color: var(--pg-accent);
+  transform: translateY(-1px);
+}
+
+[data-pattern="pagination-bar"] .pg-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+[data-pattern="pagination-bar"] .pg-btn[aria-current="page"] {
+  background: var(--pg-accent);
+  border-color: var(--pg-accent);
+  color: #fffcf7;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(194, 75, 50, 0.25);
+  animation: pg-pop 260ms var(--pg-spring) both;
+}
+
+html.is-dark [data-pattern="pagination-bar"] .pg-btn[aria-current="page"] {
+  color: #161311;
+}
+
+[data-pattern="pagination-bar"] .pg-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+}
+
+[data-pattern="pagination-bar"] .pg-gap {
+  padding: 0 4px;
+  color: var(--pg-soft);
+  user-select: none;
+}
+
+@keyframes pg-pop {
+  from { transform: scale(0.88); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="pagination-bar"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 680px) {
+  [data-pattern="pagination-bar"] .pg-box {
+    padding-top: 26px;
+  }
+}

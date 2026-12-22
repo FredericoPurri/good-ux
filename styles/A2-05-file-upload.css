@@ -1,0 +1,322 @@
+/* ============================================================
+   A2-05 · File Upload (Drag & Drop)
+   Escopo: [data-pattern="file-upload"]
+   Arquivos: styles/A2-05-file-upload.css + scripts/A2-05-file-upload.js
+   HTML: <section id="file-upload"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
+   Este arquivo: visual, tokens, estrutura e responsividade. Comportamento: scripts/A2-05-file-upload.js.
+
+   O QUE É E QUANDO USAR
+   - Descrição: Zona de arraste e seletor local de arquivos com simulação offline (válido e inválido), validação de extensão e limite de 5 MB, progresso e remoção individual.
+   - Objetivo: Permitir envio múltiplo com feedback imediato de validação e progresso, testável 100% offline em file://.
+   - Casos de utilização:
+     - Anexo de PDFs, laudos, imagens e planilhas CSV em pedidos ou chamados.
+     - Quando não usar: Aceitar qualquer extensão sem feedback ou esconder o motivo da rejeição de um arquivo inválido.
+
+   ESTRUTURA
+   - Anatomia:
+     - Zona de arraste .fu-drop[data-fu-drop] com <input type="file" multiple data-fu-input> visualmente oculto dentro de <label>.
+     - Botões de simulação offline [data-fu-sim-valid] e [data-fu-sim-invalid].
+     - Lista <ul class="fu-list" data-fu-list> com itens .fu-item, barra role="progressbar" e botão .fu-remove.
+   - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="file-upload"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
+   - Relação: Atributos data-* e ARIA (data-pattern="file-upload", data-fu-drop, data-fu-input, data-fu-sim-valid, data-fu-sim-invalid, data-fu-list, data-fu-item, data-fu-cue, role="progressbar", aria-valuenow) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
+   - Obrigatórios: Container [data-pattern="file-upload"] e os ganchos data-* consultados pelo módulo em scripts/A2-05-file-upload.js.
+   - Opcionais: Legenda viva .cue (o script verifica existência antes de atualizar textContent).
+
+       <div data-pattern="file-upload">
+       <div class="fu-drop" data-fu-drop>
+       <label class="fu-btn fu-btn--primary">Escolher arquivos<input type="file" class="fu-input-hidden" multiple data-fu-input></label>
+       <button type="button" class="fu-btn" data-fu-sim-valid>Simular PDF válido</button>
+       <button type="button" class="fu-btn" data-fu-sim-invalid>Simular .exe inválido</button>
+       </div>
+       <ul class="fu-list" data-fu-list></ul>
+       </div>
+
+   TOKENS E ESTILO
+   - Tokens locais com fallback: --fu-surface, --fu-surface-2, --fu-ink, --fu-muted, --fu-line, --fu-accent, --fu-err, --fu-ok
+   - Tema claro e escuro: Suporte nativo via bloco html.is-dark [data-pattern="file-upload"] redefinindo os tokens locais com contraste AA.
+   - Isolamento: 100% dos seletores CSS começam com [data-pattern="file-upload"], funcionando mesmo sem styles/00-base.css.
+
+   ESTADOS E TRANSIÇÕES
+   - Arraste ativo: .fu-drop.is-over.
+   - Item enviando: .fu-item com barra avançando de 0% a 100%.
+   - Item concluído: .fu-item.is-done com barra verde --fu-ok.
+   - Item rejeitado: .fu-item.is-error com motivo explícito (extensão ou > 5 MB) e sem barra de progresso.
+
+   COMPORTAMENTO E EVENTOS
+   - dragenter/dragover previnem padrão e aplicam .is-over; dragleave/drop removem .is-over.
+   - drop e change no <input type="file"> enviam FileList para handleFiles.
+   - click nos simuladores injeta arquivo válido (.pdf, 428 KB) ou inválido (.exe, 7 MB).
+   - click em .fu-remove remove o <li> e anuncia no [data-fu-cue].
+
+   ACESSIBILIDADE E RESPONSIVIDADE
+   - Acessibilidade: role="progressbar" com aria-valuemin, aria-valuemax e aria-valuenow atualizados; botão remover com aria-label="Remover <nome>"; anúncios via role="status".
+   - Responsividade (mobile <= 720px): Controles em .fu-controls usam flex-wrap: wrap e nomes longos quebram com word-break: break-word.
+   ============================================================ */
+
+[data-pattern="file-upload"] {
+  --fu-surface: var(--white, #fffcf7);
+  --fu-paper: var(--paper, #f3eee6);
+  --fu-ink: var(--ink, #1c1714);
+  --fu-soft: var(--ink-soft, #5e564e);
+  --fu-line: var(--line, rgba(28, 23, 20, 0.16));
+  --fu-accent: var(--terracotta, #c24b32);
+  --fu-pine: var(--pine, #1e4a42);
+  --fu-error: #b42318;
+  --fu-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-dark [data-pattern="file-upload"] {
+  --fu-error: #f08378;
+}
+
+[data-pattern="file-upload"] .fu-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+[data-pattern="file-upload"] .fu-drop {
+  padding: 24px 18px;
+  border-radius: 18px;
+  border: 2px dashed var(--fu-line);
+  background: var(--fu-surface);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition:
+    border-color 200ms var(--fu-ease),
+    background-color 200ms var(--fu-ease),
+    transform 240ms var(--fu-spring),
+    box-shadow 220ms var(--fu-ease);
+}
+
+[data-pattern="file-upload"] .fu-drop:hover {
+  border-color: rgba(194, 75, 50, 0.55);
+  box-shadow: 0 8px 22px rgba(28, 23, 20, 0.05);
+}
+
+[data-pattern="file-upload"] .fu-drop.is-over {
+  border-color: var(--fu-accent);
+  background: rgba(194, 75, 50, 0.07);
+  transform: scale(1.012);
+  box-shadow: 0 0 0 4px rgba(194, 75, 50, 0.14);
+}
+
+[data-pattern="file-upload"] .fu-drop__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--fu-paper);
+  border: 1px solid var(--fu-line);
+  color: var(--fu-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 280ms var(--fu-spring), background-color 200ms ease, color 200ms ease;
+}
+
+[data-pattern="file-upload"] .fu-drop__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+[data-pattern="file-upload"] .fu-drop:hover .fu-drop__icon,
+[data-pattern="file-upload"] .fu-drop.is-over .fu-drop__icon {
+  transform: translateY(-4px) scale(1.06);
+  background: var(--fu-accent);
+  color: #fffcf7;
+  border-color: var(--fu-accent);
+}
+
+html.is-dark [data-pattern="file-upload"] .fu-drop:hover .fu-drop__icon,
+html.is-dark [data-pattern="file-upload"] .fu-drop.is-over .fu-drop__icon {
+  color: #161311;
+}
+
+[data-pattern="file-upload"] .fu-drop__title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--fu-ink);
+}
+
+[data-pattern="file-upload"] .fu-drop__hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--fu-soft);
+}
+
+[data-pattern="file-upload"] .fu-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+[data-pattern="file-upload"] .fu-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--fu-line);
+  background: var(--fu-paper);
+  color: var(--fu-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 170ms var(--fu-spring), border-color 180ms ease, background-color 180ms ease;
+}
+
+[data-pattern="file-upload"] .fu-btn:hover {
+  border-color: var(--fu-accent);
+  transform: translateY(-1px);
+}
+
+[data-pattern="file-upload"] .fu-btn:active {
+  transform: scale(0.97);
+}
+
+[data-pattern="file-upload"] .fu-btn--primary {
+  background: var(--fu-accent);
+  border-color: var(--fu-accent);
+  color: #fffcf7;
+}
+
+html.is-dark [data-pattern="file-upload"] .fu-btn--primary {
+  color: #161311;
+}
+
+[data-pattern="file-upload"] .fu-input-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-pattern="file-upload"] .fu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-pattern="file-upload"] .fu-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--fu-line);
+  background: var(--fu-surface);
+  box-shadow: 0 2px 6px rgba(28, 23, 20, 0.04);
+  animation: fu-in 260ms var(--fu-spring) both;
+  transition: opacity 220ms var(--fu-ease), transform 220ms var(--fu-ease), max-height 240ms var(--fu-ease), padding 240ms var(--fu-ease), margin 240ms var(--fu-ease);
+  overflow: hidden;
+  max-height: 120px;
+}
+
+[data-pattern="file-upload"] .fu-item.is-leaving {
+  opacity: 0;
+  transform: translateX(14px) scale(0.97);
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+}
+
+[data-pattern="file-upload"] .fu-item.is-invalid {
+  border-color: var(--fu-error);
+  background: rgba(180, 35, 24, 0.04);
+}
+
+[data-pattern="file-upload"] .fu-item__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+[data-pattern="file-upload"] .fu-item__name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fu-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-pattern="file-upload"] .fu-item__meta {
+  font-size: 0.75rem;
+  color: var(--fu-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+[data-pattern="file-upload"] .fu-item.is-invalid .fu-item__meta {
+  color: var(--fu-error);
+  font-weight: 500;
+}
+
+[data-pattern="file-upload"] .fu-item__bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--fu-line);
+  overflow: hidden;
+}
+
+[data-pattern="file-upload"] .fu-item__fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fu-accent), var(--fu-pine));
+  transition: width 260ms var(--fu-ease);
+}
+
+[data-pattern="file-upload"] .fu-item__rm {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--fu-line);
+  background: transparent;
+  color: var(--fu-soft);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 160ms ease, color 160ms ease, transform 150ms var(--fu-spring);
+}
+
+[data-pattern="file-upload"] .fu-item__rm:hover {
+  border-color: var(--fu-error);
+  color: var(--fu-error);
+}
+
+[data-pattern="file-upload"] .fu-item__rm:active {
+  transform: scale(0.94);
+}
+
+@keyframes fu-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="file-upload"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 680px) {
+  [data-pattern="file-upload"] .fu-wrap {
+    padding-top: 26px;
+  }
+}
