@@ -1,0 +1,1260 @@
+<!--
+  ATELIER · APPLICATION A2 — 13 Novos Componentes Funcionais.
+  Complementa os 31 gestos de application/index.html sem duplicá-los.
+  100% file:// offline — sem chamadas de rede, sem ES Modules, sem mídia externa.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("atelier-theme") === "dark") {
+          document.documentElement.classList.add("is-dark");
+        }
+      } catch (err) {}
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        document.documentElement.classList.add("is-rail-collapsed");
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application — Atelier · 13 componentes funcionais</title>
+  <meta name="description" content="Treze componentes funcionais de aplicação web (controles, formulários, navegação, sobreposições, dados, feedback e interações), 100% offline em file://.">
+
+  <!-- Capa + CSS isolado da Sprint A2 -->
+  <link rel="stylesheet" href="../styles/00-base.css">
+  <link rel="stylesheet" href="styles/a2-controles-forms.css">
+  <link rel="stylesheet" href="styles/a2-nav-overlays.css">
+  <link rel="stylesheet" href="styles/a2-dados-feedback.css">
+
+  <!-- Catálogo offline (sem fetch) + Capa + Scripts A2 -->
+  <script defer src="../data/catalog-registry.js"></script>
+  <script defer src="../data/catalog-foundation.js"></script>
+  <script defer src="../data/catalog-application-gestos.js"></script>
+  <script defer src="../data/catalog-application-novos.js"></script>
+  <script defer src="../data/catalog-website-w1.js"></script>
+  <script defer src="../data/catalog-website-w2.js"></script>
+  <script defer src="../data/catalog-website-w3.js"></script>
+  <script defer src="../data/catalog-loader.js"></script>
+
+  <script defer src="../scripts/00-shell.js"></script>
+  <script defer src="scripts/a2-controles-forms.js"></script>
+  <script defer src="scripts/a2-nav-overlays.js"></script>
+  <script defer src="scripts/a2-dados-feedback.js"></script>
+</head>
+<body data-root=".." data-segment="application">
+  <a class="skip" href="#conteudo">Ir para os componentes</a>
+
+  <nav class="rail" aria-label="Application — 13 componentes funcionais">
+    <div class="rail__head">
+      <a class="brand" href="../index.html" data-root-href="index.html">
+        <span class="brand__sigil" aria-hidden="true">A</span>
+        <span class="brand__mark">Atelier</span>
+        <span class="brand__sub">Application · 13 componentes</span>
+      </a>
+      <button type="button" class="rail__grip" data-rail-toggle aria-expanded="true">
+        <span class="rail__grip-icon" aria-hidden="true"></span>
+        <span class="rail__grip-text">Recolher a barra</span>
+      </button>
+    </div>
+    <div class="rail__segments" aria-label="Segmentos do Ateliê">
+      <a class="rail__seg-link" href="../index.html" data-root-href="index.html"><span class="rail__seg-badge" aria-hidden="true">H</span><span class="rail__seg-label">Início (Hub)</span></a>
+      <a class="rail__seg-link" href="../website/index.html" data-root-href="website/index.html"><span class="rail__seg-badge" aria-hidden="true">W</span><span class="rail__seg-label">Website</span></a>
+      <a class="rail__seg-link" href="index.html"><span class="rail__seg-badge" aria-hidden="true">A</span><span class="rail__seg-label">31 gestos</span></a>
+      <a class="rail__seg-link" href="componentes.html" aria-current="page"><span class="rail__seg-badge" aria-hidden="true">A2</span><span class="rail__seg-label">13 componentes</span></a>
+      <a class="rail__seg-link" href="../foundation/index.html" data-root-href="foundation/index.html"><span class="rail__seg-badge" aria-hidden="true">F</span><span class="rail__seg-label">Foundation</span></a>
+    </div>
+    <form class="rail__search" data-rail-search role="search" autocomplete="off">
+      <button type="button" class="rail__search-icon" data-rail-search-open aria-expanded="false" aria-controls="rail-list" aria-label="Abrir busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="M16 16.5 L20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <input class="rail__search-input" data-rail-search-input type="search" placeholder="Buscar um componente" aria-label="Buscar um componente" tabindex="-1">
+      <button type="button" class="rail__search-clear" data-rail-search-clear hidden aria-label="Limpar busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 7 L17 17 M17 7 L7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </form>
+    <p class="rail__empty" data-rail-empty hidden>Nenhum componente com esse nome.</p>
+    <p class="rail__status" data-rail-status role="status">A busca está recolhida.</p>
+    <ol id="rail-list">
+      <li data-category="controles"><a href="#buttons-groups"><span>A2-01</span> <span class="rail__name" data-label="Buttons &amp; Button Groups">Buttons &amp; Button Groups</span></a></li>
+      <li data-category="controles"><a href="#choice-controls"><span>A2-02</span> <span class="rail__name" data-label="Checkboxes, Radio &amp; Range">Checkboxes, Radio &amp; Range</span></a></li>
+      <li data-category="formularios"><a href="#form-inputs-masks"><span>A2-03</span> <span class="rail__name" data-label="Inputs, Masks &amp; Validation">Inputs, Masks &amp; Validation</span></a></li>
+      <li data-category="formularios"><a href="#multi-step-form"><span>A2-04</span> <span class="rail__name" data-label="Multi-step Form Wizard">Multi-step Form Wizard</span></a></li>
+      <li data-category="formularios"><a href="#file-upload"><span>A2-05</span> <span class="rail__name" data-label="File Upload (Drag &amp; Drop)">File Upload (Drag &amp; Drop)</span></a></li>
+      <li data-category="navegacao"><a href="#tabs-aria"><span>A2-06</span> <span class="rail__name" data-label="Tabs ARIA">Tabs ARIA</span></a></li>
+      <li data-category="navegacao"><a href="#pagination-bar"><span>A2-07</span> <span class="rail__name" data-label="Pagination">Pagination</span></a></li>
+      <li data-category="navegacao"><a href="#command-menu"><span>A2-08</span> <span class="rail__name" data-label="Command Menu (Ctrl/Cmd+K)">Command Menu (Ctrl/Cmd+K)</span></a></li>
+      <li data-category="sobreposicoes"><a href="#popovers-tooltips"><span>A2-09</span> <span class="rail__name" data-label="Popovers, Tooltips &amp; Dialog">Popovers, Tooltips &amp; Dialog</span></a></li>
+      <li data-category="dados"><a href="#data-table"><span>A2-10</span> <span class="rail__name" data-label="Data Table &amp; Empty States">Data Table &amp; Empty States</span></a></li>
+      <li data-category="dados"><a href="#kpi-progress-cards"><span>A2-11</span> <span class="rail__name" data-label="KPI Cards &amp; Progress">KPI Cards &amp; Progress</span></a></li>
+      <li data-category="feedback"><a href="#toasts-notifications"><span>A2-12</span> <span class="rail__name" data-label="Toasts &amp; Inline Alerts">Toasts &amp; Inline Alerts</span></a></li>
+      <li data-category="interacoes"><a href="#resizable-panels"><span>A2-13</span> <span class="rail__name" data-label="Resizable Panels &amp; Shortcuts">Resizable Panels &amp; Shortcuts</span></a></li>
+    </ol>
+    <p class="rail__note">Treze componentes funcionais em <code>application/componentes.html</code>, complementando os <a href="index.html">31 gestos de Aplicação</a>.</p>
+    <div class="rail__foot">
+      <button type="button" class="rail__dark" data-theme-toggle aria-pressed="false" aria-label="Alternar tema claro e escuro">
+        <span class="rail__dark-label rail__dark-label--light">Claro</span>
+        <span class="rail__dark-label rail__dark-label--dark">Escuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="app">
+    <main class="main" id="conteudo">
+
+      <div class="seg-bar" role="region" aria-label="Navegação entre segmentos">
+        <nav class="seg-bar__nav" aria-label="Segmentos">
+          <a class="seg-bar__link" href="../index.html" data-root-href="index.html">Início <span class="seg-bar__count" data-catalog-count="all"></span></a>
+          <a class="seg-bar__link" href="../website/index.html" data-root-href="website/index.html">Website <span class="seg-bar__count" data-catalog-count="website"></span></a>
+          <a class="seg-bar__link" href="index.html" aria-current="page">Application <span class="seg-bar__count" data-catalog-count="application"></span></a>
+          <a class="seg-bar__link" href="../foundation/index.html" data-root-href="foundation/index.html">Foundation <span class="seg-bar__count" data-catalog-count="foundation"></span></a>
+        </nav>
+        <div class="seg-bar__meta">
+          <a class="seg-bar__doc" href="index.html">← 31 gestos de Aplicação</a>
+          <span>100% <code>file://</code></span>
+          <a class="seg-bar__doc" href="../docs/INDEX.md" data-root-href="docs/INDEX.md">docs/INDEX.md</a>
+        </div>
+      </div>
+
+      <div class="focus-banner" data-focus-banner hidden role="region" aria-label="Visualização focada">
+        <p class="focus-banner__text">Visualização focada: <strong data-focus-name></strong> <span aria-hidden="true">·</span> Pressione <code>Esc</code> ou clique ao lado para voltar.</p>
+        <button type="button" class="focus-banner__btn" data-focus-exit>Mostrar todas</button>
+      </div>
+
+      <header class="hero" id="topo">
+        <p class="eyebrow">Segmento Application · Sprint A2</p>
+        <h1>Peças de produto, prontas para <em>usar.</em></h1>
+        <p class="lede">Treze peças essenciais de produto web — controles, formulários, navegação, sobreposições, dados, feedback e interações — sem duplicar os <a href="index.html">31 gestos originais de Aplicação</a>.</p>
+        <ul class="how">
+          <li><span>01</span> Cada componente vive cercado em <code>[data-pattern="&lt;id&gt;"]</code> com tokens locais.</li>
+          <li><span>02</span> Acessibilidade nativa: ARIA sincronizada, foco devolvido e teclado completo.</li>
+          <li><span>03</span> 100% <code>file://</code> offline: zero <code>chamadas de rede</code>, zero ES Modules e zero mídia externa.</li>
+        </ul>
+      </header>
+
+      <div class="segment-notice" role="note">
+        <p>Procurando as 31 microinterações e gestos táteis originais? Volte para <a href="index.html"><strong>31 gestos de Aplicação</strong> (<code>application/index.html</code>)</a>.</p>
+        <span class="segment-notice__tag">Sprint A2 · 13 componentes</span>
+      </div>
+
+      <div class="cat-bar" role="group" aria-label="Filtrar componentes por categoria">
+        <span class="cat-bar__label">Categoria</span>
+        <button type="button" class="cat-chip" data-cat-filter="all" aria-pressed="true">Todas <span class="cat-chip__count">13</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="controles" aria-pressed="false">Controles <span class="cat-chip__count">2</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="formularios" aria-pressed="false">Formulários <span class="cat-chip__count">3</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="navegacao" aria-pressed="false">Navegação <span class="cat-chip__count">3</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="sobreposicoes" aria-pressed="false">Sobreposições <span class="cat-chip__count">1</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="dados" aria-pressed="false">Dados <span class="cat-chip__count">2</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="feedback" aria-pressed="false">Feedback <span class="cat-chip__count">1</span></button>
+        <button type="button" class="cat-chip" data-cat-filter="interacoes" aria-pressed="false">Interações <span class="cat-chip__count">1</span></button>
+        <p class="cat-bar__status" data-cat-status role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- ================= A2-01 · buttons-groups ================= -->
+      <section class="pattern" id="buttons-groups" data-category="controles" data-pattern="buttons-groups">
+        <p class="pattern__index">A2-01</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Buttons &amp; Button Groups</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Controles</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Hierarquia completa de ações (primário, secundário, fantasma, destrutivo, ícone + texto, desabilitado e carregando) e barra segmentada acessível por setas.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="bg-demo">
+                <div class="bg-block">
+                  <p class="bg-label">Hierarquia &amp; Estados</p>
+                  <div class="bg-row">
+                    <button type="button" class="bg-btn bg-btn--primary" data-bg-action="Primário">Confirmar</button>
+                    <button type="button" class="bg-btn bg-btn--secondary" data-bg-action="Secundário">Duplicar</button>
+                    <button type="button" class="bg-btn bg-btn--ghost" data-bg-action="Fantasma">Cancelar</button>
+                    <button type="button" class="bg-btn bg-btn--danger" data-bg-action="Destrutivo">Excluir</button>
+                    <button type="button" class="bg-btn bg-btn--secondary" data-bg-action="Ícone + Texto">
+                      <svg class="bg-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                      Novo item
+                    </button>
+                    <button type="button" class="bg-btn bg-btn--secondary" disabled>Desabilitado</button>
+                    <button type="button" class="bg-btn bg-btn--primary" data-bg-loading aria-busy="false">
+                      <span class="bg-btn__spinner" aria-hidden="true"></span>
+                      <span data-bg-loading-label>Salvar alterações</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="bg-block">
+                  <p class="bg-label">Button Group / Toolbar (Setas ← / →)</p>
+                  <div class="bg-toolbar" role="toolbar" aria-label="Modo de visualização">
+                    <button type="button" class="bg-seg" data-bg-seg aria-pressed="true" tabindex="0">Lista</button>
+                    <button type="button" class="bg-seg" data-bg-seg aria-pressed="false" tabindex="-1">Grade</button>
+                    <span class="bg-sep" aria-hidden="true"></span>
+                    <button type="button" class="bg-seg" data-bg-seg aria-pressed="false" tabindex="-1">Quadro</button>
+                    <button type="button" class="bg-seg" data-bg-seg aria-pressed="false" tabindex="-1">Linha do tempo</button>
+                  </div>
+                </div>
+              </div>
+              <p class="cue" data-bg-cue role="status" aria-live="polite">Clique em «Salvar alterações» para alternar o carregamento ou use ←/→ na toolbar.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-controles-forms.css</code>
+                <code>application/scripts/a2-controles-forms.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Qualquer tela de produto que precise deixar óbvia a hierarquia de ações e agrupar modos relacionados numa toolbar compacta.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="buttons-groups"]</code></dd>
+                <dt>Estados</dt><dd><code>.is-loading</code> + <code>aria-busy</code>, <code>:disabled</code> e <code>aria-pressed</code></dd>
+                <dt>Teclado</dt><dd>Roving tabindex na <code>role="toolbar"</code> com <code>←</code>, <code>→</code>, <code>Home</code> e <code>End</code></dd>
+                <dt>Movimento</dt><dd>Spinner estático pontilhado em <code>prefers-reduced-motion</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Botões <code>.bg-btn--{primary,secondary,ghost,danger}</code>, estado <code>[data-bg-loading]</code> com <code>aria-busy</code> e <code>[role="toolbar"]</code> com <code>[data-bg-seg]</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="buttons-groups"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--bg-surface</code>, <code>--bg-surface-2</code>, <code>--bg-ink</code>, <code>--bg-accent</code>, <code>--bg-danger</code></li>
+                    <li><strong>Extração:</strong> bloco A2-01 em <code>a2-controles-forms.css</code> + <code>a2-controles-forms.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/controles/buttons-groups.md">Abrir contrato completo (buttons-groups.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="index.html#magnetic-button">03 · Magnetic button</a>
+                <a class="related-chip" href="index.html#button-to-progress">06 · Button to progress</a>
+                <a class="related-chip" href="index.html#hold-to-confirm">02 · Hold to confirm</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-02 · choice-controls ================= -->
+      <section class="pattern" id="choice-controls" data-category="controles" data-pattern="choice-controls">
+        <p class="pattern__index">A2-02</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Checkboxes, Radio Buttons &amp; Range Slider</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Controles</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Checkbox pai com estado indeterminado real, grupo de radio buttons descritivos e slider duplo mínimo/máximo sem cruzamento.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="cc-grid">
+                <div class="cc-card">
+                  <fieldset>
+                    <legend>Permissões (indeterminado)</legend>
+                    <label class="cc-check cc-check--parent">
+                      <input type="checkbox" data-cc-all>
+                      <span>Selecionar todas</span>
+                    </label>
+                    <div class="cc-children">
+                      <label class="cc-check"><input type="checkbox" data-cc-child checked><span>Ler pedidos</span></label>
+                      <label class="cc-check"><input type="checkbox" data-cc-child checked><span>Emitir etiquetas</span></label>
+                      <label class="cc-check"><input type="checkbox" data-cc-child><span>Cancelar lotes</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="cc-card">
+                  <fieldset>
+                    <legend>Prioridade de envio</legend>
+                    <label class="cc-radio">
+                      <input type="radio" name="cc-plan" value="Padrão" checked>
+                      <span><span class="cc-radio__title">Padrão</span><span class="cc-radio__desc">Despacho na janela regular de 48h.</span></span>
+                    </label>
+                    <label class="cc-radio">
+                      <input type="radio" name="cc-plan" value="Expresso">
+                      <span><span class="cc-radio__title">Expresso</span><span class="cc-radio__desc">Prioridade na bancada e saída no mesmo dia.</span></span>
+                    </label>
+                  </fieldset>
+                </div>
+                <div class="cc-card cc-card--full">
+                  <div class="cc-range-head">
+                    <span class="cc-range-title">Faixa de orçamento (dual range)</span>
+                    <output class="cc-range-val" data-cc-range-out>R$ 200 – R$ 750</output>
+                  </div>
+                  <div class="cc-slider" data-cc-slider>
+                    <div class="cc-slider__track"></div>
+                    <div class="cc-slider__fill"></div>
+                    <input type="range" min="0" max="1000" step="10" value="200" data-cc-min aria-label="Valor mínimo do orçamento">
+                    <input type="range" min="0" max="1000" step="10" value="750" data-cc-max aria-label="Valor máximo do orçamento">
+                  </div>
+                  <div class="cc-range-scale"><span>R$ 0</span><span>R$ 500</span><span>R$ 1.000</span></div>
+                </div>
+              </div>
+              <p class="cue" data-cc-cue role="status" aria-live="polite">Checkbox pai inicia em estado indeterminado (2 de 3).</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-controles-forms.css</code>
+                <code>application/scripts/a2-controles-forms.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Filtros de catálogo, permissões em árvore e escolha exclusiva com explicação curta.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="choice-controls"]</code></dd>
+                <dt>Indeterminado</dt><dd><code>parent.indeterminate = true</code> + <code>aria-checked="mixed"</code></dd>
+                <dt>Dual Range</dt><dd>Trava mínima de distância (50) impedindo <code>min &gt; max</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p><code>[data-cc-all]</code> sincronizado com <code>[data-cc-child]</code>, radios nativos em <code>&lt;fieldset&gt;</code> e par <code>[data-cc-min]</code>/<code>[data-cc-max]</code> controlando <code>--cc-min-pct</code> e <code>--cc-max-pct</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="choice-controls"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--cc-surface</code>, <code>--cc-accent</code>, <code>--cc-accent-soft</code>, <code>--cc-line</code></li>
+                    <li><strong>Extração:</strong> bloco A2-02 em <code>a2-controles-forms.css</code> + <code>a2-controles-forms.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/controles/choice-controls.md">Abrir contrato completo (choice-controls.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="index.html#toggle-squash">01 · Toggle squash</a>
+                <a class="related-chip" href="index.html#select-modes">16 · Select modes</a>
+                <a class="related-chip" href="index.html#date-range">12 · Date range</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-03 · form-inputs-masks ================= -->
+      <section class="pattern" id="form-inputs-masks" data-category="formularios" data-pattern="form-inputs-masks">
+        <p class="pattern__index">A2-03</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Text Inputs, Textarea, Masks &amp; Validation States</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Formulários</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Máscaras em tempo real (CPF, telefone e moeda BRL), textarea com contador de caracteres e estados claros de validação.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="fm-wrap">
+                <div class="fm-states" role="group" aria-label="Demonstrar estado de validação do CPF">
+                  <button type="button" class="fm-state-btn" data-fm-demo-state="neutral" aria-pressed="true">Neutro</button>
+                  <button type="button" class="fm-state-btn" data-fm-demo-state="focus" aria-pressed="false">Foco</button>
+                  <button type="button" class="fm-state-btn" data-fm-demo-state="error" aria-pressed="false">Erro</button>
+                  <button type="button" class="fm-state-btn" data-fm-demo-state="success" aria-pressed="false">Sucesso</button>
+                </div>
+                <div class="fm-grid">
+                  <div class="fm-field">
+                    <label class="fm-label" for="fm-cpf">CPF (máscara automática)</label>
+                    <input id="fm-cpf" class="fm-input" type="text" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" data-fm-cpf aria-describedby="fm-cpf-help">
+                    <p id="fm-cpf-help" class="fm-help" data-fm-cpf-help>Formato esperado: 000.000.000-00.</p>
+                  </div>
+                  <div class="fm-field">
+                    <label class="fm-label" for="fm-phone">Telefone celular</label>
+                    <input id="fm-phone" class="fm-input" type="tel" inputmode="numeric" placeholder="(00) 00000-0000" autocomplete="off" data-fm-phone aria-describedby="fm-phone-help">
+                    <p id="fm-phone-help" class="fm-help">Formata DDD + 9 dígitos ao digitar.</p>
+                  </div>
+                  <div class="fm-field">
+                    <label class="fm-label" for="fm-money">Valor do pedido (BRL)</label>
+                    <input id="fm-money" class="fm-input" type="text" inputmode="numeric" value="R$ 0,00" autocomplete="off" data-fm-money aria-describedby="fm-money-help">
+                    <p id="fm-money-help" class="fm-help">Digite os centavos; separadores entram sozinhos.</p>
+                  </div>
+                  <div class="fm-field fm-field--full">
+                    <label class="fm-label" for="fm-notes">
+                      <span>Observações técnicas</span>
+                      <span class="fm-counter" data-fm-counter>0/160</span>
+                    </label>
+                    <textarea id="fm-notes" class="fm-textarea" maxlength="160" placeholder="Instruções de acabamento ou entrega..." data-fm-notes></textarea>
+                  </div>
+                </div>
+              </div>
+              <p class="cue" data-fm-cue role="status" aria-live="polite">Digite números nos campos ou alterne os estados de validação acima.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-controles-forms.css</code>
+                <code>application/scripts/a2-controles-forms.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Cadastros brasileiros de clientes, cobrança e formulários operacionais com feedback imediato sem recarregar a tela.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="form-inputs-masks"]</code></dd>
+                <dt>Validação</dt><dd><code>aria-invalid="true"</code> + <code>aria-describedby</code> ligando campo e mensagem</dd>
+                <dt>Máscaras</dt><dd>Funções puras sem biblioteca externa para CPF, telefone e moeda</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Campos <code>[data-fm-cpf]</code>, <code>[data-fm-phone]</code>, <code>[data-fm-money]</code> e <code>[data-fm-notes]</code> com classes de estado <code>.is-focus</code>, <code>.is-error</code> e <code>.is-success</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="form-inputs-masks"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--fm-surface</code>, <code>--fm-accent</code>, <code>--fm-err</code>, <code>--fm-ok</code></li>
+                    <li><strong>Extração:</strong> bloco A2-03 em <code>a2-controles-forms.css</code> + <code>a2-controles-forms.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/formularios/form-inputs-masks.md">Abrir contrato completo (form-inputs-masks.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="index.html#input-shake">18 · Input shake</a>
+                <a class="related-chip" href="index.html#search-expand">08 · Search expand</a>
+                <a class="related-chip" href="#multi-step-form">A2-04 · Multi-step Form</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-04 · multi-step-form ================= -->
+      <section class="pattern" id="multi-step-form" data-category="formularios" data-pattern="multi-step-form">
+        <p class="pattern__index">A2-04</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Multi-step Form Wizard</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Formulários</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Assistente em 3 etapas com barra de progresso, validação por passo, preservação dos dados ao voltar e resumo final antes de confirmar.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="ms-wizard">
+                <ol class="ms-steps" aria-label="Etapas do cadastro">
+                  <li class="ms-step-ind is-active" data-ms-ind="1"><span class="ms-step-num">1</span><span>Identificação</span></li>
+                  <li class="ms-step-ind" data-ms-ind="2"><span class="ms-step-num">2</span><span>Equipe</span></li>
+                  <li class="ms-step-ind" data-ms-ind="3"><span class="ms-step-num">3</span><span>Revisão</span></li>
+                </ol>
+                <div class="ms-progress" aria-hidden="true"><div class="ms-progress__bar" data-ms-bar></div></div>
+
+                <div class="ms-pane" data-ms-pane="1">
+                  <div class="ms-field">
+                    <label for="ms-name">Nome completo</label>
+                    <input id="ms-name" type="text" placeholder="Ex.: Marina Costa" data-ms-name>
+                  </div>
+                  <div class="ms-field">
+                    <label for="ms-email">E-mail corporativo</label>
+                    <input id="ms-email" type="email" placeholder="marina@empresa.com.br" data-ms-email>
+                  </div>
+                </div>
+
+                <div class="ms-pane" data-ms-pane="2" hidden>
+                  <div class="ms-field">
+                    <label for="ms-team">Equipe ou unidade</label>
+                    <input id="ms-team" type="text" placeholder="Ex.: Operações Sul" data-ms-team>
+                  </div>
+                  <div class="ms-field">
+                    <label for="ms-role">Perfil de acesso</label>
+                    <select id="ms-role" data-ms-role>
+                      <option value="Operador">Operador</option>
+                      <option value="Supervisor">Supervisor</option>
+                      <option value="Administrador">Administrador</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="ms-pane" data-ms-pane="3" hidden>
+                  <dl class="ms-summary">
+                    <dt>Nome</dt><dd data-ms-out="name">—</dd>
+                    <dt>E-mail</dt><dd data-ms-out="email">—</dd>
+                    <dt>Equipe</dt><dd data-ms-out="team">—</dd>
+                    <dt>Perfil</dt><dd data-ms-out="role">—</dd>
+                  </dl>
+                </div>
+
+                <p class="ms-err" data-ms-err role="alert"></p>
+
+                <div class="ms-actions" data-ms-actions>
+                  <button type="button" class="ms-btn" data-ms-prev disabled>Voltar</button>
+                  <div>
+                    <button type="button" class="ms-btn ms-btn--primary" data-ms-next>Avançar</button>
+                    <button type="button" class="ms-btn ms-btn--primary" data-ms-submit hidden>Confirmar cadastro</button>
+                  </div>
+                </div>
+
+                <div class="ms-done" data-ms-done hidden role="status">
+                  <h4>Cadastro concluído!</h4>
+                  <p>Os dados das 3 etapas foram confirmados e registrados.</p>
+                  <div><button type="button" class="ms-btn" data-ms-reset>Reiniciar wizard</button></div>
+                </div>
+              </div>
+              <p class="cue" data-ms-cue role="status" aria-live="polite">Etapa 1 de 3.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-controles-forms.css</code>
+                <code>application/scripts/a2-controles-forms.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Fluxos de onboarding, pedidos complexos ou cadastros que ficam pesados em uma única tela.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="multi-step-form"]</code></dd>
+                <dt>Passos</dt><dd><code>[data-ms-pane="1..3"]</code> alternados via <code>hidden</code> + <code>aria-current="step"</code></dd>
+                <dt>Validação</dt><dd>Bloqueia avanço, marca <code>aria-invalid="true"</code> e move o foco para o campo inválido</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Indicadores <code>[data-ms-ind]</code>, barra <code>[data-ms-bar]</code>, painéis <code>[data-ms-pane]</code>, resumo <code>[data-ms-out]</code> e confirmação <code>[data-ms-done]</code> com <code>[data-ms-reset]</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="multi-step-form"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--ms-surface</code>, <code>--ms-accent</code>, <code>--ms-ok</code>, <code>--ms-err</code></li>
+                    <li><strong>Extração:</strong> bloco A2-04 em <code>a2-controles-forms.css</code> + <code>a2-controles-forms.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/formularios/multi-step-form.md">Abrir contrato completo (multi-step-form.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#form-inputs-masks">A2-03 · Inputs &amp; Masks</a>
+                <a class="related-chip" href="index.html#checkmark-draw">24 · Checkmark draw</a>
+                <a class="related-chip" href="index.html#input-shake">18 · Input shake</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-05 · file-upload ================= -->
+      <section class="pattern" id="file-upload" data-category="formularios" data-pattern="file-upload">
+        <p class="pattern__index">A2-05</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>File Upload (Drag &amp; Drop)</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Formulários</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Zona de arraste + seletor de arquivo local + simulação offline de arquivo válido e inválido, com barra de progresso e remoção individual.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="fu-wrap">
+                <div class="fu-drop" data-fu-drop>
+                  <p class="fu-drop__title">Arraste arquivos aqui ou escolha do computador</p>
+                  <p class="fu-drop__hint">Aceitos: PDF, PNG, JPG, SVG, CSV até 5 MB.</p>
+                  <div class="fu-controls">
+                    <label class="fu-btn fu-btn--primary">
+                      Escolher arquivos
+                      <input type="file" class="fu-input-hidden" multiple data-fu-input>
+                    </label>
+                    <button type="button" class="fu-btn" data-fu-sim-valid>Simular PDF válido</button>
+                    <button type="button" class="fu-btn" data-fu-sim-invalid>Simular .exe inválido</button>
+                  </div>
+                </div>
+                <ul class="fu-list" data-fu-list aria-label="Arquivos enviados"></ul>
+              </div>
+              <p class="cue" data-fu-cue role="status" aria-live="polite">Use os botões de simulação offline ou selecione um arquivo local.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-controles-forms.css</code>
+                <code>application/scripts/a2-controles-forms.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Anexo de laudos, notas fiscais, planilhas CSV ou imagens em pedidos e chamados.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="file-upload"]</code></dd>
+                <dt>Validação</dt><dd>Lista branca de extensões e limite de 5 MB antes de iniciar o progresso</dd>
+                <dt>Movimento</dt><dd>Progresso instantâneo (100%) quando <code>prefers-reduced-motion: reduce</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Zona <code>[data-fu-drop]</code> (classe <code>.is-over</code>), input <code>[data-fu-input]</code>, simuladores <code>[data-fu-sim-valid]</code>/<code>[data-fu-sim-invalid]</code> e lista <code>[data-fu-list]</code> com <code>role="progressbar"</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="file-upload"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--fu-surface</code>, <code>--fu-accent</code>, <code>--fu-err</code>, <code>--fu-ok</code></li>
+                    <li><strong>Extração:</strong> bloco A2-05 em <code>a2-controles-forms.css</code> + <code>a2-controles-forms.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/formularios/file-upload.md">Abrir contrato completo (file-upload.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="index.html#drag-lift">22 · Drag lift</a>
+                <a class="related-chip" href="index.html#button-to-progress">06 · Button to progress</a>
+                <a class="related-chip" href="index.html#delete-collapse">26 · Delete collapse</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-06 · tabs-aria ================= -->
+      <section class="pattern" id="tabs-aria" data-category="navegacao" data-pattern="tabs-aria">
+        <p class="pattern__index">A2-06</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Tabs ARIA</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Navegação</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Abas horizontais e verticais com semântica ARIA completa, roving tabindex e navegação por setas, Home e End.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="ta-wrap">
+                <div class="ta-toolbar" role="group" aria-label="Orientação das abas">
+                  <button type="button" class="ta-mode" data-ta-orient="horizontal" aria-pressed="true">Horizontal</button>
+                  <button type="button" class="ta-mode" data-ta-orient="vertical" aria-pressed="false">Vertical</button>
+                </div>
+                <div class="ta-shell" data-ta-shell>
+                  <div role="tablist" aria-label="Seções do registro" aria-orientation="horizontal">
+                    <button type="button" role="tab" id="ta-tab-1" aria-selected="true" aria-controls="ta-panel-1" tabindex="0">Visão geral</button>
+                    <button type="button" role="tab" id="ta-tab-2" aria-selected="false" aria-controls="ta-panel-2" tabindex="-1">Especificações</button>
+                    <button type="button" role="tab" id="ta-tab-3" aria-selected="false" aria-controls="ta-panel-3" tabindex="-1">Histórico</button>
+                  </div>
+                  <div>
+                    <div role="tabpanel" id="ta-panel-1" aria-labelledby="ta-tab-1">
+                      <h4>Visão geral do lote</h4>
+                      <p>Resumo executivo com status atual, responsável técnico e prazo previsto de conclusão.</p>
+                    </div>
+                    <div role="tabpanel" id="ta-panel-2" aria-labelledby="ta-tab-2" hidden>
+                      <h4>Especificações técnicas</h4>
+                      <p>Parâmetros de tolerância, material especificado e checklist obrigatório antes da expedição.</p>
+                    </div>
+                    <div role="tabpanel" id="ta-panel-3" aria-labelledby="ta-tab-3" hidden>
+                      <h4>Histórico de eventos</h4>
+                      <p>Linha do tempo auditável com usuário, horário e justificativa de cada alteração.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="cue" data-ta-cue role="status" aria-live="polite">Aba ativa: Visão geral. Use ←/→ (ou ↑/↓ no modo vertical), Home e End.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-nav-overlays.css</code>
+                <code>application/scripts/a2-nav-overlays.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Alternar subvisões da mesma entidade sem recarregar a página nem perder o contexto.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="tabs-aria"]</code></dd>
+                <dt>ARIA</dt><dd><code>role="tablist"</code>, <code>role="tab"</code>, <code>role="tabpanel"</code>, <code>aria-selected</code>, <code>aria-controls</code>, <code>aria-orientation</code></dd>
+                <dt>Teclado</dt><dd>Setas, <code>Home</code> e <code>End</code> trocam aba e movem o foco</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Alternador <code>[data-ta-orient]</code>, container <code>[data-ta-shell]</code> (classe <code>.is-vertical</code>), <code>[role="tablist"]</code> e pares <code>[role="tab"]</code>/<code>[role="tabpanel"]</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="tabs-aria"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--ta-surface</code>, <code>--ta-surface-2</code>, <code>--ta-accent</code>, <code>--ta-line</code></li>
+                    <li><strong>Extração:</strong> bloco A2-06 em <code>a2-nav-overlays.css</code> + <code>a2-nav-overlays.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/navegacao/tabs-aria.md">Abrir contrato completo (tabs-aria.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="index.html#tap-pill-glide">04 · Tap pill glide</a>
+                <a class="related-chip" href="index.html#nested-accordion">27 · Nested accordion</a>
+                <a class="related-chip" href="index.html#scrollspy">31 · Scrollspy</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-07 · pagination-bar ================= -->
+      <section class="pattern" id="pagination-bar" data-category="navegacao" data-pattern="pagination-bar">
+        <p class="pattern__index">A2-07</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Pagination</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Navegação</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Paginação numerada com reticências inteligentes, botões anterior/próxima, seletor de itens por página e resumo vivo.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="pg-box">
+                <div class="pg-top">
+                  <p class="pg-summary" data-pg-summary>Mostrando 1–10 de 128 registros</p>
+                  <label class="pg-size">
+                    <span>Itens por página</span>
+                    <select data-pg-size aria-label="Itens por página">
+                      <option value="10" selected>10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                    </select>
+                  </label>
+                </div>
+                <nav class="pg-nav" data-pg-nav aria-label="Paginação de registros"></nav>
+              </div>
+              <p class="cue" data-pg-cue role="status" aria-live="polite">Página 1 de 13 (10 itens por página).</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-nav-overlays.css</code>
+                <code>application/scripts/a2-nav-overlays.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Listagens extensas e tabelas onde o usuário precisa saltar para páginas específicas e controlar densidade.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="pagination-bar"]</code></dd>
+                <dt>Estado</dt><dd><code>aria-current="page"</code> na página ativa e <code>:disabled</code> nos extremos</dd>
+                <dt>Reticências</dt><dd>Janela compacta <code>1 … cur-1 cur cur+1 … total</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Resumo <code>[data-pg-summary]</code>, seletor <code>[data-pg-size]</code> e container <code>[data-pg-nav]</code> renderizado deterministicamente.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="pagination-bar"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--pg-surface</code>, <code>--pg-surface-2</code>, <code>--pg-accent</code>, <code>--pg-line</code></li>
+                    <li><strong>Extração:</strong> bloco A2-07 em <code>a2-nav-overlays.css</code> + <code>a2-nav-overlays.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/navegacao/pagination-bar.md">Abrir contrato completo (pagination-bar.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#data-table">A2-10 · Data Table</a>
+                <a class="related-chip" href="index.html#breadcrumb-morph">29 · Breadcrumb morph</a>
+                <a class="related-chip" href="#tabs-aria">A2-06 · Tabs ARIA</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-08 · command-menu ================= -->
+      <section class="pattern" id="command-menu" data-category="navegacao" data-pattern="command-menu">
+        <p class="pattern__index">A2-08</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Command Menu (Ctrl/Cmd+K)</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Navegação</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Paleta de comandos acionável por botão ou Ctrl/Cmd+K com filtro instantâneo, destaque &lt;mark&gt;, grupos e atalhos &lt;kbd&gt;.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="cm-wrap">
+                <button type="button" class="cm-trigger" data-cm-open>
+                  <span>Abrir paleta de comandos...</span>
+                  <kbd class="cm-kbd">Ctrl K</kbd>
+                </button>
+                <div class="cm-backdrop" data-cm-backdrop hidden>
+                  <div class="cm-dialog" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+                    <div class="cm-head">
+                      <input type="search" class="cm-input" data-cm-input placeholder="Digite um comando ou seção..." role="combobox" aria-expanded="true" aria-controls="cm-listbox" aria-autocomplete="list">
+                      <kbd class="cm-kbd">Esc</kbd>
+                    </div>
+                    <div id="cm-listbox" class="cm-list" role="listbox" data-cm-list></div>
+                    <div class="cm-foot">
+                      <span><kbd class="cm-kbd">↑</kbd> <kbd class="cm-kbd">↓</kbd> navegar</span>
+                      <span><kbd class="cm-kbd">Enter</kbd> executar</span>
+                      <span><kbd class="cm-kbd">Esc</kbd> fechar</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="cue" data-cm-cue role="status" aria-live="polite">Clique no botão ou pressione Ctrl+K / Cmd+K para abrir a paleta.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-nav-overlays.css</code>
+                <code>application/scripts/a2-nav-overlays.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Aplicações densas onde usuários recorrentes preferem navegar e executar ações sem tirar a mão do teclado.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="command-menu"]</code></dd>
+                <dt>ARIA</dt><dd><code>role="dialog"</code> + <code>role="combobox"</code> + <code>role="listbox"</code> + <code>aria-activedescendant</code></dd>
+                <dt>Teclado</dt><dd><code>Ctrl/Cmd+K</code>, <code>↑</code>/<code>↓</code>, <code>Enter</code> e <code>Escape</code> devolvendo o foco</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Gatilho <code>[data-cm-open]</code>, backdrop <code>[data-cm-backdrop]</code>, busca <code>[data-cm-input]</code> e lista <code>[data-cm-list]</code> com destaque <code>&lt;mark&gt;</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="command-menu"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--cm-surface</code>, <code>--cm-accent</code>, <code>--cm-accent-soft</code>, <code>--cm-line</code></li>
+                    <li><strong>Extração:</strong> bloco A2-08 em <code>a2-nav-overlays.css</code> + <code>a2-nav-overlays.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/navegacao/command-menu.md">Abrir contrato completo (command-menu.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="index.html#search-expand">08 · Search expand</a>
+                <a class="related-chip" href="index.html#modal-open">13 · Modal open</a>
+                <a class="related-chip" href="#resizable-panels">A2-13 · Resizable Panels</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-09 · popovers-tooltips ================= -->
+      <section class="pattern" id="popovers-tooltips" data-category="sobreposicoes" data-pattern="popovers-tooltips">
+        <p class="pattern__index">A2-09</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Popovers, Tooltips &amp; Contextual Dialog</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Sobreposições</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Tooltip por hover/foco (Escape fecha), popover contextual clicável com ações e dialog leve role="alertdialog" com foco preso.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="pt-row">
+                <span class="pt-anchor">
+                  <button type="button" class="pt-btn" data-pt-tip-btn aria-describedby="pt-tip-id">Passar ou focar (Tooltip)</button>
+                  <span id="pt-tip-id" class="pt-tooltip" role="tooltip" data-pt-tip hidden>Atalho rápido: Shift + F para filtrar a fila.</span>
+                </span>
+
+                <span class="pt-anchor">
+                  <button type="button" class="pt-btn" data-pt-pop-btn aria-expanded="false" aria-controls="pt-pop-id">Abrir Popover</button>
+                  <div id="pt-pop-id" class="pt-popover" role="dialog" aria-label="Resumo rápido" data-pt-pop hidden>
+                    <h4>Configuração rápida</h4>
+                    <p>Altere a prioridade deste item sem sair da tabela principal.</p>
+                    <div class="pt-popover__acts">
+                      <button type="button" class="pt-btn" data-pt-pop-close>Fechar</button>
+                      <button type="button" class="pt-btn" data-pt-pop-apply>Aplicar</button>
+                    </div>
+                  </div>
+                </span>
+
+                <button type="button" class="pt-btn pt-btn--danger" data-pt-dlg-btn>Confirmar remoção (Alertdialog)</button>
+
+                <div class="pt-backdrop" data-pt-dlg-backdrop hidden>
+                  <div class="pt-dialog" role="alertdialog" aria-modal="true" aria-labelledby="pt-dlg-title" aria-describedby="pt-dlg-desc">
+                    <h4 id="pt-dlg-title">Remover rascunho selecionado?</h4>
+                    <p id="pt-dlg-desc">Esta ação remove o rascunho local imediatamente e devolve o foco ao botão de origem ao fechar.</p>
+                    <div class="pt-dialog__acts">
+                      <button type="button" class="pt-btn" data-pt-dlg-cancel>Cancelar</button>
+                      <button type="button" class="pt-btn pt-btn--danger" data-pt-dlg-confirm>Confirmar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="cue" data-pt-cue role="status" aria-live="polite">Teste hover/foco no Tooltip, clique no Popover ou abra o Alertdialog.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-nav-overlays.css</code>
+                <code>application/scripts/a2-nav-overlays.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Dicas curtas (tooltip), microformulários ancorados (popover) e confirmações críticas curtas (alertdialog).</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="popovers-tooltips"]</code></dd>
+                <dt>Foco</dt><dd><code>alertdialog</code> prende <code>Tab</code>/<code>Shift+Tab</code> e devolve o foco ao gatilho</dd>
+                <dt>Fechamento</dt><dd><code>Escape</code> fecha tooltip, popover e alertdialog sem deixar estado órfão</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Gatilhos <code>[data-pt-tip-btn]</code>, <code>[data-pt-pop-btn]</code> e <code>[data-pt-dlg-btn]</code> conectados a <code>role="tooltip"</code>, <code>role="dialog"</code> e <code>role="alertdialog"</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="popovers-tooltips"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--pt-surface</code>, <code>--pt-tip-bg</code>, <code>--pt-tip-ink</code>, <code>--pt-line</code></li>
+                    <li><strong>Extração:</strong> bloco A2-09 em <code>a2-nav-overlays.css</code> + <code>a2-nav-overlays.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/sobreposicoes/popovers-tooltips.md">Abrir contrato completo (popovers-tooltips.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="index.html#origin-aware-menu">07 · Origin aware menu</a>
+                <a class="related-chip" href="index.html#modal-open">13 · Modal open</a>
+                <a class="related-chip" href="index.html#offcanvas">30 · Offcanvas</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-10 · data-table ================= -->
+      <section class="pattern" id="data-table" data-category="dados" data-pattern="data-table">
+        <p class="pattern__index">A2-10</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Data Table, Badges, Status &amp; Empty States</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Dados</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Tabela ordenável por coluna (aria-sort), filtro textual e por status, seleção em lote com checkbox indeterminado, badges semânticos e estado vazio recuperável.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="dt-wrap">
+                <div class="dt-controls">
+                  <input type="search" class="dt-search" placeholder="Filtrar por código ou cliente..." aria-label="Filtrar tabela" data-dt-search>
+                  <select class="dt-select" aria-label="Filtrar por status" data-dt-status>
+                    <option value="all">Todos os status</option>
+                    <option value="ativo">Ativo</option>
+                    <option value="pendente">Pendente</option>
+                    <option value="bloqueado">Bloqueado</option>
+                  </select>
+                </div>
+
+                <div class="dt-bulk" data-dt-bulk hidden role="region" aria-label="Ações em lote">
+                  <strong data-dt-bulk-text>0 linhas selecionadas</strong>
+                  <button type="button" class="dt-btn" data-dt-bulk-clear>Limpar seleção</button>
+                </div>
+
+                <div class="dt-scroller">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th><input type="checkbox" data-dt-all aria-label="Selecionar todas as linhas visíveis"></th>
+                        <th aria-sort="ascending"><button type="button" class="dt-sort" data-dt-sort="id">Código ↕</button></th>
+                        <th aria-sort="none"><button type="button" class="dt-sort" data-dt-sort="cliente">Cliente ↕</button></th>
+                        <th aria-sort="none"><button type="button" class="dt-sort" data-dt-sort="valor">Valor ↕</button></th>
+                        <th aria-sort="none"><button type="button" class="dt-sort" data-dt-sort="statusLabel">Status ↕</button></th>
+                      </tr>
+                    </thead>
+                    <tbody data-dt-body></tbody>
+                  </table>
+                  <div class="dt-empty" data-dt-empty hidden>
+                    <p>Nenhum registro corresponde aos filtros aplicados.</p>
+                    <button type="button" class="dt-btn" data-dt-reset>Limpar filtros</button>
+                  </div>
+                </div>
+              </div>
+              <p class="cue" data-dt-cue role="status" aria-live="polite">5 registros exibidos.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-dados-feedback.css</code>
+                <code>application/scripts/a2-dados-feedback.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Filas operacionais, pedidos e catálogos onde ordenação, busca, seleção em lote e estado vazio precisam viver juntos.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="data-table"]</code></dd>
+                <dt>Ordenação</dt><dd><code>aria-sort="ascending|descending|none"</code> nos <code>&lt;th&gt;</code></dd>
+                <dt>Mobile</dt><dd><code>.dt-scroller</code> isola rolagem horizontal da tabela sem vazar a página</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Filtros <code>[data-dt-search]</code> e <code>[data-dt-status]</code>, cabeçalhos <code>[data-dt-sort]</code>, seleção <code>[data-dt-all]</code> + <code>[data-dt-bulk]</code> e empty state <code>[data-dt-empty]</code> com <code>[data-dt-reset]</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="data-table"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--dt-surface</code>, <code>--dt-ok-fg</code>, <code>--dt-warn-fg</code>, <code>--dt-err-fg</code></li>
+                    <li><strong>Extração:</strong> bloco A2-10 em <code>a2-dados-feedback.css</code> + <code>a2-dados-feedback.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/dados/data-table.md">Abrir contrato completo (data-table.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#pagination-bar">A2-07 · Pagination</a>
+                <a class="related-chip" href="index.html#hover-reveal">28 · Hover reveal</a>
+                <a class="related-chip" href="index.html#delete-collapse">26 · Delete collapse</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-11 · kpi-progress-cards ================= -->
+      <section class="pattern" id="kpi-progress-cards" data-category="dados" data-pattern="kpi-progress-cards">
+        <p class="pattern__index">A2-11</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Statistics Cards &amp; Progress Indicators</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Dados</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Cartões de KPI com tendência e troca de janela (7d/30d/90d), barras lineares, anel circular SVG com stroke-dashoffset e indicador de passos.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="kp-wrap">
+                <div class="kp-periods" role="group" aria-label="Período dos indicadores">
+                  <button type="button" class="kp-period" data-kp-period="7d" aria-pressed="true">7 dias</button>
+                  <button type="button" class="kp-period" data-kp-period="30d" aria-pressed="false">30 dias</button>
+                  <button type="button" class="kp-period" data-kp-period="90d" aria-pressed="false">90 dias</button>
+                </div>
+                <div class="kp-cards">
+                  <article class="kp-card">
+                    <span class="kp-card__label">Pedidos entregues</span>
+                    <span class="kp-card__val" data-kp-val="orders">148</span>
+                    <span class="kp-delta kp-delta--up" data-kp-delta="orders">+12%</span>
+                    <div class="kp-linear"><div class="kp-linear__fill" data-kp-bar="orders" style="width:74%"></div></div>
+                  </article>
+                  <article class="kp-card">
+                    <span class="kp-card__label">Prazo cumprido (SLA)</span>
+                    <span class="kp-card__val" data-kp-val="sla">96,4%</span>
+                    <span class="kp-delta kp-delta--up" data-kp-delta="sla">+1,8%</span>
+                    <div class="kp-linear"><div class="kp-linear__fill" data-kp-bar="sla" style="width:96%"></div></div>
+                  </article>
+                  <article class="kp-card">
+                    <span class="kp-card__label">Taxa de retrabalho</span>
+                    <span class="kp-card__val" data-kp-val="returns">2,1%</span>
+                    <span class="kp-delta kp-delta--down" data-kp-delta="returns">-0,4%</span>
+                    <div class="kp-linear"><div class="kp-linear__fill" data-kp-bar="returns" style="width:21%"></div></div>
+                  </article>
+                </div>
+                <div class="kp-lower">
+                  <div class="kp-ring" aria-label="Meta mensal concluída">
+                    <svg viewBox="0 0 78 78" aria-hidden="true">
+                      <circle class="kp-ring__track" cx="39" cy="39" r="31"></circle>
+                      <circle class="kp-ring__fill" cx="39" cy="39" r="31" data-kp-ring></circle>
+                    </svg>
+                    <span class="kp-ring__pct" data-kp-ring-pct>78%</span>
+                  </div>
+                  <ol class="kp-stepper" aria-label="Marcos do ciclo">
+                    <li class="kp-step is-done" data-kp-step="1"><span class="kp-step__bar"></span><span>1. Coleta</span></li>
+                    <li class="kp-step is-done" data-kp-step="2"><span class="kp-step__bar"></span><span>2. Corte</span></li>
+                    <li class="kp-step is-active" data-kp-step="3"><span class="kp-step__bar"></span><span>3. Revisão</span></li>
+                    <li class="kp-step" data-kp-step="4"><span class="kp-step__bar"></span><span>4. Expedição</span></li>
+                  </ol>
+                </div>
+              </div>
+              <p class="cue" data-kp-cue role="status" aria-live="polite">Indicadores atualizados para a janela de 7d.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-dados-feedback.css</code>
+                <code>application/scripts/a2-dados-feedback.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Cabeçalhos de painel operacional para resumir metas, tendências e avanço por marcos em um relance.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="kpi-progress-cards"]</code></dd>
+                <dt>Anel SVG</dt><dd><code>stroke-dasharray</code> + <code>stroke-dashoffset</code> puro sem biblioteca</dd>
+                <dt>Números</dt><dd><code>font-variant-numeric: tabular-nums</code> para evitar salto horizontal</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Seletores <code>[data-kp-period]</code>, métricas <code>[data-kp-val]</code>/<code>[data-kp-delta]</code>/<code>[data-kp-bar]</code>, anel <code>[data-kp-ring]</code> e passos <code>[data-kp-step]</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="kpi-progress-cards"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--kp-surface</code>, <code>--kp-accent</code>, <code>--kp-up</code>, <code>--kp-down</code></li>
+                    <li><strong>Extração:</strong> bloco A2-11 em <code>a2-dados-feedback.css</code> + <code>a2-dados-feedback.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/dados/kpi-progress-cards.md">Abrir contrato completo (kpi-progress-cards.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="index.html#charts">11 · Charts</a>
+                <a class="related-chip" href="index.html#number-odometer">20 · Number odometer</a>
+                <a class="related-chip" href="#data-table">A2-10 · Data Table</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-12 · toasts-notifications ================= -->
+      <section class="pattern" id="toasts-notifications" data-category="feedback" data-pattern="toasts-notifications">
+        <p class="pattern__index">A2-12</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Toast Messages, Notifications &amp; Inline Alerts</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Feedback</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Pilha de toasts disparáveis com auto-fechamento pausável em hover/foco, ação Desfazer, aria-live adequada e alertas inline dispensáveis.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="tn-wrap">
+                <div class="tn-triggers">
+                  <button type="button" class="tn-btn" data-tn-fire="success">Toast Sucesso</button>
+                  <button type="button" class="tn-btn" data-tn-fire="warning">Toast Aviso</button>
+                  <button type="button" class="tn-btn" data-tn-fire="error">Toast Erro</button>
+                  <button type="button" class="tn-btn" data-tn-fire="info">Toast Info</button>
+                </div>
+                <div class="tn-stack" data-tn-stack aria-label="Notificações recentes"></div>
+                <div class="tn-alerts">
+                  <div class="tn-alert tn-alert--success" role="status">
+                    <span><strong>Sincronizado:</strong> Lote #410 validado e pronto para expedição.</span>
+                    <button type="button" class="tn-mini" data-tn-dismiss>Dispensar</button>
+                  </div>
+                  <div class="tn-alert tn-alert--error" role="alert">
+                    <span><strong>Atenção:</strong> 2 itens aguardam conferência antes do fechamento.</span>
+                    <button type="button" class="tn-mini" data-tn-dismiss>Dispensar</button>
+                  </div>
+                </div>
+              </div>
+              <p class="cue" data-tn-cue role="status" aria-live="polite">Dispare um toast acima; passe o mouse ou foque para pausar o fechamento automático.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-dados-feedback.css</code>
+                <code>application/scripts/a2-dados-feedback.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Confirmar operações assíncronas sem bloquear o fluxo, oferecendo «Desfazer» para ações reversíveis.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="toasts-notifications"]</code></dd>
+                <dt>Live region</dt><dd><code>role="status"</code> + <code>aria-live="polite"</code> (erro usa <code>role="alert"</code> + <code>assertive</code>)</dd>
+                <dt>Pausa</dt><dd>Timer pausa em <code>mouseenter</code>/<code>focusin</code> e retoma ao sair</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Gatilhos <code>[data-tn-fire]</code>, pilha <code>[data-tn-stack]</code> com botão <code>[data-tn-undo]</code> e alertas inline com <code>[data-tn-dismiss]</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="toasts-notifications"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--tn-surface</code>, <code>--tn-ok</code>, <code>--tn-warn</code>, <code>--tn-err</code>, <code>--tn-info</code></li>
+                    <li><strong>Extração:</strong> bloco A2-12 em <code>a2-dados-feedback.css</code> + <code>a2-dados-feedback.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/feedback/toasts-notifications.md">Abrir contrato completo (toasts-notifications.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="index.html#checkmark-draw">24 · Checkmark draw</a>
+                <a class="related-chip" href="index.html#skeleton-handoff">05 · Skeleton handoff</a>
+                <a class="related-chip" href="index.html#loading-screen">15 · Loading screen</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= A2-13 · resizable-panels ================= -->
+      <section class="pattern" id="resizable-panels" data-category="interacoes" data-pattern="resizable-panels">
+        <p class="pattern__index">A2-13</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Resizable Panels &amp; Keyboard Shortcuts</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Interações</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Painéis redimensionáveis por ponteiro (PointerEvents) e teclado (role="separator", limites 22%–78% e duplo clique para 50/50) com guia de atalhos.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="rp-wrap">
+                <div class="rp-split" data-rp-split>
+                  <div class="rp-pane">
+                    <h4>Lista de pedidos (<span data-rp-left-out>50%</span>)</h4>
+                    <p>Arraste a divisória central ou foque-a e use ← / → para ajustar a largura.</p>
+                  </div>
+                  <div class="rp-handle" data-rp-handle role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar painéis" aria-valuemin="22" aria-valuemax="78" aria-valuenow="50"></div>
+                  <div class="rp-pane rp-pane--right">
+                    <h4>Detalhe técnico (<span data-rp-right-out>50%</span>)</h4>
+                    <p>Duplo clique na divisória (ou tecla Enter / 0) devolve a proporção exata de 50/50.</p>
+                  </div>
+                </div>
+                <div class="rp-shortcuts" aria-label="Atalhos de teclado da divisória">
+                  <span><kbd>←</kbd> <kbd>→</kbd> mover 4%</span>
+                  <span><kbd>Shift</kbd> + <kbd>←</kbd>/<kbd>→</kbd> mover 10%</span>
+                  <span><kbd>Home</kbd> 22%</span>
+                  <span><kbd>End</kbd> 78%</span>
+                  <span><kbd>Enter</kbd> / 2× clique: 50%</span>
+                </div>
+              </div>
+              <p class="cue" data-rp-cue role="status" aria-live="polite">Proporção atual: 50% / 50%.</p>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>application/styles/a2-dados-feedback.css</code>
+                <code>application/scripts/a2-dados-feedback.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Telas mestre-detalhe, editores lado a lado e consoles de inspeção onde cada operador prefere uma proporção.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt><dd><code>[data-pattern="resizable-panels"]</code></dd>
+                <dt>Separator</dt><dd><code>role="separator"</code>, <code>aria-valuenow</code>, <code>aria-valuemin="22"</code>, <code>aria-valuemax="78"</code></dd>
+                <dt>Ponteiro</dt><dd><code>PointerEvents</code> com <code>setPointerCapture</code> e <code>touch-action: none</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Grid <code>[data-rp-split]</code> controlado por <code>--rp-left</code>, alça <code>[data-rp-handle][role="separator"]</code> com limites 22%–78% e reset 50/50.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="resizable-panels"]</code></li>
+                    <li><strong>Tokens trocáveis:</strong> <code>--rp-surface</code>, <code>--rp-surface-2</code>, <code>--rp-accent</code>, <code>--rp-line</code></li>
+                    <li><strong>Extração:</strong> bloco A2-13 em <code>a2-dados-feedback.css</code> + <code>a2-dados-feedback.js</code></li>
+                  </ul>
+                  <p><a href="../docs/application/interacoes/resizable-panels.md">Abrir contrato completo (resizable-panels.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="index.html#drag-lift">22 · Drag lift</a>
+                <a class="related-chip" href="index.html#sidebar-collapse">17 · Sidebar collapse</a>
+                <a class="related-chip" href="#command-menu">A2-08 · Command Menu</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <h2>Treze componentes, três pares modulares.</h2>
+        <p>Os 13 componentes funcionais da Sprint A2 vivem isolados em <code>application/styles/a2-*.css</code> e <code>application/scripts/a2-*.js</code>, sem tocar nos <a href="index.html">31 gestos de Aplicação</a>. O índice geral para agentes fica em <a href="../docs/INDEX.md" data-root-href="docs/INDEX.md"><code>docs/INDEX.md</code></a>.</p>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo" aria-hidden="true" tabindex="-1">
+    <span class="to-top__chev" aria-hidden="true"></span>
+  </button>
+</body>
+</html>
