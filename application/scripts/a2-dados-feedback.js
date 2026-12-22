@@ -1,95 +1,93 @@
 /* ============================================================
-   ATELIER · APPLICATION A2 — Dados, Feedback & Interações (A2-10 .. A2-13)
-   Scripts 100% isolados por [data-pattern="<id>"], sem chamadas de rede, sem ES Modules.
+   ATELIER · APPLICATION A2 — Dados, Feedback & Layout (A2-10 .. A2-13)
+   Scripts 100% isolados por [data-pattern="<id>"], offline em file://.
    ============================================================ */
 
-/* --- A2-10 · Data Table, Badges, Status & Empty States --- */
+/* --- A2-10 · Data Table & Empty States --- */
 (function () {
   "use strict";
   var root = document.querySelector('[data-pattern="data-table"]');
   if (!root) return;
 
   var ROWS = [
-    { id: "OS-410", cliente: "Ótica Mirante", valor: 1840, status: "ativo", statusLabel: "Ativo" },
-    { id: "OS-412", cliente: "Ateliê Aurora", valor: 920, status: "pendente", statusLabel: "Pendente" },
-    { id: "OS-415", cliente: "Casa Prisma", valor: 3150, status: "ativo", statusLabel: "Ativo" },
-    { id: "OS-419", cliente: "Estúdio Lume", valor: 640, status: "bloqueado", statusLabel: "Bloqueado" },
-    { id: "OS-423", cliente: "Galeria Norte", valor: 2490, status: "pendente", statusLabel: "Pendente" }
+    { id: "PED-401", cliente: "Ótica Horizonte", valor: 1420, status: "ativo", statusLabel: "Ativo" },
+    { id: "PED-402", cliente: "Clínica Ver Mais", valor: 890, status: "pendente", statusLabel: "Pendente" },
+    { id: "PED-403", cliente: "Centro Óptico Sul", valor: 2340, status: "ativo", statusLabel: "Ativo" },
+    { id: "PED-404", cliente: "Atelier Visão", valor: 615, status: "bloqueado", statusLabel: "Bloqueado" },
+    { id: "PED-405", cliente: "Rede Luz Clara", valor: 1780, status: "pendente", statusLabel: "Pendente" }
   ];
 
   var tbody = root.querySelector("[data-dt-body]");
+  var emptyEl = root.querySelector("[data-dt-empty]");
   var searchIn = root.querySelector("[data-dt-search]");
   var statusSel = root.querySelector("[data-dt-status]");
   var masterCb = root.querySelector("[data-dt-all]");
   var bulkBar = root.querySelector("[data-dt-bulk]");
   var bulkText = root.querySelector("[data-dt-bulk-text]");
   var bulkClear = root.querySelector("[data-dt-bulk-clear]");
-  var emptyBox = root.querySelector("[data-dt-empty]");
+  var bulkExport = root.querySelector("[data-dt-bulk-export]");
   var resetBtn = root.querySelector("[data-dt-reset]");
   var sortBtns = Array.prototype.slice.call(root.querySelectorAll("[data-dt-sort]"));
   var cue = root.querySelector("[data-dt-cue]");
 
-  var selected = Object.create(null);
   var sortKey = "id";
   var sortDir = "ascending";
+  var selected = Object.create(null);
 
-  function fold(s) {
-    return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  function formatMoney(n) {
+    return "R$ " + Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function getFiltered() {
-    var q = fold(searchIn ? searchIn.value.trim() : "");
+    var q = searchIn ? searchIn.value.trim().toLowerCase() : "";
     var st = statusSel ? statusSel.value : "all";
-    return ROWS.filter(function (r) {
-      if (st !== "all" && r.status !== st) return false;
-      if (q && fold(r.id + " " + r.cliente + " " + r.statusLabel).indexOf(q) === -1) return false;
-      return true;
-    }).sort(function (a, b) {
+    var list = ROWS.filter(function (r) {
+      var matchQ = !q || r.id.toLowerCase().indexOf(q) !== -1 || r.cliente.toLowerCase().indexOf(q) !== -1;
+      var matchSt = st === "all" || r.status === st;
+      return matchQ && matchSt;
+    });
+    list.sort(function (a, b) {
       var av = a[sortKey];
       var bv = b[sortKey];
-      var cmp = typeof av === "number" ? (av - bv) : String(av).localeCompare(String(bv), "pt-BR");
+      var cmp = typeof av === "number" ? av - bv : String(av).localeCompare(String(bv), "pt-BR");
       return sortDir === "ascending" ? cmp : -cmp;
     });
-  }
-
-  function syncSelection(visibleRows) {
-    var visIds = visibleRows.map(function (r) { return r.id; });
-    var visSel = visIds.filter(function (id) { return !!selected[id]; }).length;
-    if (masterCb) {
-      masterCb.checked = visIds.length > 0 && visSel === visIds.length;
-      masterCb.indeterminate = visSel > 0 && visSel < visIds.length;
-    }
-    var totalSel = Object.keys(selected).filter(function (k) { return selected[k]; }).length;
-    if (bulkBar) bulkBar.hidden = totalSel === 0;
-    if (bulkText) bulkText.textContent = totalSel + (totalSel === 1 ? " linha selecionada" : " linhas selecionadas");
+    return list;
   }
 
   function render() {
     var rows = getFiltered();
     if (!tbody) return;
     tbody.innerHTML = "";
-    if (emptyBox) emptyBox.hidden = rows.length > 0;
+
+    if (emptyEl) emptyEl.hidden = rows.length > 0;
 
     rows.forEach(function (r) {
       var tr = document.createElement("tr");
+      var isSel = !!selected[r.id];
+      if (isSel) tr.className = "is-selected";
+
       var tdCb = document.createElement("td");
       var cb = document.createElement("input");
       cb.type = "checkbox";
-      cb.checked = !!selected[r.id];
+      cb.checked = isSel;
       cb.setAttribute("aria-label", "Selecionar " + r.id);
       cb.addEventListener("change", function () {
         if (cb.checked) selected[r.id] = true;
         else delete selected[r.id];
-        syncSelection(rows);
+        render();
       });
       tdCb.appendChild(cb);
 
       var tdId = document.createElement("td");
       tdId.textContent = r.id;
+
       var tdCli = document.createElement("td");
       tdCli.textContent = r.cliente;
+
       var tdVal = document.createElement("td");
-      tdVal.textContent = "R$ " + r.valor.toLocaleString("pt-BR");
+      tdVal.textContent = formatMoney(r.valor);
+
       var tdSt = document.createElement("td");
       var badge = document.createElement("span");
       badge.className = "dt-badge dt-badge--" + r.status;
@@ -106,18 +104,27 @@
 
     sortBtns.forEach(function (btn) {
       var th = btn.closest("th");
-      var key = btn.getAttribute("data-dt-sort");
-      if (th) th.setAttribute("aria-sort", key === sortKey ? sortDir : "none");
+      if (!th) return;
+      var k = btn.getAttribute("data-dt-sort");
+      th.setAttribute("aria-sort", k === sortKey ? sortDir : "none");
     });
 
-    syncSelection(rows);
-    if (cue) cue.textContent = rows.length ? (rows.length + " registros exibidos, ordenado por " + sortKey + " (" + sortDir + ").") : "Nenhum registro encontrado para os filtros atuais.";
+    var visSelected = rows.filter(function (r) { return !!selected[r.id]; }).length;
+    if (masterCb) {
+      masterCb.checked = rows.length > 0 && visSelected === rows.length;
+      masterCb.indeterminate = visSelected > 0 && visSelected < rows.length;
+    }
+
+    var totalSel = Object.keys(selected).length;
+    if (bulkBar) bulkBar.hidden = totalSel === 0;
+    if (bulkText) bulkText.textContent = totalSel + (totalSel === 1 ? " linha selecionada" : " linhas selecionadas");
+    if (cue) cue.textContent = rows.length + " registros exibidos" + (totalSel ? " · " + totalSel + " selecionados." : ".");
   }
 
   sortBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-dt-sort");
-      if (key === sortKey) {
+      if (sortKey === key) {
         sortDir = sortDir === "ascending" ? "descending" : "ascending";
       } else {
         sortKey = key;
@@ -148,6 +155,13 @@
     });
   }
 
+  if (bulkExport) {
+    bulkExport.addEventListener("click", function () {
+      var ids = Object.keys(selected);
+      if (cue) cue.textContent = "Lote preparado para exportação: " + ids.join(", ") + ".";
+    });
+  }
+
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
       if (searchIn) searchIn.value = "";
@@ -167,82 +181,151 @@
 
   var DATA = {
     "7d": {
-      orders: { val: "148", delta: "+12%", dir: "up", pct: 74 },
-      sla: { val: "96,4%", delta: "+1,8%", dir: "up", pct: 96 },
-      returns: { val: "2,1%", delta: "-0,4%", dir: "down", pct: 21 },
+      orders: { val: "148", delta: "+12%", dir: "up", pct: 74, pts: [24, 19, 21, 14, 12, 7, 5] },
+      sla: { val: "96,4%", delta: "+1,8%", dir: "up", pct: 96, pts: [18, 15, 16, 12, 10, 9, 6] },
+      returns: { val: "2,1%", delta: "-0,4%", dir: "down", pct: 21, pts: [10, 12, 11, 16, 17, 20, 22] },
       ring: 78,
       step: 3
     },
     "30d": {
-      orders: { val: "612", delta: "+8%", dir: "up", pct: 82 },
-      sla: { val: "94,9%", delta: "0,0%", dir: "flat", pct: 95 },
-      returns: { val: "2,6%", delta: "+0,3%", dir: "down", pct: 26 },
+      orders: { val: "612", delta: "+8%", dir: "up", pct: 82, pts: [22, 20, 16, 17, 11, 9, 6] },
+      sla: { val: "94,9%", delta: "0,0%", dir: "flat", pct: 95, pts: [14, 13, 15, 14, 12, 13, 12] },
+      returns: { val: "2,6%", delta: "+0,3%", dir: "down", pct: 26, pts: [19, 17, 18, 15, 16, 14, 13] },
       ring: 86,
       step: 3
     },
     "90d": {
-      orders: { val: "1.840", delta: "+19%", dir: "up", pct: 92 },
-      sla: { val: "97,1%", delta: "+2,4%", dir: "up", pct: 97 },
-      returns: { val: "1,7%", delta: "-1,1%", dir: "up", pct: 17 },
+      orders: { val: "1.840", delta: "+19%", dir: "up", pct: 92, pts: [25, 22, 18, 15, 10, 6, 3] },
+      sla: { val: "97,1%", delta: "+2,4%", dir: "up", pct: 97, pts: [19, 16, 13, 11, 9, 7, 4] },
+      returns: { val: "1,7%", delta: "-1,1%", dir: "up", pct: 17, pts: [8, 11, 13, 16, 19, 21, 24] },
       ring: 92,
       step: 4
     }
   };
 
+  var currentPeriod = "7d";
+  var simOffset = 0;
+  var periodsWrap = root.querySelector("[data-kp-periods]");
+  var pill = root.querySelector("[data-kp-pill]");
   var periodBtns = Array.prototype.slice.call(root.querySelectorAll("[data-kp-period]"));
+  var refreshBtn = root.querySelector("[data-kp-refresh]");
   var ringCircle = root.querySelector("[data-kp-ring]");
   var ringPct = root.querySelector("[data-kp-ring-pct]");
   var steps = Array.prototype.slice.call(root.querySelectorAll("[data-kp-step]"));
   var cue = root.querySelector("[data-kp-cue]");
-  var CIRC = 2 * Math.PI * 31;
+  var CIRC = 2 * Math.PI * 33;
 
-  if (ringCircle) {
-    ringCircle.setAttribute("stroke-dasharray", CIRC.toFixed(1));
+  function buildSparkPaths(pts) {
+    var d = pts.map(function (y, idx) {
+      var x = idx * 20;
+      return (idx === 0 ? "M" : "L") + x + " " + y;
+    }).join(" ");
+    return { line: d, area: d + " L120 28 L0 28 Z" };
   }
 
-  function applyPeriod(key) {
-    var d = DATA[key] || DATA["7d"];
-    ["orders", "sla", "returns"].forEach(function (metric) {
-      var m = d[metric];
-      var valEl = root.querySelector('[data-kp-val="' + metric + '"]');
-      var delEl = root.querySelector('[data-kp-delta="' + metric + '"]');
-      var barEl = root.querySelector('[data-kp-bar="' + metric + '"]');
-      if (valEl) valEl.textContent = m.val;
-      if (delEl) {
-        delEl.textContent = m.delta;
-        delEl.className = "kp-delta kp-delta--" + m.dir;
-      }
-      if (barEl) barEl.style.width = m.pct + "%";
-    });
-
-    if (ringCircle) {
-      var offset = CIRC * (1 - d.ring / 100);
-      ringCircle.setAttribute("stroke-dashoffset", offset.toFixed(1));
+  function movePill(btn, instant) {
+    if (!pill || !btn) return;
+    if (instant) pill.style.transition = "none";
+    pill.style.width = btn.offsetWidth + "px";
+    pill.style.height = btn.offsetHeight + "px";
+    pill.style.transform = "translate3d(" + btn.offsetLeft + "px, " + btn.offsetTop + "px, 0)";
+    if (instant) {
+      pill.getBoundingClientRect();
+      pill.style.transition = "";
     }
-    if (ringPct) ringPct.textContent = d.ring + "%";
+  }
 
-    steps.forEach(function (s) {
-      var idx = Number(s.getAttribute("data-kp-step"));
-      s.classList.toggle("is-done", idx < d.step);
-      s.classList.toggle("is-active", idx === d.step);
+  function apply(period, bump) {
+    var base = DATA[period] || DATA["7d"];
+    currentPeriod = period;
+
+    ["orders", "sla", "returns"].forEach(function (key) {
+      var item = base[key];
+      var valEl = root.querySelector('[data-kp-val="' + key + '"]');
+      var deltaEl = root.querySelector('[data-kp-delta="' + key + '"]');
+      var barEl = root.querySelector('[data-kp-bar="' + key + '"]');
+      var sparkLine = root.querySelector('[data-kp-spark="' + key + '"]');
+      var sparkArea = root.querySelector('[data-kp-spark-area="' + key + '"]');
+
+      var pct = Math.max(8, Math.min(99, item.pct + (bump ? ((simOffset % 2 === 0) ? 4 : -3) : 0)));
+      var valText = item.val;
+      if (bump && key === "orders") {
+        var rawNum = parseInt(item.val.replace(/\./g, ""), 10) + simOffset * 7;
+        valText = rawNum.toLocaleString("pt-BR");
+      }
+
+      if (valEl) valEl.textContent = valText;
+      if (deltaEl) {
+        deltaEl.textContent = item.delta;
+        deltaEl.className = "kp-delta kp-delta--" + item.dir;
+      }
+      if (barEl) barEl.style.width = pct + "%";
+
+      var pts = item.pts.map(function (y, i) {
+        if (!bump) return y;
+        var shift = ((i + simOffset) % 3) - 1;
+        return Math.max(3, Math.min(25, y + shift * 2));
+      });
+      var paths = buildSparkPaths(pts);
+      if (sparkLine) sparkLine.setAttribute("d", paths.line);
+      if (sparkArea) sparkArea.setAttribute("d", paths.area);
     });
 
-    periodBtns.forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-kp-period") === key ? "true" : "false");
+    var ringVal = Math.max(40, Math.min(98, base.ring + (bump ? ((simOffset % 2 === 0) ? 3 : -2) : 0)));
+    if (ringCircle) {
+      ringCircle.style.strokeDasharray = String(CIRC);
+      ringCircle.style.strokeDashoffset = String(CIRC * (1 - ringVal / 100));
+    }
+    if (ringPct) ringPct.textContent = ringVal + "%";
+
+    steps.forEach(function (st) {
+      var n = Number(st.getAttribute("data-kp-step"));
+      st.classList.toggle("is-done", n < base.step);
+      st.classList.toggle("is-active", n === base.step);
     });
-    if (cue) cue.textContent = "Indicadores atualizados para a janela de " + key + " (meta concluída: " + d.ring + "%).";
+
+    if (cue) {
+      cue.textContent = bump
+        ? "Leitura atualizada em tempo real para a janela de " + period + " (meta " + ringVal + "%)."
+        : "Indicadores atualizados para a janela de " + period + ".";
+    }
   }
 
   periodBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      applyPeriod(btn.getAttribute("data-kp-period") || "7d");
+      var p = btn.getAttribute("data-kp-period") || "7d";
+      periodBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      movePill(btn, false);
+      apply(p, false);
     });
   });
 
-  applyPeriod("7d");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", function () {
+      simOffset += 1;
+      refreshBtn.classList.remove("is-spinning");
+      void refreshBtn.offsetWidth;
+      refreshBtn.classList.add("is-spinning");
+      apply(currentPeriod, true);
+    });
+  }
+
+  function syncInitial() {
+    var active = periodsWrap ? periodsWrap.querySelector('[aria-pressed="true"]') : periodBtns[0];
+    movePill(active, true);
+  }
+
+  apply("7d", false);
+  requestAnimationFrame(syncInitial);
+  window.addEventListener("resize", syncInitial);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncInitial);
+  }
 })();
 
-/* --- A2-12 · Toast Messages, Notifications & Inline Alerts --- */
+/* --- A2-12 · Toasts & Alert Banners --- */
 (function () {
   "use strict";
   var root = document.querySelector('[data-pattern="toasts-notifications"]');
@@ -250,38 +333,55 @@
 
   var stack = root.querySelector("[data-tn-stack]");
   var cue = root.querySelector("[data-tn-cue]");
-  var triggers = Array.prototype.slice.call(root.querySelectorAll("[data-tn-fire]"));
-  var dismissBtns = Array.prototype.slice.call(root.querySelectorAll("[data-tn-dismiss]"));
-
-  var COPY = {
-    success: "Alterações salvas no rascunho.",
-    warning: "Conexão lenta detectada; fila local ativa.",
-    error: "Falha ao validar o lote #412.",
-    info: "Nova versão do catálogo disponível."
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MESSAGES = {
+    success: "Pedido #412 salvo e enfileirado na produção.",
+    warning: "Prazo do lote #398 vence em 2 horas.",
+    error: "Falha ao validar etiqueta — revise o código de barras.",
+    info: "Sincronização em segundo plano concluída."
   };
 
-  function spawnToast(kind) {
+  function dismissToast(el) {
+    if (!el || el.dataset.leaving) return;
+    el.dataset.leaving = "1";
+    if (reduceMotion) {
+      el.remove();
+      return;
+    }
+    el.classList.add("is-leaving");
+    setTimeout(function () { el.remove(); }, 240);
+  }
+
+  function spawnToast(type) {
     if (!stack) return;
-    var toast = document.createElement("div");
-    toast.className = "tn-toast tn-toast--" + kind;
-    toast.setAttribute("role", kind === "error" ? "alert" : "status");
-    toast.setAttribute("aria-live", kind === "error" ? "assertive" : "polite");
+    var t = document.createElement("div");
+    t.className = "tn-toast tn-toast--" + type;
+    t.setAttribute("role", type === "error" ? "alert" : "status");
 
-    var text = document.createElement("span");
-    text.textContent = COPY[kind] || "Notificação.";
+    var body = document.createElement("div");
+    body.className = "tn-toast__body";
 
-    var acts = document.createElement("div");
+    var msg = document.createElement("span");
+    msg.className = "tn-toast__msg";
+    var dot = document.createElement("span");
+    dot.className = "tn-toast__dot";
+    dot.setAttribute("aria-hidden", "true");
+    var txt = document.createElement("span");
+    txt.textContent = MESSAGES[type] || MESSAGES.info;
+    msg.appendChild(dot);
+    msg.appendChild(txt);
+
+    var acts = document.createElement("span");
     acts.className = "tn-toast__acts";
 
     var undoBtn = document.createElement("button");
     undoBtn.type = "button";
     undoBtn.className = "tn-mini";
     undoBtn.textContent = "Desfazer";
-    undoBtn.setAttribute("data-tn-undo", "");
     undoBtn.addEventListener("click", function () {
       clearTimeout(timer);
-      toast.remove();
-      if (cue) cue.textContent = "Ação desfeita a partir do toast (" + kind + ").";
+      dismissToast(t);
+      if (cue) cue.textContent = "Ação do toast («" + type + "») desfeita.";
     });
 
     var closeBtn = document.createElement("button");
@@ -290,52 +390,58 @@
     closeBtn.textContent = "Fechar";
     closeBtn.addEventListener("click", function () {
       clearTimeout(timer);
-      toast.remove();
+      dismissToast(t);
     });
 
     acts.appendChild(undoBtn);
     acts.appendChild(closeBtn);
-    toast.appendChild(text);
-    toast.appendChild(acts);
-    stack.prepend(toast);
+    body.appendChild(msg);
+    body.appendChild(acts);
+    t.appendChild(body);
 
-    var remaining = 5000;
+    var timerBar = document.createElement("div");
+    timerBar.className = "tn-toast__timer";
+    timerBar.setAttribute("aria-hidden", "true");
+    t.appendChild(timerBar);
+
+    var remaining = 4500;
     var startedAt = Date.now();
-    var timer = setTimeout(function () { toast.remove(); }, remaining);
+    var timer = setTimeout(function () { dismissToast(t); }, remaining);
 
     function pause() {
       clearTimeout(timer);
-      remaining = Math.max(800, remaining - (Date.now() - startedAt));
+      remaining = Math.max(400, remaining - (Date.now() - startedAt));
     }
     function resume() {
       startedAt = Date.now();
-      timer = setTimeout(function () { toast.remove(); }, remaining);
+      timer = setTimeout(function () { dismissToast(t); }, remaining);
     }
 
-    toast.addEventListener("mouseenter", pause);
-    toast.addEventListener("focusin", pause);
-    toast.addEventListener("mouseleave", resume);
-    toast.addEventListener("focusout", resume);
+    t.addEventListener("mouseenter", pause);
+    t.addEventListener("mouseleave", resume);
+    t.addEventListener("focusin", pause);
+    t.addEventListener("focusout", resume);
 
-    if (cue) cue.textContent = "Toast disparado (" + kind + "): " + text.textContent;
+    stack.prepend(t);
+    if (cue) cue.textContent = "Toast disparado (" + type + "): " + (MESSAGES[type] || "");
   }
 
-  triggers.forEach(function (btn) {
+  root.querySelectorAll("[data-tn-fire]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       spawnToast(btn.getAttribute("data-tn-fire") || "info");
     });
   });
 
-  dismissBtns.forEach(function (btn) {
+  root.querySelectorAll("[data-tn-dismiss]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var box = btn.closest(".tn-alert");
-      if (box) box.hidden = true;
-      if (cue) cue.textContent = "Alerta inline dispensado.";
+      var banner = btn.closest(".tn-alert");
+      if (banner) banner.remove();
+      if (cue) cue.textContent = "Banner de alerta dispensado.";
     });
   });
 })();
 
-/* --- A2-13 · Resizable Panels & Keyboard Shortcuts --- */
+/* --- A2-13 · Resizable Panels (Split View) --- */
 (function () {
   "use strict";
   var root = document.querySelector('[data-pattern="resizable-panels"]');
@@ -345,70 +451,83 @@
   var handle = root.querySelector("[data-rp-handle]");
   var leftOut = root.querySelector("[data-rp-left-out]");
   var rightOut = root.querySelector("[data-rp-right-out]");
+  var presets = Array.prototype.slice.call(root.querySelectorAll("[data-rp-preset]"));
   var cue = root.querySelector("[data-rp-cue]");
-
   var MIN = 22;
   var MAX = 78;
   var pct = 50;
-  var dragging = false;
 
-  function applyPct(next, announceMsg) {
+  function setPct(next, smooth) {
     pct = Math.max(MIN, Math.min(MAX, Math.round(next)));
-    if (split) split.style.setProperty("--rp-left", pct + "%");
+    if (split) {
+      split.classList.toggle("is-smooth", !!smooth);
+      split.style.setProperty("--rp-left", pct + "%");
+    }
     if (handle) handle.setAttribute("aria-valuenow", String(pct));
     if (leftOut) leftOut.textContent = pct + "%";
     if (rightOut) rightOut.textContent = (100 - pct) + "%";
-    if (cue && announceMsg) cue.textContent = announceMsg;
+    presets.forEach(function (b) {
+      var v = Number(b.getAttribute("data-rp-preset"));
+      b.setAttribute("aria-pressed", v === pct ? "true" : "false");
+    });
+    if (cue) cue.textContent = "Proporção atual: " + pct + "% / " + (100 - pct) + "%.";
   }
 
+  presets.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = Number(btn.getAttribute("data-rp-preset")) || 50;
+      setPct(target, true);
+    });
+  });
+
   if (handle && split) {
+    var dragging = false;
+
     handle.addEventListener("pointerdown", function (ev) {
       dragging = true;
       handle.classList.add("is-dragging");
       if (handle.setPointerCapture) handle.setPointerCapture(ev.pointerId);
+      split.classList.remove("is-smooth");
     });
 
     handle.addEventListener("pointermove", function (ev) {
       if (!dragging) return;
       var rect = split.getBoundingClientRect();
       if (!rect.width) return;
-      var ratio = ((ev.clientX - rect.left) / rect.width) * 100;
-      applyPct(ratio, "Divisória ajustada para " + Math.round(Math.max(MIN, Math.min(MAX, ratio))) + "% / " + (100 - Math.round(Math.max(MIN, Math.min(MAX, ratio)))) + "%.");
+      var rel = ((ev.clientX - rect.left) / rect.width) * 100;
+      setPct(rel, false);
     });
 
-    function stopDrag() {
+    function endDrag() {
       if (!dragging) return;
       dragging = false;
       handle.classList.remove("is-dragging");
     }
 
-    handle.addEventListener("pointerup", stopDrag);
-    handle.addEventListener("pointercancel", stopDrag);
-
-    handle.addEventListener("dblclick", function () {
-      applyPct(50, "Proporção resetada para 50% / 50% via duplo clique.");
-    });
+    handle.addEventListener("pointerup", endDrag);
+    handle.addEventListener("pointercancel", endDrag);
+    handle.addEventListener("dblclick", function () { setPct(50, true); });
 
     handle.addEventListener("keydown", function (ev) {
       var step = ev.shiftKey ? 10 : 4;
-      if (ev.key === "ArrowRight") {
+      if (ev.key === "ArrowLeft") {
         ev.preventDefault();
-        applyPct(pct + step, "Painel esquerdo ampliado para " + Math.min(MAX, pct + step) + "%.");
-      } else if (ev.key === "ArrowLeft") {
+        setPct(pct - step, true);
+      } else if (ev.key === "ArrowRight") {
         ev.preventDefault();
-        applyPct(pct - step, "Painel esquerdo reduzido para " + Math.max(MIN, pct - step) + "%.");
+        setPct(pct + step, true);
       } else if (ev.key === "Home") {
         ev.preventDefault();
-        applyPct(MIN, "Painel esquerdo no mínimo (" + MIN + "%).");
+        setPct(MIN, true);
       } else if (ev.key === "End") {
         ev.preventDefault();
-        applyPct(MAX, "Painel esquerdo no máximo (" + MAX + "%).");
+        setPct(MAX, true);
       } else if (ev.key === "Enter" || ev.key === "0") {
         ev.preventDefault();
-        applyPct(50, "Proporção resetada para 50% / 50%.");
+        setPct(50, true);
       }
     });
   }
 
-  applyPct(50, "");
+  setPct(50, false);
 })();

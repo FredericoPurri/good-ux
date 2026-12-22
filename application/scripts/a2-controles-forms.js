@@ -1,6 +1,6 @@
 /* ============================================================
    ATELIER · APPLICATION A2 — Controles & Formulários (A2-01 .. A2-05)
-   Scripts 100% isolados por [data-pattern="<id>"], sem chamadas de rede, sem ES Modules.
+   Scripts 100% isolados por [data-pattern="<id>"], offline em file://.
    ============================================================ */
 
 /* --- A2-01 · Buttons & Button Groups --- */
@@ -11,8 +11,11 @@
 
   var cue = root.querySelector("[data-bg-cue]");
   var loadBtn = root.querySelector("[data-bg-loading]");
-  var toolbar = root.querySelector('[role="toolbar"]');
+  var toolbar = root.querySelector("[data-bg-toolbar]");
+  var pill = root.querySelector("[data-bg-pill]");
   var segs = toolbar ? Array.prototype.slice.call(toolbar.querySelectorAll("[data-bg-seg]")) : [];
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var loadTimers = [];
 
   function announce(msg) {
     if (cue) cue.textContent = msg;
@@ -20,33 +23,82 @@
 
   root.querySelectorAll("[data-bg-action]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      announce("Ação acionada: " + btn.getAttribute("data-bg-action") + ".");
+      var act = btn.getAttribute("data-bg-action") || "Ação";
+      if (btn.classList.contains("bg-btn--icon")) {
+        var starred = btn.classList.toggle("is-starred");
+        btn.setAttribute("aria-pressed", starred ? "true" : "false");
+        announce(starred ? "Item marcado como favorito." : "Item removido dos favoritos.");
+        return;
+      }
+      announce("Ação acionada: " + act + ".");
     });
   });
 
   if (loadBtn) {
+    var label = loadBtn.querySelector("[data-bg-loading-label]");
+    function clearTimers() {
+      loadTimers.forEach(function (t) { clearTimeout(t); });
+      loadTimers = [];
+    }
     loadBtn.addEventListener("click", function () {
-      var loading = loadBtn.classList.toggle("is-loading");
-      loadBtn.setAttribute("aria-busy", loading ? "true" : "false");
-      var label = loadBtn.querySelector("[data-bg-loading-label]");
-      if (label) label.textContent = loading ? "Salvando..." : "Salvar alterações";
-      announce(loading ? "Botão em estado de carregamento (aria-busy=true)." : "Carregamento concluído.");
+      if (loadBtn.classList.contains("is-loading")) {
+        clearTimers();
+        loadBtn.classList.remove("is-loading", "is-done");
+        loadBtn.setAttribute("aria-busy", "false");
+        if (label) label.textContent = "Salvar alterações";
+        announce("Salvamento cancelado.");
+        return;
+      }
+      clearTimers();
+      loadBtn.classList.remove("is-done");
+      loadBtn.classList.add("is-loading");
+      loadBtn.setAttribute("aria-busy", "true");
+      if (label) label.textContent = "Salvando...";
+      announce("Salvando alterações (aria-busy=true)...");
+
+      var t1 = setTimeout(function () {
+        loadBtn.classList.remove("is-loading");
+        loadBtn.classList.add("is-done");
+        loadBtn.setAttribute("aria-busy", "false");
+        if (label) label.textContent = "Salvo!";
+        announce("Alterações salvas com confirmação visual.");
+
+        var t2 = setTimeout(function () {
+          loadBtn.classList.remove("is-done");
+          if (label) label.textContent = "Salvar alterações";
+        }, reduceMotion ? 900 : 1800);
+        loadTimers.push(t2);
+      }, reduceMotion ? 250 : 850);
+      loadTimers.push(t1);
     });
   }
 
+  function movePill(btn, instant) {
+    if (!pill || !btn) return;
+    if (instant) pill.style.transition = "none";
+    pill.style.width = btn.offsetWidth + "px";
+    pill.style.height = btn.offsetHeight + "px";
+    pill.style.transform = "translate3d(" + btn.offsetLeft + "px, " + btn.offsetTop + "px, 0)";
+    if (instant) {
+      pill.getBoundingClientRect();
+      pill.style.transition = "";
+    }
+  }
+
   if (toolbar && segs.length) {
-    function activateSeg(btn) {
+    function activateSeg(btn, silent) {
       segs.forEach(function (item) {
         var on = item === btn;
         item.setAttribute("aria-pressed", on ? "true" : "false");
         item.tabIndex = on ? 0 : -1;
       });
-      announce("Alinhamento/visão ativa na barra: " + btn.textContent.trim() + ".");
+      movePill(btn, false);
+      if (!silent) announce("Visão ativa na barra: " + btn.textContent.trim() + ".");
     }
 
     segs.forEach(function (btn, idx) {
       btn.addEventListener("click", function () {
-        activateSeg(btn);
+        activateSeg(btn, false);
       });
       btn.addEventListener("keydown", function (ev) {
         var next = -1;
@@ -57,10 +109,21 @@
         if (next >= 0) {
           ev.preventDefault();
           segs[next].focus();
-          activateSeg(segs[next]);
+          activateSeg(segs[next], false);
         }
       });
     });
+
+    function syncInitialPill() {
+      var active = toolbar.querySelector('[data-bg-seg][aria-pressed="true"]') || segs[0];
+      movePill(active, true);
+    }
+
+    requestAnimationFrame(syncInitialPill);
+    window.addEventListener("resize", syncInitialPill);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncInitialPill);
+    }
   }
 })();
 
@@ -83,7 +146,7 @@
     if (cue) cue.textContent = msg;
   }
 
-  function syncParent() {
+  function syncParent(silent) {
     if (!parentBox) return;
     var checkedCount = childBoxes.filter(function (b) { return b.checked; }).length;
     if (checkedCount === 0) {
@@ -99,29 +162,39 @@
       parentBox.indeterminate = true;
       parentBox.setAttribute("aria-checked", "mixed");
     }
-    announce("Permissões selecionadas: " + checkedCount + " de " + childBoxes.length + (parentBox.indeterminate ? " (estado indeterminado)." : "."));
+    if (!silent) {
+      announce("Permissões selecionadas: " + checkedCount + " de " + childBoxes.length + (parentBox.indeterminate ? " (estado indeterminado)." : "."));
+    }
   }
 
   if (parentBox) {
     parentBox.addEventListener("change", function () {
       var target = parentBox.checked;
       childBoxes.forEach(function (b) { b.checked = target; });
-      syncParent();
+      syncParent(false);
     });
   }
 
   childBoxes.forEach(function (b) {
-    b.addEventListener("change", syncParent);
+    b.addEventListener("change", function () { syncParent(false); });
   });
 
-  // Inicializa estado indeterminado real (2 de 3 marcados no HTML)
-  syncParent();
+  syncParent(true);
+
+  function syncRadios() {
+    radios.forEach(function (r) {
+      var card = r.closest(".cc-radio");
+      if (card) card.classList.toggle("is-selected", r.checked);
+    });
+  }
 
   radios.forEach(function (r) {
     r.addEventListener("change", function () {
-      if (r.checked) announce("Plano selecionado: " + r.value + ".");
+      syncRadios();
+      if (r.checked) announce("Prioridade selecionada: " + r.value + ".");
     });
   });
+  syncRadios();
 
   function syncRange(source) {
     if (!minInput || !maxInput) return;
@@ -165,21 +238,22 @@
   if (!root) return;
 
   var cue = root.querySelector("[data-fm-cue]");
-  var cpfInput = root.querySelector("[data-fm-cpf]");
-  var phoneInput = root.querySelector("[data-fm-phone]");
-  var moneyInput = root.querySelector("[data-fm-money]");
-  var notesInput = root.querySelector("[data-fm-notes]");
-  var counter = root.querySelector("[data-fm-counter]");
-  var stateBtns = Array.prototype.slice.call(root.querySelectorAll("[data-fm-demo-state]"));
-  var cpfField = cpfInput ? cpfInput.closest(".fm-field") : null;
+  var cpfIn = root.querySelector("[data-fm-cpf]");
   var cpfHelp = root.querySelector("[data-fm-cpf-help]");
+  var phoneIn = root.querySelector("[data-fm-phone]");
+  var moneyIn = root.querySelector("[data-fm-money]");
+  var dateIn = root.querySelector("[data-fm-date]");
+  var dateHelp = root.querySelector("[data-fm-date-help]");
+  var notesIn = root.querySelector("[data-fm-notes]");
+  var counter = root.querySelector("[data-fm-counter]");
+  var demoBtns = Array.prototype.slice.call(root.querySelectorAll("[data-fm-demo-state]"));
 
-  function digits(str) {
-    return String(str || "").replace(/D/g, "");
+  function onlyDigits(s) {
+    return String(s || "").replace(/\D+/g, "");
   }
 
   function formatCPF(raw) {
-    var d = digits(raw).slice(0, 11);
+    var d = onlyDigits(raw).slice(0, 11);
     if (d.length <= 3) return d;
     if (d.length <= 6) return d.slice(0, 3) + "." + d.slice(3);
     if (d.length <= 9) return d.slice(0, 3) + "." + d.slice(3, 6) + "." + d.slice(6);
@@ -187,85 +261,147 @@
   }
 
   function formatPhone(raw) {
-    var d = digits(raw).slice(0, 11);
-    if (!d) return "";
+    var d = onlyDigits(raw).slice(0, 11);
+    if (d.length === 0) return "";
     if (d.length <= 2) return "(" + d;
     if (d.length <= 7) return "(" + d.slice(0, 2) + ") " + d.slice(2);
     return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
   }
 
-  function formatMoney(raw) {
-    var d = digits(raw).slice(0, 9);
-    if (!d) return "R$ 0,00";
-    var num = parseInt(d, 10) / 100;
-    var parts = num.toFixed(2).split(".");
-    var intPart = parts[0].replace(/B(?=(d{3})+(?!d))/g, ".");
-    return "R$ " + intPart + "," + parts[1];
+  function formatBRL(raw) {
+    var d = onlyDigits(raw).slice(0, 11);
+    var cents = d ? parseInt(d, 10) : 0;
+    var reais = (cents / 100).toFixed(2).replace(".", ",");
+    var parts = reais.split(",");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return "R$ " + parts[0] + "," + parts[1];
   }
 
-  function applyCpfState(mode) {
-    if (!cpfField || !cpfInput || !cpfHelp) return;
-    cpfField.classList.remove("is-focus", "is-error", "is-success");
-    cpfInput.removeAttribute("aria-invalid");
-    if (mode === "focus") {
-      cpfField.classList.add("is-focus");
-      cpfHelp.textContent = "Digite apenas números; a pontuação é inserida automaticamente.";
-    } else if (mode === "error") {
-      cpfField.classList.add("is-error");
-      cpfInput.setAttribute("aria-invalid", "true");
-      cpfHelp.textContent = "CPF incompleto: informe os 11 dígitos no formato 000.000.000-00.";
-    } else if (mode === "success") {
-      cpfField.classList.add("is-success");
-      cpfHelp.textContent = "CPF com 11 dígitos validado e pronto para envio.";
-    } else {
-      cpfHelp.textContent = "Formato esperado: 000.000.000-00.";
+  function formatDate(raw) {
+    var d = onlyDigits(raw).slice(0, 8);
+    if (d.length <= 2) return d;
+    if (d.length <= 4) return d.slice(0, 2) + "/" + d.slice(2);
+    return d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4);
+  }
+
+  function triggerShake(el) {
+    if (!el) return;
+    el.classList.remove("is-shaking");
+    void el.offsetWidth;
+    el.classList.add("is-shaking");
+  }
+
+  function setCpfState(state, message) {
+    if (!cpfIn || !cpfHelp) return;
+    cpfIn.classList.remove("is-focus-demo", "is-error", "is-success");
+    cpfHelp.classList.remove("is-error", "is-success");
+    cpfIn.removeAttribute("aria-invalid");
+    if (state === "focus") {
+      cpfIn.classList.add("is-focus-demo");
+    } else if (state === "error") {
+      cpfIn.classList.add("is-error");
+      cpfHelp.classList.add("is-error");
+      cpfIn.setAttribute("aria-invalid", "true");
+      triggerShake(cpfIn);
+    } else if (state === "success") {
+      cpfIn.classList.add("is-success");
+      cpfHelp.classList.add("is-success");
     }
-    stateBtns.forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-fm-demo-state") === mode ? "true" : "false");
-    });
-    if (cue) cue.textContent = "Estado de validação do CPF: " + mode + ".";
+    if (message) cpfHelp.textContent = message;
   }
 
-  if (cpfInput) {
-    cpfInput.addEventListener("input", function () {
-      cpfInput.value = formatCPF(cpfInput.value);
-      var len = digits(cpfInput.value).length;
-      if (len === 0) applyCpfState("neutral");
-      else if (len < 11) applyCpfState("error");
-      else applyCpfState("success");
-    });
-  }
-
-  if (phoneInput) {
-    phoneInput.addEventListener("input", function () {
-      phoneInput.value = formatPhone(phoneInput.value);
-      if (cue) cue.textContent = "Telefone formatado: " + (phoneInput.value || "vazio") + ".";
-    });
-  }
-
-  if (moneyInput) {
-    moneyInput.addEventListener("input", function () {
-      moneyInput.value = formatMoney(moneyInput.value);
-      if (cue) cue.textContent = "Valor monetário formatado: " + moneyInput.value + ".";
-    });
-  }
-
-  if (notesInput && counter) {
-    var maxLen = Number(notesInput.getAttribute("maxlength")) || 160;
-    notesInput.addEventListener("input", function () {
-      counter.textContent = notesInput.value.length + "/" + maxLen;
-    });
-  }
-
-  stateBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var mode = btn.getAttribute("data-fm-demo-state") || "neutral";
-      if (mode === "success" && cpfInput && digits(cpfInput.value).length < 11) {
-        cpfInput.value = "123.456.789-01";
-      } else if (mode === "error" && cpfInput && digits(cpfInput.value).length === 11) {
-        cpfInput.value = "123.456";
+  if (cpfIn) {
+    cpfIn.addEventListener("input", function () {
+      cpfIn.value = formatCPF(cpfIn.value);
+      var d = onlyDigits(cpfIn.value);
+      if (d.length === 0) {
+        setCpfState("neutral", "Formato esperado: 000.000.000-00.");
+      } else if (d.length < 11) {
+        setCpfState("error", "Faltam " + (11 - d.length) + " dígitos para completar o CPF.");
+      } else {
+        setCpfState("success", "CPF completo e formatado.");
       }
-      applyCpfState(mode);
+      if (cue) cue.textContent = "CPF formatado: " + (cpfIn.value || "vazio") + ".";
+    });
+  }
+
+  if (phoneIn) {
+    phoneIn.addEventListener("input", function () {
+      phoneIn.value = formatPhone(phoneIn.value);
+      var d = onlyDigits(phoneIn.value);
+      phoneIn.classList.toggle("is-success", d.length === 11);
+      phoneIn.classList.toggle("is-error", d.length > 0 && d.length < 10);
+      if (cue) cue.textContent = "Telefone formatado: " + (phoneIn.value || "vazio") + ".";
+    });
+  }
+
+  if (moneyIn) {
+    moneyIn.addEventListener("input", function () {
+      moneyIn.value = formatBRL(moneyIn.value);
+      var d = onlyDigits(moneyIn.value);
+      moneyIn.classList.toggle("is-success", parseInt(d || "0", 10) > 0);
+      if (cue) cue.textContent = "Valor formatado: " + moneyIn.value + ".";
+    });
+  }
+
+  if (dateIn) {
+    dateIn.addEventListener("input", function () {
+      dateIn.value = formatDate(dateIn.value);
+      var d = onlyDigits(dateIn.value);
+      dateIn.classList.remove("is-error", "is-success");
+      if (dateHelp) dateHelp.classList.remove("is-error", "is-success");
+      if (d.length === 8) {
+        var day = parseInt(d.slice(0, 2), 10);
+        var mon = parseInt(d.slice(2, 4), 10);
+        var yr = parseInt(d.slice(4, 8), 10);
+        var ok = day >= 1 && day <= 31 && mon >= 1 && mon <= 12 && yr >= 1900 && yr <= 2100;
+        if (ok) {
+          dateIn.classList.add("is-success");
+          if (dateHelp) {
+            dateHelp.classList.add("is-success");
+            dateHelp.textContent = "Data válida: " + dateIn.value + ".";
+          }
+        } else {
+          dateIn.classList.add("is-error");
+          triggerShake(dateIn);
+          if (dateHelp) {
+            dateHelp.classList.add("is-error");
+            dateHelp.textContent = "Data inválida. Use dia 01–31 e mês 01–12.";
+          }
+        }
+      } else if (dateHelp) {
+        dateHelp.textContent = "Valida dia e mês ao completar 8 dígitos.";
+      }
+      if (cue) cue.textContent = "Data: " + (dateIn.value || "vazia") + ".";
+    });
+  }
+
+  if (notesIn && counter) {
+    var max = Number(notesIn.getAttribute("maxlength")) || 160;
+    notesIn.addEventListener("input", function () {
+      var len = notesIn.value.length;
+      counter.textContent = len + "/" + max;
+      counter.classList.toggle("is-near", len >= max - 25);
+    });
+  }
+
+  demoBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var st = btn.getAttribute("data-fm-demo-state");
+      demoBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      if (st === "neutral") {
+        setCpfState("neutral", "Formato esperado: 000.000.000-00.");
+      } else if (st === "focus") {
+        setCpfState("focus", "Campo focado com anel luminoso de contraste.");
+      } else if (st === "error") {
+        setCpfState("error", "CPF incompleto — informe os 11 dígitos.");
+      } else if (st === "success") {
+        if (cpfIn && !cpfIn.value) cpfIn.value = "123.456.789-00";
+        setCpfState("success", "Documento validado com visto de confirmação.");
+      }
+      if (cue) cue.textContent = "Estado demonstrado no campo CPF: " + st + ".";
     });
   });
 })();
@@ -279,15 +415,15 @@
   var step = 1;
   var total = 3;
   var panes = Array.prototype.slice.call(root.querySelectorAll("[data-ms-pane]"));
-  var inds = Array.prototype.slice.call(root.querySelectorAll("[data-ms-ind]"));
+  var indicators = Array.prototype.slice.call(root.querySelectorAll("[data-ms-ind]"));
   var bar = root.querySelector("[data-ms-bar]");
   var prevBtn = root.querySelector("[data-ms-prev]");
   var nextBtn = root.querySelector("[data-ms-next]");
   var submitBtn = root.querySelector("[data-ms-submit]");
-  var doneBox = root.querySelector("[data-ms-done]");
   var resetBtn = root.querySelector("[data-ms-reset]");
-  var actionsRow = root.querySelector("[data-ms-actions]");
-  var errBox = root.querySelector("[data-ms-err]");
+  var doneBox = root.querySelector("[data-ms-done]");
+  var actionsBar = root.querySelector("[data-ms-actions]");
+  var errEl = root.querySelector("[data-ms-err]");
   var cue = root.querySelector("[data-ms-cue]");
 
   var nameIn = root.querySelector("[data-ms-name]");
@@ -295,83 +431,82 @@
   var teamIn = root.querySelector("[data-ms-team]");
   var roleIn = root.querySelector("[data-ms-role]");
 
+  function validateStep(n) {
+    if (n === 1) {
+      var name = nameIn ? nameIn.value.trim() : "";
+      var email = emailIn ? emailIn.value.trim() : "";
+      if (name.length < 2) return "Informe o nome completo (mínimo 2 caracteres).";
+      if (!email || email.indexOf("@") < 1 || email.indexOf(".") < 0) return "Informe um e-mail corporativo válido.";
+    }
+    if (n === 2) {
+      var team = teamIn ? teamIn.value.trim() : "";
+      if (team.length < 2) return "Informe a equipe ou unidade de trabalho.";
+    }
+    return "";
+  }
+
   function updateSummary() {
     var map = {
-      name: nameIn ? nameIn.value.trim() : "",
-      email: emailIn ? emailIn.value.trim() : "",
-      team: teamIn ? teamIn.value.trim() : "",
-      role: roleIn ? roleIn.value : ""
+      name: nameIn ? nameIn.value.trim() : "—",
+      email: emailIn ? emailIn.value.trim() : "—",
+      team: teamIn ? teamIn.value.trim() : "—",
+      role: roleIn ? roleIn.value : "—"
     };
     Object.keys(map).forEach(function (k) {
-      var el = root.querySelector('[data-ms-out="' + k + '"]');
-      if (el) el.textContent = map[k] || "—";
+      var out = root.querySelector('[data-ms-out="' + k + '"]');
+      if (out) out.textContent = map[k] || "—";
     });
   }
 
-  function render() {
+  function render(direction) {
     panes.forEach(function (p) {
-      var pNum = Number(p.getAttribute("data-ms-pane"));
-      p.hidden = pNum !== step;
+      var n = Number(p.getAttribute("data-ms-pane"));
+      var active = n === step;
+      p.hidden = !active;
+      p.classList.remove("is-enter-next", "is-enter-prev");
+      if (active && direction) {
+        void p.offsetWidth;
+        p.classList.add(direction > 0 ? "is-enter-next" : "is-enter-prev");
+      }
     });
-    inds.forEach(function (ind) {
-      var iNum = Number(ind.getAttribute("data-ms-ind"));
-      ind.classList.toggle("is-active", iNum === step);
-      ind.classList.toggle("is-done", iNum < step);
-      if (iNum === step) ind.setAttribute("aria-current", "step");
+    indicators.forEach(function (ind) {
+      var n = Number(ind.getAttribute("data-ms-ind"));
+      ind.classList.toggle("is-active", n === step);
+      ind.classList.toggle("is-done", n < step);
+      if (n === step) ind.setAttribute("aria-current", "step");
       else ind.removeAttribute("aria-current");
     });
     if (bar) bar.style.width = ((step / total) * 100) + "%";
     if (prevBtn) prevBtn.disabled = step === 1;
     if (nextBtn) nextBtn.hidden = step === total;
     if (submitBtn) submitBtn.hidden = step !== total;
-    if (step === total) updateSummary();
+    if (doneBox) doneBox.hidden = true;
+    if (actionsBar) actionsBar.hidden = false;
+    if (step === 3) updateSummary();
+    if (errEl) errEl.textContent = "";
     if (cue) cue.textContent = "Etapa " + step + " de " + total + ".";
-  }
-
-  function validateStep(n) {
-    if (errBox) errBox.textContent = "";
-    [nameIn, emailIn, teamIn].forEach(function (el) {
-      if (el) el.removeAttribute("aria-invalid");
-    });
-    if (n === 1) {
-      if (!nameIn || !nameIn.value.trim()) {
-        if (nameIn) { nameIn.setAttribute("aria-invalid", "true"); nameIn.focus(); }
-        if (errBox) errBox.textContent = "Informe seu nome completo para avançar.";
-        return false;
-      }
-      var mail = emailIn ? emailIn.value.trim() : "";
-      if (!mail || mail.indexOf("@") === -1 || mail.indexOf(".") === -1) {
-        if (emailIn) { emailIn.setAttribute("aria-invalid", "true"); emailIn.focus(); }
-        if (errBox) errBox.textContent = "Informe um e-mail válido para avançar.";
-        return false;
-      }
-    }
-    if (n === 2) {
-      if (!teamIn || !teamIn.value.trim()) {
-        if (teamIn) { teamIn.setAttribute("aria-invalid", "true"); teamIn.focus(); }
-        if (errBox) errBox.textContent = "Informe o nome da equipe ou projeto.";
-        return false;
-      }
-    }
-    return true;
   }
 
   if (nextBtn) {
     nextBtn.addEventListener("click", function () {
-      if (!validateStep(step)) return;
+      var problem = validateStep(step);
+      if (problem) {
+        if (errEl) errEl.textContent = problem;
+        if (cue) cue.textContent = "Validação impediu avanço: " + problem;
+        return;
+      }
       if (step < total) {
         step += 1;
-        render();
+        render(1);
       }
     });
   }
 
   if (prevBtn) {
     prevBtn.addEventListener("click", function () {
-      if (errBox) errBox.textContent = "";
       if (step > 1) {
         step -= 1;
-        render();
+        render(-1);
       }
     });
   }
@@ -380,32 +515,26 @@
     submitBtn.addEventListener("click", function () {
       updateSummary();
       panes.forEach(function (p) { p.hidden = true; });
-      if (actionsRow) actionsRow.hidden = true;
-      if (doneBox) doneBox.hidden = false;
-      inds.forEach(function (ind) {
+      indicators.forEach(function (ind) {
         ind.classList.remove("is-active");
         ind.classList.add("is-done");
         ind.removeAttribute("aria-current");
       });
       if (bar) bar.style.width = "100%";
-      if (cue) cue.textContent = "Cadastro multi-etapas confirmado com sucesso.";
+      if (actionsBar) actionsBar.hidden = true;
+      if (doneBox) doneBox.hidden = false;
+      if (cue) cue.textContent = "Cadastro multi-etapas concluído com sucesso.";
     });
   }
 
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
       step = 1;
-      if (nameIn) nameIn.value = "";
-      if (emailIn) emailIn.value = "";
-      if (teamIn) teamIn.value = "";
-      if (errBox) errBox.textContent = "";
-      if (doneBox) doneBox.hidden = true;
-      if (actionsRow) actionsRow.hidden = false;
-      render();
+      render(-1);
     });
   }
 
-  render();
+  render(0);
 })();
 
 /* --- A2-05 · File Upload (Drag & Drop) --- */
@@ -414,17 +543,15 @@
   var root = document.querySelector('[data-pattern="file-upload"]');
   if (!root) return;
 
-  var dropZone = root.querySelector("[data-fu-drop]");
-  var fileInput = root.querySelector("[data-fu-input]");
-  var listEl = root.querySelector("[data-fu-list]");
+  var drop = root.querySelector("[data-fu-drop]");
+  var input = root.querySelector("[data-fu-input]");
+  var list = root.querySelector("[data-fu-list]");
   var cue = root.querySelector("[data-fu-cue]");
   var simValid = root.querySelector("[data-fu-sim-valid]");
   var simInvalid = root.querySelector("[data-fu-sim-invalid]");
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ALLOWED = ["pdf", "png", "jpg", "jpeg", "svg", "csv"];
   var MAX_BYTES = 5 * 1024 * 1024;
-  var seq = 0;
 
   function formatSize(bytes) {
     if (bytes < 1024) return bytes + " B";
@@ -432,128 +559,116 @@
     return (bytes / (1024 * 1024)).toFixed(2) + " MB";
   }
 
-  function extOf(name) {
-    var parts = String(name || "").toLowerCase().split(".");
-    return parts.length > 1 ? parts[parts.length - 1] : "";
-  }
-
   function addEntry(name, size) {
-    if (!listEl) return;
-    seq += 1;
-    var ext = extOf(name);
-    var errMsg = "";
-    if (ALLOWED.indexOf(ext) === -1) {
-      errMsg = "Tipo não permitido (." + (ext || "?") + "). Aceitos: PDF, PNG, JPG, SVG, CSV.";
-    } else if (size > MAX_BYTES) {
-      errMsg = "Arquivo acima do limite de 5 MB (" + formatSize(size) + ").";
-    }
+    if (!list) return;
+    var ext = (name.split(".").pop() || "").toLowerCase();
+    var invalidReason = "";
+    if (ALLOWED.indexOf(ext) === -1) invalidReason = "Tipo ." + ext + " não permitido";
+    else if (size > MAX_BYTES) invalidReason = "Excede limite de 5 MB";
 
     var li = document.createElement("li");
-    li.className = "fu-item" + (errMsg ? " is-error" : "");
-    li.setAttribute("data-fu-item", String(seq));
+    li.className = "fu-item" + (invalidReason ? " is-invalid" : "");
 
-    var info = document.createElement("div");
-    var title = document.createElement("div");
-    title.className = "fu-item__name";
-    title.textContent = name;
-    var meta = document.createElement("div");
+    var row = document.createElement("div");
+    row.className = "fu-item__row";
+
+    var nameEl = document.createElement("span");
+    nameEl.className = "fu-item__name";
+    nameEl.textContent = name;
+
+    var meta = document.createElement("span");
     meta.className = "fu-item__meta";
-    meta.textContent = errMsg ? errMsg : (formatSize(size) + " · Enviando...");
-    info.appendChild(title);
-    info.appendChild(meta);
+    meta.textContent = invalidReason ? invalidReason : formatSize(size) + " · 0%";
 
-    var removeBtn = document.createElement("button");
-    removeBtn.type = "button";
-    removeBtn.className = "fu-remove";
-    removeBtn.textContent = "Remover";
-    removeBtn.setAttribute("aria-label", "Remover " + name);
-    removeBtn.addEventListener("click", function () {
-      li.remove();
+    var rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "fu-item__rm";
+    rm.textContent = "Remover";
+    rm.setAttribute("aria-label", "Remover " + name);
+    rm.addEventListener("click", function () {
+      if (reduceMotion) {
+        li.remove();
+      } else {
+        li.classList.add("is-leaving");
+        setTimeout(function () { li.remove(); }, 230);
+      }
       if (cue) cue.textContent = "Arquivo removido: " + name + ".";
     });
 
-    li.appendChild(info);
-    li.appendChild(removeBtn);
+    row.appendChild(nameEl);
+    row.appendChild(meta);
+    row.appendChild(rm);
+    li.appendChild(row);
 
-    if (!errMsg) {
+    if (!invalidReason) {
       var bar = document.createElement("div");
-      bar.className = "fu-bar";
-      bar.setAttribute("role", "progressbar");
-      bar.setAttribute("aria-valuemin", "0");
-      bar.setAttribute("aria-valuemax", "100");
-      bar.setAttribute("aria-valuenow", "0");
+      bar.className = "fu-item__bar";
       var fill = document.createElement("div");
-      fill.className = "fu-bar__fill";
+      fill.className = "fu-item__fill";
       bar.appendChild(fill);
       li.appendChild(bar);
 
-      if (reduced.matches) {
-        fill.style.width = "100%";
-        bar.setAttribute("aria-valuenow", "100");
-        li.classList.add("is-done");
-        meta.textContent = formatSize(size) + " · Concluído";
-      } else {
-        var pct = 0;
-        var timer = setInterval(function () {
-          pct = Math.min(100, pct + 25);
-          fill.style.width = pct + "%";
-          bar.setAttribute("aria-valuenow", String(pct));
-          if (pct >= 100) {
-            clearInterval(timer);
-            li.classList.add("is-done");
-            meta.textContent = formatSize(size) + " · Concluído";
-          }
-        }, 120);
-      }
+      var pct = 0;
+      var stepDelay = reduceMotion ? 30 : 110;
+      var timer = setInterval(function () {
+        pct = Math.min(100, pct + (reduceMotion ? 100 : 28));
+        fill.style.width = pct + "%";
+        meta.textContent = pct < 100 ? formatSize(size) + " · " + pct + "%" : formatSize(size) + " · Enviado";
+        if (pct >= 100) clearInterval(timer);
+      }, stepDelay);
     }
 
-    listEl.appendChild(li);
-    if (cue) cue.textContent = errMsg ? ("Arquivo rejeitado: " + name + " — " + errMsg) : ("Arquivo adicionado: " + name + " (" + formatSize(size) + ").");
-  }
-
-  function handleFiles(fileList) {
-    if (!fileList || !fileList.length) return;
-    for (var i = 0; i < fileList.length; i++) {
-      addEntry(fileList[i].name, fileList[i].size);
+    list.appendChild(li);
+    if (cue) {
+      cue.textContent = invalidReason
+        ? "Arquivo rejeitado (" + name + "): " + invalidReason + "."
+        : "Arquivo aceito e em envio simulado: " + name + ".";
     }
   }
 
-  if (dropZone) {
+  function handleFiles(files) {
+    if (!files || !files.length) return;
+    Array.prototype.forEach.call(files, function (f) {
+      addEntry(f.name, f.size);
+    });
+  }
+
+  if (drop) {
     ["dragenter", "dragover"].forEach(function (evName) {
-      dropZone.addEventListener(evName, function (ev) {
+      drop.addEventListener(evName, function (ev) {
         ev.preventDefault();
-        dropZone.classList.add("is-over");
+        drop.classList.add("is-over");
       });
     });
     ["dragleave", "drop"].forEach(function (evName) {
-      dropZone.addEventListener(evName, function (ev) {
+      drop.addEventListener(evName, function (ev) {
         ev.preventDefault();
-        dropZone.classList.remove("is-over");
+        drop.classList.remove("is-over");
       });
     });
-    dropZone.addEventListener("drop", function (ev) {
+    drop.addEventListener("drop", function (ev) {
       if (ev.dataTransfer && ev.dataTransfer.files) {
         handleFiles(ev.dataTransfer.files);
       }
     });
   }
 
-  if (fileInput) {
-    fileInput.addEventListener("change", function () {
-      handleFiles(fileInput.files);
-      fileInput.value = "";
+  if (input) {
+    input.addEventListener("change", function () {
+      handleFiles(input.files);
+      input.value = "";
     });
   }
 
   if (simValid) {
     simValid.addEventListener("click", function () {
-      addEntry("especificacao-produto.pdf", 428 * 1024);
+      addEntry("especificacao-lote-412.pdf", 842100);
     });
   }
 
   if (simInvalid) {
     simInvalid.addEventListener("click", function () {
-      addEntry("backup-completo.exe", 7 * 1024 * 1024);
+      addEntry("instalador-desconhecido.exe", 1920400);
     });
   }
 })();

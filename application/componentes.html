@@ -23,6 +23,10 @@
   <title>Application — Atelier · 13 componentes funcionais</title>
   <meta name="description" content="Treze componentes funcionais de aplicação web (controles, formulários, navegação, sobreposições, dados, feedback e interações), 100% offline em file://.">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <!-- Capa + CSS isolado da Sprint A2 -->
   <link rel="stylesheet" href="../styles/00-base.css">
   <link rel="stylesheet" href="styles/a2-controles-forms.css">
@@ -97,7 +101,6 @@
       <li data-category="feedback"><a href="#toasts-notifications"><span>A2-12</span> <span class="rail__name" data-label="Toasts &amp; Inline Alerts">Toasts &amp; Inline Alerts</span></a></li>
       <li data-category="interacoes"><a href="#resizable-panels"><span>A2-13</span> <span class="rail__name" data-label="Resizable Panels &amp; Shortcuts">Resizable Panels &amp; Shortcuts</span></a></li>
     </ol>
-    <p class="rail__note">Treze componentes funcionais em <code>application/componentes.html</code>, complementando os <a href="index.html">31 gestos de Aplicação</a>.</p>
     <div class="rail__foot">
       <button type="button" class="rail__dark" data-theme-toggle aria-pressed="false" aria-label="Alternar tema claro e escuro">
         <span class="rail__dark-label rail__dark-label--light">Claro</span>
@@ -183,28 +186,32 @@
                     <button type="button" class="bg-btn bg-btn--ghost" data-bg-action="Fantasma">Cancelar</button>
                     <button type="button" class="bg-btn bg-btn--danger" data-bg-action="Destrutivo">Excluir</button>
                     <button type="button" class="bg-btn bg-btn--secondary" data-bg-action="Ícone + Texto">
-                      <svg class="bg-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                      <svg class="bg-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                       Novo item
                     </button>
+                    <button type="button" class="bg-btn bg-btn--icon" data-bg-action="Favoritar" aria-label="Favoritar item" title="Favoritar item">
+                      <svg class="bg-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                    </button>
                     <button type="button" class="bg-btn bg-btn--secondary" disabled>Desabilitado</button>
-                    <button type="button" class="bg-btn bg-btn--primary" data-bg-loading aria-busy="false">
+                    <button type="button" class="bg-btn bg-btn--primary bg-btn--async" data-bg-loading aria-busy="false">
                       <span class="bg-btn__spinner" aria-hidden="true"></span>
+                      <svg class="bg-btn__check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
                       <span data-bg-loading-label>Salvar alterações</span>
                     </button>
                   </div>
                 </div>
                 <div class="bg-block">
-                  <p class="bg-label">Button Group / Toolbar (Setas ← / →)</p>
-                  <div class="bg-toolbar" role="toolbar" aria-label="Modo de visualização">
+                  <p class="bg-label">Button Group / Toolbar (pílula com mola · ← / →)</p>
+                  <div class="bg-toolbar" role="toolbar" aria-label="Modo de visualização" data-bg-toolbar>
+                    <span class="bg-toolbar__pill" data-bg-pill aria-hidden="true"></span>
                     <button type="button" class="bg-seg" data-bg-seg aria-pressed="true" tabindex="0">Lista</button>
                     <button type="button" class="bg-seg" data-bg-seg aria-pressed="false" tabindex="-1">Grade</button>
-                    <span class="bg-sep" aria-hidden="true"></span>
                     <button type="button" class="bg-seg" data-bg-seg aria-pressed="false" tabindex="-1">Quadro</button>
                     <button type="button" class="bg-seg" data-bg-seg aria-pressed="false" tabindex="-1">Linha do tempo</button>
                   </div>
                 </div>
               </div>
-              <p class="cue" data-bg-cue role="status" aria-live="polite">Clique em «Salvar alterações» para alternar o carregamento ou use ←/→ na toolbar.</p>
+              <p class="cue" data-bg-cue role="status" aria-live="polite">Clique em «Salvar alterações» para ver spinner → visto SVG ou navegue na barra com ← / →.</p>
             </div>
             <aside class="notes">
               <p class="notes__files">
@@ -264,26 +271,49 @@
                   <fieldset>
                     <legend>Permissões (indeterminado)</legend>
                     <label class="cc-check cc-check--parent">
-                      <input type="checkbox" data-cc-all>
-                      <span>Selecionar todas</span>
+                      <input type="checkbox" class="cc-native" data-cc-all>
+                      <span class="cc-box" aria-hidden="true">
+                        <svg class="cc-svg" viewBox="0 0 18 18"><path class="cc-tick" d="M3.8 9.4L7.4 13L14.2 5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="cc-dash" d="M4.5 9H13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                      </span>
+                      <span class="cc-check__text">Selecionar todas</span>
                     </label>
                     <div class="cc-children">
-                      <label class="cc-check"><input type="checkbox" data-cc-child checked><span>Ler pedidos</span></label>
-                      <label class="cc-check"><input type="checkbox" data-cc-child checked><span>Emitir etiquetas</span></label>
-                      <label class="cc-check"><input type="checkbox" data-cc-child><span>Cancelar lotes</span></label>
+                      <label class="cc-check">
+                        <input type="checkbox" class="cc-native" data-cc-child checked>
+                        <span class="cc-box" aria-hidden="true"><svg class="cc-svg" viewBox="0 0 18 18"><path class="cc-tick" d="M3.8 9.4L7.4 13L14.2 5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span class="cc-check__text">Ler pedidos</span>
+                      </label>
+                      <label class="cc-check">
+                        <input type="checkbox" class="cc-native" data-cc-child checked>
+                        <span class="cc-box" aria-hidden="true"><svg class="cc-svg" viewBox="0 0 18 18"><path class="cc-tick" d="M3.8 9.4L7.4 13L14.2 5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span class="cc-check__text">Emitir etiquetas</span>
+                      </label>
+                      <label class="cc-check">
+                        <input type="checkbox" class="cc-native" data-cc-child>
+                        <span class="cc-box" aria-hidden="true"><svg class="cc-svg" viewBox="0 0 18 18"><path class="cc-tick" d="M3.8 9.4L7.4 13L14.2 5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span class="cc-check__text">Cancelar lotes</span>
+                      </label>
                     </div>
                   </fieldset>
                 </div>
                 <div class="cc-card">
                   <fieldset>
                     <legend>Prioridade de envio</legend>
-                    <label class="cc-radio">
-                      <input type="radio" name="cc-plan" value="Padrão" checked>
-                      <span><span class="cc-radio__title">Padrão</span><span class="cc-radio__desc">Despacho na janela regular de 48h.</span></span>
+                    <label class="cc-radio is-selected">
+                      <input type="radio" class="cc-native" name="cc-plan" value="Padrão" checked>
+                      <span class="cc-dot-ring" aria-hidden="true"><span class="cc-dot"></span></span>
+                      <span class="cc-radio__body">
+                        <span class="cc-radio__title">Padrão</span>
+                        <span class="cc-radio__desc">Despacho na janela regular de 48h.</span>
+                      </span>
                     </label>
                     <label class="cc-radio">
-                      <input type="radio" name="cc-plan" value="Expresso">
-                      <span><span class="cc-radio__title">Expresso</span><span class="cc-radio__desc">Prioridade na bancada e saída no mesmo dia.</span></span>
+                      <input type="radio" class="cc-native" name="cc-plan" value="Expresso">
+                      <span class="cc-dot-ring" aria-hidden="true"><span class="cc-dot"></span></span>
+                      <span class="cc-radio__body">
+                        <span class="cc-radio__title">Expresso</span>
+                        <span class="cc-radio__desc">Prioridade na bancada e saída no mesmo dia.</span>
+                      </span>
                     </label>
                   </fieldset>
                 </div>
@@ -363,20 +393,37 @@
                   <button type="button" class="fm-state-btn" data-fm-demo-state="success" aria-pressed="false">Sucesso</button>
                 </div>
                 <div class="fm-grid">
-                  <div class="fm-field">
+                  <div class="fm-field" data-fm-field="cpf">
                     <label class="fm-label" for="fm-cpf">CPF (máscara automática)</label>
-                    <input id="fm-cpf" class="fm-input" type="text" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" data-fm-cpf aria-describedby="fm-cpf-help">
+                    <div class="fm-input-wrap">
+                      <input id="fm-cpf" class="fm-input" type="text" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" data-fm-cpf aria-describedby="fm-cpf-help">
+                      <span class="fm-valid-mark" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.8 9.4L7.4 13L14.2 5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
                     <p id="fm-cpf-help" class="fm-help" data-fm-cpf-help>Formato esperado: 000.000.000-00.</p>
                   </div>
-                  <div class="fm-field">
+                  <div class="fm-field" data-fm-field="phone">
                     <label class="fm-label" for="fm-phone">Telefone celular</label>
-                    <input id="fm-phone" class="fm-input" type="tel" inputmode="numeric" placeholder="(00) 00000-0000" autocomplete="off" data-fm-phone aria-describedby="fm-phone-help">
+                    <div class="fm-input-wrap">
+                      <input id="fm-phone" class="fm-input" type="tel" inputmode="numeric" placeholder="(00) 00000-0000" autocomplete="off" data-fm-phone aria-describedby="fm-phone-help">
+                      <span class="fm-valid-mark" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.8 9.4L7.4 13L14.2 5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
                     <p id="fm-phone-help" class="fm-help">Formata DDD + 9 dígitos ao digitar.</p>
                   </div>
-                  <div class="fm-field">
+                  <div class="fm-field" data-fm-field="money">
                     <label class="fm-label" for="fm-money">Valor do pedido (BRL)</label>
-                    <input id="fm-money" class="fm-input" type="text" inputmode="numeric" value="R$ 0,00" autocomplete="off" data-fm-money aria-describedby="fm-money-help">
+                    <div class="fm-input-wrap">
+                      <input id="fm-money" class="fm-input" type="text" inputmode="numeric" value="R$ 0,00" autocomplete="off" data-fm-money aria-describedby="fm-money-help">
+                      <span class="fm-valid-mark" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.8 9.4L7.4 13L14.2 5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
                     <p id="fm-money-help" class="fm-help">Digite os centavos; separadores entram sozinhos.</p>
+                  </div>
+                  <div class="fm-field" data-fm-field="date">
+                    <label class="fm-label" for="fm-date">Data prevista</label>
+                    <div class="fm-input-wrap">
+                      <input id="fm-date" class="fm-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" autocomplete="off" data-fm-date aria-describedby="fm-date-help">
+                      <span class="fm-valid-mark" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.8 9.4L7.4 13L14.2 5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+                    <p id="fm-date-help" class="fm-help" data-fm-date-help>Valida dia e mês ao completar 8 dígitos.</p>
                   </div>
                   <div class="fm-field fm-field--full">
                     <label class="fm-label" for="fm-notes">
@@ -443,60 +490,75 @@
               <p class="stage__tag">Ao vivo</p>
               <div class="ms-wizard">
                 <ol class="ms-steps" aria-label="Etapas do cadastro">
-                  <li class="ms-step-ind is-active" data-ms-ind="1"><span class="ms-step-num">1</span><span>Identificação</span></li>
-                  <li class="ms-step-ind" data-ms-ind="2"><span class="ms-step-num">2</span><span>Equipe</span></li>
-                  <li class="ms-step-ind" data-ms-ind="3"><span class="ms-step-num">3</span><span>Revisão</span></li>
+                  <li class="ms-step-ind is-active" data-ms-ind="1">
+                    <span class="ms-step-num" aria-hidden="true"><span class="ms-step-digit">1</span><svg class="ms-step-check" viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span>Identificação</span>
+                  </li>
+                  <li class="ms-step-ind" data-ms-ind="2">
+                    <span class="ms-step-num" aria-hidden="true"><span class="ms-step-digit">2</span><svg class="ms-step-check" viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span>Equipe</span>
+                  </li>
+                  <li class="ms-step-ind" data-ms-ind="3">
+                    <span class="ms-step-num" aria-hidden="true"><span class="ms-step-digit">3</span><svg class="ms-step-check" viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span>Revisão</span>
+                  </li>
                 </ol>
                 <div class="ms-progress" aria-hidden="true"><div class="ms-progress__bar" data-ms-bar></div></div>
 
-                <div class="ms-pane" data-ms-pane="1">
-                  <div class="ms-field">
-                    <label for="ms-name">Nome completo</label>
-                    <input id="ms-name" type="text" placeholder="Ex.: Marina Costa" data-ms-name>
+                <div class="ms-stage">
+                  <div class="ms-pane is-current" data-ms-pane="1">
+                    <div class="ms-field">
+                      <label for="ms-name">Nome completo</label>
+                      <input id="ms-name" type="text" placeholder="Ex.: Marina Costa" data-ms-name>
+                    </div>
+                    <div class="ms-field">
+                      <label for="ms-email">E-mail corporativo</label>
+                      <input id="ms-email" type="email" placeholder="marina@empresa.com.br" data-ms-email>
+                    </div>
                   </div>
-                  <div class="ms-field">
-                    <label for="ms-email">E-mail corporativo</label>
-                    <input id="ms-email" type="email" placeholder="marina@empresa.com.br" data-ms-email>
-                  </div>
-                </div>
 
-                <div class="ms-pane" data-ms-pane="2" hidden>
-                  <div class="ms-field">
-                    <label for="ms-team">Equipe ou unidade</label>
-                    <input id="ms-team" type="text" placeholder="Ex.: Operações Sul" data-ms-team>
+                  <div class="ms-pane" data-ms-pane="2" hidden>
+                    <div class="ms-field">
+                      <label for="ms-team">Equipe ou unidade</label>
+                      <input id="ms-team" type="text" placeholder="Ex.: Operações Sul" data-ms-team>
+                    </div>
+                    <div class="ms-field">
+                      <label for="ms-role">Perfil de acesso</label>
+                      <select id="ms-role" data-ms-role>
+                        <option value="Operador">Operador</option>
+                        <option value="Supervisor">Supervisor</option>
+                        <option value="Administrador">Administrador</option>
+                      </select>
+                    </div>
                   </div>
-                  <div class="ms-field">
-                    <label for="ms-role">Perfil de acesso</label>
-                    <select id="ms-role" data-ms-role>
-                      <option value="Operador">Operador</option>
-                      <option value="Supervisor">Supervisor</option>
-                      <option value="Administrador">Administrador</option>
-                    </select>
-                  </div>
-                </div>
 
-                <div class="ms-pane" data-ms-pane="3" hidden>
-                  <dl class="ms-summary">
-                    <dt>Nome</dt><dd data-ms-out="name">—</dd>
-                    <dt>E-mail</dt><dd data-ms-out="email">—</dd>
-                    <dt>Equipe</dt><dd data-ms-out="team">—</dd>
-                    <dt>Perfil</dt><dd data-ms-out="role">—</dd>
-                  </dl>
+                  <div class="ms-pane" data-ms-pane="3" hidden>
+                    <div class="ms-receipt">
+                      <p class="ms-receipt__eyebrow">Ficha de conferência</p>
+                      <dl class="ms-summary">
+                        <dt>Nome</dt><dd data-ms-out="name">—</dd>
+                        <dt>E-mail</dt><dd data-ms-out="email">—</dd>
+                        <dt>Equipe</dt><dd data-ms-out="team">—</dd>
+                        <dt>Perfil</dt><dd data-ms-out="role">—</dd>
+                      </dl>
+                    </div>
+                  </div>
                 </div>
 
                 <p class="ms-err" data-ms-err role="alert"></p>
 
                 <div class="ms-actions" data-ms-actions>
                   <button type="button" class="ms-btn" data-ms-prev disabled>Voltar</button>
-                  <div>
+                  <div class="ms-actions__right">
                     <button type="button" class="ms-btn ms-btn--primary" data-ms-next>Avançar</button>
                     <button type="button" class="ms-btn ms-btn--primary" data-ms-submit hidden>Confirmar cadastro</button>
                   </div>
                 </div>
 
                 <div class="ms-done" data-ms-done hidden role="status">
+                  <span class="ms-done__badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5 9.5-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   <h4>Cadastro concluído!</h4>
-                  <p>Os dados das 3 etapas foram confirmados e registrados.</p>
+                  <p>Os dados das 3 etapas foram confirmados e registrados na ficha.</p>
                   <div><button type="button" class="ms-btn" data-ms-reset>Reiniciar wizard</button></div>
                 </div>
               </div>
@@ -556,6 +618,9 @@
               <p class="stage__tag">Ao vivo</p>
               <div class="fu-wrap">
                 <div class="fu-drop" data-fu-drop>
+                  <span class="fu-drop__icon" aria-hidden="true">
+                    <svg viewBox="0 0 28 28"><path d="M14 18V7m0 0l-4.5 4.5M14 7l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 18.5v2a2 2 0 002 2h13a2 2 0 002-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span>
                   <p class="fu-drop__title">Arraste arquivos aqui ou escolha do computador</p>
                   <p class="fu-drop__hint">Aceitos: PDF, PNG, JPG, SVG, CSV até 5 MB.</p>
                   <div class="fu-controls">
@@ -629,13 +694,14 @@
                   <button type="button" class="ta-mode" data-ta-orient="vertical" aria-pressed="false">Vertical</button>
                 </div>
                 <div class="ta-shell" data-ta-shell>
-                  <div role="tablist" aria-label="Seções do registro" aria-orientation="horizontal">
+                  <div role="tablist" aria-label="Seções do registro" aria-orientation="horizontal" data-ta-tablist>
+                    <span class="ta-indicator" data-ta-indicator aria-hidden="true"></span>
                     <button type="button" role="tab" id="ta-tab-1" aria-selected="true" aria-controls="ta-panel-1" tabindex="0">Visão geral</button>
                     <button type="button" role="tab" id="ta-tab-2" aria-selected="false" aria-controls="ta-panel-2" tabindex="-1">Especificações</button>
                     <button type="button" role="tab" id="ta-tab-3" aria-selected="false" aria-controls="ta-panel-3" tabindex="-1">Histórico</button>
                   </div>
-                  <div>
-                    <div role="tabpanel" id="ta-panel-1" aria-labelledby="ta-tab-1">
+                  <div class="ta-panels">
+                    <div role="tabpanel" id="ta-panel-1" aria-labelledby="ta-tab-1" class="is-active">
                       <h4>Visão geral do lote</h4>
                       <p>Resumo executivo com status atual, responsável técnico e prazo previsto de conclusão.</p>
                     </div>
@@ -707,14 +773,21 @@
               <div class="pg-box">
                 <div class="pg-top">
                   <p class="pg-summary" data-pg-summary>Mostrando 1–10 de 128 registros</p>
-                  <label class="pg-size">
-                    <span>Itens por página</span>
-                    <select data-pg-size aria-label="Itens por página">
-                      <option value="10" selected>10</option>
-                      <option value="25">25</option>
-                      <option value="50">50</option>
-                    </select>
-                  </label>
+                  <div class="pg-controls">
+                    <form class="pg-jump" data-pg-jump-form>
+                      <label for="pg-jump-in">Ir para</label>
+                      <input id="pg-jump-in" type="number" min="1" max="13" value="1" inputmode="numeric" data-pg-jump-input aria-label="Número da página">
+                      <button type="submit" class="pg-jump-btn">Ir</button>
+                    </form>
+                    <label class="pg-size">
+                      <span>Por página</span>
+                      <select data-pg-size aria-label="Itens por página">
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                      </select>
+                    </label>
+                  </div>
                 </div>
                 <nav class="pg-nav" data-pg-nav aria-label="Paginação de registros"></nav>
               </div>
@@ -774,12 +847,16 @@
               <p class="stage__tag">Ao vivo</p>
               <div class="cm-wrap">
                 <button type="button" class="cm-trigger" data-cm-open>
-                  <span>Abrir paleta de comandos...</span>
-                  <kbd class="cm-kbd">Ctrl K</kbd>
+                  <span class="cm-trigger__left">
+                    <svg class="cm-search-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.5 13.5L17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    <span>Abrir paleta de comandos…</span>
+                  </span>
+                  <kbd class="cm-kbd">⌘ K</kbd>
                 </button>
                 <div class="cm-backdrop" data-cm-backdrop hidden>
                   <div class="cm-dialog" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
                     <div class="cm-head">
+                      <svg class="cm-search-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.5 13.5L17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                       <input type="search" class="cm-input" data-cm-input placeholder="Digite um comando ou seção..." role="combobox" aria-expanded="true" aria-controls="cm-listbox" aria-autocomplete="list">
                       <kbd class="cm-kbd">Esc</kbd>
                     </div>
@@ -849,17 +926,21 @@
               <div class="pt-row">
                 <span class="pt-anchor">
                   <button type="button" class="pt-btn" data-pt-tip-btn aria-describedby="pt-tip-id">Passar ou focar (Tooltip)</button>
-                  <span id="pt-tip-id" class="pt-tooltip" role="tooltip" data-pt-tip hidden>Atalho rápido: Shift + F para filtrar a fila.</span>
+                  <span id="pt-tip-id" class="pt-tooltip" role="tooltip" data-pt-tip hidden>
+                    <span class="pt-arrow" aria-hidden="true"></span>
+                    Atalho rápido: Shift + F para filtrar a fila.
+                  </span>
                 </span>
 
                 <span class="pt-anchor">
                   <button type="button" class="pt-btn" data-pt-pop-btn aria-expanded="false" aria-controls="pt-pop-id">Abrir Popover</button>
                   <div id="pt-pop-id" class="pt-popover" role="dialog" aria-label="Resumo rápido" data-pt-pop hidden>
+                    <span class="pt-arrow" aria-hidden="true"></span>
                     <h4>Configuração rápida</h4>
                     <p>Altere a prioridade deste item sem sair da tabela principal.</p>
                     <div class="pt-popover__acts">
-                      <button type="button" class="pt-btn" data-pt-pop-close>Fechar</button>
-                      <button type="button" class="pt-btn" data-pt-pop-apply>Aplicar</button>
+                      <button type="button" class="pt-btn pt-btn--ghost" data-pt-pop-close>Fechar</button>
+                      <button type="button" class="pt-btn pt-btn--primary" data-pt-pop-apply>Aplicar</button>
                     </div>
                   </div>
                 </span>
@@ -942,20 +1023,15 @@
                   </select>
                 </div>
 
-                <div class="dt-bulk" data-dt-bulk hidden role="region" aria-label="Ações em lote">
-                  <strong data-dt-bulk-text>0 linhas selecionadas</strong>
-                  <button type="button" class="dt-btn" data-dt-bulk-clear>Limpar seleção</button>
-                </div>
-
                 <div class="dt-scroller">
                   <table>
                     <thead>
                       <tr>
-                        <th><input type="checkbox" data-dt-all aria-label="Selecionar todas as linhas visíveis"></th>
-                        <th aria-sort="ascending"><button type="button" class="dt-sort" data-dt-sort="id">Código ↕</button></th>
-                        <th aria-sort="none"><button type="button" class="dt-sort" data-dt-sort="cliente">Cliente ↕</button></th>
-                        <th aria-sort="none"><button type="button" class="dt-sort" data-dt-sort="valor">Valor ↕</button></th>
-                        <th aria-sort="none"><button type="button" class="dt-sort" data-dt-sort="statusLabel">Status ↕</button></th>
+                        <th class="dt-col-check"><input type="checkbox" data-dt-all aria-label="Selecionar todas as linhas visíveis"></th>
+                        <th aria-sort="ascending"><button type="button" class="dt-sort" data-dt-sort="id"><span>Código</span><svg class="dt-sort__ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M4 5.5L7 2.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
+                        <th aria-sort="none"><button type="button" class="dt-sort" data-dt-sort="cliente"><span>Cliente</span><svg class="dt-sort__ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M4 5.5L7 2.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
+                        <th aria-sort="none"><button type="button" class="dt-sort" data-dt-sort="valor"><span>Valor</span><svg class="dt-sort__ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M4 5.5L7 2.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
+                        <th aria-sort="none"><button type="button" class="dt-sort" data-dt-sort="statusLabel"><span>Status</span><svg class="dt-sort__ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M4 5.5L7 2.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
                       </tr>
                     </thead>
                     <tbody data-dt-body></tbody>
@@ -963,6 +1039,14 @@
                   <div class="dt-empty" data-dt-empty hidden>
                     <p>Nenhum registro corresponde aos filtros aplicados.</p>
                     <button type="button" class="dt-btn" data-dt-reset>Limpar filtros</button>
+                  </div>
+                </div>
+
+                <div class="dt-bulk" data-dt-bulk hidden role="region" aria-label="Ações em lote">
+                  <strong data-dt-bulk-text>0 linhas selecionadas</strong>
+                  <div class="dt-bulk__acts">
+                    <button type="button" class="dt-btn dt-btn--accent" data-dt-bulk-export>Exportar lote</button>
+                    <button type="button" class="dt-btn" data-dt-bulk-clear>Limpar seleção</button>
                   </div>
                 </div>
               </div>
@@ -1021,36 +1105,61 @@
             <div class="pattern__stage">
               <p class="stage__tag">Ao vivo</p>
               <div class="kp-wrap">
-                <div class="kp-periods" role="group" aria-label="Período dos indicadores">
-                  <button type="button" class="kp-period" data-kp-period="7d" aria-pressed="true">7 dias</button>
-                  <button type="button" class="kp-period" data-kp-period="30d" aria-pressed="false">30 dias</button>
-                  <button type="button" class="kp-period" data-kp-period="90d" aria-pressed="false">90 dias</button>
+                <div class="kp-bar">
+                  <div class="kp-periods" role="group" aria-label="Período dos indicadores" data-kp-periods>
+                    <span class="kp-periods__pill" data-kp-pill aria-hidden="true"></span>
+                    <button type="button" class="kp-period" data-kp-period="7d" aria-pressed="true">7 dias</button>
+                    <button type="button" class="kp-period" data-kp-period="30d" aria-pressed="false">30 dias</button>
+                    <button type="button" class="kp-period" data-kp-period="90d" aria-pressed="false">90 dias</button>
+                  </div>
+                  <button type="button" class="kp-refresh" data-kp-refresh>
+                    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 11-1.4-3.7M14.5 3.5v2.7h-2.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Simular atualização</span>
+                  </button>
                 </div>
                 <div class="kp-cards">
                   <article class="kp-card">
-                    <span class="kp-card__label">Pedidos entregues</span>
+                    <div class="kp-card__top">
+                      <span class="kp-card__label">Pedidos entregues</span>
+                      <span class="kp-delta kp-delta--up" data-kp-delta="orders">+12%</span>
+                    </div>
                     <span class="kp-card__val" data-kp-val="orders">148</span>
-                    <span class="kp-delta kp-delta--up" data-kp-delta="orders">+12%</span>
+                    <svg class="kp-spark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="kp-spark__area" data-kp-spark-area="orders" d="M0 24 L20 19 L40 21 L60 14 L80 12 L100 7 L120 5 L120 28 L0 28 Z"></path>
+                      <path class="kp-spark__line" data-kp-spark="orders" d="M0 24 L20 19 L40 21 L60 14 L80 12 L100 7 L120 5"></path>
+                    </svg>
                     <div class="kp-linear"><div class="kp-linear__fill" data-kp-bar="orders" style="width:74%"></div></div>
                   </article>
                   <article class="kp-card">
-                    <span class="kp-card__label">Prazo cumprido (SLA)</span>
+                    <div class="kp-card__top">
+                      <span class="kp-card__label">Prazo cumprido (SLA)</span>
+                      <span class="kp-delta kp-delta--up" data-kp-delta="sla">+1,8%</span>
+                    </div>
                     <span class="kp-card__val" data-kp-val="sla">96,4%</span>
-                    <span class="kp-delta kp-delta--up" data-kp-delta="sla">+1,8%</span>
-                    <div class="kp-linear"><div class="kp-linear__fill" data-kp-bar="sla" style="width:96%"></div></div>
+                    <svg class="kp-spark kp-spark--pine" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="kp-spark__area" data-kp-spark-area="sla" d="M0 18 L20 15 L40 16 L60 12 L80 10 L100 9 L120 6 L120 28 L0 28 Z"></path>
+                      <path class="kp-spark__line" data-kp-spark="sla" d="M0 18 L20 15 L40 16 L60 12 L80 10 L100 9 L120 6"></path>
+                    </svg>
+                    <div class="kp-linear"><div class="kp-linear__fill kp-linear__fill--pine" data-kp-bar="sla" style="width:96%"></div></div>
                   </article>
                   <article class="kp-card">
-                    <span class="kp-card__label">Taxa de retrabalho</span>
+                    <div class="kp-card__top">
+                      <span class="kp-card__label">Taxa de retrabalho</span>
+                      <span class="kp-delta kp-delta--down" data-kp-delta="returns">-0,4%</span>
+                    </div>
                     <span class="kp-card__val" data-kp-val="returns">2,1%</span>
-                    <span class="kp-delta kp-delta--down" data-kp-delta="returns">-0,4%</span>
+                    <svg class="kp-spark" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="kp-spark__area" data-kp-spark-area="returns" d="M0 10 L20 12 L40 11 L60 16 L80 17 L100 20 L120 22 L120 28 L0 28 Z"></path>
+                      <path class="kp-spark__line" data-kp-spark="returns" d="M0 10 L20 12 L40 11 L60 16 L80 17 L100 20 L120 22"></path>
+                    </svg>
                     <div class="kp-linear"><div class="kp-linear__fill" data-kp-bar="returns" style="width:21%"></div></div>
                   </article>
                 </div>
                 <div class="kp-lower">
                   <div class="kp-ring" aria-label="Meta mensal concluída">
-                    <svg viewBox="0 0 78 78" aria-hidden="true">
-                      <circle class="kp-ring__track" cx="39" cy="39" r="31"></circle>
-                      <circle class="kp-ring__fill" cx="39" cy="39" r="31" data-kp-ring></circle>
+                    <svg viewBox="0 0 82 82" aria-hidden="true">
+                      <circle class="kp-ring__track" cx="41" cy="41" r="33"></circle>
+                      <circle class="kp-ring__fill" cx="41" cy="41" r="33" data-kp-ring></circle>
                     </svg>
                     <span class="kp-ring__pct" data-kp-ring-pct>78%</span>
                   </div>
@@ -1118,10 +1227,10 @@
               <p class="stage__tag">Ao vivo</p>
               <div class="tn-wrap">
                 <div class="tn-triggers">
-                  <button type="button" class="tn-btn" data-tn-fire="success">Toast Sucesso</button>
-                  <button type="button" class="tn-btn" data-tn-fire="warning">Toast Aviso</button>
-                  <button type="button" class="tn-btn" data-tn-fire="error">Toast Erro</button>
-                  <button type="button" class="tn-btn" data-tn-fire="info">Toast Info</button>
+                  <button type="button" class="tn-btn tn-btn--success" data-tn-fire="success">Toast Sucesso</button>
+                  <button type="button" class="tn-btn tn-btn--warning" data-tn-fire="warning">Toast Aviso</button>
+                  <button type="button" class="tn-btn tn-btn--error" data-tn-fire="error">Toast Erro</button>
+                  <button type="button" class="tn-btn tn-btn--info" data-tn-fire="info">Toast Info</button>
                 </div>
                 <div class="tn-stack" data-tn-stack aria-label="Notificações recentes"></div>
                 <div class="tn-alerts">
@@ -1135,7 +1244,7 @@
                   </div>
                 </div>
               </div>
-              <p class="cue" data-tn-cue role="status" aria-live="polite">Dispare um toast acima; passe o mouse ou foque para pausar o fechamento automático.</p>
+              <p class="cue" data-tn-cue role="status" aria-live="polite">Dispare um toast acima; passe o mouse ou foque para pausar o tempo regressivo.</p>
             </div>
             <aside class="notes">
               <p class="notes__files">
@@ -1190,12 +1299,22 @@
             <div class="pattern__stage">
               <p class="stage__tag">Ao vivo</p>
               <div class="rp-wrap">
+                <div class="rp-toolbar">
+                  <span class="rp-toolbar__label">Proporção rápida</span>
+                  <div class="rp-presets" role="group" aria-label="Atalhos de proporção">
+                    <button type="button" class="rp-preset" data-rp-preset="30" aria-pressed="false">30 / 70</button>
+                    <button type="button" class="rp-preset" data-rp-preset="50" aria-pressed="true">50 / 50</button>
+                    <button type="button" class="rp-preset" data-rp-preset="70" aria-pressed="false">70 / 30</button>
+                  </div>
+                </div>
                 <div class="rp-split" data-rp-split>
                   <div class="rp-pane">
                     <h4>Lista de pedidos (<span data-rp-left-out>50%</span>)</h4>
                     <p>Arraste a divisória central ou foque-a e use ← / → para ajustar a largura.</p>
                   </div>
-                  <div class="rp-handle" data-rp-handle role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar painéis" aria-valuemin="22" aria-valuemax="78" aria-valuenow="50"></div>
+                  <div class="rp-handle" data-rp-handle role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar painéis" aria-valuemin="22" aria-valuemax="78" aria-valuenow="50">
+                    <span class="rp-grip" aria-hidden="true"><span></span><span></span><span></span></span>
+                  </div>
                   <div class="rp-pane rp-pane--right">
                     <h4>Detalhe técnico (<span data-rp-right-out>50%</span>)</h4>
                     <p>Duplo clique na divisória (ou tecla Enter / 0) devolve a proporção exata de 50/50.</p>

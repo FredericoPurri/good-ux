@@ -1,6 +1,6 @@
 /* ============================================================
    ATELIER · APPLICATION A2 — Navegação & Sobreposições (A2-06 .. A2-09)
-   Scripts 100% isolados por [data-pattern="<id>"], sem chamadas de rede, sem ES Modules.
+   Scripts 100% isolados por [data-pattern="<id>"], offline em file://.
    ============================================================ */
 
 /* --- A2-06 · Tabs ARIA --- */
@@ -11,10 +11,23 @@
 
   var shell = root.querySelector("[data-ta-shell]");
   var tablist = root.querySelector('[role="tablist"]');
+  var indicator = root.querySelector("[data-ta-indicator]");
   var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
   var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
   var modeBtns = Array.prototype.slice.call(root.querySelectorAll("[data-ta-orient]"));
   var cue = root.querySelector("[data-ta-cue]");
+
+  function moveIndicator(tab, instant) {
+    if (!indicator || !tab) return;
+    if (instant) indicator.style.transition = "none";
+    indicator.style.width = tab.offsetWidth + "px";
+    indicator.style.height = tab.offsetHeight + "px";
+    indicator.style.transform = "translate3d(" + tab.offsetLeft + "px, " + tab.offsetTop + "px, 0)";
+    if (instant) {
+      indicator.getBoundingClientRect();
+      indicator.style.transition = "";
+    }
+  }
 
   function selectTab(tab, moveFocus) {
     var targetId = tab.getAttribute("aria-controls");
@@ -24,8 +37,15 @@
       t.tabIndex = on ? 0 : -1;
     });
     panels.forEach(function (p) {
-      p.hidden = p.id !== targetId;
+      var show = p.id === targetId;
+      p.hidden = !show;
+      p.classList.remove("is-entering");
+      if (show) {
+        void p.offsetWidth;
+        p.classList.add("is-entering");
+      }
     });
+    moveIndicator(tab, false);
     if (moveFocus) tab.focus();
     if (cue) cue.textContent = "Aba ativa: " + tab.textContent.trim() + ".";
   }
@@ -50,6 +70,11 @@
     });
   });
 
+  function syncIndicator() {
+    var active = root.querySelector('[role="tab"][aria-selected="true"]') || tabs[0];
+    moveIndicator(active, true);
+  }
+
   modeBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var orient = btn.getAttribute("data-ta-orient") || "horizontal";
@@ -58,9 +83,16 @@
       modeBtns.forEach(function (b) {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
+      requestAnimationFrame(syncIndicator);
       if (cue) cue.textContent = "Orientação das abas alterada para " + orient + ".";
     });
   });
+
+  requestAnimationFrame(syncIndicator);
+  window.addEventListener("resize", syncIndicator);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncIndicator);
+  }
 })();
 
 /* --- A2-07 · Pagination --- */
@@ -75,6 +107,8 @@
   var nav = root.querySelector("[data-pg-nav]");
   var summary = root.querySelector("[data-pg-summary]");
   var sizeSelect = root.querySelector("[data-pg-size]");
+  var jumpForm = root.querySelector("[data-pg-jump-form]");
+  var jumpInput = root.querySelector("[data-pg-jump-input]");
   var cue = root.querySelector("[data-pg-cue]");
 
   function buildRange(cur, total) {
@@ -96,58 +130,51 @@
   function render() {
     var totalPages = Math.max(1, Math.ceil(TOTAL_ITEMS / pageSize));
     if (current > totalPages) current = totalPages;
+    if (current < 1) current = 1;
     var first = (current - 1) * pageSize + 1;
     var last = Math.min(TOTAL_ITEMS, current * pageSize);
 
     if (summary) {
       summary.textContent = "Mostrando " + first + "–" + last + " de " + TOTAL_ITEMS + " registros";
     }
+    if (jumpInput) {
+      jumpInput.max = String(totalPages);
+      jumpInput.value = String(current);
+    }
     if (!nav) return;
     nav.innerHTML = "";
 
-    var prev = document.createElement("button");
-    prev.type = "button";
-    prev.className = "pg-btn";
-    prev.textContent = "Anterior";
-    prev.disabled = current === 1;
-    prev.addEventListener("click", function () {
-      if (current > 1) { current -= 1; render(); }
-    });
-    nav.appendChild(prev);
-
-    buildRange(current, totalPages).forEach(function (tok) {
-      if (tok === "...") {
-        var ell = document.createElement("span");
-        ell.className = "pg-ellipsis";
-        ell.textContent = "…";
-        ell.setAttribute("aria-hidden", "true");
-        nav.appendChild(ell);
-        return;
-      }
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pg-btn";
-      btn.textContent = String(tok);
-      btn.setAttribute("aria-label", "Página " + tok);
-      if (tok === current) btn.setAttribute("aria-current", "page");
-      btn.addEventListener("click", function () {
-        current = tok;
-        render();
+    function mkBtn(label, page, disabled, isCurrent, ariaLabel) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pg-btn";
+      b.textContent = label;
+      if (ariaLabel) b.setAttribute("aria-label", ariaLabel);
+      if (disabled) b.disabled = true;
+      if (isCurrent) b.setAttribute("aria-current", "page");
+      b.addEventListener("click", function () {
+        if (page !== current) {
+          current = page;
+          render();
+          if (cue) cue.textContent = "Página " + current + " de " + totalPages + " (" + pageSize + " itens por página).";
+        }
       });
-      nav.appendChild(btn);
-    });
+      return b;
+    }
 
-    var next = document.createElement("button");
-    next.type = "button";
-    next.className = "pg-btn";
-    next.textContent = "Próxima";
-    next.disabled = current === totalPages;
-    next.addEventListener("click", function () {
-      if (current < totalPages) { current += 1; render(); }
+    nav.appendChild(mkBtn("←", current - 1, current === 1, false, "Página anterior"));
+    buildRange(current, totalPages).forEach(function (item) {
+      if (item === "...") {
+        var gap = document.createElement("span");
+        gap.className = "pg-gap";
+        gap.textContent = "…";
+        gap.setAttribute("aria-hidden", "true");
+        nav.appendChild(gap);
+      } else {
+        nav.appendChild(mkBtn(String(item), item, false, item === current, "Página " + item));
+      }
     });
-    nav.appendChild(next);
-
-    if (cue) cue.textContent = "Página " + current + " de " + totalPages + " (" + pageSize + " itens por página).";
+    nav.appendChild(mkBtn("→", current + 1, current === totalPages, false, "Próxima página"));
   }
 
   if (sizeSelect) {
@@ -155,6 +182,21 @@
       pageSize = Number(sizeSelect.value) || 10;
       current = 1;
       render();
+      var totalPages = Math.ceil(TOTAL_ITEMS / pageSize);
+      if (cue) cue.textContent = "Tamanho alterado para " + pageSize + " itens por página (" + totalPages + " páginas).";
+    });
+  }
+
+  if (jumpForm && jumpInput) {
+    jumpForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var totalPages = Math.max(1, Math.ceil(TOTAL_ITEMS / pageSize));
+      var target = parseInt(jumpInput.value, 10);
+      if (isNaN(target)) target = 1;
+      target = Math.max(1, Math.min(totalPages, target));
+      current = target;
+      render();
+      if (cue) cue.textContent = "Salto rápido para a página " + current + " de " + totalPages + ".";
     });
   }
 
@@ -167,133 +209,151 @@
   var root = document.querySelector('[data-pattern="command-menu"]');
   if (!root) return;
 
-  var trigger = root.querySelector("[data-cm-open]");
-  var backdrop = root.querySelector("[data-cm-backdrop]");
-  var input = root.querySelector("[data-cm-input]");
-  var listEl = root.querySelector("[data-cm-list]");
-  var cue = root.querySelector("[data-cm-cue]");
-
-  var COMMANDS = [
-    { id: "new-order", group: "Ações rápidas", label: "Criar novo pedido", kbd: "N" },
-    { id: "export-csv", group: "Ações rápidas", label: "Exportar tabela para CSV", kbd: "E" },
-    { id: "invite-user", group: "Ações rápidas", label: "Convidar membro da equipe", kbd: "I" },
-    { id: "go-table", group: "Navegação", label: "Ir para Data Table", kbd: "G T" },
-    { id: "go-kpi", group: "Navegação", label: "Ir para KPIs e Progresso", kbd: "G K" },
-    { id: "toggle-theme", group: "Preferências", label: "Alternar tema claro/escuro", kbd: "T" }
+  var ITEMS = [
+    { id: "new-order", group: "Ações rápidas", label: "Novo pedido na fila", shortcut: "N" },
+    { id: "export-csv", group: "Ações rápidas", label: "Exportar tabela em CSV", shortcut: "E" },
+    { id: "toggle-theme", group: "Preferências", label: "Alternar tema claro / escuro", shortcut: "T" },
+    { id: "go-table", group: "Navegação", label: "Ir para Data Table (A2-10)", shortcut: "G D", target: "#data-table" },
+    { id: "go-kpi", group: "Navegação", label: "Ir para KPIs & Progresso (A2-11)", shortcut: "G K", target: "#kpi-progress-cards" },
+    { id: "go-toasts", group: "Navegação", label: "Ir para Toasts & Alertas (A2-12)", shortcut: "G N", target: "#toasts-notifications" }
   ];
 
-  var filtered = COMMANDS.slice();
+  var openBtn = root.querySelector("[data-cm-open]");
+  var backdrop = root.querySelector("[data-cm-backdrop]");
+  var input = root.querySelector("[data-cm-input]");
+  var list = root.querySelector("[data-cm-list]");
+  var cue = root.querySelector("[data-cm-cue]");
   var activeIdx = 0;
+  var filtered = ITEMS.slice();
   var lastFocused = null;
+  var highlightEl = null;
 
-  function fold(s) {
-    return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  }
-
-  function highlight(text, query) {
-    var q = String(query || "").trim();
-    if (!q) return document.createTextNode(text);
-    var frag = document.createDocumentFragment();
-    var idx = fold(text).indexOf(fold(q));
-    if (idx === -1) {
-      frag.appendChild(document.createTextNode(text));
-      return frag;
+  function updateHighlight(instant) {
+    if (!list || !highlightEl) return;
+    var activeOpt = list.querySelector('[role="option"][aria-selected="true"]');
+    if (!activeOpt) {
+      highlightEl.style.opacity = "0";
+      return;
     }
-    if (idx > 0) frag.appendChild(document.createTextNode(text.slice(0, idx)));
-    var mark = document.createElement("mark");
-    mark.textContent = text.slice(idx, idx + q.length);
-    frag.appendChild(mark);
-    if (idx + q.length < text.length) frag.appendChild(document.createTextNode(text.slice(idx + q.length)));
-    return frag;
+    if (instant) highlightEl.style.transition = "none";
+    highlightEl.style.opacity = "1";
+    highlightEl.style.height = activeOpt.offsetHeight + "px";
+    highlightEl.style.transform = "translate3d(0, " + activeOpt.offsetTop + "px, 0)";
+    if (instant) {
+      highlightEl.getBoundingClientRect();
+      highlightEl.style.transition = "";
+    }
   }
 
-  function renderList(query) {
-    if (!listEl) return;
-    var q = fold(String(query || "").trim());
-    filtered = COMMANDS.filter(function (c) {
-      return !q || fold(c.label + " " + c.group).indexOf(q) !== -1;
-    });
-    if (activeIdx >= filtered.length) activeIdx = 0;
-    listEl.innerHTML = "";
+  function renderList() {
+    if (!list) return;
+    list.innerHTML = "";
+    highlightEl = document.createElement("span");
+    highlightEl.className = "cm-highlight";
+    highlightEl.setAttribute("aria-hidden", "true");
+    highlightEl.style.opacity = "0";
+    list.appendChild(highlightEl);
+
     if (!filtered.length) {
       var empty = document.createElement("div");
       empty.className = "cm-empty";
-      empty.textContent = "Nenhum comando encontrado para esta busca.";
-      listEl.appendChild(empty);
+      empty.textContent = "Nenhum comando encontrado.";
+      list.appendChild(empty);
       return;
     }
+
     var lastGroup = "";
-    filtered.forEach(function (cmd, idx) {
-      if (cmd.group !== lastGroup) {
-        lastGroup = cmd.group;
+    filtered.forEach(function (item, idx) {
+      if (item.group !== lastGroup) {
+        lastGroup = item.group;
         var g = document.createElement("div");
         g.className = "cm-group";
-        g.textContent = cmd.group;
-        listEl.appendChild(g);
+        g.textContent = item.group;
+        list.appendChild(g);
       }
       var opt = document.createElement("div");
-      opt.className = "cm-option";
+      opt.className = "cm-opt";
       opt.setAttribute("role", "option");
-      opt.id = "cm-opt-" + cmd.id;
+      opt.id = "cm-opt-" + item.id;
       opt.setAttribute("aria-selected", idx === activeIdx ? "true" : "false");
-      var left = document.createElement("span");
-      left.appendChild(highlight(cmd.label, query));
-      var right = document.createElement("kbd");
-      right.className = "cm-kbd";
-      right.textContent = cmd.kbd;
-      opt.appendChild(left);
-      opt.appendChild(right);
+
+      var labelSpan = document.createElement("span");
+      labelSpan.textContent = item.label;
+      opt.appendChild(labelSpan);
+
+      if (item.shortcut) {
+        var kbd = document.createElement("kbd");
+        kbd.className = "cm-kbd";
+        kbd.textContent = item.shortcut;
+        opt.appendChild(kbd);
+      }
+
       opt.addEventListener("mouseenter", function () {
-        activeIdx = idx;
-        updateActive();
+        if (activeIdx !== idx) {
+          activeIdx = idx;
+          syncActive(false);
+        }
       });
       opt.addEventListener("click", function () {
-        execute(cmd);
+        runCommand(item);
       });
-      listEl.appendChild(opt);
+      list.appendChild(opt);
     });
-    updateActive();
+
+    if (input && filtered[activeIdx]) {
+      input.setAttribute("aria-activedescendant", "cm-opt-" + filtered[activeIdx].id);
+    }
+    requestAnimationFrame(function () { updateHighlight(true); });
   }
 
-  function updateActive() {
-    if (!listEl) return;
-    var opts = listEl.querySelectorAll('[role="option"]');
+  function syncActive(scrollInto) {
+    if (!list) return;
+    var opts = list.querySelectorAll('[role="option"]');
     opts.forEach(function (o, i) {
       o.setAttribute("aria-selected", i === activeIdx ? "true" : "false");
     });
     if (input && filtered[activeIdx]) {
       input.setAttribute("aria-activedescendant", "cm-opt-" + filtered[activeIdx].id);
     }
+    if (scrollInto && opts[activeIdx] && opts[activeIdx].scrollIntoView) {
+      opts[activeIdx].scrollIntoView({ block: "nearest" });
+    }
+    updateHighlight(false);
   }
 
   function openMenu() {
     if (!backdrop) return;
     lastFocused = document.activeElement;
     backdrop.hidden = false;
+    filtered = ITEMS.slice();
     activeIdx = 0;
-    if (input) {
-      input.value = "";
-      renderList("");
-      input.focus();
-    }
-    if (cue) cue.textContent = "Paleta aberta. Digite para filtrar ou use ↑/↓ e Enter.";
+    if (input) input.value = "";
+    renderList();
+    if (input) input.focus();
+    if (cue) cue.textContent = "Paleta aberta. Use ↑/↓ para navegar e Enter para executar.";
   }
 
   function closeMenu() {
     if (!backdrop || backdrop.hidden) return;
     backdrop.hidden = true;
-    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+    else if (openBtn) openBtn.focus();
+    if (cue) cue.textContent = "Paleta fechada; foco devolvido ao botão de origem.";
   }
 
-  function execute(cmd) {
+  function runCommand(item) {
     closeMenu();
-    if (cmd.id === "toggle-theme") {
-      document.documentElement.classList.toggle("is-dark");
+    if (item.id === "toggle-theme") {
+      var dark = document.documentElement.classList.toggle("is-dark");
+      try { localStorage.setItem("atelier-theme", dark ? "dark" : "light"); } catch (e) {}
+    } else if (item.target) {
+      var targetEl = document.querySelector(item.target);
+      if (targetEl && targetEl.scrollIntoView) targetEl.scrollIntoView({ behavior: "smooth" });
     }
-    if (cue) cue.textContent = "Comando executado: " + cmd.label + " (" + cmd.kbd + ").";
+    if (cue) cue.textContent = "Comando executado: " + item.label + ".";
   }
 
-  if (trigger) trigger.addEventListener("click", openMenu);
+  if (openBtn) openBtn.addEventListener("click", openMenu);
 
   if (backdrop) {
     backdrop.addEventListener("click", function (ev) {
@@ -303,23 +363,28 @@
 
   if (input) {
     input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase();
+      filtered = ITEMS.filter(function (it) {
+        return it.label.toLowerCase().indexOf(q) !== -1 || it.group.toLowerCase().indexOf(q) !== -1;
+      });
       activeIdx = 0;
-      renderList(input.value);
+      renderList();
     });
     input.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowDown") {
-        ev.preventDefault();
-        if (filtered.length) { activeIdx = (activeIdx + 1) % filtered.length; updateActive(); }
-      } else if (ev.key === "ArrowUp") {
-        ev.preventDefault();
-        if (filtered.length) { activeIdx = (activeIdx - 1 + filtered.length) % filtered.length; updateActive(); }
-      } else if (ev.key === "Enter") {
-        ev.preventDefault();
-        if (filtered[activeIdx]) execute(filtered[activeIdx]);
-      } else if (ev.key === "Escape") {
+      if (ev.key === "Escape") {
         ev.preventDefault();
         closeMenu();
-        if (cue) cue.textContent = "Paleta fechada via Escape.";
+      } else if (ev.key === "ArrowDown" && filtered.length) {
+        ev.preventDefault();
+        activeIdx = (activeIdx + 1) % filtered.length;
+        syncActive(true);
+      } else if (ev.key === "ArrowUp" && filtered.length) {
+        ev.preventDefault();
+        activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+        syncActive(true);
+      } else if (ev.key === "Enter" && filtered[activeIdx]) {
+        ev.preventDefault();
+        runCommand(filtered[activeIdx]);
       }
     });
   }
@@ -329,11 +394,13 @@
       ev.preventDefault();
       if (backdrop && !backdrop.hidden) closeMenu();
       else openMenu();
+    } else if (ev.key === "Escape" && backdrop && !backdrop.hidden) {
+      closeMenu();
     }
   });
 })();
 
-/* --- A2-09 · Popovers, Tooltips & Contextual Dialog --- */
+/* --- A2-09 · Popovers, Tooltips & Alertdialog --- */
 (function () {
   "use strict";
   var root = document.querySelector('[data-pattern="popovers-tooltips"]');
@@ -351,87 +418,74 @@
   var dlgCancel = root.querySelector("[data-pt-dlg-cancel]");
   var dlgConfirm = root.querySelector("[data-pt-dlg-confirm]");
 
-  function setTip(open) {
-    if (!tipEl) return;
-    tipEl.hidden = !open;
+  function setTip(show) {
+    if (tipEl) tipEl.hidden = !show;
   }
 
-  if (tipBtn && tipEl) {
+  if (tipBtn) {
     tipBtn.addEventListener("mouseenter", function () { setTip(true); });
     tipBtn.addEventListener("mouseleave", function () { setTip(false); });
     tipBtn.addEventListener("focus", function () { setTip(true); });
     tipBtn.addEventListener("blur", function () { setTip(false); });
-    tipBtn.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") setTip(false);
-    });
   }
 
-  function setPop(open) {
+  function setPop(show) {
     if (!popEl || !popBtn) return;
-    popEl.hidden = !open;
-    popBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (cue) cue.textContent = open ? "Popover contextual aberto." : "Popover contextual fechado.";
+    popEl.hidden = !show;
+    popBtn.setAttribute("aria-expanded", show ? "true" : "false");
+    if (cue) cue.textContent = show ? "Popover aberto. Pressione Escape ou clique fora para fechar." : "Popover fechado.";
   }
 
-  if (popBtn && popEl) {
+  if (popBtn) {
     popBtn.addEventListener("click", function () {
-      setPop(popEl.hidden);
+      setPop(popEl ? popEl.hidden : false);
     });
   }
   if (popClose) popClose.addEventListener("click", function () { setPop(false); if (popBtn) popBtn.focus(); });
-  if (popApply) popApply.addEventListener("click", function () {
-    setPop(false);
-    if (popBtn) popBtn.focus();
-    if (cue) cue.textContent = "Ação do popover aplicada com sucesso.";
-  });
+  if (popApply) {
+    popApply.addEventListener("click", function () {
+      setPop(false);
+      if (popBtn) popBtn.focus();
+      if (cue) cue.textContent = "Configuração rápida aplicada via Popover.";
+    });
+  }
 
-  function openDialog() {
+  function openDlg() {
     if (!dlgBackdrop) return;
     dlgBackdrop.hidden = false;
     if (dlgCancel) dlgCancel.focus();
-    if (cue) cue.textContent = "Diálogo de confirmação aberto (role=alertdialog).";
+    if (cue) cue.textContent = "Alertdialog aberto. Confirme ou cancele para devolver o foco.";
   }
 
-  function closeDialog(confirmed) {
+  function closeDlg(msg) {
     if (!dlgBackdrop || dlgBackdrop.hidden) return;
     dlgBackdrop.hidden = true;
     if (dlgBtn) dlgBtn.focus();
-    if (cue) cue.textContent = confirmed ? "Ação confirmada no alertdialog." : "Diálogo cancelado; foco devolvido ao gatilho.";
+    if (cue && msg) cue.textContent = msg;
   }
 
-  if (dlgBtn) dlgBtn.addEventListener("click", openDialog);
-  if (dlgCancel) dlgCancel.addEventListener("click", function () { closeDialog(false); });
-  if (dlgConfirm) dlgConfirm.addEventListener("click", function () { closeDialog(true); });
+  if (dlgBtn) dlgBtn.addEventListener("click", openDlg);
+  if (dlgCancel) dlgCancel.addEventListener("click", function () { closeDlg("Remoção cancelada; foco restaurado."); });
+  if (dlgConfirm) dlgConfirm.addEventListener("click", function () { closeDlg("Rascunho removido com confirmação; foco restaurado."); });
   if (dlgBackdrop) {
     dlgBackdrop.addEventListener("click", function (ev) {
-      if (ev.target === dlgBackdrop) closeDialog(false);
-    });
-    dlgBackdrop.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") {
-        ev.preventDefault();
-        closeDialog(false);
-      } else if (ev.key === "Tab" && dlgCancel && dlgConfirm) {
-        if (ev.shiftKey && document.activeElement === dlgCancel) {
-          ev.preventDefault();
-          dlgConfirm.focus();
-        } else if (!ev.shiftKey && document.activeElement === dlgConfirm) {
-          ev.preventDefault();
-          dlgCancel.focus();
-        }
-      }
+      if (ev.target === dlgBackdrop) closeDlg("Alertdialog fechado.");
     });
   }
 
   document.addEventListener("click", function (ev) {
-    if (popEl && !popEl.hidden && !popEl.contains(ev.target) && ev.target !== popBtn) {
+    if (popEl && !popEl.hidden && popBtn && !popEl.contains(ev.target) && !popBtn.contains(ev.target)) {
       setPop(false);
     }
   });
 
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape") {
-      if (tipEl && !tipEl.hidden) setTip(false);
-      if (popEl && !popEl.hidden) { setPop(false); if (popBtn) popBtn.focus(); }
+    if (ev.key !== "Escape") return;
+    if (tipEl && !tipEl.hidden) setTip(false);
+    if (popEl && !popEl.hidden) {
+      setPop(false);
+      if (popBtn) popBtn.focus();
     }
+    if (dlgBackdrop && !dlgBackdrop.hidden) closeDlg("Alertdialog fechado por Escape.");
   });
 })();
