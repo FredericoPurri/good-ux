@@ -483,6 +483,11 @@
       panels.forEach(function (panel) {
         var match = panel.getAttribute("data-variant-panel") === target;
         panel.hidden = !match;
+        panel.classList.remove("is-entering");
+        if (match && !reduce.matches) {
+          void panel.offsetWidth;
+          panel.classList.add("is-entering");
+        }
       });
       if (shouldFocus) tab.focus();
     }
@@ -552,9 +557,10 @@
           : (items.length + " referências encontradas" + (items.length > shown.length ? " (mostrando as " + shown.length + " primeiras)." : "."));
       }
 
-      shown.forEach(function (item) {
+      shown.forEach(function (item, idx) {
         var li = document.createElement("li");
         li.className = "global-search__item";
+        li.style.setProperty("--i", String(Math.min(idx, 10)));
 
         var a = document.createElement("a");
         a.href = resolveUrl(item.href);
@@ -630,6 +636,52 @@
     });
 
     renderGlobalResults();
+  }
+
+
+  /* --- 8b. Pílula deslizante suave na barra de segmentos (.seg-bar__nav) --- */
+  var segNav = document.querySelector(".seg-bar__nav");
+  if (segNav) {
+    var segLinks = Array.prototype.slice.call(segNav.querySelectorAll(".seg-bar__link"));
+    var segActive = segNav.querySelector('.seg-bar__link[aria-current="page"]');
+    if (segLinks.length > 1) {
+      var pill = document.createElement("span");
+      pill.className = "seg-bar__pill";
+      pill.setAttribute("aria-hidden", "true");
+      segNav.insertBefore(pill, segNav.firstChild);
+
+      function movePill(el, show) {
+        if (!el || !show) {
+          pill.style.opacity = "0";
+          return;
+        }
+        var navRect = segNav.getBoundingClientRect();
+        var rect = el.getBoundingClientRect();
+        pill.style.width = rect.width.toFixed(1) + "px";
+        pill.style.height = rect.height.toFixed(1) + "px";
+        pill.style.transform =
+          "translate3d(" + (rect.left - navRect.left).toFixed(1) + "px, " +
+          (rect.top - navRect.top).toFixed(1) + "px, 0)";
+        pill.style.opacity = "1";
+      }
+
+      segLinks.forEach(function (link) {
+        link.addEventListener("mouseenter", function () {
+          if (link !== segActive) movePill(link, true);
+          else movePill(null, false);
+        });
+        link.addEventListener("focus", function () {
+          if (link !== segActive) movePill(link, true);
+        });
+      });
+
+      segNav.addEventListener("mouseleave", function () {
+        movePill(null, false);
+      });
+      segNav.addEventListener("focusout", function () {
+        movePill(null, false);
+      });
+    }
   }
 
   /* --- 9. Scrollspy do trilho --- */

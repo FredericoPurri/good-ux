@@ -89,10 +89,30 @@
         </div>
       </div>
 
-      <header class="hero" id="topo">
-        <p class="eyebrow">Atelier · Biblioteca viva de UI &amp; UX</p>
+      <header class="hero hero--hub" id="topo">
+        <div class="hero__kicker-row">
+          <p class="eyebrow">Atelier · Estúdio vivo de UI &amp; UX</p>
+          <span class="hero__folio" aria-label="Resumo do catálogo">
+            <span class="hero__folio-dot" aria-hidden="true"></span>
+            <strong data-catalog-count="all">80</strong> referências · 3 segmentos
+          </span>
+        </div>
         <h1>Referências prontas para <em>estudar e copiar.</em></h1>
-        <p class="lede">Três segmentos independentes — Website, Application e Foundation — organizados por categoria, com código isolado em <code>file://</code> e contrato de reprodução para agentes.</p>
+        <p class="lede">Três segmentos independentes — Website, Application e Foundation — com física de mola, contraste editorial, código isolado em <code>file://</code> e contrato de reprodução para agentes.</p>
+        <div class="hero__metrics" aria-label="Destaques técnicos">
+          <div class="hero__metric">
+            <span class="hero__metric-num" data-catalog-count="website">29</span>
+            <span class="hero__metric-label">Padrões de Website</span>
+          </div>
+          <div class="hero__metric">
+            <span class="hero__metric-num" data-catalog-count="application">44</span>
+            <span class="hero__metric-label">Gestos &amp; App UI</span>
+          </div>
+          <div class="hero__metric">
+            <span class="hero__metric-num" data-catalog-count="foundation">7</span>
+            <span class="hero__metric-label">Sistemas de Foundation</span>
+          </div>
+        </div>
       </header>
 
       <section class="global-search" id="busca-global" data-global-search aria-label="Busca global no catálogo">
@@ -127,10 +147,25 @@
 
       <section id="segmentos" aria-label="Segmentos do Ateliê">
         <div class="hub-grid">
-          <article class="seg-card">
+          <article class="seg-card" data-seg="website" style="--stagger:0">
             <div class="seg-card__top">
               <span class="seg-card__kicker">Segmento 01</span>
               <span class="seg-card__count" data-catalog-count="website" data-count-suffix="referências">0 referências</span>
+            </div>
+            <div class="seg-card__preview seg-preview--website" aria-hidden="true">
+              <div class="seg-web__bar">
+                <i></i><i></i><i></i>
+                <span class="seg-web__pill"></span>
+              </div>
+              <div class="seg-web__hero">
+                <span class="seg-web__line seg-web__line--title"></span>
+                <span class="seg-web__line seg-web__line--sub"></span>
+              </div>
+              <div class="seg-web__cards">
+                <span class="seg-web__card seg-web__card--a"></span>
+                <span class="seg-web__card seg-web__card--b"></span>
+                <span class="seg-web__card seg-web__card--c"></span>
+              </div>
             </div>
             <h2>Website</h2>
             <p class="seg-card__desc">Padrões de páginas públicas orientadas a narrativa, presença de marca e conversão.</p>
@@ -145,14 +180,29 @@
             </ul>
             <a class="seg-card__cta" href="website/index.html" data-root-href="website/index.html">
               <span>Abrir Website</span>
-              <span aria-hidden="true">→</span>
+              <span class="seg-card__arrow" aria-hidden="true">→</span>
             </a>
           </article>
 
-          <article class="seg-card">
+          <article class="seg-card" data-seg="application" style="--stagger:1">
             <div class="seg-card__top">
               <span class="seg-card__kicker">Segmento 02</span>
               <span class="seg-card__count" data-catalog-count="application" data-count-suffix="referências">31 referências</span>
+            </div>
+            <div class="seg-card__preview seg-preview--app" aria-hidden="true">
+              <div class="seg-app__row">
+                <span class="seg-app__toggle"><span class="seg-app__knob"></span></span>
+                <span class="seg-app__chip">Ativo</span>
+              </div>
+              <div class="seg-app__meter">
+                <span class="seg-app__fill"></span>
+              </div>
+              <div class="seg-app__dock">
+                <span class="seg-app__dot"></span>
+                <span class="seg-app__dot is-on"></span>
+                <span class="seg-app__dot"></span>
+                <span class="seg-app__btn"></span>
+              </div>
             </div>
             <h2>Application</h2>
             <p class="seg-card__desc">Os 31 gestos táteis originais (intocados) mais componentes funcionais de produto web.</p>
@@ -167,29 +217,43 @@
             </ul>
             <a class="seg-card__cta" href="application/index.html" data-root-href="application/index.html">
               <span>Abrir Application</span>
-              <span aria-hidden="true">→</span>
+              <span class="seg-card__arrow" aria-hidden="true">→</span>
             </a>
           </article>
 
-          <article class="seg-card">
+          <article class="seg-card" data-seg="foundation" style="--stagger:2">
             <div class="seg-card__top">
               <span class="seg-card__kicker">Segmento 03</span>
               <span class="seg-card__count" data-catalog-count="foundation" data-count-suffix="referências">0 referências</span>
             </div>
+            <div class="seg-card__preview seg-preview--foundation" aria-hidden="true">
+              <div class="seg-fnd__fan">
+                <span class="seg-fnd__sw seg-fnd__sw--1"></span>
+                <span class="seg-fnd__sw seg-fnd__sw--2"></span>
+                <span class="seg-fnd__sw seg-fnd__sw--3"></span>
+                <span class="seg-fnd__sw seg-fnd__sw--4"></span>
+              </div>
+              <div class="seg-fnd__spec">
+                <span class="seg-fnd__aa">Aa</span>
+                <svg class="seg-fnd__curve" viewBox="0 0 84 30" fill="none">
+                  <path d="M4 26 C 22 26, 28 3, 52 7 C 64 9, 70 4, 80 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+            </div>
             <h2>Foundation</h2>
-            <p class="seg-card__desc">Tokens de cor, escala tipográfica, ritmo, elevação, movimento, grade e mídia offline.</p>
+            <p class="seg-card__desc">Laboratório vivo de cores, tipografia, espaçamento, layouts, elevação, motion e marca.</p>
             <ul class="seg-card__cats">
               <li>Cores</li>
               <li>Tipografia</li>
               <li>Espaçamento</li>
-              <li>Elevação &amp; Bordas</li>
-              <li>Movimento</li>
-              <li>Grade &amp; Layout</li>
-              <li>Ícones &amp; Mídia</li>
+              <li>Layouts</li>
+              <li>Aparência</li>
+              <li>Técnico</li>
+              <li>Identidade</li>
             </ul>
             <a class="seg-card__cta" href="foundation/index.html" data-root-href="foundation/index.html">
               <span>Abrir Foundation</span>
-              <span aria-hidden="true">→</span>
+              <span class="seg-card__arrow" aria-hidden="true">→</span>
             </a>
           </article>
         </div>

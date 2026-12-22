@@ -24,6 +24,10 @@
   <title>Foundation — Atelier</title>
   <meta name="description" content="Segmento Foundation do Ateliê: cores, tipografia, espaçamento, layouts, aparência, sistemas técnicos e identidade visual, com palcos interativos e contratos de reprodução.">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="../styles/00-base.css">
   <link rel="stylesheet" href="styles/f1-foundation.css">
 
@@ -217,10 +221,22 @@
                     </div>
                     <div class="f1-contrast__result">
                       <div class="f1-contrast__sample" data-cp-sample>
-                        <span class="f1-contrast__big">Aa</span>
-                        <span class="f1-contrast__small">Texto normal de 16&nbsp;px sobre o fundo escolhido.</span>
+                        <div class="f1-contrast__card-top">
+                          <span class="f1-contrast__big">Aa</span>
+                          <span class="f1-contrast__pill">Prévia real</span>
+                        </div>
+                        <strong class="f1-contrast__headline">Contraste editorial legível</strong>
+                        <span class="f1-contrast__small">Texto normal de 16&nbsp;px sobre o fundo escolhido, testado em cartão real.</span>
+                        <span class="f1-contrast__btn-demo" aria-hidden="true">Ação principal →</span>
                       </div>
-                      <p class="f1-contrast__ratio"><span data-cp-ratio>15.60</span><small>: 1</small></p>
+                      <div class="f1-contrast__meter-wrap">
+                        <p class="f1-contrast__ratio"><span data-cp-ratio>15.60</span><small>: 1</small></p>
+                        <div class="f1-meter" aria-hidden="true">
+                          <span class="f1-meter__fill" data-cp-meter-fill style="width:73%"></span>
+                          <span class="f1-meter__mark f1-meter__mark--aa" title="AA 4.5:1"><i>AA</i></span>
+                          <span class="f1-meter__mark f1-meter__mark--aaa" title="AAA 7:1"><i>AAA</i></span>
+                        </div>
+                      </div>
                       <ul class="f1-badges" data-cp-badges>
                         <li data-cp-badge="aa-normal"><span>AA normal</span><b>≥ 4.5</b></li>
                         <li data-cp-badge="aa-large"><span>AA grande</span><b>≥ 3</b></li>
@@ -329,10 +345,17 @@
                 </div>
 
                 <div class="f1-viewport" data-ty-frame>
-                  <div class="f1-viewport__bar"><span data-ty-frame-label>960 px · razão 1.250</span></div>
+                  <div class="f1-viewport__bar">
+                    <span data-ty-frame-label>960 px · razão 1.250</span>
+                    <button type="button" class="f1-mini-toggle" data-ty-grid-toggle aria-pressed="false">Linhas de base</button>
+                  </div>
                   <div class="f1-specimen" data-ty-specimen>
-                    <p class="f1-specimen__kicker" data-ty-kicker>Display · família de destaque</p>
+                    <div class="f1-specimen__folio">
+                      <p class="f1-specimen__kicker" data-ty-kicker>Display · família de destaque</p>
+                      <span class="f1-specimen__issue">Caderno 02 · Ritmo vertical</span>
+                    </div>
                     <p class="f1-specimen__display" data-ty-display>Tipo com voz própria</p>
+                    <p class="f1-specimen__deck">Escala modular, medida confortável e contraste óptico calibrados para leitura longa em qualquer tela.</p>
                     <ol class="f1-specimen__heads" data-ty-heads></ol>
                     <p class="f1-specimen__body" data-ty-body>O corpo de texto carrega a leitura longa. A medida fica entre 60 e 75 caracteres, a altura de linha acompanha o tamanho e o peso regular mantém o cinza do parágrafo estável.</p>
                     <p class="f1-specimen__mono" data-ty-mono>mono · clamp(1.953rem, 1.6rem + 1.2vw, 2.441rem)</p>
@@ -419,6 +442,7 @@
                     <button type="button" class="f1-seg__btn" data-sp-base="4" aria-pressed="true">Base 4 px</button>
                     <button type="button" class="f1-seg__btn" data-sp-base="8" aria-pressed="false">Base 8 px</button>
                   </div>
+                  <p class="f1-hint">Passe o mouse no cartão para revelar as guias coloridas.</p>
                 </div>
 
                 <ol class="f1-scale" data-sp-scale aria-label="Escala de espaçamento"></ol>
@@ -781,13 +805,13 @@
                 <div class="f1-tech__grid">
                   <div class="f1-sub">
                     <h3 class="f1-sub__title">Hierarquia de z-index</h3>
-                    <div class="f1-stack" data-tc-stack data-front="modal">
-                      <div class="f1-layer" data-tc-layer="base" style="--i:0"><span>base</span><code>0</code></div>
-                      <div class="f1-layer" data-tc-layer="sticky" style="--i:1"><span>sticky</span><code>100</code></div>
-                      <div class="f1-layer" data-tc-layer="dropdown" style="--i:2"><span>dropdown</span><code>200</code></div>
-                      <div class="f1-layer" data-tc-layer="overlay" style="--i:3"><span>overlay</span><code>300</code></div>
-                      <div class="f1-layer" data-tc-layer="modal" style="--i:4"><span>modal</span><code>400</code></div>
-                      <div class="f1-layer" data-tc-layer="toast" style="--i:5"><span>toast</span><code>500</code></div>
+                    <div class="f1-stack f1-stack--iso" data-tc-stack data-front="modal" title="Passe o mouse ou clique numa camada">
+                      <button type="button" class="f1-layer" data-tc-layer="base" style="--i:0"><span>base</span><em>fluxo</em><code>0</code></button>
+                      <button type="button" class="f1-layer" data-tc-layer="sticky" style="--i:1"><span>sticky</span><em>cabeçalho</em><code>100</code></button>
+                      <button type="button" class="f1-layer" data-tc-layer="dropdown" style="--i:2"><span>dropdown</span><em>menus</em><code>200</code></button>
+                      <button type="button" class="f1-layer" data-tc-layer="overlay" style="--i:3"><span>overlay</span><em>véu</em><code>300</code></button>
+                      <button type="button" class="f1-layer" data-tc-layer="modal" style="--i:4"><span>modal</span><em>diálogo</em><code>400</code></button>
+                      <button type="button" class="f1-layer" data-tc-layer="toast" style="--i:5"><span>toast</span><em>avisos</em><code>500</code></button>
                     </div>
                     <div class="f1-seg f1-seg--wrap" role="group" aria-label="Trazer camada para frente" data-tc-front-group>
                       <button type="button" class="f1-seg__btn" data-tc-front="sticky" aria-pressed="false">sticky</button>
@@ -820,8 +844,31 @@
                         </select>
                       </div>
                     </div>
-                    <div class="f1-motion" data-tc-motion>
-                      <span class="f1-motion__dot" data-tc-dot aria-hidden="true"></span>
+                    <div class="f1-motion-lanes" data-tc-lanes aria-label="Comparador de curvas de easing">
+                      <div class="f1-lane">
+                        <span class="f1-lane__label">linear</span>
+                        <div class="f1-motion" data-tc-motion data-tc-lane="linear">
+                          <span class="f1-motion__dot" data-tc-dot aria-hidden="true"></span>
+                        </div>
+                      </div>
+                      <div class="f1-lane">
+                        <span class="f1-lane__label">ease-out</span>
+                        <div class="f1-motion" data-tc-lane="ease-out">
+                          <span class="f1-motion__dot f1-motion__dot--pine" data-tc-lane-dot aria-hidden="true"></span>
+                        </div>
+                      </div>
+                      <div class="f1-lane">
+                        <span class="f1-lane__label">spring</span>
+                        <div class="f1-motion" data-tc-lane="spring">
+                          <span class="f1-motion__dot f1-motion__dot--accent" data-tc-lane-dot aria-hidden="true"></span>
+                        </div>
+                      </div>
+                      <div class="f1-lane">
+                        <span class="f1-lane__label">bounce</span>
+                        <div class="f1-motion" data-tc-lane="bounce">
+                          <span class="f1-motion__dot f1-motion__dot--amber" data-tc-lane-dot aria-hidden="true"></span>
+                        </div>
+                      </div>
                     </div>
                     <div class="f1-row">
                       <button type="button" class="f1-btn" data-tc-play>Disparar</button>
@@ -960,13 +1007,20 @@
                     </nav>
                   </header>
                   <div class="f1-brand__hero">
-                    <p class="f1-brand__kicker" data-vi-kicker>Edição 07 · Identidade</p>
-                    <h3 data-vi-title>A forma segue o token</h3>
-                    <p class="f1-brand__text">A hierarquia vem do tamanho, do peso e do espaço. O ritmo vem da repetição dos mesmos intervalos entre blocos.</p>
-                    <div class="f1-card__actions">
-                      <button type="button" class="f1-brand__btn f1-brand__btn--primary" data-vi-action>Assinar</button>
-                      <button type="button" class="f1-brand__btn" data-vi-action>Ver índice</button>
+                    <div class="f1-brand__hero-copy">
+                      <p class="f1-brand__kicker" data-vi-kicker>Edição 07 · Identidade</p>
+                      <h3 data-vi-title>A forma segue o token</h3>
+                      <p class="f1-brand__text">A hierarquia vem do tamanho, do peso e do espaço. O ritmo vem da repetição dos mesmos intervalos entre blocos.</p>
+                      <div class="f1-card__actions">
+                        <button type="button" class="f1-brand__btn f1-brand__btn--primary" data-vi-action>Assinar</button>
+                        <button type="button" class="f1-brand__btn" data-vi-action>Ver índice</button>
+                      </div>
                     </div>
+                    <aside class="f1-brand__metric" aria-label="Métrica da marca">
+                      <span class="f1-brand__metric-label">Índice de consistência</span>
+                      <strong class="f1-brand__metric-val">99,4%</strong>
+                      <span class="f1-brand__metric-delta">▲ +12% com tokens</span>
+                    </aside>
                   </div>
                   <div class="f1-brand__cards">
                     <article class="f1-brand__card"><b>01</b><span>Hierarquia</span><small>Um foco por bloco</small></article>

@@ -222,8 +222,13 @@
       var btn = event.target.closest("[data-cp-copy]");
       if (!btn || !root.contains(btn)) return;
       var hex = btn.getAttribute("data-cp-copy");
+      btn.classList.remove("is-copied");
+      void btn.offsetWidth;
+      btn.classList.add("is-copied");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () { btn.classList.remove("is-copied"); }, 1350);
       copyText(hex, function (ok) {
-        say(status, ok ? "Copiado " + hex + "." : "Valor " + hex + ".");
+        say(status, ok ? "Copiado! " + hex + "." : "Copiado! Valor " + hex + ".");
       });
     });
 
@@ -273,6 +278,11 @@
       var ratio = contrast(lastFg, lastBg);
       var shown = Math.floor(ratio * 100) / 100;
       ratioEl.textContent = fmt(shown, 2);
+      var meterFill = root.querySelector("[data-cp-meter-fill]");
+      if (meterFill) {
+        var pct = Math.max(4, Math.min(100, ((ratio - 1) / 20) * 100));
+        meterFill.style.width = pct.toFixed(1) + "%";
+      }
       sample.style.setProperty("--fg", lastFg.hex);
       sample.style.setProperty("--bg", lastBg.hex);
       var checks = {
@@ -475,6 +485,15 @@
     };
     if (typeof ResizeObserver === "function") new ResizeObserver(function () { tyFit(); }).observe(tySizer);
 
+    var gridToggle = root.querySelector("[data-ty-grid-toggle]");
+    if (gridToggle) {
+      gridToggle.addEventListener("click", function () {
+        var on = gridToggle.getAttribute("aria-pressed") !== "true";
+        gridToggle.setAttribute("aria-pressed", on ? "true" : "false");
+        specimen.classList.toggle("has-baseline", on);
+        say(status, on ? "Grade de linhas de base ativada (24 px)." : "Grade de linhas de base oculta.");
+      });
+    }
     render(false);
     say(status, "Escala modular pronta: H6 = 16 px × razão⁰ … display = 16 px × razão⁶.");
   });
@@ -648,7 +667,17 @@
       if (announce) say(status, "Elevação " + elev + ", raio " + radius.value + " px, borda " + border.value + ", superfície " + style.value + ".");
     }
 
-    pressGroup(root, "[data-sf-elev]", "data-sf-elev", function (v) { elev = v; render(true); });
+    var pickElev = pressGroup(root, "[data-sf-elev]", "data-sf-elev", function (v) { elev = v; render(true); });
+    all(root, "[data-sf-elevs] li").forEach(function (li) {
+      li.addEventListener("click", function () {
+        var lvl = li.getAttribute("data-level");
+        if (lvl != null) {
+          elev = lvl;
+          pickElev(lvl);
+          render(true);
+        }
+      });
+    });
     [radius, opacity].forEach(function (el) {
       el.addEventListener("input", function () { render(false); });
       el.addEventListener("change", function () { render(true); });
@@ -687,16 +716,29 @@
     var status = root.querySelector("[data-tc-status]");
     var current = null;
 
-    pressGroup(root, "[data-tc-front]", "data-tc-front", function (v) {
+    function focusLayer(v, announce) {
       stack.setAttribute("data-front", v);
       all(stack, "[data-tc-layer]").forEach(function (layer) {
-        layer.classList.toggle("is-front", layer.getAttribute("data-tc-layer") === v);
+        var on = layer.getAttribute("data-tc-layer") === v;
+        layer.classList.toggle("is-front", on);
+        layer.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      say(status, "Camada " + v + " (z-index " + Z[v] + ") trazida para frente; a escala original continua " + Z[v] + ".");
+      all(root, "[data-tc-front]").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-tc-front") === v ? "true" : "false");
+      });
+      if (announce) {
+        say(status, "Camada " + v + " (z-index " + Z[v] + ") destacada na pilha isométrica.");
+      }
+    }
+    pressGroup(root, "[data-tc-front]", "data-tc-front", function (v) {
+      focusLayer(v, true);
     });
     all(stack, "[data-tc-layer]").forEach(function (layer) {
-      layer.classList.toggle("is-front", layer.getAttribute("data-tc-layer") === stack.getAttribute("data-front"));
+      layer.addEventListener("click", function () {
+        focusLayer(layer.getAttribute("data-tc-layer"), true);
+      });
     });
+    focusLayer(stack.getAttribute("data-front") || "modal", false);
 
     function reduced() {
       return reduceMQ.matches || sim.checked;
@@ -714,37 +756,65 @@
     });
     syncReduced();
 
-    function distance() {
-      return Math.max(0, track.clientWidth - dot.offsetWidth - 12);
+    var LANE_EASES = {
+      linear: "linear",
+      "ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
+      spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      bounce: "cubic-bezier(0.34, 1.85, 0.64, 1)"
+    };
+    var lanes = all(root, "[data-tc-lane]");
+    var activeAnims = [];
+
+    function laneDistance(laneEl, dotEl) {
+      return Math.max(0, laneEl.clientWidth - dotEl.offsetWidth - 12);
     }
+
     play.addEventListener("click", function () {
       var goingEnd = !dot.classList.contains("is-end");
-      var d = distance();
-      var from = dot.classList.contains("is-end") ? d : 0;
-      var to = goingEnd ? d : 0;
-      if (current) { current.cancel(); current = null; }
-      dot.classList.toggle("is-end", goingEnd);
-      if (reduced() || typeof dot.animate !== "function") {
-        if (typeof dot.getAnimations === "function") {
-          dot.getAnimations().forEach(function (a) { a.cancel(); });
+      activeAnims.forEach(function (a) { try { a.cancel(); } catch (err) {} });
+      activeAnims = [];
+      var ms = parseInt(dur.value, 10) || 240;
+
+      lanes.forEach(function (laneEl) {
+        var dEl = laneEl.querySelector(".f1-motion__dot");
+        if (!dEl) return;
+        var kind = laneEl.getAttribute("data-tc-lane") || "linear";
+        var dist = laneDistance(laneEl, dEl);
+        var from = dEl.classList.contains("is-end") ? dist : 0;
+        var to = goingEnd ? dist : 0;
+        dEl.classList.toggle("is-end", goingEnd);
+
+        if (reduced() || typeof dEl.animate !== "function") {
+          if (typeof dEl.getAnimations === "function") {
+            dEl.getAnimations().forEach(function (a) { a.cancel(); });
+          }
+          dEl.style.transform = "translateX(" + to + "px)";
+          return;
         }
-        dot.style.transform = "translateX(" + to + "px)";
-        say(status, "Movimento reduzido: o ponto foi para " + (goingEnd ? "o fim" : "o início") + " sem animação.");
-        return;
+        var easing = kind === "linear" ? "linear" : (LANE_EASES[kind] || EASES[ease.value] || "linear");
+        var anim = dEl.animate(
+          [{ transform: "translateX(" + from + "px)" }, { transform: "translateX(" + to + "px)" }],
+          { duration: Math.max(ms, 280), easing: easing, fill: "forwards" }
+        );
+        anim.onfinish = function () {
+          dEl.style.transform = "translateX(" + to + "px)";
+        };
+        activeAnims.push(anim);
+      });
+
+      if (reduced()) {
+        say(status, "Movimento reduzido: 4 trilhos movidos para " + (goingEnd ? "o fim" : "o início") + " sem animação.");
+      } else {
+        say(status, "Disparo comparado em 4 trilhos (linear · ease-out · spring · bounce) em " + Math.max(ms, 280) + " ms.");
       }
-      var ms = parseInt(dur.value, 10);
-      current = dot.animate(
-        [{ transform: "translateX(" + from + "px)" }, { transform: "translateX(" + to + "px)" }],
-        { duration: ms, easing: EASES[ease.value] || "linear", fill: "forwards" }
-      );
-      current.onfinish = function () {
-        dot.style.transform = "translateX(" + to + "px)";
-        current = null;
-      };
-      say(status, "Disparo: " + ms + " ms, curva " + ease.value + ", só transform.");
     });
     window.addEventListener("resize", function () {
-      if (dot.classList.contains("is-end")) dot.style.transform = "translateX(" + distance() + "px)";
+      lanes.forEach(function (laneEl) {
+        var dEl = laneEl.querySelector(".f1-motion__dot");
+        if (dEl && dEl.classList.contains("is-end")) {
+          dEl.style.transform = "translateX(" + laneDistance(laneEl, dEl) + "px)";
+        }
+      });
     });
 
     function paintIcons() {
