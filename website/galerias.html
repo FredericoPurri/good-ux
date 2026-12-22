@@ -22,6 +22,10 @@
   <title>Website · Carousels e Galerias — Atelier</title>
   <meta name="description" content="Carousels e Galerias de Website: carousel-showcase, fullscreen-slider, image-gallery e before-after.">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="../styles/00-base.css">
   <link rel="stylesheet" href="styles/w2-galerias.css">
 
@@ -126,28 +130,67 @@
                     <button type="button" class="cs-chip" data-cs-mode="testimonial" aria-pressed="false">Depoimento</button>
                   </div>
                   <div class="cs-toggles">
-                    <button type="button" class="cs-ctrl" data-cs-play aria-pressed="true">Pausar autoplay</button>
+                    <button type="button" class="cs-ctrl is-on" data-cs-play aria-pressed="true">Pausar autoplay</button>
                     <button type="button" class="cs-ctrl is-on" data-cs-loop aria-pressed="true">Loop infinito: On</button>
                   </div>
                 </div>
 
                 <div class="cs-shell" role="region" aria-roledescription="carousel" aria-label="Vitrine multi-modo" data-cs-region>
+                  <div class="cs-progress" aria-hidden="true">
+                    <span class="cs-progress-bar" data-cs-progress></span>
+                  </div>
+
                   <div class="cs-viewport" data-cs-viewport tabindex="0" aria-label="Arraste ou use as setas do teclado para trocar de slide">
                     <div class="cs-track" data-cs-track>
                       <!-- Slide 1 -->
-                      <article class="cs-slide" role="group" aria-roledescription="slide" aria-label="Slide 1 de 4" data-cs-slide="0">
+                      <article class="cs-slide is-active" role="group" aria-roledescription="slide" aria-label="Slide 1 de 4" data-cs-slide="0">
                         <div class="cs-card cs-card--image" data-cs-panel="image">
-                          <svg class="cs-art" viewBox="0 0 640 300" aria-hidden="true">
+                          <svg class="cs-art" viewBox="0 0 640 340" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
                             <defs>
-                              <linearGradient id="cs-g1" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#2c3e50"/>
-                                <stop offset="100%" stop-color="#c85236"/>
+                              <linearGradient id="cs1-sky" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#f7e2c8"/>
+                                <stop offset="52%" stop-color="#e3a87b"/>
+                                <stop offset="100%" stop-color="#9c5439"/>
+                              </linearGradient>
+                              <radialGradient id="cs1-sun" cx="76%" cy="28%" r="36%">
+                                <stop offset="0%" stop-color="#fff9eb" stop-opacity="0.95"/>
+                                <stop offset="45%" stop-color="#f6c78e" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#e3a87b" stop-opacity="0"/>
+                              </radialGradient>
+                              <linearGradient id="cs1-beam" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fff4df" stop-opacity="0.34"/>
+                                <stop offset="100%" stop-color="#fff4df" stop-opacity="0"/>
                               </linearGradient>
                             </defs>
-                            <rect width="640" height="300" fill="url(#cs-g1)"/>
-                            <circle cx="510" cy="86" r="54" fill="#f7e7ce" opacity="0.88"/>
-                            <path d="M0 245 L165 130 L315 215 L455 118 L640 230 L640 300 L0 300 Z" fill="#182026" opacity="0.72"/>
-                            <path d="M0 265 L210 185 L395 255 L540 190 L640 250 L640 300 L0 300 Z" fill="#11161a" opacity="0.85"/>
+                            <rect width="640" height="340" fill="url(#cs1-sky)"/>
+                            <rect width="640" height="340" fill="url(#cs1-sun)"/>
+                            <circle cx="484" cy="96" r="36" fill="#fff7e6" opacity="0.92"/>
+                            <path d="M0 245 Q170 205 330 232 T640 218 L640 340 L0 340 Z" fill="#6f3a27" opacity="0.42"/>
+                            <!-- Pavilhão de cedro com brises e perspectiva -->
+                            <polygon points="88,256 88,112 430,86 430,256" fill="#2c1d17"/>
+                            <polygon points="430,86 552,118 552,256 430,256" fill="#432a20"/>
+                            <polygon points="76,114 434,82 564,116 434,98" fill="#1e130f"/>
+                            <!-- Brises verticais -->
+                            <g fill="#a46644" opacity="0.88">
+                              <rect x="118" y="114" width="12" height="142"/>
+                              <rect x="150" y="111" width="12" height="145"/>
+                              <rect x="182" y="108" width="12" height="148"/>
+                              <rect x="214" y="105" width="12" height="151"/>
+                              <rect x="246" y="102" width="12" height="154"/>
+                              <rect x="278" y="99" width="12" height="157"/>
+                              <rect x="310" y="96" width="12" height="160"/>
+                              <rect x="342" y="93" width="12" height="163"/>
+                              <rect x="374" y="90" width="12" height="166"/>
+                            </g>
+                            <!-- Feixes diagonais de luz -->
+                            <polygon points="130,114 210,256 170,256 118,140" fill="url(#cs1-beam)"/>
+                            <polygon points="226,105 316,256 270,256 214,132" fill="url(#cs1-beam)"/>
+                            <polygon points="322,96 420,256 368,256 310,124" fill="url(#cs1-beam)"/>
+                            <!-- Espelho d'água -->
+                            <rect x="0" y="256" width="640" height="84" fill="#231814"/>
+                            <rect x="88" y="264" width="342" height="4" rx="2" fill="#e9b88a" opacity="0.45"/>
+                            <rect x="130" y="278" width="260" height="3" rx="1.5" fill="#f7dec0" opacity="0.28"/>
+                            <rect x="448" y="268" width="96" height="3" rx="1.5" fill="#e3a87b" opacity="0.32"/>
                           </svg>
                           <div class="cs-caption">
                             <span class="cs-badge">01 · Fotografia</span>
@@ -157,11 +200,26 @@
                         </div>
                         <div class="cs-card cs-card--product" data-cs-panel="product" hidden>
                           <div class="cs-prod-media">
-                            <svg viewBox="0 0 240 180" aria-hidden="true">
-                              <rect width="240" height="180" rx="12" fill="#f3ebe0"/>
-                              <rect x="64" y="34" width="112" height="112" rx="20" fill="#1c1714"/>
-                              <circle cx="120" cy="90" r="34" fill="none" stroke="#e06a4f" stroke-width="8"/>
-                              <circle cx="120" cy="90" r="12" fill="#fffdf9"/>
+                            <svg viewBox="0 0 260 200" aria-hidden="true">
+                              <defs>
+                                <linearGradient id="cs1-pbg" x1="0" y1="0" x2="1" y2="1">
+                                  <stop offset="0%" stop-color="#f5ece0"/>
+                                  <stop offset="100%" stop-color="#e3d2bd"/>
+                                </linearGradient>
+                                <radialGradient id="cs1-lens" cx="42%" cy="38%" r="58%">
+                                  <stop offset="0%" stop-color="#7db0c8"/>
+                                  <stop offset="48%" stop-color="#223544"/>
+                                  <stop offset="100%" stop-color="#0f171e"/>
+                                </radialGradient>
+                              </defs>
+                              <rect width="260" height="200" rx="14" fill="url(#cs1-pbg)"/>
+                              <ellipse cx="130" cy="166" rx="68" ry="12" fill="#2b211b" opacity="0.16"/>
+                              <circle cx="130" cy="96" r="60" fill="#1e1a18"/>
+                              <circle cx="130" cy="96" r="52" fill="none" stroke="#c89b6e" stroke-width="2.5" stroke-dasharray="3 4"/>
+                              <circle cx="130" cy="96" r="44" fill="#2e2926"/>
+                              <circle cx="130" cy="96" r="35" fill="url(#cs1-lens)"/>
+                              <circle cx="118" cy="84" r="10" fill="#ffffff" opacity="0.35"/>
+                              <circle cx="144" cy="108" r="5" fill="#d48c58" opacity="0.5"/>
                             </svg>
                           </div>
                           <div class="cs-prod-info">
@@ -175,60 +233,81 @@
                           </div>
                         </div>
                         <div class="cs-card cs-card--quote" data-cs-panel="testimonial" hidden>
-                          <blockquote>“Substituímos três carrosséis pesados por um único contrato acessível. O tempo de carregamento caiu pela metade e o teclado funciona sem surpresas.”</blockquote>
+                          <span class="cs-quote-mark" aria-hidden="true">“</span>
+                          <blockquote>Substituímos três carrosséis pesados por um único contrato acessível. O tempo de carregamento caiu pela metade e o teclado funciona sem surpresas.</blockquote>
                           <div class="cs-author">
-                            <svg class="cs-avatar" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#c85236"/><circle cx="24" cy="18" r="8" fill="#fffdf9"/><path d="M10 42 C12 31 36 31 38 42" fill="#fffdf9"/></svg>
+                            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#b84a27"/><circle cx="22" cy="17" r="7" fill="#f7efe3"/><path d="M9 38 C11 29, 33 29, 35 38" fill="#f7efe3"/></svg>
                             <div><strong>Camila Duarte</strong><span>Diretora de Produto · Estúdio Norte</span></div>
                           </div>
                         </div>
                       </article>
 
                       <!-- Slide 2 -->
-                      <article class="cs-slide" role="group" aria-roledescription="slide" aria-label="Slide 2 de 4" data-cs-slide="1">
+                      <article class="cs-slide is-next" role="group" aria-roledescription="slide" aria-label="Slide 2 de 4" data-cs-slide="1">
                         <div class="cs-card cs-card--image" data-cs-panel="image">
-                          <svg class="cs-art" viewBox="0 0 640 300" aria-hidden="true">
+                          <svg class="cs-art" viewBox="0 0 640 340" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
                             <defs>
-                              <linearGradient id="cs-g2" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#1e463a"/>
-                                <stop offset="100%" stop-color="#6fa58e"/>
+                              <linearGradient id="cs2-sky" x1="0" y1="0" x2="0.8" y2="1">
+                                <stop offset="0%" stop-color="#dfece3"/>
+                                <stop offset="55%" stop-color="#7fa996"/>
+                                <stop offset="100%" stop-color="#24473a"/>
                               </linearGradient>
+                              <radialGradient id="cs2-glow" cx="50%" cy="22%" r="52%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+                                <stop offset="100%" stop-color="#dfece3" stop-opacity="0"/>
+                              </radialGradient>
                             </defs>
-                            <rect width="640" height="300" fill="url(#cs-g2)"/>
-                            <rect x="70" y="65" width="180" height="170" rx="14" fill="#f7f3ec" opacity="0.18"/>
-                            <rect x="280" y="45" width="290" height="210" rx="14" fill="#10251f" opacity="0.55"/>
-                            <circle cx="425" cy="150" r="56" fill="#d9efe4" opacity="0.75"/>
-                            <path d="M70 235 L250 155 L425 220 L570 115" fill="none" stroke="#fffdf9" stroke-width="4" opacity="0.7"/>
+                            <rect width="640" height="340" fill="url(#cs2-sky)"/>
+                            <rect width="640" height="340" fill="url(#cs2-glow)"/>
+                            <!-- Arcos da estufa botânica -->
+                            <g fill="none" stroke="#183228" stroke-width="5" opacity="0.7">
+                              <path d="M80 340 L80 170 A240 160 0 0 1 560 170 L560 340"/>
+                              <path d="M150 340 L150 185 A170 115 0 0 1 490 185 L490 340"/>
+                              <line x1="320" y1="10" x2="320" y2="340" stroke-width="3" opacity="0.45"/>
+                              <line x1="80" y1="172" x2="560" y2="172" stroke-width="3" opacity="0.45"/>
+                            </g>
+                            <!-- Folhagens em camadas -->
+                            <path d="M0 340 C60 245 140 235 215 288 C265 210 375 205 435 280 C505 220 580 230 640 300 L640 340 Z" fill="#1b3e31"/>
+                            <path d="M30 340 C110 260 190 275 255 340 Z" fill="#2c604c"/>
+                            <path d="M370 340 C435 250 535 255 615 340 Z" fill="#2e6752"/>
+                            <circle cx="290" cy="230" r="24" fill="#9bc7b1" opacity="0.32"/>
+                            <circle cx="356" cy="212" r="16" fill="#d4efe1" opacity="0.38"/>
                           </svg>
                           <div class="cs-caption">
                             <span class="cs-badge">02 · Arquitetura</span>
                             <h3>Jardim de Inverno</h3>
-                            <p>Estrutura metálica leve integrada ao pátio de concreto aparente.</p>
+                            <p>Estufa metálica com claraboia difusa e vegetação de meia-sombra.</p>
                           </div>
                         </div>
                         <div class="cs-card cs-card--product" data-cs-panel="product" hidden>
                           <div class="cs-prod-media">
-                            <svg viewBox="0 0 240 180" aria-hidden="true">
-                              <rect width="240" height="180" rx="12" fill="#e6efe9"/>
-                              <rect x="44" y="48" width="152" height="84" rx="14" fill="#1e463a"/>
-                              <rect x="60" y="64" width="68" height="52" rx="6" fill="#d9efe4"/>
-                              <circle cx="160" cy="90" r="18" fill="#e06a4f"/>
+                            <svg viewBox="0 0 260 200" aria-hidden="true">
+                              <rect width="260" height="200" rx="14" fill="#e6efe9"/>
+                              <ellipse cx="132" cy="168" rx="64" ry="11" fill="#1b362c" opacity="0.16"/>
+                              <rect x="68" y="34" width="124" height="128" rx="10" fill="#214237"/>
+                              <rect x="78" y="34" width="14" height="128" fill="#173028"/>
+                              <rect x="104" y="60" width="70" height="8" rx="4" fill="#d7eadf"/>
+                              <rect x="104" y="76" width="48" height="5" rx="2.5" fill="#90baaa"/>
+                              <line x1="78" y1="54" x2="92" y2="54" stroke="#e4b678" stroke-width="2"/>
+                              <line x1="78" y1="142" x2="92" y2="142" stroke="#e4b678" stroke-width="2"/>
                             </svg>
                           </div>
                           <div class="cs-prod-info">
-                            <span class="cs-badge">Mais vendido</span>
-                            <h3>Gravador Portátil S2</h3>
-                            <p>Dois pré-amplificadores de baixo ruído com gravação em 32-bit float.</p>
+                            <span class="cs-badge">Edição Limitada</span>
+                            <h3>Caderno Editorial A5</h3>
+                            <p>Papel pólen 90g costurado à mão com abertura plana de 180°.</p>
                             <div class="cs-prod-foot">
-                              <strong>R$ 1.850</strong>
+                              <strong>R$ 128</strong>
                               <span class="cs-pill">Frete grátis</span>
                             </div>
                           </div>
                         </div>
                         <div class="cs-card cs-card--quote" data-cs-panel="testimonial" hidden>
-                          <blockquote>“O botão explícito de pausa no autoplay e o suporte nativo a arraste no toque resolveram nossas duas principais reclamações de acessibilidade.”</blockquote>
+                          <span class="cs-quote-mark" aria-hidden="true">“</span>
+                          <blockquote>O arraste com inércia e o respeito ao reduced motion transformaram a vitrine mobile. A taxa de interação subiu 38% no primeiro mês.</blockquote>
                           <div class="cs-author">
-                            <svg class="cs-avatar" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2b5f4f"/><circle cx="24" cy="18" r="8" fill="#fffdf9"/><path d="M10 42 C12 31 36 31 38 42" fill="#fffdf9"/></svg>
-                            <div><strong>Rafael Mendonça</strong><span>Tech Lead Frontend · Casa Ágora</span></div>
+                            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#2b5948"/><circle cx="22" cy="17" r="7" fill="#e9f4ee"/><path d="M9 38 C11 29, 33 29, 35 38" fill="#e9f4ee"/></svg>
+                            <div><strong>Rafael Mendonça</strong><span>Líder de Engenharia · Casa Clara</span></div>
                           </div>
                         </div>
                       </article>
@@ -236,102 +315,128 @@
                       <!-- Slide 3 -->
                       <article class="cs-slide" role="group" aria-roledescription="slide" aria-label="Slide 3 de 4" data-cs-slide="2">
                         <div class="cs-card cs-card--image" data-cs-panel="image">
-                          <svg class="cs-art" viewBox="0 0 640 300" aria-hidden="true">
+                          <svg class="cs-art" viewBox="0 0 640 340" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
                             <defs>
-                              <linearGradient id="cs-g3" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#3b2d54"/>
-                                <stop offset="100%" stop-color="#9b5f7a"/>
+                              <linearGradient id="cs3-wall" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#f2e6d8"/>
+                                <stop offset="100%" stop-color="#cfb499"/>
+                              </linearGradient>
+                              <linearGradient id="cs3-arch" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fff8ec"/>
+                                <stop offset="100%" stop-color="#f0c896"/>
                               </linearGradient>
                             </defs>
-                            <rect width="640" height="300" fill="url(#cs-g3)"/>
-                            <g opacity="0.85">
-                              <rect x="65" y="55" width="120" height="190" rx="10" fill="#fffdf9" opacity="0.16"/>
-                              <rect x="205" y="85" width="160" height="160" rx="10" fill="#fffdf9" opacity="0.22"/>
-                              <rect x="385" y="45" width="190" height="200" rx="10" fill="#1b1429" opacity="0.55"/>
-                              <circle cx="480" cy="145" r="44" fill="#f5c6aa"/>
-                            </g>
+                            <rect width="640" height="340" fill="url(#cs3-wall)"/>
+                            <!-- Janela arqueada com luz quente -->
+                            <path d="M390 250 L390 112 A90 90 0 0 1 570 112 L570 250 Z" fill="url(#cs3-arch)"/>
+                            <polygon points="390,112 220,275 430,275 570,250" fill="#fff7e8" opacity="0.28"/>
+                            <!-- Prateleira -->
+                            <rect x="64" y="132" width="248" height="10" rx="3" fill="#6f4b36"/>
+                            <!-- Bancada -->
+                            <rect x="0" y="248" width="640" height="92" fill="#4f3528"/>
+                            <!-- Vasos de cerâmica -->
+                            <path d="M126 248 C118 202 128 176 146 168 L146 150 L172 150 L172 168 C190 176 200 202 192 248 Z" fill="#b85432"/>
+                            <path d="M236 248 C224 216 232 192 254 186 L254 176 L276 176 L276 186 C298 192 306 216 294 248 Z" fill="#d99a6c"/>
+                            <ellipse cx="144" cy="122" rx="18" ry="10" fill="#8b4228"/>
+                            <rect x="192" y="88" width="32" height="44" rx="12" fill="#3a2c26"/>
+                            <circle cx="256" cy="112" r="20" fill="#c77b52"/>
                           </svg>
                           <div class="cs-caption">
-                            <span class="cs-badge">03 · Editorial</span>
-                            <h3>Caderno de Tipografia</h3>
-                            <p>Proporções áureas e grades modulares testadas em papel algodão.</p>
+                            <span class="cs-badge">03 · Ofício</span>
+                            <h3>Ateliê de Cerâmica</h3>
+                            <p>Argila queimada em alta temperatura sob luz de fim de tarde.</p>
                           </div>
                         </div>
                         <div class="cs-card cs-card--product" data-cs-panel="product" hidden>
                           <div class="cs-prod-media">
-                            <svg viewBox="0 0 240 180" aria-hidden="true">
-                              <rect width="240" height="180" rx="12" fill="#efe9f4"/>
-                              <rect x="74" y="28" width="92" height="124" rx="10" fill="#3b2d54"/>
-                              <rect x="88" y="46" width="64" height="10" rx="4" fill="#f5c6aa"/>
-                              <rect x="88" y="68" width="48" height="6" rx="3" fill="#fffdf9" opacity="0.7"/>
-                              <rect x="88" y="84" width="56" height="6" rx="3" fill="#fffdf9" opacity="0.7"/>
+                            <svg viewBox="0 0 260 200" aria-hidden="true">
+                              <rect width="260" height="200" rx="14" fill="#f3ebe1"/>
+                              <ellipse cx="130" cy="168" rx="56" ry="10" fill="#3b2618" opacity="0.18"/>
+                              <rect x="124" y="92" width="12" height="66" rx="6" fill="#9a7240"/>
+                              <ellipse cx="130" cy="160" rx="34" ry="8" fill="#6f4f28"/>
+                              <path d="M74 96 C80 50 180 50 186 96 Z" fill="#c98c4b"/>
+                              <ellipse cx="130" cy="96" rx="56" ry="9" fill="#ffe6b8" opacity="0.85"/>
                             </svg>
                           </div>
                           <div class="cs-prod-info">
-                            <span class="cs-badge">Edição numerada</span>
-                            <h3>Guia de Grades 2026</h3>
-                            <p>Capa dura em linho, 240 páginas com diagramas de layout responsivo.</p>
+                            <span class="cs-badge">Mais vendido</span>
+                            <h3>Luminária Latão Escovado</h3>
+                            <p>Cúpula articulada com dimmer tátil contínuo de 2700K a 4000K.</p>
                             <div class="cs-prod-foot">
-                              <strong>R$ 198</strong>
-                              <span class="cs-pill">Pronta entrega</span>
+                              <strong>R$ 890</strong>
+                              <span class="cs-pill">Garantia 5 anos</span>
                             </div>
                           </div>
                         </div>
                         <div class="cs-card cs-card--quote" data-cs-panel="testimonial" hidden>
-                          <blockquote>“Poder trocar o miolo entre foto, produto e depoimento mantendo o mesmo motor de swipe e teclado nos deu consistência em seis landing pages.”</blockquote>
+                          <span class="cs-quote-mark" aria-hidden="true">“</span>
+                          <blockquote>Ter imagem, produto e depoimento no mesmo contrato visual simplificou a governança entre marketing e produto.</blockquote>
                           <div class="cs-author">
-                            <svg class="cs-avatar" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#5b4380"/><circle cx="24" cy="18" r="8" fill="#fffdf9"/><path d="M10 42 C12 31 36 31 38 42" fill="#fffdf9"/></svg>
-                            <div><strong>Beatriz Nogueira</strong><span>Design Systems · Lume Digital</span></div>
+                            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#8b5a2b"/><circle cx="22" cy="17" r="7" fill="#faf0e4"/><path d="M9 38 C11 29, 33 29, 35 38" fill="#faf0e4"/></svg>
+                            <div><strong>Beatriz Nogueira</strong><span>Head de Marca · Oficina Sul</span></div>
                           </div>
                         </div>
                       </article>
 
                       <!-- Slide 4 -->
-                      <article class="cs-slide" role="group" aria-roledescription="slide" aria-label="Slide 4 de 4" data-cs-slide="3">
+                      <article class="cs-slide is-prev" role="group" aria-roledescription="slide" aria-label="Slide 4 de 4" data-cs-slide="3">
                         <div class="cs-card cs-card--image" data-cs-panel="image">
-                          <svg class="cs-art" viewBox="0 0 640 300" aria-hidden="true">
+                          <svg class="cs-art" viewBox="0 0 640 340" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
                             <defs>
-                              <linearGradient id="cs-g4" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#223548"/>
-                                <stop offset="100%" stop-color="#4e8098"/>
+                              <linearGradient id="cs4-sky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#19283a"/>
+                                <stop offset="56%" stop-color="#3a5d7c"/>
+                                <stop offset="100%" stop-color="#d8a27c"/>
                               </linearGradient>
                             </defs>
-                            <rect width="640" height="300" fill="url(#cs-g4)"/>
-                            <path d="M0 190 Q160 120 320 190 T640 190 L640 300 L0 300 Z" fill="#132230" opacity="0.65"/>
-                            <path d="M0 225 Q180 175 360 225 T640 220 L640 300 L0 300 Z" fill="#0d1822" opacity="0.82"/>
-                            <circle cx="145" cy="92" r="32" fill="#fce8c5" opacity="0.9"/>
+                            <rect width="640" height="340" fill="url(#cs4-sky)"/>
+                            <circle cx="480" cy="108" r="30" fill="#fce8c7" opacity="0.9"/>
+                            <circle cx="480" cy="108" r="56" fill="#fce8c7" opacity="0.16"/>
+                            <!-- Mar e horizonte -->
+                            <rect x="0" y="218" width="640" height="122" fill="#172a3d"/>
+                            <rect x="424" y="232" width="112" height="4" rx="2" fill="#f7d5a8" opacity="0.5"/>
+                            <rect x="444" y="246" width="72" height="3" rx="1.5" fill="#f7d5a8" opacity="0.32"/>
+                            <!-- Penhasco e observatório -->
+                            <path d="M0 244 L176 206 L252 248 L252 340 L0 340 Z" fill="#101a24"/>
+                            <rect x="136" y="138" width="38" height="78" fill="#ece2d4"/>
+                            <polygon points="130,138 155,112 180,138" fill="#b84a27"/>
+                            <rect x="148" y="146" width="14" height="16" rx="2" fill="#ffe6a8"/>
+                            <!-- Feixe do farol -->
+                            <polygon points="162,150 640,86 640,168 162,158" fill="#fff3d1" opacity="0.13"/>
                           </svg>
                           <div class="cs-caption">
-                            <span class="cs-badge">04 · Ambiente</span>
-                            <h3>Observatório Atlântico</h3>
-                            <p>Janelas contínuas voltadas para o horizonte marítimo com controle solar.</p>
+                            <span class="cs-badge">04 · Costa</span>
+                            <h3>Observatório Costeiro</h3>
+                            <p>Horizonte limpo sobre penhasco atlântico no encontro do crepúsculo.</p>
                           </div>
                         </div>
                         <div class="cs-card cs-card--product" data-cs-panel="product" hidden>
                           <div class="cs-prod-media">
-                            <svg viewBox="0 0 240 180" aria-hidden="true">
-                              <rect width="240" height="180" rx="12" fill="#e6eff4"/>
-                              <circle cx="120" cy="90" r="52" fill="#223548"/>
-                              <circle cx="120" cy="90" r="32" fill="#4e8098"/>
-                              <line x1="120" y1="90" x2="120" y2="66" stroke="#fffdf9" stroke-width="5" stroke-linecap="round"/>
-                              <line x1="120" y1="90" x2="140" y2="98" stroke="#fce8c5" stroke-width="4" stroke-linecap="round"/>
+                            <svg viewBox="0 0 260 200" aria-hidden="true">
+                              <rect width="260" height="200" rx="14" fill="#e6edf3"/>
+                              <rect x="108" y="18" width="44" height="164" rx="10" fill="#2c3e50"/>
+                              <circle cx="130" cy="100" r="46" fill="#f7f4ee" stroke="#2c3e50" stroke-width="6"/>
+                              <line x1="130" y1="100" x2="130" y2="70" stroke="#1c1714" stroke-width="4" stroke-linecap="round"/>
+                              <line x1="130" y1="100" x2="152" y2="108" stroke="#b84a27" stroke-width="3" stroke-linecap="round"/>
+                              <circle cx="130" cy="100" r="4" fill="#1c1714"/>
                             </svg>
                           </div>
                           <div class="cs-prod-info">
-                            <span class="cs-badge">Série Studio</span>
-                            <h3>Cronômetro de Mesa M4</h3>
-                            <p>Mostrador de alto contraste em alumínio anodizado para sessões de foco.</p>
+                            <span class="cs-badge">Série Numerada</span>
+                            <h3>Cronógrafo Atlântico 38</h3>
+                            <p>Caixa em aço escovado 316L, cristal de safira e pulseira vegetal.</p>
                             <div class="cs-prod-foot">
-                              <strong>R$ 640</strong>
-                              <span class="cs-pill">Garantia 3 anos</span>
+                              <strong>R$ 1.780</strong>
+                              <span class="cs-pill">Envio imediato</span>
                             </div>
                           </div>
                         </div>
                         <div class="cs-card cs-card--quote" data-cs-panel="testimonial" hidden>
-                          <blockquote>“Zero dependência externa, zero salto de layout e loop infinito suave. Copiamos o trecho isolado direto para o site institucional.”</blockquote>
+                          <span class="cs-quote-mark" aria-hidden="true">“</span>
+                          <blockquote>Cada micro-interação responde sem atraso. Mesmo rodando 100% offline em feiras, o catálogo parece um aplicativo nativo.</blockquote>
                           <div class="cs-author">
-                            <svg class="cs-avatar" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2c5973"/><circle cx="24" cy="18" r="8" fill="#fffdf9"/><path d="M10 42 C12 31 36 31 38 42" fill="#fffdf9"/></svg>
-                            <div><strong>Henrique Tavares</strong><span>Engenheiro de Interface · Atlas Web</span></div>
+                            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#2c4a6b"/><circle cx="22" cy="17" r="7" fill="#edf4fa"/><path d="M9 38 C11 29, 33 29, 35 38" fill="#edf4fa"/></svg>
+                            <div><strong>Diego Farias</strong><span>Arquiteto de Sistemas · Maré</span></div>
                           </div>
                         </div>
                       </article>
@@ -343,7 +448,7 @@
                       <button type="button" class="cs-arrow" data-cs-prev aria-label="Slide anterior">←</button>
                       <button type="button" class="cs-arrow" data-cs-next aria-label="Próximo slide">→</button>
                     </div>
-                    <div class="cs-dots" role="group" aria-label="Selecionar slide">
+                    <div class="cs-dots" role="group" aria-label="Escolher slide">
                       <button type="button" class="cs-dot" data-cs-dot="0" aria-label="Ir para slide 1" aria-current="true"></button>
                       <button type="button" class="cs-dot" data-cs-dot="1" aria-label="Ir para slide 2" aria-current="false"></button>
                       <button type="button" class="cs-dot" data-cs-dot="2" aria-label="Ir para slide 3" aria-current="false"></button>
@@ -353,7 +458,7 @@
                   </div>
                 </div>
 
-                <p class="cue" data-cs-status role="status" aria-live="polite">Slide 1 de 4 · Modo Imagem · Arraste, use as setas ou clique nos indicadores.</p>
+                <p class="cue" data-cs-status role="status" aria-live="polite">Slide 1 de 4 · Modo Imagem · Autoplay ativo.</p>
               </div>
             </div>
             <aside class="notes">
@@ -421,18 +526,26 @@
 
                   <div class="fs-slides">
                     <figure class="fs-slide is-active" data-fs-slide="0" aria-hidden="false">
-                      <svg class="fs-media" viewBox="0 0 960 540" aria-hidden="true">
+                      <svg class="fs-art" viewBox="0 0 960 460" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
                         <defs>
-                          <linearGradient id="fs-s1" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#1d2b3a"/>
-                            <stop offset="55%" stop-color="#3f5d73"/>
-                            <stop offset="100%" stop-color="#c97d56"/>
+                          <linearGradient id="fs1-sky" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#1c1926"/>
+                            <stop offset="48%" stop-color="#6b3d4a"/>
+                            <stop offset="86%" stop-color="#db8a58"/>
+                            <stop offset="100%" stop-color="#f6c78d"/>
                           </linearGradient>
+                          <radialGradient id="fs1-glow" cx="72%" cy="46%" r="36%">
+                            <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.9"/>
+                            <stop offset="100%" stop-color="#db8a58" stop-opacity="0"/>
+                          </radialGradient>
                         </defs>
-                        <rect width="960" height="540" fill="url(#fs-s1)"/>
-                        <circle cx="760" cy="145" r="78" fill="#fae6c7" opacity="0.88"/>
-                        <path d="M0 390 L220 220 L440 340 L670 190 L960 360 L960 540 L0 540 Z" fill="#131c24" opacity="0.72"/>
-                        <path d="M0 440 L310 310 L580 420 L820 300 L960 410 L960 540 L0 540 Z" fill="#0d1318" opacity="0.88"/>
+                        <rect width="960" height="460" fill="url(#fs1-sky)"/>
+                        <rect width="960" height="460" fill="url(#fs1-glow)"/>
+                        <circle cx="690" cy="204" r="44" fill="#fff6df" opacity="0.92"/>
+                        <path d="M0 305 Q170 210 340 272 T680 232 T960 280 L960 460 L0 460 Z" fill="#3a232e" opacity="0.72"/>
+                        <path d="M0 356 Q220 278 460 330 T960 296 L960 460 L0 460 Z" fill="#1b141a"/>
+                        <path d="M510 318 L576 286 L614 294 L614 352 L510 352 Z" fill="#120e12"/>
+                        <rect x="556" y="302" width="18" height="10" fill="#ffd99a" opacity="0.85"/>
                       </svg>
                       <figcaption class="fs-scrim">
                         <span class="fs-tag">Ensaio 01 · Serra</span>
@@ -442,61 +555,69 @@
                     </figure>
 
                     <figure class="fs-slide" data-fs-slide="1" aria-hidden="true">
-                      <svg class="fs-media" viewBox="0 0 960 540" aria-hidden="true">
+                      <svg class="fs-art" viewBox="0 0 960 460" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
                         <defs>
-                          <linearGradient id="fs-s2" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#17382e"/>
-                            <stop offset="60%" stop-color="#2e6b57"/>
-                            <stop offset="100%" stop-color="#96c3a9"/>
+                          <linearGradient id="fs2-bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0d231d"/>
+                            <stop offset="52%" stop-color="#1f5343"/>
+                            <stop offset="100%" stop-color="#7eb39c"/>
                           </linearGradient>
                         </defs>
-                        <rect width="960" height="540" fill="url(#fs-s2)"/>
-                        <rect x="90" y="95" width="320" height="260" rx="18" fill="#e9f5ee" opacity="0.14"/>
-                        <rect x="450" y="70" width="420" height="310" rx="18" fill="#0f231d" opacity="0.5"/>
-                        <circle cx="660" cy="220" r="95" fill="#d7f0e2" opacity="0.65"/>
+                        <rect width="960" height="460" fill="url(#fs2-bg)"/>
+                        <g fill="none" stroke="#d5efe3" stroke-width="2" opacity="0.28">
+                          <path d="M120 460 L120 200 A360 200 0 0 1 840 200 L840 460"/>
+                          <path d="M230 460 L230 220 A250 140 0 0 1 730 220 L730 460"/>
+                          <line x1="480" y1="0" x2="480" y2="460"/>
+                          <line x1="120" y1="200" x2="840" y2="200"/>
+                        </g>
+                        <circle cx="480" cy="148" r="78" fill="#e6f7ee" opacity="0.14"/>
+                        <path d="M0 460 C150 320 290 340 420 420 C540 310 710 300 960 430 L960 460 Z" fill="#0d221b"/>
+                        <path d="M160 460 C260 355 380 355 470 460 Z" fill="#1b4336" opacity="0.88"/>
                       </svg>
                       <figcaption class="fs-scrim">
                         <span class="fs-tag">Ensaio 02 · Botânica</span>
                         <h3>Estufa Modular de Vidro Duplo</h3>
-                        <p>Transição cruzada sem deslocamento de página e com controle imediato pelas setas.</p>
+                        <p>Transição cruzada cinematográfica com Ken Burns sutil e controle imediato pelas setas.</p>
                       </figcaption>
                     </figure>
 
                     <figure class="fs-slide" data-fs-slide="2" aria-hidden="true">
-                      <svg class="fs-media" viewBox="0 0 960 540" aria-hidden="true">
+                      <svg class="fs-art" viewBox="0 0 960 460" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
                         <defs>
-                          <linearGradient id="fs-s3" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#352447"/>
-                            <stop offset="50%" stop-color="#6b3e6b"/>
-                            <stop offset="100%" stop-color="#d4846a"/>
+                          <linearGradient id="fs3-bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#15202e"/>
+                            <stop offset="55%" stop-color="#2c4966"/>
+                            <stop offset="100%" stop-color="#7c9db8"/>
                           </linearGradient>
                         </defs>
-                        <rect width="960" height="540" fill="url(#fs-s3)"/>
-                        <polygon points="0,540 280,180 560,540" fill="#1d1229" opacity="0.55"/>
-                        <polygon points="360,540 680,130 960,540" fill="#140c1d" opacity="0.72"/>
-                        <circle cx="240" cy="140" r="46" fill="#fbe2c8" opacity="0.88"/>
+                        <rect width="960" height="460" fill="url(#fs3-bg)"/>
+                        <polygon points="560,0 960,0 960,340 390,460" fill="#e9f2f9" opacity="0.1"/>
+                        <rect x="130" y="96" width="180" height="270" fill="#0f1822" opacity="0.72"/>
+                        <rect x="356" y="64" width="210" height="302" fill="#1c2f42" opacity="0.76"/>
+                        <rect x="612" y="120" width="196" height="246" fill="#0f1822" opacity="0.64"/>
+                        <circle cx="461" cy="186" r="54" fill="#f3c68f" opacity="0.82"/>
                       </svg>
                       <figcaption class="fs-scrim">
                         <span class="fs-tag">Ensaio 03 · Galeria</span>
                         <h3>Geometria e Luz Direta</h3>
-                        <p>Miniaturas sincronizadas indicam a posição exata sem exigir memorização do usuário.</p>
+                        <p>Miniaturas sincronizadas com indicador deslizante mostram a posição exata sem esforço.</p>
                       </figcaption>
                     </figure>
 
                     <figure class="fs-slide" data-fs-slide="3" aria-hidden="true">
-                      <svg class="fs-media" viewBox="0 0 960 540" aria-hidden="true">
+                      <svg class="fs-art" viewBox="0 0 960 460" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
                         <defs>
-                          <linearGradient id="fs-s4" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#2c241e"/>
-                            <stop offset="55%" stop-color="#6b513e"/>
-                            <stop offset="100%" stop-color="#d8a878"/>
+                          <linearGradient id="fs4-bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#2f1a12"/>
+                            <stop offset="55%" stop-color="#8b4227"/>
+                            <stop offset="100%" stop-color="#e5a976"/>
                           </linearGradient>
                         </defs>
-                        <rect width="960" height="540" fill="url(#fs-s4)"/>
-                        <rect x="80" y="130" width="800" height="18" rx="9" fill="#f7e7ce" opacity="0.35"/>
-                        <rect x="80" y="180" width="620" height="18" rx="9" fill="#f7e7ce" opacity="0.25"/>
-                        <circle cx="770" cy="255" r="88" fill="#1b1511" opacity="0.6"/>
-                        <circle cx="770" cy="255" r="48" fill="#e06a4f" opacity="0.85"/>
+                        <rect width="960" height="460" fill="url(#fs4-bg)"/>
+                        <path d="M0 320 C240 245 480 355 960 265 L960 460 L0 460 Z" fill="#4f2518" opacity="0.75"/>
+                        <path d="M0 375 C320 315 620 405 960 330 L960 460 L0 460 Z" fill="#23120c"/>
+                        <circle cx="290" cy="192" r="96" fill="#f5d1ab" opacity="0.22"/>
+                        <circle cx="290" cy="192" r="54" fill="#f7e2c8" opacity="0.34"/>
                       </svg>
                       <figcaption class="fs-scrim">
                         <span class="fs-tag">Ensaio 04 · Materialidade</span>
@@ -510,7 +631,8 @@
                   <button type="button" class="fs-arrow fs-arrow--next" data-fs-next aria-label="Próxima cena">→</button>
                 </div>
 
-                <div class="fs-thumbs" role="group" aria-label="Miniaturas das cenas">
+                <div class="fs-thumbs" data-fs-thumbs role="group" aria-label="Miniaturas das cenas">
+                  <span class="fs-thumb-indicator" data-fs-indicator aria-hidden="true"></span>
                   <button type="button" class="fs-thumb is-active" data-fs-thumb="0" aria-current="true">
                     <span class="fs-thumb-swatch fs-thumb-swatch--1" aria-hidden="true"></span>
                     <span>01 · Serra</span>
@@ -605,64 +727,84 @@
 
                   <div class="ig-grid" data-ig-grid>
                     <button type="button" class="ig-item" data-ig-open data-ig-cat="arquitetura" data-ig-title="Pátio de Concreto" data-ig-desc="Arquitetura · Estudo de sombras ao meio-dia em galeria aberta.">
-                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
-                        <rect width="320" height="220" fill="#2c3e50"/>
-                        <rect x="28" y="34" width="120" height="152" fill="#e8dfd3" opacity="0.9"/>
-                        <polygon points="148,34 292,76 292,186 148,186" fill="#c85236" opacity="0.82"/>
-                        <circle cx="88" cy="110" r="28" fill="#1c1714"/>
+                      <svg viewBox="0 0 360 250" aria-hidden="true">
+                        <defs><linearGradient id="ig1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#efe3d2"/><stop offset="100%" stop-color="#b98a67"/></linearGradient></defs>
+                        <rect width="360" height="250" fill="url(#ig1)"/>
+                        <polygon points="0,190 190,115 360,150 360,250 0,250" fill="#5e4638"/>
+                        <rect x="44" y="42" width="110" height="148" fill="#2c231e"/>
+                        <polygon points="154,42 254,190 154,190" fill="#1b1512" opacity="0.4"/>
+                        <rect x="206" y="66" width="96" height="124" fill="#d9b99b"/>
+                        <circle cx="294" cy="48" r="20" fill="#fff7e6" opacity="0.88"/>
                       </svg>
                       <span class="ig-meta"><strong>Pátio de Concreto</strong><span>Arquitetura</span></span>
                     </button>
 
                     <button type="button" class="ig-item" data-ig-open data-ig-cat="interface" data-ig-title="Painel de Telemetria" data-ig-desc="Interface · Grade de cartões analíticos em contraste alto.">
-                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
-                        <rect width="320" height="220" fill="#17242a"/>
-                        <rect x="24" y="28" width="272" height="44" rx="8" fill="#263d47"/>
-                        <rect x="24" y="86" width="128" height="106" rx="8" fill="#2b5f4f"/>
-                        <rect x="168" y="86" width="128" height="106" rx="8" fill="#263d47"/>
-                        <polyline points="40,164 68,136 96,148 134,108" fill="none" stroke="#f7f3ec" stroke-width="4" stroke-linecap="round"/>
+                      <svg viewBox="0 0 360 250" aria-hidden="true">
+                        <defs><linearGradient id="ig2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#172432"/><stop offset="100%" stop-color="#2c4a66"/></linearGradient></defs>
+                        <rect width="360" height="250" fill="url(#ig2)"/>
+                        <rect x="24" y="24" width="312" height="202" rx="14" fill="#101a24" stroke="#456b8e" stroke-opacity="0.4"/>
+                        <rect x="42" y="44" width="90" height="48" rx="8" fill="#1b2d3f"/>
+                        <rect x="144" y="44" width="90" height="48" rx="8" fill="#1b2d3f"/>
+                        <rect x="246" y="44" width="72" height="48" rx="8" fill="#b84a27"/>
+                        <polyline points="46,184 96,154 148,164 202,124 256,134 314,98" fill="none" stroke="#85d1b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="314" cy="98" r="6" fill="#fff7e6"/>
                       </svg>
                       <span class="ig-meta"><strong>Painel de Telemetria</strong><span>Interface</span></span>
                     </button>
 
                     <button type="button" class="ig-item" data-ig-open data-ig-cat="editorial" data-ig-title="Caderno de Espécimes" data-ig-desc="Editorial · Composição tipográfica com escala modular 1.25.">
-                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
-                        <rect width="320" height="220" fill="#f3ebe0"/>
-                        <rect x="30" y="26" width="110" height="168" rx="6" fill="#1c1714"/>
-                        <rect x="162" y="34" width="126" height="18" rx="4" fill="#c85236"/>
-                        <rect x="162" y="68" width="108" height="10" rx="3" fill="#6e6258"/>
-                        <rect x="162" y="90" width="120" height="10" rx="3" fill="#6e6258"/>
-                        <rect x="162" y="112" width="90" height="10" rx="3" fill="#6e6258"/>
+                      <svg viewBox="0 0 360 250" aria-hidden="true">
+                        <rect width="360" height="250" fill="#f6efe5"/>
+                        <rect x="34" y="26" width="292" height="198" rx="8" fill="#fffcf7" stroke="#d9cbb9"/>
+                        <line x1="180" y1="26" x2="180" y2="224" stroke="#e4d8c8"/>
+                        <text x="56" y="106" font-family="Georgia, serif" font-size="64" fill="#b84a27" font-weight="600">Aa</text>
+                        <rect x="56" y="128" width="96" height="8" rx="4" fill="#2c231e"/>
+                        <rect x="56" y="146" width="76" height="6" rx="3" fill="#8b7e72"/>
+                        <rect x="202" y="54" width="96" height="72" rx="6" fill="#24473a"/>
+                        <circle cx="250" cy="90" r="22" fill="#e6b788"/>
+                        <rect x="202" y="142" width="96" height="6" rx="3" fill="#5e564e"/>
+                        <rect x="202" y="156" width="74" height="6" rx="3" fill="#a09488"/>
                       </svg>
                       <span class="ig-meta"><strong>Caderno de Espécimes</strong><span>Editorial</span></span>
                     </button>
 
                     <button type="button" class="ig-item" data-ig-open data-ig-cat="arquitetura" data-ig-title="Escada Helicoidal" data-ig-desc="Arquitetura · Curva contínua em aço escovado e claraboia zenital.">
-                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
-                        <rect width="320" height="220" fill="#3a2f2a"/>
-                        <circle cx="160" cy="110" r="82" fill="none" stroke="#e8dfd3" stroke-width="14"/>
-                        <circle cx="160" cy="110" r="50" fill="none" stroke="#c85236" stroke-width="10"/>
-                        <circle cx="160" cy="110" r="20" fill="#f7f3ec"/>
+                      <svg viewBox="0 0 360 250" aria-hidden="true">
+                        <rect width="360" height="250" fill="#231e1b"/>
+                        <circle cx="180" cy="125" r="98" fill="#3a302a"/>
+                        <circle cx="180" cy="125" r="76" fill="#635043"/>
+                        <circle cx="180" cy="125" r="54" fill="#a97e5d"/>
+                        <circle cx="180" cy="125" r="32" fill="#ebd2b5"/>
+                        <circle cx="180" cy="125" r="14" fill="#fffaf2"/>
+                        <path d="M180 27 A98 98 0 0 1 278 125" fill="none" stroke="#fff7e8" stroke-width="3" opacity="0.5"/>
                       </svg>
                       <span class="ig-meta"><strong>Escada Helicoidal</strong><span>Arquitetura</span></span>
                     </button>
 
                     <button type="button" class="ig-item" data-ig-open data-ig-cat="interface" data-ig-title="Sistema de Tokens" data-ig-desc="Interface · Paleta semântica testada nos modos claro e escuro.">
-                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
-                        <rect width="320" height="220" fill="#231c2e"/>
-                        <circle cx="88" cy="110" r="46" fill="#e06a4f"/>
-                        <circle cx="160" cy="110" r="46" fill="#6fa58e" opacity="0.9"/>
-                        <circle cx="232" cy="110" r="46" fill="#f2d2a9" opacity="0.9"/>
+                      <svg viewBox="0 0 360 250" aria-hidden="true">
+                        <rect width="360" height="250" fill="#ebe3d7"/>
+                        <rect x="30" y="34" width="68" height="182" rx="12" fill="#1c1714"/>
+                        <rect x="108" y="34" width="68" height="182" rx="12" fill="#b84a27"/>
+                        <rect x="186" y="34" width="68" height="182" rx="12" fill="#2d634f"/>
+                        <rect x="264" y="34" width="66" height="182" rx="12" fill="#d8a25e"/>
+                        <circle cx="64" cy="186" r="10" fill="#fffcf7" opacity="0.8"/>
+                        <circle cx="142" cy="186" r="10" fill="#fffcf7" opacity="0.8"/>
+                        <circle cx="220" cy="186" r="10" fill="#fffcf7" opacity="0.8"/>
+                        <circle cx="297" cy="186" r="10" fill="#1c1714" opacity="0.7"/>
                       </svg>
                       <span class="ig-meta"><strong>Sistema de Tokens</strong><span>Interface</span></span>
                     </button>
 
                     <button type="button" class="ig-item" data-ig-open data-ig-cat="editorial" data-ig-title="Cartaz de Exposição" data-ig-desc="Editorial · Contraste entre geometria suíça e papel quente.">
-                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
-                        <rect width="320" height="220" fill="#ebe3d5"/>
-                        <circle cx="110" cy="110" r="64" fill="#c85236"/>
-                        <rect x="145" y="46" width="130" height="128" fill="#1c1714" opacity="0.88"/>
-                        <circle cx="210" cy="110" r="26" fill="#ebe3d5"/>
+                      <svg viewBox="0 0 360 250" aria-hidden="true">
+                        <rect width="360" height="250" fill="#213931"/>
+                        <circle cx="236" cy="112" r="78" fill="#d96b43"/>
+                        <rect x="44" y="42" width="128" height="166" fill="#f7efe3" opacity="0.94"/>
+                        <rect x="64" y="68" width="82" height="12" rx="2" fill="#1c1714"/>
+                        <rect x="64" y="90" width="56" height="8" rx="2" fill="#b84a27"/>
+                        <rect x="64" y="164" width="88" height="24" rx="4" fill="#213931"/>
                       </svg>
                       <span class="ig-meta"><strong>Cartaz de Exposição</strong><span>Editorial</span></span>
                     </button>
@@ -673,66 +815,70 @@
                 <div data-variant-panel="ig-masonry" hidden>
                   <div class="ig-masonry" data-ig-masonry>
                     <button type="button" class="ig-tile ig-tile--tall" data-ig-open data-ig-cat="arquitetura" data-ig-title="Torre Vertical" data-ig-desc="Masonry · Proporção vertical 3:4 sem corte de conteúdo.">
-                      <svg viewBox="0 0 240 320" aria-hidden="true">
-                        <rect width="240" height="320" fill="#1f3542"/>
-                        <rect x="34" y="34" width="172" height="252" rx="12" fill="#2e5469"/>
-                        <circle cx="120" cy="120" r="48" fill="#f2d2a9"/>
-                        <rect x="64" y="198" width="112" height="58" rx="8" fill="#c85236"/>
+                      <svg viewBox="0 0 300 400" aria-hidden="true">
+                        <defs><linearGradient id="igm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2dcc4"/><stop offset="100%" stop-color="#8b4f38"/></linearGradient></defs>
+                        <rect width="300" height="400" fill="url(#igm1)"/>
+                        <rect x="78" y="66" width="144" height="334" fill="#241a16"/>
+                        <rect x="102" y="94" width="38" height="240" fill="#d99a6c" opacity="0.82"/>
+                        <rect x="160" y="94" width="38" height="240" fill="#f7e4cf" opacity="0.58"/>
                       </svg>
                       <span class="ig-meta"><strong>Torre Vertical</strong><span>3:4</span></span>
                     </button>
 
                     <button type="button" class="ig-tile ig-tile--wide" data-ig-open data-ig-cat="interface" data-ig-title="Faixa Panorâmica" data-ig-desc="Masonry · Cartão horizontal compacto integrado à coluna.">
-                      <svg viewBox="0 0 300 170" aria-hidden="true">
-                        <rect width="300" height="170" fill="#1e463a"/>
-                        <path d="M0 120 Q75 55 150 105 T300 85 L300 170 L0 170 Z" fill="#6fa58e"/>
-                        <circle cx="235" cy="48" r="22" fill="#f7f3ec"/>
+                      <svg viewBox="0 0 400 225" aria-hidden="true">
+                        <rect width="400" height="225" fill="#182a3b"/>
+                        <path d="M0 170 Q110 95 220 140 T400 108 L400 225 L0 225 Z" fill="#2e5c7a"/>
+                        <circle cx="318" cy="68" r="24" fill="#f2c48d"/>
                       </svg>
                       <span class="ig-meta"><strong>Faixa Panorâmica</strong><span>16:9</span></span>
                     </button>
 
                     <button type="button" class="ig-tile ig-tile--square" data-ig-open data-ig-cat="editorial" data-ig-title="Estudo Quadrado" data-ig-desc="Masonry · Composição 1:1 para capa de ensaio.">
-                      <svg viewBox="0 0 240 240" aria-hidden="true">
-                        <rect width="240" height="240" fill="#f3ebe0"/>
-                        <circle cx="120" cy="120" r="76" fill="#c85236"/>
-                        <rect x="120" y="44" width="76" height="152" fill="#1c1714" opacity="0.88"/>
+                      <svg viewBox="0 0 300 300" aria-hidden="true">
+                        <rect width="300" height="300" fill="#f3e8da"/>
+                        <circle cx="150" cy="150" r="96" fill="#274e40"/>
+                        <circle cx="180" cy="126" r="44" fill="#d96b43"/>
                       </svg>
                       <span class="ig-meta"><strong>Estudo Quadrado</strong><span>1:1</span></span>
                     </button>
 
                     <button type="button" class="ig-tile ig-tile--tall" data-ig-open data-ig-cat="editorial" data-ig-title="Pôster Tipográfico" data-ig-desc="Masonry · Altura estendida preservando ritmo orgânico.">
-                      <svg viewBox="0 0 240 310" aria-hidden="true">
-                        <rect width="240" height="310" fill="#352447"/>
-                        <rect x="30" y="40" width="180" height="24" rx="4" fill="#f5c6aa"/>
-                        <rect x="30" y="84" width="120" height="16" rx="4" fill="#fffdf9" opacity="0.7"/>
-                        <circle cx="120" cy="205" r="62" fill="#9b5f7a"/>
+                      <svg viewBox="0 0 300 400" aria-hidden="true">
+                        <rect width="300" height="400" fill="#1f1b18"/>
+                        <text x="42" y="168" font-family="Georgia, serif" font-size="112" fill="#f3dfc6">04</text>
+                        <rect x="44" y="210" width="212" height="6" fill="#c95b34"/>
+                        <rect x="44" y="236" width="150" height="10" rx="4" fill="#7c7066"/>
+                        <rect x="44" y="258" width="188" height="10" rx="4" fill="#5a5048"/>
                       </svg>
                       <span class="ig-meta"><strong>Pôster Tipográfico</strong><span>3:4</span></span>
                     </button>
 
                     <button type="button" class="ig-tile ig-tile--wide" data-ig-open data-ig-cat="arquitetura" data-ig-title="Fachada Linear" data-ig-desc="Masonry · Linhas horizontais em concreto e vidro.">
-                      <svg viewBox="0 0 300 180" aria-hidden="true">
-                        <rect width="300" height="180" fill="#2c241e"/>
-                        <rect x="24" y="34" width="252" height="24" rx="4" fill="#d8a878"/>
-                        <rect x="24" y="76" width="190" height="24" rx="4" fill="#c85236"/>
-                        <rect x="24" y="118" width="230" height="24" rx="4" fill="#f7f3ec" opacity="0.75"/>
+                      <svg viewBox="0 0 400 240" aria-hidden="true">
+                        <rect width="400" height="240" fill="#ddd2c4"/>
+                        <rect x="0" y="42" width="400" height="28" fill="#3a332d"/>
+                        <rect x="0" y="96" width="400" height="28" fill="#5c5147"/>
+                        <rect x="0" y="150" width="400" height="28" fill="#2c2622"/>
+                        <rect x="260" y="20" width="90" height="200" fill="#b84a27" opacity="0.82"/>
                       </svg>
                       <span class="ig-meta"><strong>Fachada Linear</strong><span>5:3</span></span>
                     </button>
 
                     <button type="button" class="ig-tile ig-tile--square" data-ig-open data-ig-cat="interface" data-ig-title="Mosaico Cromático" data-ig-desc="Masonry · Contraste balanceado para temas claro e escuro.">
-                      <svg viewBox="0 0 240 230" aria-hidden="true">
-                        <rect width="240" height="230" fill="#182026"/>
-                        <rect x="24" y="24" width="90" height="90" rx="10" fill="#e06a4f"/>
-                        <rect x="126" y="24" width="90" height="90" rx="10" fill="#4e8098"/>
-                        <rect x="24" y="126" width="192" height="80" rx="10" fill="#6fa58e"/>
+                      <svg viewBox="0 0 300 300" aria-hidden="true">
+                        <rect width="150" height="150" fill="#b84a27"/>
+                        <rect x="150" width="150" height="150" fill="#264b3d"/>
+                        <rect y="150" width="150" height="150" fill="#e6c496"/>
+                        <rect x="150" y="150" width="150" height="150" fill="#1c2938"/>
+                        <circle cx="150" cy="150" r="46" fill="#fffaf2"/>
                       </svg>
                       <span class="ig-meta"><strong>Mosaico Cromático</strong><span>1:1</span></span>
                     </button>
                   </div>
                 </div>
 
-                <!-- Lightbox acessível -->
+                <!-- Lightbox acessível com blur + mola -->
                 <div class="ig-lightbox" data-ig-lightbox role="dialog" aria-modal="true" aria-labelledby="ig-lb-title" hidden>
                   <div class="ig-lb-backdrop" data-ig-lb-close></div>
                   <div class="ig-lb-dialog">
@@ -810,7 +956,7 @@
           <div class="pattern__body">
             <div class="pattern__stage">
               <p class="stage__tag">Ao vivo</p>
-              <div class="ba-stage-wrap">
+              <div class="ba-wrap">
                 <div class="ba-toolbar">
                   <div class="ba-presets" role="group" aria-label="Posições rápidas do comparador">
                     <button type="button" class="ba-preset" data-ba-preset="20">20% Antes</button>
@@ -821,44 +967,86 @@
                 </div>
 
                 <div class="ba-stage" data-ba-stage style="--ba-pos: 50%">
-                  <!-- Camada base: ANTES -->
+                  <!-- Camada base: ANTES (Rascunho / Wireframe arquitetônico) -->
                   <div class="ba-layer ba-layer--before" aria-hidden="true">
-                    <svg class="ba-svg" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
-                      <rect width="800" height="440" fill="#d8d4cc"/>
-                      <rect x="26" y="24" width="748" height="58" fill="#bdb7ac"/>
-                      <rect x="44" y="42" width="110" height="20" fill="#9a9387"/>
-                      <rect x="520" y="40" width="74" height="22" fill="#9a9387"/>
-                      <rect x="606" y="40" width="74" height="22" fill="#9a9387"/>
-                      <rect x="692" y="40" width="64" height="22" fill="#8f877b"/>
-                      <rect x="44" y="108" width="420" height="32" fill="#a8a196"/>
-                      <rect x="68" y="156" width="320" height="16" fill="#b4aea3"/>
-                      <rect x="44" y="184" width="370" height="16" fill="#b4aea3"/>
-                      <rect x="44" y="232" width="210" height="156" fill="#c6c0b6" stroke="#a69f93" stroke-width="2"/>
-                      <rect x="276" y="246" width="230" height="142" fill="#c6c0b6" stroke="#a69f93" stroke-width="2"/>
-                      <rect x="530" y="130" width="228" height="258" fill="#c0bab0" stroke="#9e968a" stroke-width="2"/>
-                      <text x="58" y="272" fill="#6f695f" font-family="sans-serif" font-size="16" font-weight="600">Contraste baixo · Sem grade</text>
-                      <text x="58" y="298" fill="#7c766c" font-family="sans-serif" font-size="13">Espaçamentos irregulares</text>
+                    <svg class="ba-art" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+                      <defs>
+                        <pattern id="ba-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <path d="M24 0 L0 0 0 24" fill="none" stroke="#8a96a3" stroke-opacity="0.22" stroke-width="1"/>
+                        </pattern>
+                      </defs>
+                      <rect width="800" height="420" fill="#eef1f4"/>
+                      <rect width="800" height="420" fill="url(#ba-grid)"/>
+                      <!-- Moldura wireframe -->
+                      <rect x="44" y="34" width="712" height="352" rx="12" fill="#f7f9fb" stroke="#7d8a97" stroke-width="1.5" stroke-dasharray="6 4"/>
+                      <line x1="44" y1="84" x2="756" y2="84" stroke="#9aa6b2" stroke-width="1.5"/>
+                      <circle cx="72" cy="59" r="6" fill="none" stroke="#7d8a97" stroke-width="1.5"/>
+                      <circle cx="94" cy="59" r="6" fill="none" stroke="#7d8a97" stroke-width="1.5"/>
+                      <rect x="132" y="51" width="120" height="16" rx="4" fill="none" stroke="#7d8a97" stroke-dasharray="4 3"/>
+                      <!-- Hero wireframe -->
+                      <rect x="76" y="114" width="280" height="28" rx="4" fill="#d8e0e8" stroke="#8a96a3"/>
+                      <rect x="76" y="156" width="220" height="14" rx="3" fill="#e2e8ee"/>
+                      <rect x="76" y="180" width="184" height="14" rx="3" fill="#e2e8ee"/>
+                      <rect x="76" y="216" width="128" height="38" rx="6" fill="none" stroke="#647280" stroke-width="1.5"/>
+                      <text x="102" y="240" font-family="monospace" font-size="13" fill="#5e6b78">CTA_01</text>
+                      <!-- Placeholder X da mídia -->
+                      <rect x="412" y="114" width="312" height="154" rx="8" fill="#e4eaef" stroke="#7d8a97" stroke-dasharray="5 4"/>
+                      <line x1="412" y1="114" x2="724" y2="268" stroke="#9aa6b2" stroke-width="1.2"/>
+                      <line x1="724" y1="114" x2="412" y2="268" stroke="#9aa6b2" stroke-width="1.2"/>
+                      <!-- Cartões inferiores wireframe -->
+                      <rect x="76" y="294" width="204" height="66" rx="8" fill="#eef2f6" stroke="#9aa6b2" stroke-dasharray="4 4"/>
+                      <rect x="298" y="294" width="204" height="66" rx="8" fill="#eef2f6" stroke="#9aa6b2" stroke-dasharray="4 4"/>
+                      <rect x="520" y="294" width="204" height="66" rx="8" fill="#eef2f6" stroke="#9aa6b2" stroke-dasharray="4 4"/>
                     </svg>
-                    <span class="ba-tag ba-tag--before">Antes · Legado</span>
+                    <span class="ba-tag ba-tag--before">Antes · Wireframe</span>
                   </div>
 
-                  <!-- Camada recortada: DEPOIS -->
+                  <!-- Camada recortada: DEPOIS (Interface Atelier acabada) -->
                   <div class="ba-layer ba-layer--after" aria-hidden="true">
-                    <svg class="ba-svg" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
-                      <rect width="800" height="440" fill="#1b1815"/>
-                      <rect x="32" y="24" width="736" height="56" rx="12" fill="#27221d" stroke="#3c352e"/>
-                      <circle cx="62" cy="52" r="11" fill="#e06a4f"/>
-                      <rect x="84" y="46" width="96" height="12" rx="4" fill="#f4efe8"/>
-                      <rect x="646" y="38" width="102" height="28" rx="14" fill="#e06a4f"/>
-                      <rect x="44" y="108" width="380" height="30" rx="6" fill="#f4efe8"/>
-                      <rect x="44" y="152" width="310" height="14" rx="4" fill="#b4a99d"/>
-                      <rect x="44" y="176" width="260" height="14" rx="4" fill="#b4a99d"/>
-                      <rect x="44" y="228" width="224" height="164" rx="14" fill="#27221d" stroke="#3c352e"/>
-                      <rect x="288" y="228" width="224" height="164" rx="14" fill="#27221d" stroke="#e06a4f" stroke-width="2"/>
-                      <rect x="532" y="108" width="224" height="284" rx="14" fill="#223548"/>
-                      <circle cx="644" cy="212" r="46" fill="#e06a4f"/>
-                      <text x="64" y="272" fill="#f4efe8" font-family="sans-serif" font-size="16" font-weight="600">Sistema Atelier · AA+</text>
-                      <text x="64" y="298" fill="#b4a99d" font-family="sans-serif" font-size="13">Ritmo 8px e hierarquia clara</text>
+                    <svg class="ba-art" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice">
+                      <defs>
+                        <linearGradient id="ba-after-bg" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#191614"/>
+                          <stop offset="55%" stop-color="#27201c"/>
+                          <stop offset="100%" stop-color="#3c261c"/>
+                        </linearGradient>
+                        <linearGradient id="ba-card-art" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#d6693d"/>
+                          <stop offset="55%" stop-color="#8b3b24"/>
+                          <stop offset="100%" stop-color="#283d35"/>
+                        </linearGradient>
+                      </defs>
+                      <rect width="800" height="420" fill="url(#ba-after-bg)"/>
+                      <!-- Moldura de produto refinada -->
+                      <rect x="44" y="34" width="712" height="352" rx="14" fill="#fffcf7" fill-opacity="0.06" stroke="#f7e4cf" stroke-opacity="0.18"/>
+                      <line x1="44" y1="84" x2="756" y2="84" stroke="#f7e4cf" stroke-opacity="0.12"/>
+                      <circle cx="72" cy="59" r="5" fill="#d96b43"/>
+                      <circle cx="90" cy="59" r="5" fill="#e5b978"/>
+                      <circle cx="108" cy="59" r="5" fill="#5da689"/>
+                      <rect x="136" y="51" width="126" height="16" rx="8" fill="#fffcf7" fill-opacity="0.14"/>
+                      <!-- Hero acabado -->
+                      <text x="76" y="140" font-family="Georgia, serif" font-size="30" fill="#fff8ee" font-weight="600">Design com ritmo.</text>
+                      <rect x="76" y="158" width="230" height="10" rx="5" fill="#d8cbbe" fill-opacity="0.65"/>
+                      <rect x="76" y="178" width="180" height="10" rx="5" fill="#d8cbbe" fill-opacity="0.4"/>
+                      <rect x="76" y="214" width="144" height="40" rx="20" fill="#c9542e"/>
+                      <text x="106" y="239" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#fffaf2">Explorar obra</text>
+                      <!-- Cartão visual rico -->
+                      <rect x="412" y="114" width="312" height="154" rx="12" fill="url(#ba-card-art)"/>
+                      <circle cx="654" cy="158" r="34" fill="#ffe6c2" opacity="0.88"/>
+                      <path d="M412 232 Q500 184 585 212 T724 196 L724 268 L412 268 Z" fill="#181210" opacity="0.6"/>
+                      <polyline points="436,238 494,206 552,216 616,178 696,190" fill="none" stroke="#fff4df" stroke-width="3" stroke-linecap="round"/>
+                      <!-- Cartões inferiores acabados -->
+                      <rect x="76" y="294" width="204" height="66" rx="10" fill="#fffcf7" fill-opacity="0.09" stroke="#f7e4cf" stroke-opacity="0.14"/>
+                      <rect x="94" y="312" width="68" height="10" rx="5" fill="#f3c68f"/>
+                      <rect x="94" y="332" width="136" height="8" rx="4" fill="#fffcf7" fill-opacity="0.45"/>
+
+                      <rect x="298" y="294" width="204" height="66" rx="10" fill="#fffcf7" fill-opacity="0.09" stroke="#f7e4cf" stroke-opacity="0.14"/>
+                      <rect x="316" y="312" width="76" height="10" rx="5" fill="#7ec9ab"/>
+                      <rect x="316" y="332" width="130" height="8" rx="4" fill="#fffcf7" fill-opacity="0.45"/>
+
+                      <rect x="520" y="294" width="204" height="66" rx="10" fill="#fffcf7" fill-opacity="0.09" stroke="#f7e4cf" stroke-opacity="0.14"/>
+                      <rect x="538" y="312" width="84" height="10" rx="5" fill="#e07c56"/>
+                      <rect x="538" y="332" width="122" height="8" rx="4" fill="#fffcf7" fill-opacity="0.45"/>
                     </svg>
                     <span class="ba-tag ba-tag--after">Depois · Atelier</span>
                   </div>
@@ -875,7 +1063,8 @@
                     aria-valuenow="50"
                     aria-valuetext="50% Depois visível"
                   >
-                    <span aria-hidden="true">↔</span>
+                    <span class="ba-handle-ring" aria-hidden="true"></span>
+                    <span class="ba-handle-glyph" aria-hidden="true">↔</span>
                   </button>
                 </div>
 

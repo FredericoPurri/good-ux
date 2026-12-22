@@ -22,6 +22,10 @@
   <title>Website · Apresentação de Conteúdo — Atelier</title>
   <meta name="description" content="Apresentação de Conteúdo de Website: feature-benefits, editorial-showcases, team-stats-logos, testimonials-cases, timeline-section, pricing-comparison e faq-section.">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..650;1,9..144,500..650&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="../styles/00-base.css">
   <link rel="stylesheet" href="styles/w2-conteudo.css">
 
@@ -450,11 +454,15 @@
 
                 <!-- Equipe + Estatísticas -->
                 <div data-variant-panel="ts-team">
+                  <div class="ts-stats-bar">
+                    <span class="ts-stats-label">Indicadores auditados</span>
+                    <button type="button" class="ts-btn ts-replay" data-ts-replay>Rever números</button>
+                  </div>
                   <dl class="ts-stats" aria-label="Estatísticas principais">
-                    <div class="ts-stat"><dt>Contratos ativos</dt><dd>48+</dd></div>
-                    <div class="ts-stat"><dt>Tempo de build</dt><dd>0 ms</dd></div>
-                    <div class="ts-stat"><dt>Operação offline</dt><dd>100%</dd></div>
-                    <div class="ts-stat"><dt>Contraste mínimo</dt><dd>AA+</dd></div>
+                    <div class="ts-stat"><dt>Contratos ativos</dt><dd data-ts-count="48" data-ts-suffix="+">48+</dd></div>
+                    <div class="ts-stat"><dt>Tempo de build</dt><dd data-ts-count="0" data-ts-suffix=" ms">0 ms</dd></div>
+                    <div class="ts-stat"><dt>Operação offline</dt><dd data-ts-count="100" data-ts-suffix="%">100%</dd></div>
+                    <div class="ts-stat"><dt>Contraste mínimo</dt><dd data-ts-static="AA+">AA+</dd></div>
                   </dl>
                   <div class="ts-team-grid">
                     <article class="ts-member">
@@ -726,8 +734,8 @@
 
                 <!-- Vertical expansível -->
                 <div data-variant-panel="tl-vertical">
-                  <ol class="tl-list">
-                    <li class="tl-item">
+                  <ol class="tl-list" data-tl-vlist style="--tl-vprogress: 12%"><span class="tl-vtrack" aria-hidden="true"></span>
+                    <li class="tl-item is-open">
                       <span class="tl-dot" aria-hidden="true"></span>
                       <div class="tl-body">
                         <button type="button" class="tl-trigger" data-tl-toggle aria-expanded="true" aria-controls="tl-p1">
@@ -735,9 +743,7 @@
                           <strong>Inventário de padrões reais</strong>
                           <span class="tl-chev" aria-hidden="true">▾</span>
                         </button>
-                        <div class="tl-panel" id="tl-p1">
-                          <p>Mapeamento dos 40 padrões mais recorrentes em websites institucionais e aplicativos internos, eliminando variações redundantes.</p>
-                        </div>
+                        <div class="tl-panel" id="tl-p1" data-open="true" aria-hidden="false"><div class="tl-panel-inner"><p>Mapeamento dos 40 padrões mais recorrentes em websites institucionais e aplicativos internos, eliminando variações redundantes.</p></div></div>
                       </div>
                     </li>
                     <li class="tl-item">
@@ -748,9 +754,7 @@
                           <strong>Isolamento por contrato</strong>
                           <span class="tl-chev" aria-hidden="true">▾</span>
                         </button>
-                        <div class="tl-panel" id="tl-p2" hidden>
-                          <p>Adoção de cercas <code>[data-pattern]</code> e tokens locais com fallback para garantir extração sem efeitos colaterais.</p>
-                        </div>
+                        <div class="tl-panel" id="tl-p2" data-open="false" aria-hidden="true"><div class="tl-panel-inner"><p>Adoção de cercas <code>[data-pattern]</code> e tokens locais com fallback para garantir extração sem efeitos colaterais.</p></div></div>
                       </div>
                     </li>
                     <li class="tl-item">
@@ -761,9 +765,7 @@
                           <strong>Validação offline 100% file://</strong>
                           <span class="tl-chev" aria-hidden="true">▾</span>
                         </button>
-                        <div class="tl-panel" id="tl-p3" hidden>
-                          <p>Remoção completa de CDNs, fontes externas e requisições de rede, tornando toda a biblioteca portátil em disco local.</p>
-                        </div>
+                        <div class="tl-panel" id="tl-p3" data-open="false" aria-hidden="true"><div class="tl-panel-inner"><p>Remoção completa de CDNs, fontes externas e requisições de rede, tornando toda a biblioteca portátil em disco local.</p></div></div>
                       </div>
                     </li>
                     <li class="tl-item">
@@ -774,9 +776,7 @@
                           <strong>Catálogo unificado Website + App + Foundation</strong>
                           <span class="tl-chev" aria-hidden="true">▾</span>
                         </button>
-                        <div class="tl-panel" id="tl-p4" hidden>
-                          <p>Busca global instantânea, documentação padronizada em 10 perguntas de reprodução e QA visual em desktop e mobile.</p>
-                        </div>
+                        <div class="tl-panel" id="tl-p4" data-open="false" aria-hidden="true"><div class="tl-panel-inner"><p>Busca global instantânea, documentação padronizada em 10 perguntas de reprodução e QA visual em desktop e mobile.</p></div></div>
                       </div>
                     </li>
                   </ol>
@@ -784,7 +784,7 @@
 
                 <!-- Horizontal compacta -->
                 <div data-variant-panel="tl-horizontal" hidden>
-                  <div class="tl-steps" role="group" aria-label="Marcos da linha do tempo horizontal" data-tl-steps>
+                  <div class="tl-steps" role="group" aria-label="Marcos da linha do tempo horizontal" data-tl-steps style="--tl-hprogress: 0%"><span class="tl-htrack" aria-hidden="true"><span class="tl-hfill"></span></span>
                     <button type="button" class="tl-step is-active" data-tl-step="0" aria-pressed="true"><span>2023</span><strong>Inventário</strong></button>
                     <button type="button" class="tl-step" data-tl-step="1" aria-pressed="false"><span>2024</span><strong>Isolamento</strong></button>
                     <button type="button" class="tl-step" data-tl-step="2" aria-pressed="false"><span>2025</span><strong>Offline</strong></button>
@@ -858,9 +858,9 @@
               <p class="stage__tag">Ao vivo</p>
               <div class="pc-stage">
                 <div class="pc-billing-bar">
-                  <div class="pc-switch" role="group" aria-label="Ciclo de cobrança">
+                  <div class="pc-switch" role="group" aria-label="Ciclo de cobrança" data-pc-switch><span class="pc-switch-pill" data-pc-pill aria-hidden="true"></span>
                     <button type="button" class="pc-cycle is-active" data-pc-billing="monthly" aria-pressed="true">Mensal</button>
-                    <button type="button" class="pc-cycle" data-pc-billing="annual" aria-pressed="false">Anual <span class="pc-save">-20%</span></button>
+                    <button type="button" class="pc-cycle" data-pc-billing="annual" aria-pressed="false">Anual <span class="pc-save" data-pc-save>-20%</span></button>
                   </div>
                   <span class="pc-note" data-pc-note>Cobrança mensal sem fidelidade</span>
                 </div>
@@ -1026,9 +1026,7 @@
                         <span class="faq-icon" aria-hidden="true">+</span>
                       </button>
                     </h3>
-                    <div class="faq-a" id="faq-a1">
-                      <p>Sim. Nenhum componente usa requisições de rede, módulos ES ou mídia externa. Basta abrir o arquivo local no navegador.</p>
-                    </div>
+                    <div class="faq-a" id="faq-a1" data-open="true" aria-hidden="false"><div class="faq-a-inner"><p>Sim. Nenhum componente usa requisições de rede, módulos ES ou mídia externa. Basta abrir o arquivo local no navegador.</p></div></div>
                   </article>
 
                   <article class="faq-item" data-faq-item>
@@ -1038,9 +1036,7 @@
                         <span class="faq-icon" aria-hidden="true">+</span>
                       </button>
                     </h3>
-                    <div class="faq-a" id="faq-a2" hidden>
-                      <p>Sim. Todo o CSS é cercado em <code>[data-pattern="&lt;id&gt;"]</code> com variáveis locais e fallbacks completos para claro e escuro.</p>
-                    </div>
+                    <div class="faq-a" id="faq-a2" data-open="false" aria-hidden="true"><div class="faq-a-inner"><p>Sim. Todo o CSS é cercado em <code>[data-pattern="&lt;id&gt;"]</code> com variáveis locais e fallbacks completos para claro e escuro.</p></div></div>
                   </article>
 
                   <article class="faq-item" data-faq-item>
@@ -1050,9 +1046,7 @@
                         <span class="faq-icon" aria-hidden="true">+</span>
                       </button>
                     </h3>
-                    <div class="faq-a" id="faq-a3" hidden>
-                      <p>O tema escuro responde à classe <code>html.is-dark</code> e animações contínuas (autoplay e marquee) nascem pausadas quando o sistema pede movimento reduzido.</p>
-                    </div>
+                    <div class="faq-a" id="faq-a3" data-open="false" aria-hidden="true"><div class="faq-a-inner"><p>O tema escuro responde à classe <code>html.is-dark</code> e animações contínuas (autoplay e marquee) nascem pausadas quando o sistema pede movimento reduzido.</p></div></div>
                   </article>
 
                   <article class="faq-item" data-faq-item>
@@ -1062,9 +1056,7 @@
                         <span class="faq-icon" aria-hidden="true">+</span>
                       </button>
                     </h3>
-                    <div class="faq-a" id="faq-a4" hidden>
-                      <p>Sim. Todos os botões, tabs, sliders e acordiões mantêm foco visível de 2px, atributos ARIA atualizados e regiões vivas para mudanças de estado.</p>
-                    </div>
+                    <div class="faq-a" id="faq-a4" data-open="false" aria-hidden="true"><div class="faq-a-inner"><p>Sim. Todos os botões, tabs, sliders e acordiões mantêm foco visível de 2px, atributos ARIA atualizados e regiões vivas para mudanças de estado.</p></div></div>
                   </article>
 
                   <article class="faq-item" data-faq-item>
@@ -1074,9 +1066,7 @@
                         <span class="faq-icon" aria-hidden="true">+</span>
                       </button>
                     </h3>
-                    <div class="faq-a" id="faq-a5" hidden>
-                      <p>Grades e tabelas se adaptam com 0px de overflow horizontal e áreas clicáveis confortáveis para toque.</p>
-                    </div>
+                    <div class="faq-a" id="faq-a5" data-open="false" aria-hidden="true"><div class="faq-a-inner"><p>Grades e tabelas se adaptam com 0px de overflow horizontal e áreas clicáveis confortáveis para toque.</p></div></div>
                   </article>
 
                   <article class="faq-item" data-faq-item>
@@ -1086,9 +1076,7 @@
                         <span class="faq-icon" aria-hidden="true">+</span>
                       </button>
                     </h3>
-                    <div class="faq-a" id="faq-a6" hidden>
-                      <p>Os contratos podem ser adaptados livremente em sites institucionais, landing pages e sistemas internos da organização.</p>
-                    </div>
+                    <div class="faq-a" id="faq-a6" data-open="false" aria-hidden="true"><div class="faq-a-inner"><p>Os contratos podem ser adaptados livremente em sites institucionais, landing pages e sistemas internos da organização.</p></div></div>
                   </article>
                 </div>
 
