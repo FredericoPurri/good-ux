@@ -1,0 +1,1147 @@
+<!--
+  ATELIER · WEBSITE · W2 — Apresentação de Conteúdo
+  7 componentes independentes 100% file:// offline.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("atelier-theme") === "dark") {
+          document.documentElement.classList.add("is-dark");
+        }
+      } catch (err) {}
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        document.documentElement.classList.add("is-rail-collapsed");
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website · Apresentação de Conteúdo — Atelier</title>
+  <meta name="description" content="Apresentação de Conteúdo de Website: feature-benefits, editorial-showcases, team-stats-logos, testimonials-cases, timeline-section, pricing-comparison e faq-section.">
+
+  <link rel="stylesheet" href="../styles/00-base.css">
+  <link rel="stylesheet" href="styles/w2-conteudo.css">
+
+  <script defer src="../data/catalog-registry.js"></script>
+  <script defer src="../data/catalog-foundation.js"></script>
+  <script defer src="../data/catalog-application-gestos.js"></script>
+  <script defer src="../data/catalog-application-novos.js"></script>
+  <script defer src="../data/catalog-website-w1.js"></script>
+  <script defer src="../data/catalog-website-w2.js"></script>
+  <script defer src="../data/catalog-website-w3.js"></script>
+  <script defer src="../data/catalog-loader.js"></script>
+  <script defer src="../scripts/00-shell.js"></script>
+  <script defer src="scripts/w2-conteudo.js"></script>
+</head>
+<body data-root=".." data-segment="website">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <nav class="rail" aria-label="Website — Apresentação de Conteúdo">
+    <div class="rail__head">
+      <a class="brand" href="../index.html" data-root-href="index.html">
+        <span class="brand__sigil" aria-hidden="true">A</span>
+        <span class="brand__mark">Atelier</span>
+        <span class="brand__sub">Website · Conteúdo</span>
+      </a>
+      <button type="button" class="rail__grip" data-rail-toggle aria-expanded="true">
+        <span class="rail__grip-icon" aria-hidden="true"></span>
+        <span class="rail__grip-text">Recolher a barra</span>
+      </button>
+    </div>
+    <div class="rail__segments" aria-label="Páginas W2 de Website">
+      <a class="rail__seg-link" href="../website/index.html" data-root-href="website/index.html"><span class="rail__seg-badge" aria-hidden="true">W</span><span class="rail__seg-label">Mapa Website</span></a>
+      <a class="rail__seg-link" href="galerias.html"><span class="rail__seg-badge" aria-hidden="true">04</span><span class="rail__seg-label">Galerias (4)</span></a>
+      <a class="rail__seg-link" href="conteudo.html" aria-current="page"><span class="rail__seg-badge" aria-hidden="true">05</span><span class="rail__seg-label">Conteúdo (7)</span></a>
+    </div>
+    <ol id="rail-list">
+      <li><a href="#feature-benefits"><span>01</span> <span class="rail__name" data-label="Feature & benefits">Feature &amp; benefits</span></a></li>
+      <li><a href="#editorial-showcases"><span>02</span> <span class="rail__name" data-label="Editorial showcases">Editorial showcases</span></a></li>
+      <li><a href="#team-stats-logos"><span>03</span> <span class="rail__name" data-label="Team, stats & logos">Team, stats &amp; logos</span></a></li>
+      <li><a href="#testimonials-cases"><span>04</span> <span class="rail__name" data-label="Testimonials & cases">Testimonials &amp; cases</span></a></li>
+      <li><a href="#timeline-section"><span>05</span> <span class="rail__name" data-label="Timeline section">Timeline section</span></a></li>
+      <li><a href="#pricing-comparison"><span>06</span> <span class="rail__name" data-label="Pricing & comparison">Pricing &amp; comparison</span></a></li>
+      <li><a href="#faq-section"><span>07</span> <span class="rail__name" data-label="FAQ section">FAQ section</span></a></li>
+    </ol>
+    <p class="rail__foot">Sprint W2 · 100% file://</p>
+    <div class="rail__tools">
+      <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
+        <span class="rail__dark-mark" aria-hidden="true"></span>
+        <span class="rail__dark-label rail__dark-label--light">Claro</span>
+        <span class="rail__dark-label rail__dark-label--dark">Escuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="app">
+    <main class="main" id="conteudo">
+      <div class="seg-bar">
+        <nav class="seg-bar__nav" aria-label="Navegação entre segmentos">
+          <a class="seg-bar__link" href="../index.html" data-root-href="index.html">Início <span class="seg-bar__count" data-catalog-count="all"></span></a>
+          <a class="seg-bar__link" href="../website/index.html" data-root-href="website/index.html" aria-current="page">Website <span class="seg-bar__count" data-catalog-count="website"></span></a>
+          <a class="seg-bar__link" href="../application/index.html" data-root-href="application/index.html">Application <span class="seg-bar__count" data-catalog-count="application"></span></a>
+          <a class="seg-bar__link" href="../foundation/index.html" data-root-href="foundation/index.html">Foundation <span class="seg-bar__count" data-catalog-count="foundation"></span></a>
+        </nav>
+        <div class="seg-bar__meta">
+          <span>W2 · Conteúdo</span>
+          <a class="seg-bar__doc" href="galerias.html">← Galerias</a>
+          <a class="seg-bar__doc" href="../website/index.html" data-root-href="website/index.html">Mapa Website</a>
+        </div>
+      </div>
+
+      <div class="focus-banner" data-focus-banner hidden role="region" aria-label="Visualização focada">
+        <p class="focus-banner__text">Visualização focada: <strong data-focus-name></strong> <span aria-hidden="true">·</span> Pressione <code>Esc</code> ou clique ao lado para voltar.</p>
+        <button type="button" class="focus-banner__btn" data-focus-exit>Mostrar todas</button>
+      </div>
+
+      <header class="hero" id="topo">
+        <p class="eyebrow">Website · Categoria 05 · Apresentação de Conteúdo</p>
+        <h1>Narrativa clara que converte <em>sem ruído visual.</em></h1>
+        <p class="lede">Sete padrões independentes para estruturar argumentos, provas sociais, marcos, preços e respostas — com interações reais, acessibilidade completa e funcionamento 100% offline.</p>
+      </header>
+
+      <!-- ============================================================
+           W2-05 · FEATURE, BENEFITS & ALTERNATING IMAGE/TEXT
+           ============================================================ -->
+      <section class="pattern" id="feature-benefits" data-category="conteudo" data-pattern="feature-benefits">
+        <p class="pattern__index">W2-05</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Feature, Benefits &amp; Alternating Image/Text Sections</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Conteúdo</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Três variações reais para apresentar capacidades e valor: grade de recursos com ícones SVG inline, lista de benefícios orientada a resultado e blocos alternados imagem/texto (zigue-zague responsivo).</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="fb-stage">
+                <div class="variant-tabs" role="tablist" aria-label="Variações de Feature & Benefits" data-variant-tabs>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="fb-grid">Grade de recursos</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="fb-benefits">Lista de benefícios</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="fb-zigzag">Alternating image/text</button>
+                </div>
+
+                <!-- Grade de recursos -->
+                <div data-variant-panel="fb-grid">
+                  <div class="fb-grid">
+                    <article class="fb-card">
+                      <span class="fb-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M3 9h18"/></svg>
+                      </span>
+                      <h3>Isolamento real</h3>
+                      <p>Cada componente vive sob <code>[data-pattern]</code> com tokens locais e zero vazamento de estilo.</p>
+                    </article>
+                    <article class="fb-card">
+                      <span class="fb-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      </span>
+                      <h3>Zero build obrigatório</h3>
+                      <p>Abra direto via <code>file://</code> em qualquer navegador sem servidor, bundler ou CDN.</p>
+                    </article>
+                    <article class="fb-card">
+                      <span class="fb-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>
+                      </span>
+                      <h3>Teclado e ARIA nativos</h3>
+                      <p>Estados anunciados em região viva, foco visível de 2px e respeito a <code>prefers-reduced-motion</code>.</p>
+                    </article>
+                  </div>
+                </div>
+
+                <!-- Lista de benefícios -->
+                <div data-variant-panel="fb-benefits" hidden>
+                  <ul class="fb-benefits">
+                    <li class="fb-benefit">
+                      <span class="fb-metric">-62%</span>
+                      <div>
+                        <h3>Menos tempo de entrega por landing page</h3>
+                        <p>Blocos validados eliminam retrabalho em contraste, responsividade e acessibilidade.</p>
+                      </div>
+                    </li>
+                    <li class="fb-benefit">
+                      <span class="fb-metric">0 KB</span>
+                      <div>
+                        <h3>Dependências externas em produção</h3>
+                        <p>Sem quebra de fonte, ícone ou script quando o usuário está em rede restrita.</p>
+                      </div>
+                    </li>
+                    <li class="fb-benefit">
+                      <span class="fb-metric">AA+</span>
+                      <div>
+                        <h3>Leitura consistente em claro e escuro</h3>
+                        <p>Tokens semânticos ajustados para manter hierarquia em ambos os temas.</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Alternating image/text -->
+                <div data-variant-panel="fb-zigzag" hidden>
+                  <div class="fb-zigzag">
+                    <article class="fb-row">
+                      <div class="fb-media">
+                        <svg viewBox="0 0 360 220" aria-hidden="true">
+                          <rect width="360" height="220" rx="12" fill="#223548"/>
+                          <rect x="28" y="30" width="304" height="36" rx="8" fill="#324e68"/>
+                          <rect x="28" y="84" width="144" height="106" rx="8" fill="#c85236"/>
+                          <rect x="188" y="84" width="144" height="46" rx="8" fill="#f4efe8" opacity="0.88"/>
+                          <rect x="188" y="144" width="144" height="46" rx="8" fill="#6fa58e"/>
+                        </svg>
+                      </div>
+                      <div class="fb-copy">
+                        <span class="fb-kicker">01 · Composição modular</span>
+                        <h3>Grade previsível do desktop ao telefone</h3>
+                        <p>Colunas que se reorganizam sem esconder informações essenciais nem gerar rolagem horizontal em telas de 390px.</p>
+                      </div>
+                    </article>
+
+                    <article class="fb-row fb-row--rev">
+                      <div class="fb-media">
+                        <svg viewBox="0 0 360 220" aria-hidden="true">
+                          <rect width="360" height="220" rx="12" fill="#1e463a"/>
+                          <circle cx="110" cy="110" r="62" fill="#6fa58e" opacity="0.85"/>
+                          <rect x="190" y="54" width="134" height="20" rx="5" fill="#f4efe8"/>
+                          <rect x="190" y="88" width="110" height="14" rx="4" fill="#d9efe4" opacity="0.8"/>
+                          <rect x="190" y="114" width="124" height="14" rx="4" fill="#d9efe4" opacity="0.65"/>
+                          <rect x="190" y="146" width="96" height="28" rx="14" fill="#e06a4f"/>
+                        </svg>
+                      </div>
+                      <div class="fb-copy">
+                        <span class="fb-kicker">02 · Ritmo alternado</span>
+                        <h3>Leitura guiada sem fadiga visual</h3>
+                        <p>A alternância de imagem e texto cria âncoras naturais para quem escaneia a página antes de decidir pela leitura completa.</p>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-conteudo.css</code>
+                <code>website/scripts/w2-conteudo.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Seções intermediárias de produto ou serviço que explicam o que a oferta faz, qual ganho entrega e como funciona na prática.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="feature-benefits"]</code></dd>
+                <dt>Variações</dt>
+                <dd>Grade 3 colunas, lista de benefícios com métrica e zigue-zague responsivo</dd>
+                <dt>Mobile</dt>
+                <dd>Colapsa para 1 coluna com ordem imagem → texto em <code>&lt;= 720px</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>CSS puro em Grid/Flex com ícones e ilustrações SVG inline; zero dependência de JS além da troca opcional de abas de demonstração.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="feature-benefits"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--fb-bg</code>, <code>--fb-surface</code>, <code>--fb-ink</code>, <code>--fb-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-conteudo.css</code></li>
+                  </ul>
+                  <p><a href="../docs/website/conteudo/feature-benefits.md">Abrir contrato completo (feature-benefits.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#editorial-showcases">W2-06 · Editorial showcases</a>
+                <a class="related-chip" href="#pricing-comparison">W2-10 · Pricing</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W2-06 · EDITORIAL, PRODUCT & SERVICE SHOWCASES
+           ============================================================ -->
+      <section class="pattern" id="editorial-showcases" data-category="conteudo" data-pattern="editorial-showcases">
+        <p class="pattern__index">W2-06</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Editorial, Product &amp; Service Showcases</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Conteúdo</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Duas variações reais: layout editorial longo com capitular e pull-quote + vitrine interativa de produto/serviço com seletor de recursos em destaque.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="es-stage">
+                <div class="variant-tabs" role="tablist" aria-label="Variações de Editorial Showcases" data-variant-tabs>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="es-product">Showcase de Produto/Serviço</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="es-editorial">Layout Editorial Longo</button>
+                </div>
+
+                <!-- Showcase interativo de produto/serviço -->
+                <div data-variant-panel="es-product">
+                  <div class="es-showcase">
+                    <div class="es-picker" role="group" aria-label="Escolher frente de destaque">
+                      <button type="button" class="es-pick is-active" data-es-pick="0" aria-pressed="true">
+                        <strong>01 · Sistema de Design</strong>
+                        <span>Tokens, tipografia e contraste</span>
+                      </button>
+                      <button type="button" class="es-pick" data-es-pick="1" aria-pressed="false">
+                        <strong>02 · Arquitetura Web</strong>
+                        <span>Páginas leves e 100% offline</span>
+                      </button>
+                      <button type="button" class="es-pick" data-es-pick="2" aria-pressed="false">
+                        <strong>03 · Governança &amp; QA</strong>
+                        <span>Contratos auditáveis por componente</span>
+                      </button>
+                    </div>
+
+                    <div class="es-display">
+                      <article class="es-detail" data-es-detail="0">
+                        <svg class="es-visual" viewBox="0 0 420 180" aria-hidden="true">
+                          <rect width="420" height="180" rx="10" fill="#231c2e"/>
+                          <circle cx="96" cy="90" r="44" fill="#e06a4f"/>
+                          <circle cx="176" cy="90" r="44" fill="#6fa58e" opacity="0.9"/>
+                          <rect x="246" y="48" width="136" height="20" rx="5" fill="#f4efe8"/>
+                          <rect x="246" y="82" width="108" height="14" rx="4" fill="#b4a99d"/>
+                          <rect x="246" y="108" width="120" height="14" rx="4" fill="#b4a99d"/>
+                        </svg>
+                        <span class="es-tag">Pacote 01 · Fundação</span>
+                        <h3>Sistema de Design com tokens locais</h3>
+                        <p>Padroniza superfícies, tipografia fluida e contraste AA+ com fallback independente para cada componente.</p>
+                        <dl class="es-specs">
+                          <div><dt>Entrega</dt><dd>2 semanas</dd></div>
+                          <div><dt>Temas</dt><dd>Claro e Escuro</dd></div>
+                          <div><dt>Cobertura</dt><dd>100% WCAG AA</dd></div>
+                        </dl>
+                      </article>
+
+                      <article class="es-detail" data-es-detail="1" hidden>
+                        <svg class="es-visual" viewBox="0 0 420 180" aria-hidden="true">
+                          <rect width="420" height="180" rx="10" fill="#17382e"/>
+                          <rect x="30" y="30" width="360" height="32" rx="6" fill="#2b5f4f"/>
+                          <rect x="30" y="78" width="170" height="72" rx="8" fill="#d9efe4"/>
+                          <rect x="216" y="78" width="174" height="72" rx="8" fill="#e06a4f"/>
+                        </svg>
+                        <span class="es-tag">Pacote 02 · Performance</span>
+                        <h3>Arquitetura Web sem dependências frágeis</h3>
+                        <p>HTML semântico, CSS isolado e JavaScript enxuto que abrem instantaneamente mesmo sem servidor local.</p>
+                        <dl class="es-specs">
+                          <div><dt>Entrega</dt><dd>3 semanas</dd></div>
+                          <div><dt>Peso JS</dt><dd>&lt; 15 KB</dd></div>
+                          <div><dt>Runtime</dt><dd>100% file://</dd></div>
+                        </dl>
+                      </article>
+
+                      <article class="es-detail" data-es-detail="2" hidden>
+                        <svg class="es-visual" viewBox="0 0 420 180" aria-hidden="true">
+                          <rect width="420" height="180" rx="10" fill="#223548"/>
+                          <rect x="34" y="34" width="110" height="112" rx="8" fill="#324e68"/>
+                          <path d="M68 92 L86 110 L118 70" fill="none" stroke="#f7f3ec" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                          <rect x="168" y="46" width="210" height="18" rx="4" fill="#f7f3ec"/>
+                          <rect x="168" y="80" width="178" height="14" rx="4" fill="#9fb6ca"/>
+                          <rect x="168" y="108" width="194" height="14" rx="4" fill="#9fb6ca"/>
+                        </svg>
+                        <span class="es-tag">Pacote 03 · Qualidade</span>
+                        <h3>Governança e contratos de reprodução</h3>
+                        <p>Documentação técnica fiel ao código com roteiro de QA automatizado em desktop, mobile e leitor de tela.</p>
+                        <dl class="es-specs">
+                          <div><dt>Entrega</dt><dd>Contínua</dd></div>
+                          <div><dt>Auditoria</dt><dd>Desktop + 390px</dd></div>
+                          <div><dt>Console</dt><dd>0 erros</dd></div>
+                        </dl>
+                      </article>
+                    </div>
+                  </div>
+                  <p class="cue" data-es-status role="status" aria-live="polite">Destaque ativo: 01 · Sistema de Design.</p>
+                </div>
+
+                <!-- Layout editorial longo -->
+                <div data-variant-panel="es-editorial" hidden>
+                  <article class="es-article">
+                    <header class="es-article-head">
+                      <span class="es-tag">Caderno Técnico · Edição 14</span>
+                      <h3>Por que páginas institucionais duram mais quando evitam mágica oculta</h3>
+                      <p class="es-byline">Por Helena Vasconcelos · 4 min de leitura</p>
+                    </header>
+                    <div class="es-article-grid">
+                      <div class="es-prose">
+                        <p class="es-dropcap">Quando um componente carrega o próprio contrato visual e funcional, qualquer equipe consegue movê-lo entre projetos sem herdar décadas de folhas de estilo conflitantes.</p>
+                        <p>Em vez de esconder regras críticas em camadas abstratas, o formato editorial prioriza medida confortável de linha, contraste real e hierarquia clara entre argumentos e evidências.</p>
+                      </div>
+                      <blockquote class="es-pullquote">
+                        “Clareza estrutural é a forma mais barata e duradoura de performance na web.”
+                        <cite>— Notas de Arquitetura, 2026</cite>
+                      </blockquote>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-conteudo.css</code>
+                <code>website/scripts/w2-conteudo.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Páginas de produto, serviços consultivos, manifestos e matérias de fundo onde aprofundamento e escolha guiada caminham juntos.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="editorial-showcases"]</code></dd>
+                <dt>Seletor</dt>
+                <dd>Botões <code>[data-es-pick]</code> com <code>aria-pressed</code> sincronizados a <code>[data-es-detail]</code></dd>
+                <dt>Editorial</dt>
+                <dd>Capitular (<code>::first-letter</code>) + pull-quote lateral responsiva</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Alternância determinística de painéis via atributo <code>hidden</code> e anúncio em <code>[data-es-status]</code>, somada a grade editorial com medida máxima de leitura.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="editorial-showcases"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--es-bg</code>, <code>--es-surface</code>, <code>--es-ink</code>, <code>--es-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-conteudo.css</code> + <code>website/scripts/w2-conteudo.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/conteudo/editorial-showcases.md">Abrir contrato completo (editorial-showcases.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#feature-benefits">W2-05 · Feature &amp; Benefits</a>
+                <a class="related-chip" href="#testimonials-cases">W2-08 · Testimonials &amp; Cases</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W2-07 · TEAM, STATISTICS, LOGO WALL & CLIENT SHOWCASES
+           ============================================================ -->
+      <section class="pattern" id="team-stats-logos" data-category="conteudo" data-pattern="team-stats-logos">
+        <p class="pattern__index">W2-07</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Team, Statistics, Logo Wall &amp; Client Showcases</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Conteúdo</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Quatro blocos de credibilidade institucional: grade de equipe com avatares SVG, faixa de métricas, parede de logos (estática e marquee pausável) e vitrine de clientes.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="ts-stage">
+                <div class="variant-tabs" role="tablist" aria-label="Variações de Team, Stats e Logos" data-variant-tabs>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="ts-team">Equipe &amp; Métricas</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="ts-logos">Parede de Logos</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="ts-clients">Vitrine de Clientes</button>
+                </div>
+
+                <!-- Equipe + Estatísticas -->
+                <div data-variant-panel="ts-team">
+                  <dl class="ts-stats" aria-label="Estatísticas principais">
+                    <div class="ts-stat"><dt>Contratos ativos</dt><dd>48+</dd></div>
+                    <div class="ts-stat"><dt>Tempo de build</dt><dd>0 ms</dd></div>
+                    <div class="ts-stat"><dt>Operação offline</dt><dd>100%</dd></div>
+                    <div class="ts-stat"><dt>Contraste mínimo</dt><dd>AA+</dd></div>
+                  </dl>
+                  <div class="ts-team-grid">
+                    <article class="ts-member">
+                      <svg class="ts-avatar" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#c85236"/><circle cx="32" cy="24" r="11" fill="#fffdf9"/><path d="M14 56 C17 41 47 41 50 56" fill="#fffdf9"/></svg>
+                      <h3>Marina Couto</h3>
+                      <p class="ts-role">Diretora de Design</p>
+                      <p class="ts-bio">Sistemas tipográficos e acessibilidade aplicada em produtos digitais.</p>
+                    </article>
+                    <article class="ts-member">
+                      <svg class="ts-avatar" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2b5f4f"/><circle cx="32" cy="24" r="11" fill="#fffdf9"/><path d="M14 56 C17 41 47 41 50 56" fill="#fffdf9"/></svg>
+                      <h3>Lucas Peixoto</h3>
+                      <p class="ts-role">Arquiteto Frontend</p>
+                      <p class="ts-bio">Performance de renderização, CSS isolado e interfaces sem dependências.</p>
+                    </article>
+                    <article class="ts-member">
+                      <svg class="ts-avatar" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#3b2d54"/><circle cx="32" cy="24" r="11" fill="#fffdf9"/><path d="M14 56 C17 41 47 41 50 56" fill="#fffdf9"/></svg>
+                      <h3>Renata Almeida</h3>
+                      <p class="ts-role">Líder de Qualidade</p>
+                      <p class="ts-bio">Testes visuais automatizados, teclado e conformidade WCAG 2.2.</p>
+                    </article>
+                  </div>
+                </div>
+
+                <!-- Logo Wall estática + Marquee pausável -->
+                <div data-variant-panel="ts-logos" hidden>
+                  <div class="ts-logo-controls">
+                    <button type="button" class="ts-btn is-active" data-ts-logo-mode="static" aria-pressed="true">Grade estática</button>
+                    <button type="button" class="ts-btn" data-ts-logo-mode="marquee" aria-pressed="false">Marquee contínuo</button>
+                    <button type="button" class="ts-btn" data-ts-marquee-pause aria-pressed="false" hidden>Pausar marquee</button>
+                  </div>
+
+                  <div class="ts-logo-grid" data-ts-logo-static aria-label="Empresas parceiras">
+                    <div class="ts-logo"><svg viewBox="0 0 120 32" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="currentColor"/><text x="32" y="21" fill="currentColor" font-family="sans-serif" font-size="14" font-weight="700">NORTE</text></svg></div>
+                    <div class="ts-logo"><svg viewBox="0 0 120 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="3" fill="currentColor"/><text x="32" y="21" fill="currentColor" font-family="sans-serif" font-size="14" font-weight="700">ÁGORA</text></svg></div>
+                    <div class="ts-logo"><svg viewBox="0 0 120 32" aria-hidden="true"><polygon points="16,6 26,25 6,25" fill="currentColor"/><text x="32" y="21" fill="currentColor" font-family="sans-serif" font-size="14" font-weight="700">LUME</text></svg></div>
+                    <div class="ts-logo"><svg viewBox="0 0 120 32" aria-hidden="true"><path d="M8 22 L16 8 L24 22 Z" fill="none" stroke="currentColor" stroke-width="3"/><text x="32" y="21" fill="currentColor" font-family="sans-serif" font-size="14" font-weight="700">ATLAS</text></svg></div>
+                    <div class="ts-logo"><svg viewBox="0 0 120 32" aria-hidden="true"><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="32" y="21" fill="currentColor" font-family="sans-serif" font-size="14" font-weight="700">VÉRTICE</text></svg></div>
+                    <div class="ts-logo"><svg viewBox="0 0 120 32" aria-hidden="true"><rect x="8" y="11" width="16" height="10" rx="5" fill="currentColor"/><text x="32" y="21" fill="currentColor" font-family="sans-serif" font-size="14" font-weight="700">SOLAR</text></svg></div>
+                  </div>
+
+                  <div class="ts-marquee" data-ts-logo-marquee hidden aria-label="Faixa contínua de parceiros">
+                    <div class="ts-marquee-track" data-ts-marquee-track>
+                      <span class="ts-m-item">NORTE</span>
+                      <span class="ts-m-item">ÁGORA</span>
+                      <span class="ts-m-item">LUME</span>
+                      <span class="ts-m-item">ATLAS</span>
+                      <span class="ts-m-item">VÉRTICE</span>
+                      <span class="ts-m-item">SOLAR</span>
+                      <span class="ts-m-item" aria-hidden="true">NORTE</span>
+                      <span class="ts-m-item" aria-hidden="true">ÁGORA</span>
+                      <span class="ts-m-item" aria-hidden="true">LUME</span>
+                      <span class="ts-m-item" aria-hidden="true">ATLAS</span>
+                      <span class="ts-m-item" aria-hidden="true">VÉRTICE</span>
+                      <span class="ts-m-item" aria-hidden="true">SOLAR</span>
+                    </div>
+                  </div>
+                  <p class="cue" data-ts-status role="status" aria-live="polite">Parede de logos em modo estático.</p>
+                </div>
+
+                <!-- Vitrine de clientes -->
+                <div data-variant-panel="ts-clients" hidden>
+                  <div class="ts-clients">
+                    <article class="ts-client">
+                      <span class="ts-client-tag">Indústria</span>
+                      <h3>Estúdio Norte</h3>
+                      <p>Migrou 18 páginas de catálogo para componentes isolados, cortando o peso inicial em 54%.</p>
+                    </article>
+                    <article class="ts-client">
+                      <span class="ts-client-tag">Educação</span>
+                      <h3>Casa Ágora</h3>
+                      <p>Unificou portal público e central de documentação sob o mesmo sistema de tokens claro/escuro.</p>
+                    </article>
+                    <article class="ts-client">
+                      <span class="ts-client-tag">Saúde</span>
+                      <h3>Clínica Solar</h3>
+                      <p>Elevou a conformidade de acessibilidade para WCAG 2.2 AA em todo o fluxo de agendamento.</p>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-conteudo.css</code>
+                <code>website/scripts/w2-conteudo.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Páginas institucionais, "Sobre nós" e provas sociais onde pessoas, números e marcas parceiras sustentam a confiança.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="team-stats-logos"]</code></dd>
+                <dt>Marquee</dt>
+                <dd>Pausa obrigatória por botão e nasce pausado em <code>prefers-reduced-motion</code></dd>
+                <dt>Semântica</dt>
+                <dd><code>&lt;dl&gt;</code> para métricas e <code>aria-hidden="true"</code> na cópia duplicada do marquee</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Grade estática por padrão com opção de marquee CSS pausável via classe <code>.is-paused</code> e logos vetoriais inline em <code>currentColor</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="team-stats-logos"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--ts-bg</code>, <code>--ts-surface</code>, <code>--ts-ink</code>, <code>--ts-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-conteudo.css</code> + <code>website/scripts/w2-conteudo.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/conteudo/team-stats-logos.md">Abrir contrato completo (team-stats-logos.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#testimonials-cases">W2-08 · Testimonials &amp; Cases</a>
+                <a class="related-chip" href="#timeline-section">W2-09 · Timeline</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W2-08 · TESTIMONIALS & CASE STUDIES
+           ============================================================ -->
+      <section class="pattern" id="testimonials-cases" data-category="conteudo" data-pattern="testimonials-cases">
+        <p class="pattern__index">W2-08</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Testimonials &amp; Case Studies</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Conteúdo</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Grade de depoimentos filtrável por perfil + cartão estruturado de estudo de caso (Desafio → Solução → Resultado com métricas verificáveis).</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="tc-stage">
+                <div class="variant-tabs" role="tablist" aria-label="Variações de Testimonials & Cases" data-variant-tabs>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="tc-quotes">Depoimentos com filtro</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="tc-case">Estudo de Caso</button>
+                </div>
+
+                <!-- Depoimentos com filtro -->
+                <div data-variant-panel="tc-quotes">
+                  <div class="tc-filters" role="group" aria-label="Filtrar depoimentos por perfil">
+                    <button type="button" class="tc-filter is-active" data-tc-filter="all" aria-pressed="true">Todos (4)</button>
+                    <button type="button" class="tc-filter" data-tc-filter="produto" aria-pressed="false">Produto</button>
+                    <button type="button" class="tc-filter" data-tc-filter="engenharia" aria-pressed="false">Engenharia</button>
+                    <button type="button" class="tc-filter" data-tc-filter="design" aria-pressed="false">Design</button>
+                  </div>
+
+                  <div class="tc-grid">
+                    <article class="tc-quote" data-tc-role="produto">
+                      <span class="tc-tag">Produto</span>
+                      <blockquote>“Reduzimos o ciclo de aprovação visual de duas semanas para dois dias porque o protótipo já nasce com o contrato real.”</blockquote>
+                      <footer><strong>Patrícia Lemos</strong><span>Head de Produto · Vértice</span></footer>
+                    </article>
+                    <article class="tc-quote" data-tc-role="engenharia">
+                      <span class="tc-tag">Engenharia</span>
+                      <blockquote>“Copiar um componente sem puxar um framework inteiro foi o ponto de virada para manter o portal leve.”</blockquote>
+                      <footer><strong>Diego Faria</strong><span>Staff Engineer · Atlas</span></footer>
+                    </article>
+                    <article class="tc-quote" data-tc-role="design">
+                      <span class="tc-tag">Design</span>
+                      <blockquote>“Os tokens com fallback garantem que o modo escuro nunca perca contraste quando o componente entra em outro site.”</blockquote>
+                      <footer><strong>Sofia Prado</strong><span>Design Lead · Lume</span></footer>
+                    </article>
+                    <article class="tc-quote" data-tc-role="engenharia">
+                      <span class="tc-tag">Engenharia</span>
+                      <blockquote>“Zero erro de console em file:// e suporte completo de teclado vieram prontos desde o primeiro commit.”</blockquote>
+                      <footer><strong>Bruno Queiroz</strong><span>Frontend · Casa Ágora</span></footer>
+                    </article>
+                  </div>
+                  <p class="cue" data-tc-status role="status" aria-live="polite">4 depoimentos visíveis · Filtro: todos.</p>
+                </div>
+
+                <!-- Estudo de caso -->
+                <div data-variant-panel="tc-case" hidden>
+                  <article class="tc-case">
+                    <header class="tc-case-head">
+                      <span class="tc-tag">Estudo de Caso · Estúdio Norte</span>
+                      <h3>Reconstrução do portal público sem dependências externas</h3>
+                    </header>
+                    <div class="tc-case-steps">
+                      <div class="tc-step">
+                        <h4>1. Desafio</h4>
+                        <p>O site institucional acumulava 14 bibliotecas de UI, sofria com layout shift em mobile e falhava na navegação por teclado.</p>
+                      </div>
+                      <div class="tc-step">
+                        <h4>2. Solução</h4>
+                        <p>Substituição incremental por 11 padrões isolados sob <code>[data-pattern]</code>, SVGs inline e tokens claro/escuro auditados.</p>
+                      </div>
+                      <div class="tc-step">
+                        <h4>3. Resultado</h4>
+                        <p>Publicação 100% estática, pontuação máxima de acessibilidade e aumento consistente de pedidos de demonstração.</p>
+                      </div>
+                    </div>
+                    <dl class="tc-case-metrics" aria-label="Resultados obtidos">
+                      <div><dt>Conversão</dt><dd>+38%</dd></div>
+                      <div><dt>Peso total</dt><dd>-71%</dd></div>
+                      <div><dt>CLS mobile</dt><dd>0.00</dd></div>
+                    </dl>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-conteudo.css</code>
+                <code>website/scripts/w2-conteudo.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Páginas comerciais e de serviços B2B onde depoimentos segmentados e histórias com resultados mensuráveis reduzem objeções.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="testimonials-cases"]</code></dd>
+                <dt>Filtro</dt>
+                <dd>Atributo <code>data-tc-role</code> filtrado por <code>[data-tc-filter]</code> com <code>aria-pressed</code></dd>
+                <dt>Estudo de caso</dt>
+                <dd>Estrutura fixa em 3 atos (Desafio → Solução → Resultado) + <code>&lt;dl&gt;</code> de métricas</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Filtragem client-side via atributo <code>hidden</code> sem recarregar a página, com contagem anunciada em região viva.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="testimonials-cases"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--tc-bg</code>, <code>--tc-surface</code>, <code>--tc-ink</code>, <code>--tc-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-conteudo.css</code> + <code>website/scripts/w2-conteudo.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/conteudo/testimonials-cases.md">Abrir contrato completo (testimonials-cases.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="galerias.html#carousel-showcase">W2-01 · Carousel</a>
+                <a class="related-chip" href="#team-stats-logos">W2-07 · Team &amp; Stats</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W2-09 · TIMELINE SECTION
+           ============================================================ -->
+      <section class="pattern" id="timeline-section" data-category="conteudo" data-pattern="timeline-section">
+        <p class="pattern__index">W2-09</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Timeline Section</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Conteúdo</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Linha do tempo vertical com marcos expansíveis e variação horizontal compacta selecionável por clique ou setas do teclado.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="tl-stage">
+                <div class="variant-tabs" role="tablist" aria-label="Variações de Timeline Section" data-variant-tabs>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="tl-vertical">Linha vertical expansível</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="tl-horizontal">Linha horizontal compacta</button>
+                </div>
+
+                <!-- Vertical expansível -->
+                <div data-variant-panel="tl-vertical">
+                  <ol class="tl-list">
+                    <li class="tl-item">
+                      <span class="tl-dot" aria-hidden="true"></span>
+                      <div class="tl-body">
+                        <button type="button" class="tl-trigger" data-tl-toggle aria-expanded="true" aria-controls="tl-p1">
+                          <span class="tl-year">2023 · Fase 1</span>
+                          <strong>Inventário de padrões reais</strong>
+                          <span class="tl-chev" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="tl-panel" id="tl-p1">
+                          <p>Mapeamento dos 40 padrões mais recorrentes em websites institucionais e aplicativos internos, eliminando variações redundantes.</p>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="tl-item">
+                      <span class="tl-dot" aria-hidden="true"></span>
+                      <div class="tl-body">
+                        <button type="button" class="tl-trigger" data-tl-toggle aria-expanded="false" aria-controls="tl-p2">
+                          <span class="tl-year">2024 · Fase 2</span>
+                          <strong>Isolamento por contrato</strong>
+                          <span class="tl-chev" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="tl-panel" id="tl-p2" hidden>
+                          <p>Adoção de cercas <code>[data-pattern]</code> e tokens locais com fallback para garantir extração sem efeitos colaterais.</p>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="tl-item">
+                      <span class="tl-dot" aria-hidden="true"></span>
+                      <div class="tl-body">
+                        <button type="button" class="tl-trigger" data-tl-toggle aria-expanded="false" aria-controls="tl-p3">
+                          <span class="tl-year">2025 · Fase 3</span>
+                          <strong>Validação offline 100% file://</strong>
+                          <span class="tl-chev" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="tl-panel" id="tl-p3" hidden>
+                          <p>Remoção completa de CDNs, fontes externas e requisições de rede, tornando toda a biblioteca portátil em disco local.</p>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="tl-item">
+                      <span class="tl-dot" aria-hidden="true"></span>
+                      <div class="tl-body">
+                        <button type="button" class="tl-trigger" data-tl-toggle aria-expanded="false" aria-controls="tl-p4">
+                          <span class="tl-year">2026 · Fase 4</span>
+                          <strong>Catálogo unificado Website + App + Foundation</strong>
+                          <span class="tl-chev" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="tl-panel" id="tl-p4" hidden>
+                          <p>Busca global instantânea, documentação padronizada em 10 perguntas de reprodução e QA visual em desktop e mobile.</p>
+                        </div>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+
+                <!-- Horizontal compacta -->
+                <div data-variant-panel="tl-horizontal" hidden>
+                  <div class="tl-steps" role="group" aria-label="Marcos da linha do tempo horizontal" data-tl-steps>
+                    <button type="button" class="tl-step is-active" data-tl-step="0" aria-pressed="true"><span>2023</span><strong>Inventário</strong></button>
+                    <button type="button" class="tl-step" data-tl-step="1" aria-pressed="false"><span>2024</span><strong>Isolamento</strong></button>
+                    <button type="button" class="tl-step" data-tl-step="2" aria-pressed="false"><span>2025</span><strong>Offline</strong></button>
+                    <button type="button" class="tl-step" data-tl-step="3" aria-pressed="false"><span>2026</span><strong>Catálogo</strong></button>
+                  </div>
+                  <div class="tl-detail-box" data-tl-detail>
+                    <span class="tl-year">2023 · Fase 1</span>
+                    <h3>Inventário de padrões reais</h3>
+                    <p>Mapeamento dos 40 padrões mais recorrentes em websites institucionais e aplicativos internos, eliminando variações redundantes.</p>
+                  </div>
+                </div>
+
+                <p class="cue" data-tl-status role="status" aria-live="polite">Marco 2023 aberto · Clique em qualquer marco ou use as setas no modo horizontal.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-conteudo.css</code>
+                <code>website/scripts/w2-conteudo.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>História da empresa, roadmaps de produto, etapas de implementação ou cronogramas onde ordem cronológica importa.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="timeline-section"]</code></dd>
+                <dt>Vertical</dt>
+                <dd><code>&lt;ol&gt;</code> semântico com <code>[data-tl-toggle]</code> (<code>aria-expanded</code> + <code>hidden</code>)</dd>
+                <dt>Horizontal</dt>
+                <dd>Botões <code>[data-tl-step]</code> navegáveis com <code>←</code>/<code>→</code> atualizando <code>[data-tl-detail]</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Marcos em lista ordenada com eixo contínuo em pseudoelemento e variação horizontal compacta que não gera scroll lateral no mobile.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="timeline-section"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--tl-bg</code>, <code>--tl-surface</code>, <code>--tl-ink</code>, <code>--tl-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-conteudo.css</code> + <code>website/scripts/w2-conteudo.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/conteudo/timeline-section.md">Abrir contrato completo (timeline-section.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#team-stats-logos">W2-07 · Team &amp; Stats</a>
+                <a class="related-chip" href="#faq-section">W2-11 · FAQ</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W2-10 · PRICING & COMPARISON SECTIONS
+           ============================================================ -->
+      <section class="pattern" id="pricing-comparison" data-category="conteudo" data-pattern="pricing-comparison">
+        <p class="pattern__index">W2-10</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Pricing &amp; Comparison Sections</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Conteúdo</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Tabela de planos com alternador <strong>Mensal / Anual</strong> atualizando valores ao vivo, destaque do plano recomendado e matriz comparativa responsiva sem overflow em 390px.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="pc-stage">
+                <div class="pc-billing-bar">
+                  <div class="pc-switch" role="group" aria-label="Ciclo de cobrança">
+                    <button type="button" class="pc-cycle is-active" data-pc-billing="monthly" aria-pressed="true">Mensal</button>
+                    <button type="button" class="pc-cycle" data-pc-billing="annual" aria-pressed="false">Anual <span class="pc-save">-20%</span></button>
+                  </div>
+                  <span class="pc-note" data-pc-note>Cobrança mensal sem fidelidade</span>
+                </div>
+
+                <div class="pc-plans">
+                  <article class="pc-plan">
+                    <div class="pc-plan-head">
+                      <h3>Essencial</h3>
+                      <p>Para pequenos sites e equipes enxutas.</p>
+                    </div>
+                    <p class="pc-price"><strong data-pc-price data-monthly="R$ 149" data-annual="R$ 119">R$ 149</strong><span>/mês</span></p>
+                    <ul class="pc-list">
+                      <li>Até 3 projetos publicados</li>
+                      <li>Tokens claro e escuro</li>
+                      <li>Suporte por e-mail em 24h</li>
+                    </ul>
+                    <button type="button" class="pc-cta" data-pc-choose="Essencial">Escolher Essencial</button>
+                  </article>
+
+                  <article class="pc-plan pc-plan--featured">
+                    <span class="pc-badge">Recomendado</span>
+                    <div class="pc-plan-head">
+                      <h3>Profissional</h3>
+                      <p>Para times de produto e estúdios ativos.</p>
+                    </div>
+                    <p class="pc-price"><strong data-pc-price data-monthly="R$ 349" data-annual="R$ 279">R$ 349</strong><span>/mês</span></p>
+                    <ul class="pc-list">
+                      <li>Projetos ilimitados</li>
+                      <li>Todos os 48+ contratos</li>
+                      <li>QA automatizado e revisão mensal</li>
+                    </ul>
+                    <button type="button" class="pc-cta pc-cta--primary" data-pc-choose="Profissional">Escolher Profissional</button>
+                  </article>
+
+                  <article class="pc-plan">
+                    <div class="pc-plan-head">
+                      <h3>Corporativo</h3>
+                      <p>Governança dedicada para múltiplas marcas.</p>
+                    </div>
+                    <p class="pc-price"><strong data-pc-price data-monthly="R$ 790" data-annual="R$ 632">R$ 790</strong><span>/mês</span></p>
+                    <ul class="pc-list">
+                      <li>Multi-marca por tokens</li>
+                      <li>Auditoria WCAG 2.2 AA</li>
+                      <li>SLA dedicado e treinamento</li>
+                    </ul>
+                    <button type="button" class="pc-cta" data-pc-choose="Corporativo">Falar com equipe</button>
+                  </article>
+                </div>
+
+                <div class="pc-table-wrap" tabindex="0" role="region" aria-label="Tabela comparativa de recursos">
+                  <table class="pc-table">
+                    <caption>Comparação detalhada de recursos por plano</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Recurso</th>
+                        <th scope="col">Essencial</th>
+                        <th scope="col">Profissional</th>
+                        <th scope="col">Corporativo</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Componentes isolados</th>
+                        <td>20</td>
+                        <td>Todos (48+)</td>
+                        <td>Todos + sob medida</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Operação 100% file://</th>
+                        <td>Sim</td>
+                        <td>Sim</td>
+                        <td>Sim</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Multi-marca por tokens</th>
+                        <td>—</td>
+                        <td>Até 3 marcas</td>
+                        <td>Ilimitado</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Auditoria de acessibilidade</th>
+                        <td>Checklist</td>
+                        <td>Relatório mensal</td>
+                        <td>Dedicada</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p class="cue" data-pc-status role="status" aria-live="polite">Ciclo Mensal selecionado · Essencial R$ 149, Profissional R$ 349, Corporativo R$ 790.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-conteudo.css</code>
+                <code>website/scripts/w2-conteudo.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Páginas de planos SaaS, consultorias e licenças onde o comprador compara custo mensal/anual e escopo lado a lado.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="pricing-comparison"]</code></dd>
+                <dt>Ciclo</dt>
+                <dd>Botões <code>[data-pc-billing]</code> atualizam <code>[data-pc-price]</code> e <code>[data-pc-status]</code></dd>
+                <dt>Tabela</dt>
+                <dd>Wrapper rolável <code>.pc-table-wrap</code> garante 0px de overflow na página mobile</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Alternância sem recarregamento via atributos <code>data-monthly</code>/<code>data-annual</code> e tabela semântica com <code>scope="col"</code> e <code>scope="row"</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="pricing-comparison"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--pc-bg</code>, <code>--pc-surface</code>, <code>--pc-ink</code>, <code>--pc-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-conteudo.css</code> + <code>website/scripts/w2-conteudo.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/conteudo/pricing-comparison.md">Abrir contrato completo (pricing-comparison.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#feature-benefits">W2-05 · Feature &amp; Benefits</a>
+                <a class="related-chip" href="#faq-section">W2-11 · FAQ</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W2-11 · FAQ SECTION
+           ============================================================ -->
+      <section class="pattern" id="faq-section" data-category="conteudo" data-pattern="faq-section">
+        <p class="pattern__index">W2-11</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>FAQ Section</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Conteúdo</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Acordeão acessível (<code>&lt;button aria-expanded&gt;</code>) com busca/filtro em tempo real, estado vazio claro e botão Expandir/Recolher tudo.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="faq-stage">
+                <div class="faq-controls">
+                  <div class="faq-search-wrap">
+                    <label class="skip" for="faq-search-input">Filtrar perguntas frequentes</label>
+                    <input id="faq-search-input" type="search" class="faq-search" data-faq-search placeholder="Buscar por offline, licença, teclado, mobile..." autocomplete="off">
+                  </div>
+                  <button type="button" class="faq-all" data-faq-toggle-all aria-pressed="false">Expandir tudo</button>
+                </div>
+
+                <div class="faq-list" data-faq-list>
+                  <article class="faq-item" data-faq-item>
+                    <h3>
+                      <button type="button" class="faq-q" data-faq-q aria-expanded="true" aria-controls="faq-a1">
+                        <span>Os componentes funcionam abrindo o HTML direto via file://?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                      </button>
+                    </h3>
+                    <div class="faq-a" id="faq-a1">
+                      <p>Sim. Nenhum componente usa requisições de rede, módulos ES ou mídia externa. Basta abrir o arquivo local no navegador.</p>
+                    </div>
+                  </article>
+
+                  <article class="faq-item" data-faq-item>
+                    <h3>
+                      <button type="button" class="faq-q" data-faq-q aria-expanded="false" aria-controls="faq-a2">
+                        <span>Posso copiar um único componente sem levar 00-base.css?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                      </button>
+                    </h3>
+                    <div class="faq-a" id="faq-a2" hidden>
+                      <p>Sim. Todo o CSS é cercado em <code>[data-pattern="&lt;id&gt;"]</code> com variáveis locais e fallbacks completos para claro e escuro.</p>
+                    </div>
+                  </article>
+
+                  <article class="faq-item" data-faq-item>
+                    <h3>
+                      <button type="button" class="faq-q" data-faq-q aria-expanded="false" aria-controls="faq-a3">
+                        <span>Como o modo escuro e o prefers-reduced-motion são tratados?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                      </button>
+                    </h3>
+                    <div class="faq-a" id="faq-a3" hidden>
+                      <p>O tema escuro responde à classe <code>html.is-dark</code> e animações contínuas (autoplay e marquee) nascem pausadas quando o sistema pede movimento reduzido.</p>
+                    </div>
+                  </article>
+
+                  <article class="faq-item" data-faq-item>
+                    <h3>
+                      <button type="button" class="faq-q" data-faq-q aria-expanded="false" aria-controls="faq-a4">
+                        <span>A navegação por teclado cobre leitores de tela e foco?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                      </button>
+                    </h3>
+                    <div class="faq-a" id="faq-a4" hidden>
+                      <p>Sim. Todos os botões, tabs, sliders e acordiões mantêm foco visível de 2px, atributos ARIA atualizados e regiões vivas para mudanças de estado.</p>
+                    </div>
+                  </article>
+
+                  <article class="faq-item" data-faq-item>
+                    <h3>
+                      <button type="button" class="faq-q" data-faq-q aria-expanded="false" aria-controls="faq-a5">
+                        <span>Como o layout se comporta em telas mobile de 390px?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                      </button>
+                    </h3>
+                    <div class="faq-a" id="faq-a5" hidden>
+                      <p>Grades e tabelas se adaptam com 0px de overflow horizontal e áreas clicáveis confortáveis para toque.</p>
+                    </div>
+                  </article>
+
+                  <article class="faq-item" data-faq-item>
+                    <h3>
+                      <button type="button" class="faq-q" data-faq-q aria-expanded="false" aria-controls="faq-a6">
+                        <span>Qual é a licença de uso para projetos comerciais?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                      </button>
+                    </h3>
+                    <div class="faq-a" id="faq-a6" hidden>
+                      <p>Os contratos podem ser adaptados livremente em sites institucionais, landing pages e sistemas internos da organização.</p>
+                    </div>
+                  </article>
+                </div>
+
+                <p class="faq-empty" data-faq-empty hidden>Nenhuma pergunta encontrada para esse termo. Tente limpar a busca.</p>
+                <p class="cue" data-faq-status role="status" aria-live="polite">6 perguntas disponíveis · 1 expandida.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-conteudo.css</code>
+                <code>website/scripts/w2-conteudo.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Seções de dúvidas frequentes perto de preços, inscrição ou suporte onde busca rápida evita abandono.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="faq-section"]</code></dd>
+                <dt>Acordeão</dt>
+                <dd><code>&lt;button aria-expanded aria-controls&gt;</code> dentro de <code>&lt;h3&gt;</code> + painel <code>hidden</code></dd>
+                <dt>Busca</dt>
+                <dd>Filtro sem acento em tempo real + botão <code>[data-faq-toggle-all]</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Busca normalizada (sem sensibilidade a maiúsculas/acentos) com estado vazio explícito e controle global de expansão.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="faq-section"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--faq-bg</code>, <code>--faq-surface</code>, <code>--faq-ink</code>, <code>--faq-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-conteudo.css</code> + <code>website/scripts/w2-conteudo.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/conteudo/faq-section.md">Abrir contrato completo (faq-section.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#pricing-comparison">W2-10 · Pricing</a>
+                <a class="related-chip" href="#timeline-section">W2-09 · Timeline</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <h2>Fim da categoria 05 · Apresentação de Conteúdo</h2>
+        <p>Reveja <a href="galerias.html">04 · Carousels e Galerias (4 componentes)</a> ou volte ao <a href="../website/index.html" data-root-href="website/index.html">Mapa de Website</a>.</p>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo" aria-hidden="true" tabindex="-1">
+    <span class="to-top__chev" aria-hidden="true"></span>
+  </button>
+</body>
+</html>

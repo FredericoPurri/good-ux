@@ -1,0 +1,933 @@
+<!--
+  ATELIER · WEBSITE · W2 — Carousels e Galerias
+  4 componentes independentes 100% file:// offline.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("atelier-theme") === "dark") {
+          document.documentElement.classList.add("is-dark");
+        }
+      } catch (err) {}
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        document.documentElement.classList.add("is-rail-collapsed");
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website · Carousels e Galerias — Atelier</title>
+  <meta name="description" content="Carousels e Galerias de Website: carousel-showcase, fullscreen-slider, image-gallery e before-after.">
+
+  <link rel="stylesheet" href="../styles/00-base.css">
+  <link rel="stylesheet" href="styles/w2-galerias.css">
+
+  <script defer src="../data/catalog-registry.js"></script>
+  <script defer src="../data/catalog-foundation.js"></script>
+  <script defer src="../data/catalog-application-gestos.js"></script>
+  <script defer src="../data/catalog-application-novos.js"></script>
+  <script defer src="../data/catalog-website-w1.js"></script>
+  <script defer src="../data/catalog-website-w2.js"></script>
+  <script defer src="../data/catalog-website-w3.js"></script>
+  <script defer src="../data/catalog-loader.js"></script>
+  <script defer src="../scripts/00-shell.js"></script>
+  <script defer src="scripts/w2-galerias.js"></script>
+</head>
+<body data-root=".." data-segment="website">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <nav class="rail" aria-label="Website — Carousels e Galerias">
+    <div class="rail__head">
+      <a class="brand" href="../index.html" data-root-href="index.html">
+        <span class="brand__sigil" aria-hidden="true">A</span>
+        <span class="brand__mark">Atelier</span>
+        <span class="brand__sub">Website · Galerias</span>
+      </a>
+      <button type="button" class="rail__grip" data-rail-toggle aria-expanded="true">
+        <span class="rail__grip-icon" aria-hidden="true"></span>
+        <span class="rail__grip-text">Recolher a barra</span>
+      </button>
+    </div>
+    <div class="rail__segments" aria-label="Páginas W2 de Website">
+      <a class="rail__seg-link" href="../website/index.html" data-root-href="website/index.html"><span class="rail__seg-badge" aria-hidden="true">W</span><span class="rail__seg-label">Mapa Website</span></a>
+      <a class="rail__seg-link" href="galerias.html" aria-current="page"><span class="rail__seg-badge" aria-hidden="true">04</span><span class="rail__seg-label">Galerias (4)</span></a>
+      <a class="rail__seg-link" href="conteudo.html"><span class="rail__seg-badge" aria-hidden="true">05</span><span class="rail__seg-label">Conteúdo (7)</span></a>
+    </div>
+    <ol id="rail-list">
+      <li><a href="#carousel-showcase"><span>01</span> <span class="rail__name" data-label="Carousel showcase">Carousel showcase</span></a></li>
+      <li><a href="#fullscreen-slider"><span>02</span> <span class="rail__name" data-label="Fullscreen slider">Fullscreen slider</span></a></li>
+      <li><a href="#image-gallery"><span>03</span> <span class="rail__name" data-label="Image gallery">Image gallery</span></a></li>
+      <li><a href="#before-after"><span>04</span> <span class="rail__name" data-label="Before and after">Before and after</span></a></li>
+    </ol>
+    <p class="rail__foot">Sprint W2 · 100% file://</p>
+    <div class="rail__tools">
+      <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
+        <span class="rail__dark-mark" aria-hidden="true"></span>
+        <span class="rail__dark-label rail__dark-label--light">Claro</span>
+        <span class="rail__dark-label rail__dark-label--dark">Escuro</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="app">
+    <main class="main" id="conteudo">
+      <div class="seg-bar">
+        <nav class="seg-bar__nav" aria-label="Navegação entre segmentos">
+          <a class="seg-bar__link" href="../index.html" data-root-href="index.html">Início <span class="seg-bar__count" data-catalog-count="all"></span></a>
+          <a class="seg-bar__link" href="../website/index.html" data-root-href="website/index.html" aria-current="page">Website <span class="seg-bar__count" data-catalog-count="website"></span></a>
+          <a class="seg-bar__link" href="../application/index.html" data-root-href="application/index.html">Application <span class="seg-bar__count" data-catalog-count="application"></span></a>
+          <a class="seg-bar__link" href="../foundation/index.html" data-root-href="foundation/index.html">Foundation <span class="seg-bar__count" data-catalog-count="foundation"></span></a>
+        </nav>
+        <div class="seg-bar__meta">
+          <span>W2 · Galerias</span>
+          <a class="seg-bar__doc" href="conteudo.html">Conteúdo →</a>
+          <a class="seg-bar__doc" href="navegacao.html">Navegação →</a>
+        </div>
+      </div>
+
+      <div class="focus-banner" data-focus-banner hidden role="region" aria-label="Visualização focada">
+        <p class="focus-banner__text">Visualização focada: <strong data-focus-name></strong> <span aria-hidden="true">·</span> Pressione <code>Esc</code> ou clique ao lado para voltar.</p>
+        <button type="button" class="focus-banner__btn" data-focus-exit>Mostrar todas</button>
+      </div>
+
+      <header class="hero" id="topo">
+        <p class="eyebrow">Website · Categoria 04 · Carousels e Galerias</p>
+        <h1>Mídia em movimento sob <em>controle do leitor.</em></h1>
+        <p class="lede">Quatro padrões independentes para exibir coleções, vitrines e comparações visuais — carrossel multi-modo com arraste e pausa, slider de palco cheio, galeria com lightbox e masonry, e comparador antes/depois acessível por teclado.</p>
+      </header>
+
+      <!-- ============================================================
+           W2-01 · CAROUSEL SHOWCASE
+           ============================================================ -->
+      <section class="pattern" id="carousel-showcase" data-category="galerias" data-pattern="carousel-showcase">
+        <p class="pattern__index">W2-01</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Image, Product, Content &amp; Testimonial Carousels</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Galerias</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Carrossel completo com setas, indicadores clicáveis, autoplay pausável (desligado em reduced motion), arraste por ponteiro, navegação infinita e alternância entre Imagem, Produto e Depoimento.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="cs-stage">
+                <div class="cs-toolbar" role="toolbar" aria-label="Controles do carrossel">
+                  <div class="cs-modes" role="group" aria-label="Modo de conteúdo">
+                    <button type="button" class="cs-chip is-active" data-cs-mode="image" aria-pressed="true">Imagem</button>
+                    <button type="button" class="cs-chip" data-cs-mode="product" aria-pressed="false">Produto</button>
+                    <button type="button" class="cs-chip" data-cs-mode="testimonial" aria-pressed="false">Depoimento</button>
+                  </div>
+                  <div class="cs-toggles">
+                    <button type="button" class="cs-ctrl" data-cs-play aria-pressed="true">Pausar autoplay</button>
+                    <button type="button" class="cs-ctrl is-on" data-cs-loop aria-pressed="true">Loop infinito: On</button>
+                  </div>
+                </div>
+
+                <div class="cs-shell" role="region" aria-roledescription="carousel" aria-label="Vitrine multi-modo" data-cs-region>
+                  <div class="cs-viewport" data-cs-viewport tabindex="0" aria-label="Arraste ou use as setas do teclado para trocar de slide">
+                    <div class="cs-track" data-cs-track>
+                      <!-- Slide 1 -->
+                      <article class="cs-slide" role="group" aria-roledescription="slide" aria-label="Slide 1 de 4" data-cs-slide="0">
+                        <div class="cs-card cs-card--image" data-cs-panel="image">
+                          <svg class="cs-art" viewBox="0 0 640 300" aria-hidden="true">
+                            <defs>
+                              <linearGradient id="cs-g1" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#2c3e50"/>
+                                <stop offset="100%" stop-color="#c85236"/>
+                              </linearGradient>
+                            </defs>
+                            <rect width="640" height="300" fill="url(#cs-g1)"/>
+                            <circle cx="510" cy="86" r="54" fill="#f7e7ce" opacity="0.88"/>
+                            <path d="M0 245 L165 130 L315 215 L455 118 L640 230 L640 300 L0 300 Z" fill="#182026" opacity="0.72"/>
+                            <path d="M0 265 L210 185 L395 255 L540 190 L640 250 L640 300 L0 300 Z" fill="#11161a" opacity="0.85"/>
+                          </svg>
+                          <div class="cs-caption">
+                            <span class="cs-badge">01 · Fotografia</span>
+                            <h3>Pavilhão Horizonte</h3>
+                            <p>Luz natural filtrada por brises de cedro em galeria térrea.</p>
+                          </div>
+                        </div>
+                        <div class="cs-card cs-card--product" data-cs-panel="product" hidden>
+                          <div class="cs-prod-media">
+                            <svg viewBox="0 0 240 180" aria-hidden="true">
+                              <rect width="240" height="180" rx="12" fill="#f3ebe0"/>
+                              <rect x="64" y="34" width="112" height="112" rx="20" fill="#1c1714"/>
+                              <circle cx="120" cy="90" r="34" fill="none" stroke="#e06a4f" stroke-width="8"/>
+                              <circle cx="120" cy="90" r="12" fill="#fffdf9"/>
+                            </svg>
+                          </div>
+                          <div class="cs-prod-info">
+                            <span class="cs-badge">Lançamento</span>
+                            <h3>Lente Modular 35mm</h3>
+                            <p>Óptica selada com anel de abertura manual e foco silencioso.</p>
+                            <div class="cs-prod-foot">
+                              <strong>R$ 2.490</strong>
+                              <span class="cs-pill">Em estoque</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="cs-card cs-card--quote" data-cs-panel="testimonial" hidden>
+                          <blockquote>“Substituímos três carrosséis pesados por um único contrato acessível. O tempo de carregamento caiu pela metade e o teclado funciona sem surpresas.”</blockquote>
+                          <div class="cs-author">
+                            <svg class="cs-avatar" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#c85236"/><circle cx="24" cy="18" r="8" fill="#fffdf9"/><path d="M10 42 C12 31 36 31 38 42" fill="#fffdf9"/></svg>
+                            <div><strong>Camila Duarte</strong><span>Diretora de Produto · Estúdio Norte</span></div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <!-- Slide 2 -->
+                      <article class="cs-slide" role="group" aria-roledescription="slide" aria-label="Slide 2 de 4" data-cs-slide="1">
+                        <div class="cs-card cs-card--image" data-cs-panel="image">
+                          <svg class="cs-art" viewBox="0 0 640 300" aria-hidden="true">
+                            <defs>
+                              <linearGradient id="cs-g2" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#1e463a"/>
+                                <stop offset="100%" stop-color="#6fa58e"/>
+                              </linearGradient>
+                            </defs>
+                            <rect width="640" height="300" fill="url(#cs-g2)"/>
+                            <rect x="70" y="65" width="180" height="170" rx="14" fill="#f7f3ec" opacity="0.18"/>
+                            <rect x="280" y="45" width="290" height="210" rx="14" fill="#10251f" opacity="0.55"/>
+                            <circle cx="425" cy="150" r="56" fill="#d9efe4" opacity="0.75"/>
+                            <path d="M70 235 L250 155 L425 220 L570 115" fill="none" stroke="#fffdf9" stroke-width="4" opacity="0.7"/>
+                          </svg>
+                          <div class="cs-caption">
+                            <span class="cs-badge">02 · Arquitetura</span>
+                            <h3>Jardim de Inverno</h3>
+                            <p>Estrutura metálica leve integrada ao pátio de concreto aparente.</p>
+                          </div>
+                        </div>
+                        <div class="cs-card cs-card--product" data-cs-panel="product" hidden>
+                          <div class="cs-prod-media">
+                            <svg viewBox="0 0 240 180" aria-hidden="true">
+                              <rect width="240" height="180" rx="12" fill="#e6efe9"/>
+                              <rect x="44" y="48" width="152" height="84" rx="14" fill="#1e463a"/>
+                              <rect x="60" y="64" width="68" height="52" rx="6" fill="#d9efe4"/>
+                              <circle cx="160" cy="90" r="18" fill="#e06a4f"/>
+                            </svg>
+                          </div>
+                          <div class="cs-prod-info">
+                            <span class="cs-badge">Mais vendido</span>
+                            <h3>Gravador Portátil S2</h3>
+                            <p>Dois pré-amplificadores de baixo ruído com gravação em 32-bit float.</p>
+                            <div class="cs-prod-foot">
+                              <strong>R$ 1.850</strong>
+                              <span class="cs-pill">Frete grátis</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="cs-card cs-card--quote" data-cs-panel="testimonial" hidden>
+                          <blockquote>“O botão explícito de pausa no autoplay e o suporte nativo a arraste no toque resolveram nossas duas principais reclamações de acessibilidade.”</blockquote>
+                          <div class="cs-author">
+                            <svg class="cs-avatar" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2b5f4f"/><circle cx="24" cy="18" r="8" fill="#fffdf9"/><path d="M10 42 C12 31 36 31 38 42" fill="#fffdf9"/></svg>
+                            <div><strong>Rafael Mendonça</strong><span>Tech Lead Frontend · Casa Ágora</span></div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <!-- Slide 3 -->
+                      <article class="cs-slide" role="group" aria-roledescription="slide" aria-label="Slide 3 de 4" data-cs-slide="2">
+                        <div class="cs-card cs-card--image" data-cs-panel="image">
+                          <svg class="cs-art" viewBox="0 0 640 300" aria-hidden="true">
+                            <defs>
+                              <linearGradient id="cs-g3" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#3b2d54"/>
+                                <stop offset="100%" stop-color="#9b5f7a"/>
+                              </linearGradient>
+                            </defs>
+                            <rect width="640" height="300" fill="url(#cs-g3)"/>
+                            <g opacity="0.85">
+                              <rect x="65" y="55" width="120" height="190" rx="10" fill="#fffdf9" opacity="0.16"/>
+                              <rect x="205" y="85" width="160" height="160" rx="10" fill="#fffdf9" opacity="0.22"/>
+                              <rect x="385" y="45" width="190" height="200" rx="10" fill="#1b1429" opacity="0.55"/>
+                              <circle cx="480" cy="145" r="44" fill="#f5c6aa"/>
+                            </g>
+                          </svg>
+                          <div class="cs-caption">
+                            <span class="cs-badge">03 · Editorial</span>
+                            <h3>Caderno de Tipografia</h3>
+                            <p>Proporções áureas e grades modulares testadas em papel algodão.</p>
+                          </div>
+                        </div>
+                        <div class="cs-card cs-card--product" data-cs-panel="product" hidden>
+                          <div class="cs-prod-media">
+                            <svg viewBox="0 0 240 180" aria-hidden="true">
+                              <rect width="240" height="180" rx="12" fill="#efe9f4"/>
+                              <rect x="74" y="28" width="92" height="124" rx="10" fill="#3b2d54"/>
+                              <rect x="88" y="46" width="64" height="10" rx="4" fill="#f5c6aa"/>
+                              <rect x="88" y="68" width="48" height="6" rx="3" fill="#fffdf9" opacity="0.7"/>
+                              <rect x="88" y="84" width="56" height="6" rx="3" fill="#fffdf9" opacity="0.7"/>
+                            </svg>
+                          </div>
+                          <div class="cs-prod-info">
+                            <span class="cs-badge">Edição numerada</span>
+                            <h3>Guia de Grades 2026</h3>
+                            <p>Capa dura em linho, 240 páginas com diagramas de layout responsivo.</p>
+                            <div class="cs-prod-foot">
+                              <strong>R$ 198</strong>
+                              <span class="cs-pill">Pronta entrega</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="cs-card cs-card--quote" data-cs-panel="testimonial" hidden>
+                          <blockquote>“Poder trocar o miolo entre foto, produto e depoimento mantendo o mesmo motor de swipe e teclado nos deu consistência em seis landing pages.”</blockquote>
+                          <div class="cs-author">
+                            <svg class="cs-avatar" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#5b4380"/><circle cx="24" cy="18" r="8" fill="#fffdf9"/><path d="M10 42 C12 31 36 31 38 42" fill="#fffdf9"/></svg>
+                            <div><strong>Beatriz Nogueira</strong><span>Design Systems · Lume Digital</span></div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <!-- Slide 4 -->
+                      <article class="cs-slide" role="group" aria-roledescription="slide" aria-label="Slide 4 de 4" data-cs-slide="3">
+                        <div class="cs-card cs-card--image" data-cs-panel="image">
+                          <svg class="cs-art" viewBox="0 0 640 300" aria-hidden="true">
+                            <defs>
+                              <linearGradient id="cs-g4" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#223548"/>
+                                <stop offset="100%" stop-color="#4e8098"/>
+                              </linearGradient>
+                            </defs>
+                            <rect width="640" height="300" fill="url(#cs-g4)"/>
+                            <path d="M0 190 Q160 120 320 190 T640 190 L640 300 L0 300 Z" fill="#132230" opacity="0.65"/>
+                            <path d="M0 225 Q180 175 360 225 T640 220 L640 300 L0 300 Z" fill="#0d1822" opacity="0.82"/>
+                            <circle cx="145" cy="92" r="32" fill="#fce8c5" opacity="0.9"/>
+                          </svg>
+                          <div class="cs-caption">
+                            <span class="cs-badge">04 · Ambiente</span>
+                            <h3>Observatório Atlântico</h3>
+                            <p>Janelas contínuas voltadas para o horizonte marítimo com controle solar.</p>
+                          </div>
+                        </div>
+                        <div class="cs-card cs-card--product" data-cs-panel="product" hidden>
+                          <div class="cs-prod-media">
+                            <svg viewBox="0 0 240 180" aria-hidden="true">
+                              <rect width="240" height="180" rx="12" fill="#e6eff4"/>
+                              <circle cx="120" cy="90" r="52" fill="#223548"/>
+                              <circle cx="120" cy="90" r="32" fill="#4e8098"/>
+                              <line x1="120" y1="90" x2="120" y2="66" stroke="#fffdf9" stroke-width="5" stroke-linecap="round"/>
+                              <line x1="120" y1="90" x2="140" y2="98" stroke="#fce8c5" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                          </div>
+                          <div class="cs-prod-info">
+                            <span class="cs-badge">Série Studio</span>
+                            <h3>Cronômetro de Mesa M4</h3>
+                            <p>Mostrador de alto contraste em alumínio anodizado para sessões de foco.</p>
+                            <div class="cs-prod-foot">
+                              <strong>R$ 640</strong>
+                              <span class="cs-pill">Garantia 3 anos</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="cs-card cs-card--quote" data-cs-panel="testimonial" hidden>
+                          <blockquote>“Zero dependência externa, zero salto de layout e loop infinito suave. Copiamos o trecho isolado direto para o site institucional.”</blockquote>
+                          <div class="cs-author">
+                            <svg class="cs-avatar" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2c5973"/><circle cx="24" cy="18" r="8" fill="#fffdf9"/><path d="M10 42 C12 31 36 31 38 42" fill="#fffdf9"/></svg>
+                            <div><strong>Henrique Tavares</strong><span>Engenheiro de Interface · Atlas Web</span></div>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+
+                  <div class="cs-nav">
+                    <div class="cs-arrows">
+                      <button type="button" class="cs-arrow" data-cs-prev aria-label="Slide anterior">←</button>
+                      <button type="button" class="cs-arrow" data-cs-next aria-label="Próximo slide">→</button>
+                    </div>
+                    <div class="cs-dots" role="group" aria-label="Selecionar slide">
+                      <button type="button" class="cs-dot" data-cs-dot="0" aria-label="Ir para slide 1" aria-current="true"></button>
+                      <button type="button" class="cs-dot" data-cs-dot="1" aria-label="Ir para slide 2" aria-current="false"></button>
+                      <button type="button" class="cs-dot" data-cs-dot="2" aria-label="Ir para slide 3" aria-current="false"></button>
+                      <button type="button" class="cs-dot" data-cs-dot="3" aria-label="Ir para slide 4" aria-current="false"></button>
+                    </div>
+                    <span class="cs-count" data-cs-count>01 / 04</span>
+                  </div>
+                </div>
+
+                <p class="cue" data-cs-status role="status" aria-live="polite">Slide 1 de 4 · Modo Imagem · Arraste, use as setas ou clique nos indicadores.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-galerias.css</code>
+                <code>website/scripts/w2-galerias.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Vitrines sequenciais de fotos, produtos ou depoimentos onde o leitor precisa navegar por toque, clique ou teclado sem perder o controle do tempo.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="carousel-showcase"]</code></dd>
+                <dt>Controles</dt>
+                <dd>Setas, dots (<code>aria-current</code>), pausa obrigatória, arraste e loop</dd>
+                <dt>Reduced motion</dt>
+                <dd>Autoplay nasce pausado e transições são instantâneas</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Motor único em <code>transform: translate3d</code> com <code>pointerdown/move/up</code>, loop modular e pausa obrigatória em hover, foco e botão dedicado (WCAG 2.2.2).</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="carousel-showcase"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--cs-bg</code>, <code>--cs-surface</code>, <code>--cs-ink</code>, <code>--cs-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-galerias.css</code> + <code>website/scripts/w2-galerias.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/galerias/carousel-showcase.md">Abrir contrato completo (carousel-showcase.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#fullscreen-slider">W2-02 · Fullscreen slider</a>
+                <a class="related-chip" href="conteudo.html#testimonials-cases">W2-08 · Testimonials</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W2-02 · FULLSCREEN SLIDER
+           ============================================================ -->
+      <section class="pattern" id="fullscreen-slider" data-category="galerias" data-pattern="fullscreen-slider">
+        <p class="pattern__index">W2-02</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Fullscreen Slider</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Galerias</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Slider de proporção cheia com transição suave, contador <code>01 / 04</code>, legenda sobre scrim legível em qualquer tema, miniaturas clicáveis e navegação completa por teclado.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="fs-stage" data-fs-root>
+                <div class="fs-viewport" data-fs-viewport tabindex="0" role="region" aria-roledescription="carousel" aria-label="Slider em palco cheio">
+                  <div class="fs-topbar">
+                    <span class="fs-counter" data-fs-counter>01 / 04</span>
+                    <button type="button" class="fs-expand" data-fs-expand aria-pressed="false">Expandir palco</button>
+                  </div>
+
+                  <div class="fs-slides">
+                    <figure class="fs-slide is-active" data-fs-slide="0" aria-hidden="false">
+                      <svg class="fs-media" viewBox="0 0 960 540" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="fs-s1" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#1d2b3a"/>
+                            <stop offset="55%" stop-color="#3f5d73"/>
+                            <stop offset="100%" stop-color="#c97d56"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="960" height="540" fill="url(#fs-s1)"/>
+                        <circle cx="760" cy="145" r="78" fill="#fae6c7" opacity="0.88"/>
+                        <path d="M0 390 L220 220 L440 340 L670 190 L960 360 L960 540 L0 540 Z" fill="#131c24" opacity="0.72"/>
+                        <path d="M0 440 L310 310 L580 420 L820 300 L960 410 L960 540 L0 540 Z" fill="#0d1318" opacity="0.88"/>
+                      </svg>
+                      <figcaption class="fs-scrim">
+                        <span class="fs-tag">Ensaio 01 · Serra</span>
+                        <h3>Crepúsculo sobre o Mirante Sul</h3>
+                        <p>Contraste elevado garantido por gradiente de proteção sob a legenda em qualquer luminosidade.</p>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="fs-slide" data-fs-slide="1" aria-hidden="true">
+                      <svg class="fs-media" viewBox="0 0 960 540" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="fs-s2" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#17382e"/>
+                            <stop offset="60%" stop-color="#2e6b57"/>
+                            <stop offset="100%" stop-color="#96c3a9"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="960" height="540" fill="url(#fs-s2)"/>
+                        <rect x="90" y="95" width="320" height="260" rx="18" fill="#e9f5ee" opacity="0.14"/>
+                        <rect x="450" y="70" width="420" height="310" rx="18" fill="#0f231d" opacity="0.5"/>
+                        <circle cx="660" cy="220" r="95" fill="#d7f0e2" opacity="0.65"/>
+                      </svg>
+                      <figcaption class="fs-scrim">
+                        <span class="fs-tag">Ensaio 02 · Botânica</span>
+                        <h3>Estufa Modular de Vidro Duplo</h3>
+                        <p>Transição cruzada sem deslocamento de página e com controle imediato pelas setas.</p>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="fs-slide" data-fs-slide="2" aria-hidden="true">
+                      <svg class="fs-media" viewBox="0 0 960 540" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="fs-s3" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#352447"/>
+                            <stop offset="50%" stop-color="#6b3e6b"/>
+                            <stop offset="100%" stop-color="#d4846a"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="960" height="540" fill="url(#fs-s3)"/>
+                        <polygon points="0,540 280,180 560,540" fill="#1d1229" opacity="0.55"/>
+                        <polygon points="360,540 680,130 960,540" fill="#140c1d" opacity="0.72"/>
+                        <circle cx="240" cy="140" r="46" fill="#fbe2c8" opacity="0.88"/>
+                      </svg>
+                      <figcaption class="fs-scrim">
+                        <span class="fs-tag">Ensaio 03 · Galeria</span>
+                        <h3>Geometria e Luz Direta</h3>
+                        <p>Miniaturas sincronizadas indicam a posição exata sem exigir memorização do usuário.</p>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="fs-slide" data-fs-slide="3" aria-hidden="true">
+                      <svg class="fs-media" viewBox="0 0 960 540" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="fs-s4" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#2c241e"/>
+                            <stop offset="55%" stop-color="#6b513e"/>
+                            <stop offset="100%" stop-color="#d8a878"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="960" height="540" fill="url(#fs-s4)"/>
+                        <rect x="80" y="130" width="800" height="18" rx="9" fill="#f7e7ce" opacity="0.35"/>
+                        <rect x="80" y="180" width="620" height="18" rx="9" fill="#f7e7ce" opacity="0.25"/>
+                        <circle cx="770" cy="255" r="88" fill="#1b1511" opacity="0.6"/>
+                        <circle cx="770" cy="255" r="48" fill="#e06a4f" opacity="0.85"/>
+                      </svg>
+                      <figcaption class="fs-scrim">
+                        <span class="fs-tag">Ensaio 04 · Materialidade</span>
+                        <h3>Texturas em Terracota e Madeira</h3>
+                        <p>Teclas Home, End e setas permitem saltar para o início, fim ou cena vizinha.</p>
+                      </figcaption>
+                    </figure>
+                  </div>
+
+                  <button type="button" class="fs-arrow fs-arrow--prev" data-fs-prev aria-label="Cena anterior">←</button>
+                  <button type="button" class="fs-arrow fs-arrow--next" data-fs-next aria-label="Próxima cena">→</button>
+                </div>
+
+                <div class="fs-thumbs" role="group" aria-label="Miniaturas das cenas">
+                  <button type="button" class="fs-thumb is-active" data-fs-thumb="0" aria-current="true">
+                    <span class="fs-thumb-swatch fs-thumb-swatch--1" aria-hidden="true"></span>
+                    <span>01 · Serra</span>
+                  </button>
+                  <button type="button" class="fs-thumb" data-fs-thumb="1" aria-current="false">
+                    <span class="fs-thumb-swatch fs-thumb-swatch--2" aria-hidden="true"></span>
+                    <span>02 · Botânica</span>
+                  </button>
+                  <button type="button" class="fs-thumb" data-fs-thumb="2" aria-current="false">
+                    <span class="fs-thumb-swatch fs-thumb-swatch--3" aria-hidden="true"></span>
+                    <span>03 · Galeria</span>
+                  </button>
+                  <button type="button" class="fs-thumb" data-fs-thumb="3" aria-current="false">
+                    <span class="fs-thumb-swatch fs-thumb-swatch--4" aria-hidden="true"></span>
+                    <span>04 · Materialidade</span>
+                  </button>
+                </div>
+
+                <p class="cue" data-fs-status role="status" aria-live="polite">Cena 01 de 04 · Crepúsculo sobre o Mirante Sul.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-galerias.css</code>
+                <code>website/scripts/w2-galerias.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Portfólios fotográficos, campanhas visuais e lançamentos imobiliários onde uma imagem por vez merece palco amplo.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="fullscreen-slider"]</code></dd>
+                <dt>Teclado</dt>
+                <dd><code>←</code>/<code>→</code>, <code>Home</code>/<code>End</code> e <code>Esc</code> para sair do palco expandido</dd>
+                <dt>Legibilidade</dt>
+                <dd>Scrim dedicado sob a legenda garante contraste AA+ sobre qualquer cena</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Camadas absolutas em <code>aspect-ratio: 16 / 9</code> com crossfade de opacidade, contador sincronizado e miniaturas com <code>aria-current</code>.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="fullscreen-slider"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--fs-bg</code>, <code>--fs-ink</code>, <code>--fs-accent</code>, <code>--fs-scrim</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-galerias.css</code> + <code>website/scripts/w2-galerias.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/galerias/fullscreen-slider.md">Abrir contrato completo (fullscreen-slider.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#carousel-showcase">W2-01 · Carousel</a>
+                <a class="related-chip" href="#image-gallery">W2-03 · Image gallery</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W2-03 · IMAGE GALLERY & MASONRY + LIGHTBOX
+           ============================================================ -->
+      <section class="pattern" id="image-gallery" data-category="galerias" data-pattern="image-gallery">
+        <p class="pattern__index">W2-03</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Image Galleries &amp; Masonry Galleries</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Galerias</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Duas variações reais: grade uniforme com filtro por categoria + lightbox acessível (setas, <code>Escape</code> e devolução de foco) e galeria Masonry responsiva com alturas variadas.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="ig-stage">
+                <div class="variant-tabs" role="tablist" aria-label="Variações de Image Gallery" data-variant-tabs>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="ig-grid">Grade com filtro e Lightbox</button>
+                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="ig-masonry">Masonry responsiva</button>
+                </div>
+
+                <!-- Variação 1: Grade uniforme + filtro -->
+                <div data-variant-panel="ig-grid">
+                  <div class="ig-filters" role="group" aria-label="Filtrar galeria por categoria">
+                    <button type="button" class="ig-filter is-active" data-ig-filter="all" aria-pressed="true">Todos (6)</button>
+                    <button type="button" class="ig-filter" data-ig-filter="arquitetura" aria-pressed="false">Arquitetura</button>
+                    <button type="button" class="ig-filter" data-ig-filter="interface" aria-pressed="false">Interface</button>
+                    <button type="button" class="ig-filter" data-ig-filter="editorial" aria-pressed="false">Editorial</button>
+                  </div>
+
+                  <div class="ig-grid" data-ig-grid>
+                    <button type="button" class="ig-item" data-ig-open data-ig-cat="arquitetura" data-ig-title="Pátio de Concreto" data-ig-desc="Arquitetura · Estudo de sombras ao meio-dia em galeria aberta.">
+                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
+                        <rect width="320" height="220" fill="#2c3e50"/>
+                        <rect x="28" y="34" width="120" height="152" fill="#e8dfd3" opacity="0.9"/>
+                        <polygon points="148,34 292,76 292,186 148,186" fill="#c85236" opacity="0.82"/>
+                        <circle cx="88" cy="110" r="28" fill="#1c1714"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Pátio de Concreto</strong><span>Arquitetura</span></span>
+                    </button>
+
+                    <button type="button" class="ig-item" data-ig-open data-ig-cat="interface" data-ig-title="Painel de Telemetria" data-ig-desc="Interface · Grade de cartões analíticos em contraste alto.">
+                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
+                        <rect width="320" height="220" fill="#17242a"/>
+                        <rect x="24" y="28" width="272" height="44" rx="8" fill="#263d47"/>
+                        <rect x="24" y="86" width="128" height="106" rx="8" fill="#2b5f4f"/>
+                        <rect x="168" y="86" width="128" height="106" rx="8" fill="#263d47"/>
+                        <polyline points="40,164 68,136 96,148 134,108" fill="none" stroke="#f7f3ec" stroke-width="4" stroke-linecap="round"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Painel de Telemetria</strong><span>Interface</span></span>
+                    </button>
+
+                    <button type="button" class="ig-item" data-ig-open data-ig-cat="editorial" data-ig-title="Caderno de Espécimes" data-ig-desc="Editorial · Composição tipográfica com escala modular 1.25.">
+                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
+                        <rect width="320" height="220" fill="#f3ebe0"/>
+                        <rect x="30" y="26" width="110" height="168" rx="6" fill="#1c1714"/>
+                        <rect x="162" y="34" width="126" height="18" rx="4" fill="#c85236"/>
+                        <rect x="162" y="68" width="108" height="10" rx="3" fill="#6e6258"/>
+                        <rect x="162" y="90" width="120" height="10" rx="3" fill="#6e6258"/>
+                        <rect x="162" y="112" width="90" height="10" rx="3" fill="#6e6258"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Caderno de Espécimes</strong><span>Editorial</span></span>
+                    </button>
+
+                    <button type="button" class="ig-item" data-ig-open data-ig-cat="arquitetura" data-ig-title="Escada Helicoidal" data-ig-desc="Arquitetura · Curva contínua em aço escovado e claraboia zenital.">
+                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
+                        <rect width="320" height="220" fill="#3a2f2a"/>
+                        <circle cx="160" cy="110" r="82" fill="none" stroke="#e8dfd3" stroke-width="14"/>
+                        <circle cx="160" cy="110" r="50" fill="none" stroke="#c85236" stroke-width="10"/>
+                        <circle cx="160" cy="110" r="20" fill="#f7f3ec"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Escada Helicoidal</strong><span>Arquitetura</span></span>
+                    </button>
+
+                    <button type="button" class="ig-item" data-ig-open data-ig-cat="interface" data-ig-title="Sistema de Tokens" data-ig-desc="Interface · Paleta semântica testada nos modos claro e escuro.">
+                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
+                        <rect width="320" height="220" fill="#231c2e"/>
+                        <circle cx="88" cy="110" r="46" fill="#e06a4f"/>
+                        <circle cx="160" cy="110" r="46" fill="#6fa58e" opacity="0.9"/>
+                        <circle cx="232" cy="110" r="46" fill="#f2d2a9" opacity="0.9"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Sistema de Tokens</strong><span>Interface</span></span>
+                    </button>
+
+                    <button type="button" class="ig-item" data-ig-open data-ig-cat="editorial" data-ig-title="Cartaz de Exposição" data-ig-desc="Editorial · Contraste entre geometria suíça e papel quente.">
+                      <svg class="ig-thumb" viewBox="0 0 320 220" aria-hidden="true">
+                        <rect width="320" height="220" fill="#ebe3d5"/>
+                        <circle cx="110" cy="110" r="64" fill="#c85236"/>
+                        <rect x="145" y="46" width="130" height="128" fill="#1c1714" opacity="0.88"/>
+                        <circle cx="210" cy="110" r="26" fill="#ebe3d5"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Cartaz de Exposição</strong><span>Editorial</span></span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Variação 2: Masonry -->
+                <div data-variant-panel="ig-masonry" hidden>
+                  <div class="ig-masonry" data-ig-masonry>
+                    <button type="button" class="ig-tile ig-tile--tall" data-ig-open data-ig-cat="arquitetura" data-ig-title="Torre Vertical" data-ig-desc="Masonry · Proporção vertical 3:4 sem corte de conteúdo.">
+                      <svg viewBox="0 0 240 320" aria-hidden="true">
+                        <rect width="240" height="320" fill="#1f3542"/>
+                        <rect x="34" y="34" width="172" height="252" rx="12" fill="#2e5469"/>
+                        <circle cx="120" cy="120" r="48" fill="#f2d2a9"/>
+                        <rect x="64" y="198" width="112" height="58" rx="8" fill="#c85236"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Torre Vertical</strong><span>3:4</span></span>
+                    </button>
+
+                    <button type="button" class="ig-tile ig-tile--wide" data-ig-open data-ig-cat="interface" data-ig-title="Faixa Panorâmica" data-ig-desc="Masonry · Cartão horizontal compacto integrado à coluna.">
+                      <svg viewBox="0 0 300 170" aria-hidden="true">
+                        <rect width="300" height="170" fill="#1e463a"/>
+                        <path d="M0 120 Q75 55 150 105 T300 85 L300 170 L0 170 Z" fill="#6fa58e"/>
+                        <circle cx="235" cy="48" r="22" fill="#f7f3ec"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Faixa Panorâmica</strong><span>16:9</span></span>
+                    </button>
+
+                    <button type="button" class="ig-tile ig-tile--square" data-ig-open data-ig-cat="editorial" data-ig-title="Estudo Quadrado" data-ig-desc="Masonry · Composição 1:1 para capa de ensaio.">
+                      <svg viewBox="0 0 240 240" aria-hidden="true">
+                        <rect width="240" height="240" fill="#f3ebe0"/>
+                        <circle cx="120" cy="120" r="76" fill="#c85236"/>
+                        <rect x="120" y="44" width="76" height="152" fill="#1c1714" opacity="0.88"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Estudo Quadrado</strong><span>1:1</span></span>
+                    </button>
+
+                    <button type="button" class="ig-tile ig-tile--tall" data-ig-open data-ig-cat="editorial" data-ig-title="Pôster Tipográfico" data-ig-desc="Masonry · Altura estendida preservando ritmo orgânico.">
+                      <svg viewBox="0 0 240 310" aria-hidden="true">
+                        <rect width="240" height="310" fill="#352447"/>
+                        <rect x="30" y="40" width="180" height="24" rx="4" fill="#f5c6aa"/>
+                        <rect x="30" y="84" width="120" height="16" rx="4" fill="#fffdf9" opacity="0.7"/>
+                        <circle cx="120" cy="205" r="62" fill="#9b5f7a"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Pôster Tipográfico</strong><span>3:4</span></span>
+                    </button>
+
+                    <button type="button" class="ig-tile ig-tile--wide" data-ig-open data-ig-cat="arquitetura" data-ig-title="Fachada Linear" data-ig-desc="Masonry · Linhas horizontais em concreto e vidro.">
+                      <svg viewBox="0 0 300 180" aria-hidden="true">
+                        <rect width="300" height="180" fill="#2c241e"/>
+                        <rect x="24" y="34" width="252" height="24" rx="4" fill="#d8a878"/>
+                        <rect x="24" y="76" width="190" height="24" rx="4" fill="#c85236"/>
+                        <rect x="24" y="118" width="230" height="24" rx="4" fill="#f7f3ec" opacity="0.75"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Fachada Linear</strong><span>5:3</span></span>
+                    </button>
+
+                    <button type="button" class="ig-tile ig-tile--square" data-ig-open data-ig-cat="interface" data-ig-title="Mosaico Cromático" data-ig-desc="Masonry · Contraste balanceado para temas claro e escuro.">
+                      <svg viewBox="0 0 240 230" aria-hidden="true">
+                        <rect width="240" height="230" fill="#182026"/>
+                        <rect x="24" y="24" width="90" height="90" rx="10" fill="#e06a4f"/>
+                        <rect x="126" y="24" width="90" height="90" rx="10" fill="#4e8098"/>
+                        <rect x="24" y="126" width="192" height="80" rx="10" fill="#6fa58e"/>
+                      </svg>
+                      <span class="ig-meta"><strong>Mosaico Cromático</strong><span>1:1</span></span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Lightbox acessível -->
+                <div class="ig-lightbox" data-ig-lightbox role="dialog" aria-modal="true" aria-labelledby="ig-lb-title" hidden>
+                  <div class="ig-lb-backdrop" data-ig-lb-close></div>
+                  <div class="ig-lb-dialog">
+                    <div class="ig-lb-head">
+                      <h3 id="ig-lb-title" data-ig-lb-title>Visualização</h3>
+                      <button type="button" class="ig-lb-close" data-ig-lb-close aria-label="Fechar lightbox">Fechar ×</button>
+                    </div>
+                    <div class="ig-lb-canvas" data-ig-lb-canvas></div>
+                    <div class="ig-lb-foot">
+                      <p data-ig-lb-desc></p>
+                      <div class="ig-lb-nav">
+                        <button type="button" class="ig-lb-btn" data-ig-lb-prev aria-label="Imagem anterior">← Anterior</button>
+                        <button type="button" class="ig-lb-btn" data-ig-lb-next aria-label="Próxima imagem">Próxima →</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="cue" data-ig-status role="status" aria-live="polite">6 itens visíveis · Clique em qualquer imagem para abrir o lightbox.</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-galerias.css</code>
+                <code>website/scripts/w2-galerias.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Acervos visuais, portfólios e catálogos editoriais que precisam tanto de grade filtrável uniforme quanto de ritmo Masonry com ampliação acessível.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="image-gallery"]</code></dd>
+                <dt>Lightbox</dt>
+                <dd><code>role="dialog"</code>, <code>Escape</code>, <code>←</code>/<code>→</code> e foco devolvido ao disparador</dd>
+                <dt>Masonry</dt>
+                <dd>Colunas CSS responsivas (3 → 2 → 1) com <code>break-inside: avoid</code></dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Filtros por atributo <code>data-ig-cat</code>, lightbox modal nativo sem bibliotecas externas e restauração determinística de foco no fechamento.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="image-gallery"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--ig-bg</code>, <code>--ig-surface</code>, <code>--ig-ink</code>, <code>--ig-accent</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-galerias.css</code> + <code>website/scripts/w2-galerias.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/galerias/image-gallery.md">Abrir contrato completo (image-gallery.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#fullscreen-slider">W2-02 · Fullscreen slider</a>
+                <a class="related-chip" href="#before-after">W2-04 · Before and after</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           W2-04 · BEFORE AND AFTER GALLERY
+           ============================================================ -->
+      <section class="pattern" id="before-after" data-category="galerias" data-pattern="before-after">
+        <p class="pattern__index">W2-04</p>
+        <div class="pattern__main">
+          <header class="pattern__head">
+            <div class="pattern__head-top">
+              <h2>Before and After Gallery</h2>
+              <div class="pattern__actions">
+                <span class="pattern__cat-tag">Galerias</span>
+                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
+              </div>
+            </div>
+            <p>Comparador visual interativo com alça arrastável por ponteiro e teclado (<code>←</code>/<code>→</code>, <code>Home</code>/<code>End</code>, <code>role="slider"</code>), sem reflow de layout.</p>
+          </header>
+          <div class="pattern__body">
+            <div class="pattern__stage">
+              <p class="stage__tag">Ao vivo</p>
+              <div class="ba-stage-wrap">
+                <div class="ba-toolbar">
+                  <div class="ba-presets" role="group" aria-label="Posições rápidas do comparador">
+                    <button type="button" class="ba-preset" data-ba-preset="20">20% Antes</button>
+                    <button type="button" class="ba-preset is-active" data-ba-preset="50">50 / 50</button>
+                    <button type="button" class="ba-preset" data-ba-preset="80">80% Depois</button>
+                  </div>
+                  <span class="ba-readout" data-ba-readout>Divisor em 50%</span>
+                </div>
+
+                <div class="ba-stage" data-ba-stage style="--ba-pos: 50%">
+                  <!-- Camada base: ANTES -->
+                  <div class="ba-layer ba-layer--before" aria-hidden="true">
+                    <svg class="ba-svg" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
+                      <rect width="800" height="440" fill="#d8d4cc"/>
+                      <rect x="26" y="24" width="748" height="58" fill="#bdb7ac"/>
+                      <rect x="44" y="42" width="110" height="20" fill="#9a9387"/>
+                      <rect x="520" y="40" width="74" height="22" fill="#9a9387"/>
+                      <rect x="606" y="40" width="74" height="22" fill="#9a9387"/>
+                      <rect x="692" y="40" width="64" height="22" fill="#8f877b"/>
+                      <rect x="44" y="108" width="420" height="32" fill="#a8a196"/>
+                      <rect x="68" y="156" width="320" height="16" fill="#b4aea3"/>
+                      <rect x="44" y="184" width="370" height="16" fill="#b4aea3"/>
+                      <rect x="44" y="232" width="210" height="156" fill="#c6c0b6" stroke="#a69f93" stroke-width="2"/>
+                      <rect x="276" y="246" width="230" height="142" fill="#c6c0b6" stroke="#a69f93" stroke-width="2"/>
+                      <rect x="530" y="130" width="228" height="258" fill="#c0bab0" stroke="#9e968a" stroke-width="2"/>
+                      <text x="58" y="272" fill="#6f695f" font-family="sans-serif" font-size="16" font-weight="600">Contraste baixo · Sem grade</text>
+                      <text x="58" y="298" fill="#7c766c" font-family="sans-serif" font-size="13">Espaçamentos irregulares</text>
+                    </svg>
+                    <span class="ba-tag ba-tag--before">Antes · Legado</span>
+                  </div>
+
+                  <!-- Camada recortada: DEPOIS -->
+                  <div class="ba-layer ba-layer--after" aria-hidden="true">
+                    <svg class="ba-svg" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
+                      <rect width="800" height="440" fill="#1b1815"/>
+                      <rect x="32" y="24" width="736" height="56" rx="12" fill="#27221d" stroke="#3c352e"/>
+                      <circle cx="62" cy="52" r="11" fill="#e06a4f"/>
+                      <rect x="84" y="46" width="96" height="12" rx="4" fill="#f4efe8"/>
+                      <rect x="646" y="38" width="102" height="28" rx="14" fill="#e06a4f"/>
+                      <rect x="44" y="108" width="380" height="30" rx="6" fill="#f4efe8"/>
+                      <rect x="44" y="152" width="310" height="14" rx="4" fill="#b4a99d"/>
+                      <rect x="44" y="176" width="260" height="14" rx="4" fill="#b4a99d"/>
+                      <rect x="44" y="228" width="224" height="164" rx="14" fill="#27221d" stroke="#3c352e"/>
+                      <rect x="288" y="228" width="224" height="164" rx="14" fill="#27221d" stroke="#e06a4f" stroke-width="2"/>
+                      <rect x="532" y="108" width="224" height="284" rx="14" fill="#223548"/>
+                      <circle cx="644" cy="212" r="46" fill="#e06a4f"/>
+                      <text x="64" y="272" fill="#f4efe8" font-family="sans-serif" font-size="16" font-weight="600">Sistema Atelier · AA+</text>
+                      <text x="64" y="298" fill="#b4a99d" font-family="sans-serif" font-size="13">Ritmo 8px e hierarquia clara</text>
+                    </svg>
+                    <span class="ba-tag ba-tag--after">Depois · Atelier</span>
+                  </div>
+
+                  <div class="ba-divider" aria-hidden="true"></div>
+                  <button
+                    type="button"
+                    class="ba-handle"
+                    data-ba-handle
+                    role="slider"
+                    aria-label="Comparar Antes e Depois"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="50"
+                    aria-valuetext="50% Depois visível"
+                  >
+                    <span aria-hidden="true">↔</span>
+                  </button>
+                </div>
+
+                <p class="cue" data-ba-status role="status" aria-live="polite">Divisor em 50% · Arraste a alça ou use as setas do teclado (Home/End para extremos).</p>
+              </div>
+            </div>
+            <aside class="notes">
+              <p class="notes__files">
+                <code>website/styles/w2-galerias.css</code>
+                <code>website/scripts/w2-galerias.js</code>
+              </p>
+              <h3>Quando</h3>
+              <p>Redesigns, tratamento de imagem, comparações arquitetônicas ou melhorias de interface onde o contraste direto explica mais que um parágrafo.</p>
+              <h3>Contrato</h3>
+              <dl>
+                <dt>Escopo</dt>
+                <dd><code>[data-pattern="before-after"]</code></dd>
+                <dt>Recorte</dt>
+                <dd><code>clip-path: inset(0 calc(100% - var(--ba-pos)) 0 0)</code> sem reflow</dd>
+                <dt>Slider ARIA</dt>
+                <dd><code>role="slider"</code> com <code>←</code>/<code>→</code> (±5%), <code>Home</code> (0%) e <code>End</code> (100%)</dd>
+              </dl>
+              <details class="contract">
+                <summary>Contrato de reprodução</summary>
+                <div class="contract__body">
+                  <p>Única variável CSS <code>--ba-pos</code> sincronizada com <code>aria-valuenow</code> e <code>aria-valuetext</code> via eventos de ponteiro e teclado.</p>
+                  <ul>
+                    <li><strong>Escopo:</strong> <code>[data-pattern="before-after"]</code></li>
+                    <li><strong>Tokens:</strong> <code>--ba-bg</code>, <code>--ba-ink</code>, <code>--ba-accent</code>, <code>--ba-pos</code></li>
+                    <li><strong>Extração:</strong> <code>website/styles/w2-galerias.css</code> + <code>website/scripts/w2-galerias.js</code></li>
+                  </ul>
+                  <p><a href="../docs/website/galerias/before-after.md">Abrir contrato completo (before-after.md)</a></p>
+                </div>
+              </details>
+              <div class="related-chips" aria-label="Componentes relacionados">
+                <a class="related-chip" href="#image-gallery">W2-03 · Image gallery</a>
+                <a class="related-chip" href="conteudo.html#feature-benefits">W2-05 · Feature &amp; Benefits</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <h2>Próxima categoria da Sprint W2</h2>
+        <p>Continue para <a href="conteudo.html">05 · Apresentação de Conteúdo (7 componentes)</a> ou volte ao <a href="../website/index.html" data-root-href="website/index.html">Mapa de Website</a>.</p>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo" aria-hidden="true" tabindex="-1">
+    <span class="to-top__chev" aria-hidden="true"></span>
+  </button>
+</body>
+</html>
