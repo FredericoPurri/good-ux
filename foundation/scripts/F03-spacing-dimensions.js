@@ -1,5 +1,6 @@
 /* ============================================================
    F03 · Espaçamento & Dimensões (spacing-dimensions)
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo são exemplo do Ateliê; adapte aos tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    HTML: foundation/index.html#spacing-dimensions (trecho INÍCIO/FIM F03)
    CSS:  foundation/styles/F03-spacing-dimensions.css
    Escopo: [data-pattern="spacing-dimensions"] · 100% file:// (sem módulos, sem fetch)

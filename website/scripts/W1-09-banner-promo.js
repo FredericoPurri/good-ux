@@ -1,5 +1,6 @@
 /* ============================================================
    W1-09 · Promotional & Announcement Banners
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W1-09 (banner-promo) | Segmento: Website (Banners)
    Arquivos: website/scripts/W1-09-banner-promo.js · website/styles/W1-09-banner-promo.css
    HTML: website/banners.html#banner-promo ([data-pattern="banner-promo"])

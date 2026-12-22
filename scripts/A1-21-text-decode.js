@@ -1,5 +1,6 @@
 /* ============================================================
    A1-21 · Text decode
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="text-decode"]
    Arquivos: styles/A1-21-text-decode.css + scripts/A1-21-text-decode.js
    HTML: <section id="text-decode"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

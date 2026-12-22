@@ -1,5 +1,6 @@
 /* ============================================================
    F04 · Grids, Flex & Containers (layout-systems)
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo são exemplo do Ateliê; adapte aos tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    HTML: foundation/index.html#layout-systems (trecho INÍCIO/FIM F04)
    CSS:  foundation/styles/F04-layout-systems.css
    Escopo: [data-pattern="layout-systems"] · 100% file:// (sem módulos, sem fetch)

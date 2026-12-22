@@ -1,5 +1,6 @@
 /* ============================================================
    A1-03 · Magnetic button
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="magnetic-button"]
    Arquivos: styles/A1-03-magnetic-button.css + scripts/A1-03-magnetic-button.js
    HTML: <section id="magnetic-button"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

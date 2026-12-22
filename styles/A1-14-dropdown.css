@@ -1,5 +1,6 @@
 /* ============================================================
    A1-14 · Dropdown
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="dropdown"]
    Arquivos: styles/A1-14-dropdown.css + scripts/A1-14-dropdown.js
    HTML: <section id="dropdown"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

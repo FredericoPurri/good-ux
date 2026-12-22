@@ -1,5 +1,8 @@
 /* ============================================================
    A1-13 · Modal open
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
+   Dono da largura: o <dialog> é casca transparente (não mede largura pelo texto/max-content); o véu é só o ::backdrop; a largura mora no cartão interno (.md__card).
+   Escopo da casca: vale para esta casca (<dialog> nativo); janela parecida com outra casca (ex.: <div> de véu) é outra passagem.
    Escopo: [data-pattern="modal-open"]
    Arquivos: styles/A1-13-modal-open.css + scripts/A1-13-modal-open.js
    HTML: <section id="modal-open"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
@@ -99,6 +102,7 @@
   padding: 0 22px;
 }
 
+/* A1-13: o <dialog> .md é casca transparente; a largura mora no cartão interno .md__card. */
 [data-pattern="modal-open"] .md {
   --md-x: 0px;
   --md-y: 0px;

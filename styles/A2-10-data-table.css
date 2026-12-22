@@ -1,5 +1,6 @@
 /* ============================================================
    A2-10 · Data Table, Badges, Status & Empty States
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="data-table"]
    Arquivos: styles/A2-10-data-table.css + scripts/A2-10-data-table.js
    HTML: <section id="data-table"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

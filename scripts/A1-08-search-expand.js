@@ -1,5 +1,6 @@
 /* ============================================================
    A1-08 · Search expand
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="search-expand"]
    Arquivos: styles/A1-08-search-expand.css + scripts/A1-08-search-expand.js
    HTML: <section id="search-expand"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

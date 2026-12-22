@@ -1,5 +1,6 @@
 /* ============================================================
    A1-16 · Select modes
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="select-modes"]
    Arquivos: styles/A1-16-select-modes.css + scripts/A1-16-select-modes.js
    HTML: <section id="select-modes"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

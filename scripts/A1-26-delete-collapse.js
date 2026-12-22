@@ -1,5 +1,6 @@
 /* ============================================================
    A1-26 · Delete collapse
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="delete-collapse"]
    Arquivos: styles/A1-26-delete-collapse.css + scripts/A1-26-delete-collapse.js
    HTML: <section id="delete-collapse"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

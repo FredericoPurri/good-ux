@@ -1,5 +1,6 @@
 /* ============================================================
    F06 · Tokens, Z-index, Motion & Acessibilidade (technical-systems)
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo são exemplo do Ateliê; adapte aos tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    HTML: foundation/index.html#technical-systems (trecho INÍCIO/FIM F06)
    CSS:  foundation/styles/F06-technical-systems.css
    Escopo: [data-pattern="technical-systems"] · 100% file:// (sem módulos, sem fetch)

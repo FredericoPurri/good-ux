@@ -1,5 +1,6 @@
 /* ============================================================
    W2-01 · Image, Product, Content & Testimonial Carousels
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W2-01 (carousel-showcase) | Segmento: Website (Carousels e Galerias)
    Arquivos: website/scripts/W2-01-carousel-showcase.js · website/styles/W2-01-carousel-showcase.css
    HTML: website/galerias.html#carousel-showcase ([data-pattern="carousel-showcase"])

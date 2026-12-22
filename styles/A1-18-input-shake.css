@@ -1,5 +1,6 @@
 /* ============================================================
    A1-18 · Input shake
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="input-shake"]
    Arquivos: styles/A1-18-input-shake.css + scripts/A1-18-input-shake.js
    HTML: <section id="input-shake"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

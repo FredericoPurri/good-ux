@@ -1,5 +1,6 @@
 /* ============================================================
    A1-05 · Skeleton handoff
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="skeleton-handoff"]
    Arquivos: styles/A1-05-skeleton-handoff.css + scripts/A1-05-skeleton-handoff.js
    HTML: <section id="skeleton-handoff"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

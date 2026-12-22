@@ -1,5 +1,6 @@
 /* ============================================================
    W3-01 · CTA Section
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W3-01 (cta-section) | Segmento: Website (Conversão e Comunicação)
    Arquivos: website/scripts/W3-01-cta-section.js · website/styles/W3-01-cta-section.css
    HTML: website/conversao.html#cta-section ([data-pattern="cta-section"])

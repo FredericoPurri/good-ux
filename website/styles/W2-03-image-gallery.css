@@ -1,5 +1,6 @@
 /* ============================================================
    W2-03 · Image Galleries & Masonry Galleries
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W2-03 (image-gallery) | Segmento: Website (Carousels e Galerias)
    Arquivos: website/styles/W2-03-image-gallery.css · website/scripts/W2-03-image-gallery.js
    HTML: website/galerias.html#image-gallery ([data-pattern="image-gallery"])

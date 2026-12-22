@@ -1,5 +1,6 @@
 /* ============================================================
    A2-12 · Toast Messages, Notifications & Inline Alerts
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="toasts-notifications"]
    Arquivos: styles/A2-12-toasts-notifications.css + scripts/A2-12-toasts-notifications.js
    HTML: <section id="toasts-notifications"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

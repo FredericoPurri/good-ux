@@ -107,6 +107,9 @@ good-ux/
 4. **Botão Copiar ID:** ao lado do título de cada referência há um botão que copia o ID e o título juntos (por exemplo `W2-06 Editorial, Product & Service Showcases`), pronto para colar no pedido ao agente. Esse botão é o item **A2-14 · Copiar ID** do Application (`styles/A2-14-copy-id.css` + `scripts/A2-14-copy-id.js`), usado pelo próprio Ateliê nos três segmentos: tem ícone de caderno e, ao copiar, mostra um visto, fica verde, faz um squash curto e troca o texto para «Copiado».
 5. **Copie só a referência:** cada componente vive isolado em `[data-pattern="<id>"]`, declara suas custom properties com fallback local e não depende de utilitários compartilhados nem da casca (`styles/00-base.css` e `scripts/00-shell.js`). Copie o palco, o CSS e o JS da referência e adapte ao seu projeto.
 6. **Consulte o catálogo em runtime:** os scripts clássicos (`<script defer>`) em `data/` expõem `window.ATELIER_CATALOG`, `window.searchAtelierCatalog(query, segment)` e `window.getSegmentCounts()`, sem `fetch()`, sem `XMLHttpRequest` e sem `type="module"`.
+7. **Não copie a pele do Ateliê:** paleta terracota, serifa, caixa alta de kicker e cores do demo ficam aqui; leve só a estrutura e a mecânica e ligue nos tokens do projeto destino.
+8. **Zere estilos globais na raiz:** muitos projetos aplicam caixa alta ou cor primária global em `<button>`; zere ou isole esses estilos dentro da raiz do padrão para que botões e crachás não herdem o visual global.
+9. **Um componente por vez (escopo da casca):** aplique a referência apenas à casca/componente pedido (ex.: `<dialog>` nativo); janelas ou controles parecidos com outra casca (ex.: `<div>` de véu) ficam para outra passagem.
 
 ## Princípios de implementação
 

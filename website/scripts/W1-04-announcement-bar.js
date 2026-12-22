@@ -1,5 +1,6 @@
 /* ============================================================
    W1-04 · Announcement Bar
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W1-04 (announcement-bar) | Segmento: Website (Navegação)
    Arquivos: website/scripts/W1-04-announcement-bar.js · website/styles/W1-04-announcement-bar.css
    HTML: website/navegacao.html#announcement-bar ([data-pattern="announcement-bar"])

@@ -1,5 +1,6 @@
 /* ============================================================
    W2-02 · Fullscreen Slider
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W2-02 (fullscreen-slider) | Segmento: Website (Carousels e Galerias)
    Arquivos: website/scripts/W2-02-fullscreen-slider.js · website/styles/W2-02-fullscreen-slider.css
    HTML: website/galerias.html#fullscreen-slider ([data-pattern="fullscreen-slider"])

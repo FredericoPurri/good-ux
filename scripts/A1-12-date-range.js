@@ -1,5 +1,6 @@
 /* ============================================================
    A1-12 · Date range
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="date-range"]
    Arquivos: styles/A1-12-date-range.css + scripts/A1-12-date-range.js
    HTML: <section id="date-range"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

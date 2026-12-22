@@ -1,5 +1,6 @@
 /* ============================================================
    A1-04 · Tap pill glide
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="tap-pill-glide"]
    Arquivos: styles/A1-04-tap-pill-glide.css + scripts/A1-04-tap-pill-glide.js
    HTML: <section id="tap-pill-glide"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

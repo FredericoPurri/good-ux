@@ -1,5 +1,6 @@
 /* ============================================================
    A1-25 · Carousel depth
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="carousel-depth"]
    Arquivos: styles/A1-25-carousel-depth.css + scripts/A1-25-carousel-depth.js
    HTML: <section id="carousel-depth"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

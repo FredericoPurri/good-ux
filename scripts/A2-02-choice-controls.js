@@ -1,5 +1,6 @@
 /* ============================================================
    A2-02 · Checkboxes, Radio Buttons & Range Slider
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="choice-controls"]
    Arquivos: styles/A2-02-choice-controls.css + scripts/A2-02-choice-controls.js
    HTML: <section id="choice-controls"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

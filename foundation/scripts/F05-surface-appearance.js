@@ -1,5 +1,6 @@
 /* ============================================================
    F05 · Superfícies, Bordas & Elevação (surface-appearance)
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo são exemplo do Ateliê; adapte aos tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    HTML: foundation/index.html#surface-appearance (trecho INÍCIO/FIM F05)
    CSS:  foundation/styles/F05-surface-appearance.css
    Escopo: [data-pattern="surface-appearance"] · 100% file:// (sem módulos, sem fetch)

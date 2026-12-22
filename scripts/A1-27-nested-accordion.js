@@ -1,5 +1,7 @@
 /* ============================================================
    A1-27 · Nested accordion
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
+   Armadilha do [open] (React 19): mantenha data-na-open="true"|"false" e nunca troque pelo atributo HTML open numa <div> — no React 19, open={false} numa <div> ainda casa com o seletor CSS [open].
    Escopo: [data-pattern="nested-accordion"]
    Arquivos: styles/A1-27-nested-accordion.css + scripts/A1-27-nested-accordion.js
    HTML: <section id="nested-accordion"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

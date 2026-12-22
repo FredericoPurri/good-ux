@@ -1,5 +1,6 @@
 /* ============================================================
    A1-30 · Offcanvas drawer
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="offcanvas"]
    Arquivos: styles/A1-30-offcanvas.css + scripts/A1-30-offcanvas.js
    HTML: <section id="offcanvas"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

@@ -1,5 +1,6 @@
 /* ============================================================
    W1-05 · Website Footer
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W1-05 (site-footer) | Segmento: Website (Navegação)
    Arquivos: website/scripts/W1-05-site-footer.js · website/styles/W1-05-site-footer.css
    HTML: website/navegacao.html#site-footer ([data-pattern="site-footer"])

@@ -1,5 +1,8 @@
 /* ============================================================
    A1-13 · Modal open
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
+   Clique que espera fetch: se o modal abre após chamada assíncrona (fetch/await), capture e guarde o ponto de origem (--md-x, --md-y) no pointerdown antes da espera — medir depois faz o modal nascer no centro e parecer outro gesto.
+   Escopo da casca: vale para a casca <dialog> pedida; janela parecida com outra casca (ex.: <div> de véu) é outra passagem.
    Escopo: [data-pattern="modal-open"]
    Arquivos: styles/A1-13-modal-open.css + scripts/A1-13-modal-open.js
    HTML: <section id="modal-open"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

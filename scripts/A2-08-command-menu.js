@@ -1,5 +1,6 @@
 /* ============================================================
    A2-08 · Command Menu (Ctrl/Cmd+K)
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="command-menu"]
    Arquivos: styles/A2-08-command-menu.css + scripts/A2-08-command-menu.js
    HTML: <section id="command-menu"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

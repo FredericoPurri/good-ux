@@ -1,5 +1,6 @@
 /* ============================================================
    A1-19 · Dark mode wipe
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="dark-wipe"]
    Arquivos: styles/A1-19-dark-wipe.css + scripts/A1-19-dark-wipe.js
    HTML: <section id="dark-wipe"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

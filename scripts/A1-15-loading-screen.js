@@ -1,5 +1,6 @@
 /* ============================================================
    A1-15 · Loading screen
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="loading-screen"]
    Arquivos: styles/A1-15-loading-screen.css + scripts/A1-15-loading-screen.js
    HTML: <section id="loading-screen"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

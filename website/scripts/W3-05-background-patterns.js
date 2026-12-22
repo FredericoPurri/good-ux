@@ -1,5 +1,6 @@
 /* ============================================================
    W3-05 · Background Patterns
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W3-05 (background-patterns) | Segmento: Website (Elementos Visuais Complementares)
    Arquivos: website/scripts/W3-05-background-patterns.js · website/styles/W3-05-background-patterns.css
    HTML: website/visuais.html#background-patterns ([data-pattern="background-patterns"])

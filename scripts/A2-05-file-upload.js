@@ -1,5 +1,6 @@
 /* ============================================================
    A2-05 · File Upload (Drag & Drop)
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="file-upload"]
    Arquivos: styles/A2-05-file-upload.css + scripts/A2-05-file-upload.js
    HTML: <section id="file-upload"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

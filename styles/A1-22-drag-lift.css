@@ -1,5 +1,6 @@
 /* ============================================================
    A1-22 · Drag lift
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="drag-lift"]
    Arquivos: styles/A1-22-drag-lift.css + scripts/A1-22-drag-lift.js
    HTML: <section id="drag-lift"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

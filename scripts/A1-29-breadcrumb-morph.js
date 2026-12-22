@@ -1,5 +1,6 @@
 /* ============================================================
    A1-29 · Breadcrumb morph
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="breadcrumb-morph"]
    Arquivos: styles/A1-29-breadcrumb-morph.css + scripts/A1-29-breadcrumb-morph.js
    HTML: <section id="breadcrumb-morph"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

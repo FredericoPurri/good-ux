@@ -1,5 +1,6 @@
 /* ============================================================
    A2-11 · Statistics Cards & Progress Indicators
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="kpi-progress-cards"]
    Arquivos: styles/A2-11-kpi-progress-cards.css + scripts/A2-11-kpi-progress-cards.js
    HTML: <section id="kpi-progress-cards"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

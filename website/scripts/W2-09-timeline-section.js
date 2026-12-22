@@ -1,5 +1,6 @@
 /* ============================================================
    W2-09 · Timeline Section
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W2-09 (timeline-section) | Segmento: Website (Apresentação de Conteúdo)
    Arquivos: website/scripts/W2-09-timeline-section.js · website/styles/W2-09-timeline-section.css
    HTML: website/conteudo.html#timeline-section ([data-pattern="timeline-section"])

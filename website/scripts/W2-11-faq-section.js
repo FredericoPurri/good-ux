@@ -1,5 +1,6 @@
 /* ============================================================
    W2-11 · FAQ Section
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W2-11 (faq-section) | Segmento: Website (Apresentação de Conteúdo)
    Arquivos: website/scripts/W2-11-faq-section.js · website/styles/W2-11-faq-section.css
    HTML: website/conteudo.html#faq-section ([data-pattern="faq-section"])

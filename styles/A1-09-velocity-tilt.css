@@ -1,5 +1,6 @@
 /* ============================================================
    A1-09 · Velocity tilt
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="velocity-tilt"]
    Arquivos: styles/A1-09-velocity-tilt.css + scripts/A1-09-velocity-tilt.js
    HTML: <section id="velocity-tilt"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

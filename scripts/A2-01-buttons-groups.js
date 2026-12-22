@@ -1,5 +1,6 @@
 /* ============================================================
    A2-01 · Buttons & Button Groups
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="buttons-groups"]
    Arquivos: styles/A2-01-buttons-groups.css + scripts/A2-01-buttons-groups.js
    HTML: <section id="buttons-groups"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

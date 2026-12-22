@@ -1,5 +1,6 @@
 /* ============================================================
    A2-14 · Copiar ID
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: todos os botões .copy-id[data-copy-text] da página.
    Arquivos: styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js
    HTML: <section id="copy-id" data-pattern="copy-id"> em application/index.html (demonstração).

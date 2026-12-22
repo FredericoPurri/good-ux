@@ -1,5 +1,6 @@
 /* ============================================================
    W1-10 · CTA, Full-width, Image & Split Banners
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W1-10 (banner-cta) | Segmento: Website (Banners)
    Arquivos: website/styles/W1-10-banner-cta.css · website/scripts/W1-10-banner-cta.js
    HTML: website/banners.html#banner-cta ([data-pattern="banner-cta"])

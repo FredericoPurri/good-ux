@@ -1,5 +1,6 @@
 /* ============================================================
    W1-07 · Split Hero & Product Showcase Hero
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W1-07 (hero-split) | Segmento: Website (Hero)
    Arquivos: website/scripts/W1-07-hero-split.js · website/styles/W1-07-hero-split.css
    HTML: website/hero.html#hero-split ([data-pattern="hero-split"])

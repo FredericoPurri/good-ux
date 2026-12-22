@@ -1,5 +1,6 @@
 /* ============================================================
    W1-03 · Floating Navigation
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W1-03 (floating-nav) | Segmento: Website (Navegação)
    Arquivos: website/scripts/W1-03-floating-nav.js · website/styles/W1-03-floating-nav.css
    HTML: website/navegacao.html#floating-nav ([data-pattern="floating-nav"])

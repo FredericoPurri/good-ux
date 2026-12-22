@@ -1,5 +1,6 @@
 /* ============================================================
    A2-04 · Multi-step Form Wizard
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="multi-step-form"]
    Arquivos: styles/A2-04-multi-step-form.css + scripts/A2-04-multi-step-form.js
    HTML: <section id="multi-step-form"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).

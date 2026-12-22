@@ -1,5 +1,6 @@
 /* ============================================================
    F07 · Hierarquia, Ritmo & Troca de Marca (visual-identity)
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo são exemplo do Ateliê; adapte aos tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    HTML: foundation/index.html#visual-identity (trecho INÍCIO/FIM F07)
    CSS:  foundation/styles/F07-visual-identity.css
    Escopo: [data-pattern="visual-identity"] · 100% file:// (sem módulos, sem fetch)

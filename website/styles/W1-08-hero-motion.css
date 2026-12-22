@@ -1,5 +1,6 @@
 /* ============================================================
    W1-08 · Video Hero & Animated Hero
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W1-08 (hero-motion) | Segmento: Website (Hero)
    Arquivos: website/styles/W1-08-hero-motion.css · website/scripts/W1-08-hero-motion.js
    HTML: website/hero.html#hero-motion ([data-pattern="hero-motion"])

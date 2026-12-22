@@ -1,5 +1,6 @@
 /* ============================================================
    W3-03 · Contact Section
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W3-03 (contact-section) | Segmento: Website (Conversão e Comunicação)
    Arquivos: website/styles/W3-03-contact-section.css · website/scripts/W3-03-contact-section.js
    HTML: website/conversao.html#contact-section ([data-pattern="contact-section"])

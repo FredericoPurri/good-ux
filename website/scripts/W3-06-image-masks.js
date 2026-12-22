@@ -1,5 +1,6 @@
 /* ============================================================
    W3-06 · Image Masks & Transitions
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W3-06 (image-masks) | Segmento: Website (Elementos Visuais Complementares)
    Arquivos: website/scripts/W3-06-image-masks.js · website/styles/W3-06-image-masks.css
    HTML: website/visuais.html#image-masks ([data-pattern="image-masks"])

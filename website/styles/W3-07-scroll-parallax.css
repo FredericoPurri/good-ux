@@ -1,5 +1,6 @@
 /* ============================================================
    W3-07 · Scroll Reveals & Parallax
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W3-07 (scroll-parallax) | Segmento: Website (Elementos Visuais Complementares)
    Arquivos: website/styles/W3-07-scroll-parallax.css · website/scripts/W3-07-scroll-parallax.js
    HTML: website/visuais.html#scroll-parallax ([data-pattern="scroll-parallax"])

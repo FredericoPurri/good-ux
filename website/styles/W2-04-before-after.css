@@ -1,5 +1,6 @@
 /* ============================================================
    W2-04 · Before and After Gallery
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    ID: W2-04 (before-after) | Segmento: Website (Carousels e Galerias)
    Arquivos: website/styles/W2-04-before-after.css · website/scripts/W2-04-before-after.js
    HTML: website/galerias.html#before-after ([data-pattern="before-after"])

@@ -1,5 +1,6 @@
 /* ============================================================
    A1-07 · Origin aware menu
+   Não copiar: paleta terracota, serifa, caixa alta e cores do demo ficam no Ateliê; leve só estrutura/mecânica, use os tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
    Escopo: [data-pattern="origin-aware-menu"]
    Arquivos: styles/A1-07-origin-aware-menu.css + scripts/A1-07-origin-aware-menu.js
    HTML: <section id="origin-aware-menu"> em application/index.html (copie o miolo do .pattern__stage; não há HTML próprio).
