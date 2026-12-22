@@ -1,5 +1,5 @@
 <!--
-  ATELIER · WEBSITE · W1 — Banners e Chamadas
+  ATELIER · WEBSITE · W1 — Banners e Chamadas (Craft P2)
   2 componentes independentes 100% file:// offline.
 -->
 <!DOCTYPE html>
@@ -61,7 +61,7 @@
       <li><a href="#banner-promo"><span>09</span> <span class="rail__name" data-label="Banner promo">Banner promo</span></a></li>
       <li><a href="#banner-cta"><span>10</span> <span class="rail__name" data-label="Banner CTA">Banner CTA</span></a></li>
     </ol>
-    <p class="rail__foot">Sprint W1 · 100% file://</p>
+    <p class="rail__foot">Sprint W1 · Craft P2 · file://</p>
     <div class="rail__tools">
       <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
         <span class="rail__dark-mark" aria-hidden="true"></span>
@@ -81,9 +81,9 @@
           <a class="seg-bar__link" href="../foundation/index.html" data-root-href="foundation/index.html">Foundation <span class="seg-bar__count" data-catalog-count="foundation"></span></a>
         </nav>
         <div class="seg-bar__meta">
+          <span>W1 · Banners</span>
           <a class="seg-bar__doc" href="navegacao.html">← Navegação</a>
           <a class="seg-bar__doc" href="hero.html">← Hero</a>
-          <span>W1 · Banners</span>
         </div>
       </div>
 
@@ -94,210 +94,168 @@
 
       <header class="hero" id="topo">
         <p class="eyebrow">Website · Categoria 03 · Banners</p>
-        <h1>Chamadas diretas com <em>contraste e ação imediata.</em></h1>
-        <p class="lede">Dois blocos completos de campanha e conversão intermediária: faixa promocional com contador pausável e cupom copiável offline, e banners CTA full-width, imagem com scrim e split 50/50.</p>
+        <h1>Chamadas que convertem com <em>elegância tátil.</em></h1>
+        <p class="lede">Dois padrões de destaque de alto craft: faixa promocional com shimmer, contador odômetro e cupom com visto desenhado, e três variações distintas de Banner CTA com luz radial ao ponteiro.</p>
       </header>
 
       <!-- ============================================================
            W1-09 · BANNER PROMO
            ============================================================ -->
-      <section class="pattern" id="banner-promo" data-category="banners" data-pattern="banner-promo">
-        <p class="pattern__index">W1-09</p>
+      <section class="pattern" id="banner-promo" data-pattern="banner-promo">
+        <p class="pattern__index">09</p>
         <div class="pattern__main">
-          <header class="pattern__head">
-            <div class="pattern__head-top">
-              <h2>Promotional &amp; Announcement Banners</h2>
-              <div class="pattern__actions">
-                <span class="pattern__cat-tag">Banners</span>
-                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
-              </div>
-            </div>
-            <p>Faixa promocional com contador regressivo ao vivo (pausável e compatível com reduced motion), botão de cupom copiável em <code>file://</code> e variação announcement discreta.</p>
-          </header>
-          <div class="pattern__body">
-            <div class="pattern__stage">
-              <p class="stage__tag">Ao vivo</p>
-              <div class="bp-stage">
-                <div class="variant-tabs" role="tablist" aria-label="Variações de Banner Promo" data-variant-tabs>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="bp-oferta">Oferta + Cupom</button>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="bp-discreto">Announcement discreto</button>
-                </div>
-
-                <div data-variant-panel="bp-oferta">
-                  <div class="bp-card" role="region" aria-label="Oferta por tempo limitado">
-                    <div class="bp-row">
-                      <div>
-                        <span class="bp-tag">Campanha relâmpago</span>
-                        <h3 class="bp-title" style="margin-top:8px">20% off na licença anual do pacote completo</h3>
-                        <p class="bp-desc">Aplique o cupom abaixo antes do encerramento da janela promocional.</p>
-                      </div>
-                      <div class="bp-timer" aria-label="Tempo restante">
-                        <span>Termina em</span>
-                        <strong data-bp-timer>03:42:18</strong>
-                      </div>
-                    </div>
-                    <div class="bp-tools">
-                      <button type="button" class="bp-coupon" data-bp-coupon="ATELIER20">
-                        <span data-bp-coupon-label>Copiar cupom: ATELIER20</span>
-                      </button>
-                      <button type="button" class="bp-pause" data-bp-pause aria-pressed="false">Pausar contador</button>
-                    </div>
-                  </div>
-                </div>
-
-                <div data-variant-panel="bp-discreto" hidden>
-                  <div class="bp-subtle" role="region" aria-label="Comunicado editorial discreto">
-                    <span><strong>Atualização de dezembro:</strong> 10 novos componentes de Website disponíveis para cópia direta.</span>
-                    <a href="#banner-promo">Ler notas da versão →</a>
-                  </div>
-                </div>
-
-                <p class="cue" data-bp-status role="status" aria-live="polite">Clique no cupom para testar a cópia offline com feedback imediato.</p>
-              </div>
-            </div>
-            <aside class="notes">
-              <p class="notes__files">
-                <code>website/styles/w1-banners.css</code>
-                <code>website/scripts/w1-banners.js</code>
-              </p>
-              <h3>Quando</h3>
-              <p>Campanhas sazonais com código promocional copiável ou avisos editoriais intermediários ao longo da página.</p>
-              <h3>Contrato</h3>
-              <dl>
-                <dt>Escopo</dt>
-                <dd><code>[data-pattern="banner-promo"]</code></dd>
-                <dt>Cópia</dt>
-                <dd><code>navigator.clipboard</code> com fallback <code>execCommand("copy")</code> e classe <code>.is-copied</code></dd>
-                <dt>Reduced motion</dt>
-                <dd>Contador inicia pausado quando a preferência está ativa</dd>
-              </dl>
-              <details class="contract">
-                <summary>Contrato de reprodução</summary>
-                <div class="contract__body">
-                  <p>Contador <code>tabular-nums</code> com botão <code>[data-bp-pause]</code> (<code>aria-pressed</code>) e cópia offline garantida sem erro em <code>file://</code>.</p>
-                  <ul>
-                    <li><strong>Escopo:</strong> <code>[data-pattern="banner-promo"]</code></li>
-                    <li><strong>Tokens:</strong> <code>--bp-bg</code>, <code>--bp-accent</code>, <code>--bp-ok</code></li>
-                    <li><strong>Extração:</strong> <code>website/styles/w1-banners.css</code> + <code>website/scripts/w1-banners.js</code></li>
-                  </ul>
-                  <p><a href="../docs/website/banners/banner-promo.md">Abrir contrato completo (banner-promo.md)</a></p>
-                </div>
-              </details>
-              <div class="related-chips" aria-label="Componentes relacionados">
-                <a class="related-chip" href="#banner-cta">W1-10 · Banner CTA</a>
-                <a class="related-chip" href="navegacao.html#announcement-bar">W1-04 · Announcement bar</a>
-              </div>
-            </aside>
+          <div class="pattern__head">
+            <h2>Banner promo</h2>
+            <p>Oferta com estética editorial luxuosa: brilho shimmer sutil, relógio com micro-transição de odômetro a cada segundo e botão de cupom com micro-squash e visto SVG animado. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/w1-banners.css</code> · <code>website/scripts/w1-banners.js</code></span></p>
           </div>
+          <div class="pattern__stage bp-stage">
+          <article class="bp-card" aria-label="Banner promocional">
+            <div class="bp-shimmer" aria-hidden="true"></div>
+            <div class="bp-left">
+              <span class="bp-kicker">Tiragem de Outono · 20% OFF</span>
+              <h3>Primeira fornada numerada com envio prioritário.</h3>
+              <p>Aplique o código no carrinho para ganhar 20% na seleção de cerâmica utilitária e luminárias de linho.</p>
+            </div>
+
+            <div class="bp-right">
+              <div class="bp-timer" aria-label="Tempo restante da oferta">
+                <div class="bp-unit">
+                  <span class="bp-digit" data-bp-h>04</span>
+                  <small>horas</small>
+                </div>
+                <span class="bp-sep" aria-hidden="true">:</span>
+                <div class="bp-unit">
+                  <span class="bp-digit" data-bp-m>28</span>
+                  <small>min</small>
+                </div>
+                <span class="bp-sep" aria-hidden="true">:</span>
+                <div class="bp-unit">
+                  <span class="bp-digit" data-bp-s>45</span>
+                  <small>seg</small>
+                </div>
+              </div>
+
+              <div class="bp-actions">
+                <button type="button" class="bp-coupon" data-bp-coupon="ATELIER20">
+                  <span class="bp-coupon-ico" aria-hidden="true">
+                    <svg class="bp-copy-svg" viewBox="0 0 18 18" width="15" height="15" fill="none">
+                      <rect x="6" y="6" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <svg class="bp-check-svg" viewBox="0 0 18 18" width="15" height="15" fill="none">
+                      <path class="bp-check-path" d="M3.8 9.4L7.4 13L14.4 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span data-bp-coupon-label>Copiar cupom: ATELIER20</span>
+                </button>
+                <a href="#banner-promo" class="bp-cta"><span>Aproveitar agora</span><span class="bp-arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <p class="bp-status" data-bp-status aria-live="polite">Clique no cupom para sentir o micro-squash e o visto animado.</p>
+        </div>
         </div>
       </section>
 
       <!-- ============================================================
-           W1-10 · BANNER CTA
+           W1-10 · BANNER CTA (3 variações distintas)
            ============================================================ -->
-      <section class="pattern" id="banner-cta" data-category="banners" data-pattern="banner-cta">
-        <p class="pattern__index">W1-10</p>
+      <section class="pattern" id="banner-cta" data-pattern="banner-cta">
+        <p class="pattern__index">10</p>
         <div class="pattern__main">
-          <header class="pattern__head">
-            <div class="pattern__head-top">
-              <h2>CTA, Full-width, Image &amp; Split Banners</h2>
-              <div class="pattern__actions">
-                <span class="pattern__cat-tag">Banners</span>
-                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
-              </div>
-            </div>
-            <p>Três variações de bloco de conversão intermediária: full-width de alto contraste, imagem offline com scrim e split 50%/50%.</p>
-          </header>
-          <div class="pattern__body">
-            <div class="pattern__stage">
-              <p class="stage__tag">Ao vivo</p>
-              <div class="bc-stage">
-                <div class="variant-tabs" role="tablist" aria-label="Variações de Banner CTA" data-variant-tabs>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="bc-full">Full-width</button>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="bc-img">Imagem + Scrim</button>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="bc-split">Split 50/50</button>
-                </div>
-
-                <div data-variant-panel="bc-full">
-                  <div class="bc-full" role="region" aria-label="Chamada full-width">
-                    <div>
-                      <h3>Pronto para levar estes padrões para o seu site?</h3>
-                      <p>Copie apenas o bloco HTML, o CSS escopado e o script correspondente — sem build e sem framework obrigatório.</p>
-                    </div>
-                    <a class="bc-btn" href="#banner-cta">Baixar kit offline</a>
-                  </div>
-                </div>
-
-                <div data-variant-panel="bc-img" hidden>
-                  <div class="bc-img" role="region" aria-label="Banner com imagem offline e scrim">
-                    <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                      <path d="M0 190 C180 90 420 250 800 110 L800 260 L0 260 Z" fill="#e06a4f" fill-opacity="0.65"/>
-                      <circle cx="670" cy="75" r="56" fill="none" stroke="#fffdf9" stroke-opacity="0.5" stroke-width="1.5"/>
-                    </svg>
-                    <div class="bc-scrim" aria-hidden="true"></div>
-                    <h3>Atmosfera visual sem sacrificar a legibilidade.</h3>
-                    <p>O gradiente escuro à esquerda garante contraste AA/AAA no texto enquanto a arte SVG offline respira à direita.</p>
-                    <a class="bc-btn" href="#banner-cta">Ver guia de contraste</a>
-                  </div>
-                </div>
-
-                <div data-variant-panel="bc-split" hidden>
-                  <div class="bc-split" role="region" aria-label="Banner dividido 50 por 50">
-                    <div class="bc-split__media">
-                      <span>Composição visual offline · 50%</span>
-                    </div>
-                    <div class="bc-split__body">
-                      <h3>Metade imagem, metade decisão direta.</h3>
-                      <p>No mobile o grid passa para uma coluna mantendo a proporção confortável de leitura e área clicável acima de 42px.</p>
-                      <a class="bc-btn" href="#banner-cta">Solicitar proposta</a>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="cue" data-bc-status role="status" aria-live="polite">Alterne entre Full-width, Imagem + Scrim e Split 50/50.</p>
-              </div>
-            </div>
-            <aside class="notes">
-              <p class="notes__files">
-                <code>website/styles/w1-banners.css</code>
-                <code>website/scripts/w1-banners.js</code>
-              </p>
-              <h3>Quando</h3>
-              <p>Quebra de ritmo no meio ou no fim da página para conduzir o leitor a uma ação única e clara.</p>
-              <h3>Contrato</h3>
-              <dl>
-                <dt>Escopo</dt>
-                <dd><code>[data-pattern="banner-cta"]</code></dd>
-                <dt>Variações</dt>
-                <dd><code>.bc-full</code>, <code>.bc-img</code> (+ <code>.bc-scrim</code>), <code>.bc-split</code></dd>
-                <dt>Responsivo</dt>
-                <dd>Split empilha em 1 coluna abaixo de <code>720px</code></dd>
-              </dl>
-              <details class="contract">
-                <summary>Contrato de reprodução</summary>
-                <div class="contract__body">
-                  <p>Três composições de banner 100% offline com foco visível, contraste mínimo AA e botões com altura mínima de 42px.</p>
-                  <ul>
-                    <li><strong>Escopo:</strong> <code>[data-pattern="banner-cta"]</code></li>
-                    <li><strong>Tokens:</strong> <code>--bc-bg</code>, <code>--bc-surface</code>, <code>--bc-accent</code></li>
-                    <li><strong>Extração:</strong> <code>website/styles/w1-banners.css</code> + <code>website/scripts/w1-banners.js</code></li>
-                  </ul>
-                  <p><a href="../docs/website/banners/banner-cta.md">Abrir contrato completo (banner-cta.md)</a></p>
-                </div>
-              </details>
-              <div class="related-chips" aria-label="Componentes relacionados">
-                <a class="related-chip" href="#banner-promo">W1-09 · Banner promo</a>
-                <a class="related-chip" href="hero.html#hero-split">W1-07 · Hero split</a>
-                <a class="related-chip" href="navegacao.html#site-footer">W1-05 · Site footer</a>
-              </div>
-            </aside>
+          <div class="pattern__head">
+            <h2>Banner CTA</h2>
+            <p>Três variações editoriais distintas: full-width com luz radial que segue o ponteiro, image banner com arte SVG em camadas e scrim lateral, e split banner assimétrico. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/w1-banners.css</code> · <code>website/scripts/w1-banners.js</code></span></p>
           </div>
+          <div class="pattern__stage bc-stage">
+          <!-- Variação 1: Full-width com luz radial seguindo o ponteiro -->
+          <article class="bc-banner bc-banner--full" data-bc-glow aria-label="Banner CTA full-width">
+            <div class="bc-glow-layer" aria-hidden="true"></div>
+            <div class="bc-full-copy">
+              <span class="bc-tag">01 · Full-width · Luz radial ao ponteiro</span>
+              <h3>Traga a calma do ateliê para o seu próximo projeto.</h3>
+              <p>Atendimento dedicado para arquitetos, hotéis e restaurantes com amostras enviadas em 72 horas.</p>
+            </div>
+            <div class="bc-full-actions">
+              <a href="#banner-cta" class="bc-btn bc-btn--light"><span>Solicitar catálogo</span><span class="bc-arrow" aria-hidden="true">→</span></a>
+              <a href="#banner-cta" class="bc-btn bc-btn--ghost">Falar com curadoria</a>
+            </div>
+          </article>
+
+          <!-- Variação 2: Image banner com arte SVG editorial + scrim lateral -->
+          <article class="bc-banner bc-banner--image" aria-label="Banner CTA sobre imagem editorial">
+            <svg class="bc-img-svg" viewBox="0 0 1000 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="bcBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1b1614"/>
+                  <stop offset="55%" stop-color="#532d22"/>
+                  <stop offset="100%" stop-color="#b8603e"/>
+                </linearGradient>
+                <radialGradient id="bcSun" cx="80%" cy="38%" r="40%">
+                  <stop offset="0%" stop-color="#ffe5c2" stop-opacity="0.9"/>
+                  <stop offset="45%" stop-color="#e39264" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#e39264" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="1000" height="340" fill="url(#bcBg)"/>
+              <rect width="1000" height="340" fill="url(#bcSun)"/>
+              <circle cx="805" cy="128" r="52" fill="#fff0da" opacity="0.82"/>
+              <path d="M560 340 L560 155 A115 115 0 0 1 790 155 L790 340 Z" fill="#231b17" opacity="0.72"/>
+              <path d="M602 340 L602 170 A73 73 0 0 1 748 170 L748 340 Z" fill="#f6c49f" opacity="0.22"/>
+              <path d="M770 340 Q860 220 1000 250 L1000 340 Z" fill="#181210" opacity="0.85"/>
+              <line x1="0" y1="286" x2="1000" y2="286" stroke="#ffe5c2" stroke-opacity="0.16" stroke-width="1"/>
+            </svg>
+            <div class="bc-img-scrim" aria-hidden="true"></div>
+            <div class="bc-img-copy">
+              <span class="bc-tag">02 · Image banner · Scrim lateral</span>
+              <h3>Visite o forno em Tiradentes neste outono.</h3>
+              <p>Roteiro guiado pela sala de esmaltes, degustação de café coado e acesso antecipado às peças numeradas.</p>
+              <a href="#banner-cta" class="bc-btn bc-btn--warm"><span>Reservar visita</span><span class="bc-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- Variação 3: Split banner assimétrico -->
+          <article class="bc-banner bc-banner--split" aria-label="Banner CTA dividido assimétrico">
+            <div class="bc-split-copy">
+              <span class="bc-tag bc-tag--dark">03 · Split banner · Assimétrico</span>
+              <h3>Assine o caderno impresso de <em>pesquisa tátil.</em></h3>
+              <p>Quatro edições por ano em papel algodão 120g com ensaios de cerâmica, arquitetura e tipografia.</p>
+              <div class="bc-split-actions">
+                <a href="#banner-cta" class="bc-btn bc-btn--dark"><span>Assinar edição</span><span class="bc-arrow" aria-hidden="true">→</span></a>
+                <span class="bc-split-note">Tiragem limitada · Frete incluso</span>
+              </div>
+            </div>
+            <div class="bc-split-art" aria-hidden="true">
+              <svg viewBox="0 0 380 280" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="bcSpBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#223e38"/>
+                    <stop offset="60%" stop-color="#192d29"/>
+                    <stop offset="100%" stop-color="#2b211c"/>
+                  </linearGradient>
+                </defs>
+                <rect width="380" height="280" fill="url(#bcSpBg)"/>
+                <circle cx="290" cy="68" r="46" fill="#e08a74" opacity="0.72"/>
+                <rect x="44" y="42" width="146" height="196" rx="12" fill="#f3eee6"/>
+                <rect x="198" y="64" width="136" height="174" rx="12" fill="#e6ded2" opacity="0.9"/>
+                <line x1="66" y1="86" x2="164" y2="86" stroke="#c24b32" stroke-width="4" stroke-linecap="round"/>
+                <line x1="66" y1="108" x2="148" y2="108" stroke="#1c1714" stroke-width="2" opacity="0.35"/>
+                <line x1="66" y1="124" x2="136" y2="124" stroke="#1c1714" stroke-width="2" opacity="0.35"/>
+                <path d="M226 196 C226 154 246 126 266 126 C286 126 306 154 306 196 Z" fill="#1e4a42"/>
+                <circle cx="266" cy="112" r="12" fill="#c24b32"/>
+              </svg>
+            </div>
+          </article>
+
+          <p class="bc-status" data-bc-status aria-live="polite">Mova o ponteiro sobre o Banner 01 para acompanhar a luz radial e teste os CTAs.</p>
+        </div>
         </div>
       </section>
 
       <footer class="colophon">
         <h2>Fim da Sprint W1</h2>
-        <p>Revise <a href="navegacao.html">01 · Navegação (5)</a>, <a href="hero.html">02 · Hero (3)</a> ou volte ao <a href="../index.html" data-root-href="index.html">Hub do Ateliê</a>.</p>
+        <p>Volte para <a href="navegacao.html">01 · Navegação (5 componentes)</a>, <a href="hero.html">02 · Hero (3 componentes)</a> ou para o <a href="../website/index.html" data-root-href="website/index.html">Mapa de Website</a>.</p>
       </footer>
     </main>
   </div>

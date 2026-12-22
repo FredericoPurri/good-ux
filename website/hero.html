@@ -1,5 +1,5 @@
 <!--
-  ATELIER · WEBSITE · W1 — Hero e Apresentação
+  ATELIER · WEBSITE · W1 — Hero (Craft P2)
   3 componentes independentes 100% file:// offline.
 -->
 <!DOCTYPE html>
@@ -20,7 +20,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Website · Hero — Atelier</title>
-  <meta name="description" content="Hero e Apresentação de Website: hero-editorial, hero-split e hero-motion.">
+  <meta name="description" content="Seções Hero de Website: hero-editorial, hero-split e hero-motion.">
 
   <link rel="stylesheet" href="../styles/00-base.css">
   <link rel="stylesheet" href="styles/w1-hero.css">
@@ -62,7 +62,7 @@
       <li><a href="#hero-split"><span>07</span> <span class="rail__name" data-label="Hero split">Hero split</span></a></li>
       <li><a href="#hero-motion"><span>08</span> <span class="rail__name" data-label="Hero motion">Hero motion</span></a></li>
     </ol>
-    <p class="rail__foot">Sprint W1 · 100% file://</p>
+    <p class="rail__foot">Sprint W1 · Craft P2 · file://</p>
     <div class="rail__tools">
       <button type="button" class="rail__dark" data-rail-dark aria-pressed="false" aria-label="Usar tema escuro">
         <span class="rail__dark-mark" aria-hidden="true"></span>
@@ -82,8 +82,8 @@
           <a class="seg-bar__link" href="../foundation/index.html" data-root-href="foundation/index.html">Foundation <span class="seg-bar__count" data-catalog-count="foundation"></span></a>
         </nav>
         <div class="seg-bar__meta">
-          <a class="seg-bar__doc" href="navegacao.html">← Navegação</a>
           <span>W1 · Hero</span>
+          <a class="seg-bar__doc" href="navegacao.html">← Navegação</a>
           <a class="seg-bar__doc" href="banners.html">Banners →</a>
         </div>
       </div>
@@ -95,340 +95,272 @@
 
       <header class="hero" id="topo">
         <p class="eyebrow">Website · Categoria 02 · Hero</p>
-        <h1>Aberturas claras logo na <em>primeira dobra.</em></h1>
-        <p class="lede">Três famílias de hero 100% offline: editorial (centralizado, imagem com scrim e fullscreen), split com vitrine interativa de produto e hero em movimento com controle acessível de pausa.</p>
+        <h1>A primeira dobra que <em>prende o olhar.</em></h1>
+        <p class="lede">Três aberturas com presença editorial e física viva: tipografia de revista com entrada coreografada, mockup dividido com tilt 3D ao ponteiro e aurora fluida em canvas 60fps.</p>
       </header>
 
       <!-- ============================================================
            W1-06 · HERO EDITORIAL
            ============================================================ -->
-      <section class="pattern" id="hero-editorial" data-category="hero" data-pattern="hero-editorial">
-        <p class="pattern__index">W1-06</p>
+      <section class="pattern" id="hero-editorial" data-pattern="hero-editorial">
+        <p class="pattern__index">06</p>
         <div class="pattern__main">
-          <header class="pattern__head">
-            <div class="pattern__head-top">
-              <h2>Hero Sections (Editorial, Imagem &amp; Fullscreen)</h2>
-              <div class="pattern__actions">
-                <span class="pattern__cat-tag">Hero</span>
-                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
-              </div>
-            </div>
-            <p>Três composições clássicas acima da dobra: centralizado tipográfico, imagem editorial offline com scrim de legibilidade e fullscreen com indicador clicável de rolagem.</p>
-          </header>
-          <div class="pattern__body">
-            <div class="pattern__stage">
-              <p class="stage__tag">Ao vivo</p>
-              <div class="he-stage">
-                <div class="variant-tabs" role="tablist" aria-label="Variações de Hero Editorial" data-variant-tabs>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="he-center">Centralizado</button>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="he-bg">Imagem + Scrim</button>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="he-full">Fullscreen + Scroll</button>
-                </div>
-
-                <div data-variant-panel="he-center">
-                  <div class="he-box he-centered">
-                    <span class="he-kicker">Edição 2026</span>
-                    <h3 class="he-title">Design systems feitos para durar fora da nuvem.</h3>
-                    <p class="he-lead">Componentes independentes, contratos objetivos e zero dependência de build para acelerar qualquer equipe de produto.</p>
-                    <div class="he-actions">
-                      <a class="he-btn he-btn--primary" href="#hero-editorial">Explorar catálogo</a>
-                      <a class="he-btn he-btn--ghost" href="#hero-editorial">Ler especificação</a>
-                    </div>
-                  </div>
-                </div>
-
-                <div data-variant-panel="he-bg" hidden>
-                  <div class="he-box he-bg-hero">
-                    <svg class="he-bg-art" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="heGrid" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stop-color="#ffd7cc" stop-opacity="0.7"/>
-                          <stop offset="100%" stop-color="#7bd0e0" stop-opacity="0.2"/>
-                        </linearGradient>
-                      </defs>
-                      <path d="M0 280 Q220 140 420 220 T800 120 L800 360 L0 360 Z" fill="url(#heGrid)"/>
-                      <circle cx="620" cy="95" r="72" fill="none" stroke="#fffdf9" stroke-opacity="0.35" stroke-width="1.5"/>
-                      <circle cx="620" cy="95" r="118" fill="none" stroke="#fffdf9" stroke-opacity="0.18" stroke-width="1"/>
-                    </svg>
-                    <div class="he-scrim" aria-hidden="true"></div>
-                    <span class="he-kicker">Editorial visual</span>
-                    <h3 class="he-title" style="margin-top:12px">Contraste garantido sobre qualquer ilustração.</h3>
-                    <p class="he-lead" style="margin-top:10px">O scrim direcional protege a leitura do título e do CTA sem apagar a atmosfera da arte de fundo.</p>
-                    <div class="he-actions" style="justify-content:flex-start;margin-top:16px">
-                      <a class="he-btn he-btn--primary" href="#hero-editorial">Ver estudo de caso</a>
-                      <a class="he-btn he-btn--ghost" href="#hero-editorial">Detalhes do scrim</a>
-                    </div>
-                  </div>
-                </div>
-
-                <div data-variant-panel="he-full" hidden>
-                  <div class="he-box he-full-wrap" data-he-full-wrap tabindex="0" aria-label="Simulação de hero fullscreen">
-                    <div class="he-full-screen">
-                      <span class="he-kicker">Viewport 100vh simulado</span>
-                      <div style="display:grid;gap:10px;justify-items:center">
-                        <h3 class="he-title">Uma ideia forte merece respiro inteiro.</h3>
-                        <p class="he-lead">Clique no indicador abaixo para rolar diretamente até o conteúdo da segunda dobra.</p>
-                      </div>
-                      <button type="button" class="he-scroll-cue" data-he-scroll-to-fold>Descer para o conteúdo ↓</button>
-                    </div>
-                    <div class="he-fold" data-he-fold>
-                      <h4>Segunda dobra alcançada</h4>
-                      <p>O botão de rolagem respeita <code>prefers-reduced-motion</code> trocando <code>smooth</code> por <code>auto</code>.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="cue" data-he-status role="status" aria-live="polite">Alterne as três variações de abertura editorial.</p>
-              </div>
-            </div>
-            <aside class="notes">
-              <p class="notes__files">
-                <code>website/styles/w1-hero.css</code>
-                <code>website/scripts/w1-hero.js</code>
-              </p>
-              <h3>Quando</h3>
-              <p>Primeira dobra de homepages, manifestos e páginas de lançamento onde a mensagem principal lidera.</p>
-              <h3>Contrato</h3>
-              <dl>
-                <dt>Escopo</dt>
-                <dd><code>[data-pattern="hero-editorial"]</code></dd>
-                <dt>Contraste</dt>
-                <dd>Scrim <code>.he-scrim</code> dedicado sobre arte SVG offline</dd>
-                <dt>Reduced motion</dt>
-                <dd>Rolagem <code>behavior: "auto"</code> quando ativo</dd>
-              </dl>
-              <details class="contract">
-                <summary>Contrato de reprodução</summary>
-                <div class="contract__body">
-                  <p>Três variações isoladas no mesmo escopo com SVG inline offline (zero imagem externa) e botão <code>[data-he-scroll-to-fold]</code> com fallback de movimento reduzido.</p>
-                  <ul>
-                    <li><strong>Escopo:</strong> <code>[data-pattern="hero-editorial"]</code></li>
-                    <li><strong>Tokens:</strong> <code>--he-bg</code>, <code>--he-surface</code>, <code>--he-ink</code>, <code>--he-accent</code></li>
-                    <li><strong>Extração:</strong> <code>website/styles/w1-hero.css</code> + <code>website/scripts/w1-hero.js</code></li>
-                  </ul>
-                  <p><a href="../docs/website/hero/hero-editorial.md">Abrir contrato completo (hero-editorial.md)</a></p>
-                </div>
-              </details>
-              <div class="related-chips" aria-label="Componentes relacionados">
-                <a class="related-chip" href="#hero-split">W1-07 · Hero split</a>
-                <a class="related-chip" href="#hero-motion">W1-08 · Hero motion</a>
-                <a class="related-chip" href="navegacao.html#site-header">W1-01 · Site header</a>
-              </div>
-            </aside>
+          <div class="pattern__head">
+            <h2>Hero editorial</h2>
+            <p>Tipografia serifada em escala de revista, kicker com pulso sutil, arte SVG atmosférica em camadas e coreografia de entrada escalonada que pode ser revista a qualquer clique. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/w1-hero.css</code> · <code>website/scripts/w1-hero.js</code></span></p>
           </div>
+          <div class="pattern__stage he-stage">
+          <div class="he-toolbar">
+            <div class="he-tabs" role="tablist" aria-label="Variações de Hero editorial">
+              <button type="button" class="he-tab is-active" role="tab" aria-selected="true" data-he-variant="classic">Clássico</button>
+              <button type="button" class="he-tab" role="tab" aria-selected="false" data-he-variant="image">Imagem de fundo</button>
+              <button type="button" class="he-tab" role="tab" aria-selected="false" data-he-variant="fullscreen">Fullscreen</button>
+            </div>
+            <button type="button" class="he-replay" data-he-replay>
+              <span class="he-replay-ico" aria-hidden="true">↻</span>
+              <span>Rever entrada</span>
+            </button>
+          </div>
+
+          <div class="he-canvas is-classic is-entered" data-he-canvas>
+            <!-- Arte SVG editorial para a variação image -->
+            <div class="he-bg-art" aria-hidden="true">
+              <svg viewBox="0 0 1100 540" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="heSky" x1="0" y1="0" x2="0.9" y2="1">
+                    <stop offset="0%" stop-color="#172329"/>
+                    <stop offset="46%" stop-color="#3c2f2d"/>
+                    <stop offset="100%" stop-color="#9e4a31"/>
+                  </linearGradient>
+                  <radialGradient id="heGlow" cx="76%" cy="32%" r="42%">
+                    <stop offset="0%" stop-color="#ffe4be" stop-opacity="0.92"/>
+                    <stop offset="35%" stop-color="#e38d5e" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#e38d5e" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="heHill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2c221e" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#14100e" stop-opacity="0.98"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1100" height="540" fill="url(#heSky)"/>
+                <rect width="1100" height="540" fill="url(#heGlow)"/>
+                <circle cx="835" cy="170" r="64" fill="#ffefd6" opacity="0.82"/>
+                <path d="M0 370 Q240 280 510 335 T1100 290 L1100 540 L0 540 Z" fill="#3a2923" opacity="0.62"/>
+                <path d="M620 540 L620 245 A145 145 0 0 1 910 245 L910 540 Z" fill="#211a17" opacity="0.72"/>
+                <path d="M668 540 L668 262 A97 97 0 0 1 862 262 L862 540 Z" fill="#e89a6b" opacity="0.18"/>
+                <path d="M0 430 Q320 355 680 415 T1100 385 L1100 540 L0 540 Z" fill="url(#heHill)"/>
+                <line x1="0" y1="458" x2="1100" y2="458" stroke="#ffdfb4" stroke-opacity="0.18" stroke-width="1"/>
+                <line x1="765" y1="40" x2="765" y2="540" stroke="#ffdfb4" stroke-opacity="0.1" stroke-width="1"/>
+              </svg>
+              <div class="he-scrim"></div>
+            </div>
+
+            <div class="he-inner">
+              <p class="he-kicker he-stagger" style="--st:0">
+                <span class="he-pulse-dot" aria-hidden="true"></span>
+                <span>Caderno de Outono · Edição 14</span>
+              </p>
+              <h3 class="he-title he-stagger" style="--st:1">
+                Matéria quente, luz longa e <em>forma que permanece.</em>
+              </h3>
+              <p class="he-sub he-stagger" style="--st:2">
+                Objetos escultóricos e arquitetura tátil pensados para envelhecer com beleza — da bancada de argila ao silêncio da sala de estar.
+              </p>
+              <div class="he-actions he-stagger" style="--st:3">
+                <a href="#hero-editorial" class="he-btn he-btn--primary">
+                  <span>Explorar coleção</span>
+                  <span class="he-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="#hero-editorial" class="he-btn he-btn--secondary">
+                  <span>Ler o manifesto</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="he-scroll-cue" aria-hidden="true">
+              <span class="he-scroll-label">Role</span>
+              <span class="he-scroll-track"><span class="he-scroll-dot"></span></span>
+            </div>
+          </div>
+
+          <p class="he-status" data-he-status aria-live="polite">Variação: Clássico — clique em «Rever entrada» para sentir o stagger tipográfico.</p>
+        </div>
         </div>
       </section>
 
       <!-- ============================================================
-           W1-07 · HERO SPLIT & PRODUCT SHOWCASE
+           W1-07 · HERO SPLIT
            ============================================================ -->
-      <section class="pattern" id="hero-split" data-category="hero" data-pattern="hero-split">
-        <p class="pattern__index">W1-07</p>
+      <section class="pattern" id="hero-split" data-pattern="hero-split">
+        <p class="pattern__index">07</p>
         <div class="pattern__main">
-          <header class="pattern__head">
-            <div class="pattern__head-top">
-              <h2>Split Hero &amp; Product Showcase Hero</h2>
-              <div class="pattern__actions">
-                <span class="pattern__cat-tag">Hero</span>
-                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
-              </div>
-            </div>
-            <p>Layout dividido entre proposta de valor e vitrine do produto, com variação invertida e seletor interativo de vistas.</p>
-          </header>
-          <div class="pattern__body">
-            <div class="pattern__stage">
-              <p class="stage__tag">Ao vivo</p>
-              <div class="hs-stage">
-                <div class="variant-tabs" role="tablist" aria-label="Variações de Hero Split" data-variant-tabs>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="hs-showcase">Showcase interativo</button>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="hs-reversed">Split invertido</button>
-                </div>
-
-                <div data-variant-panel="hs-showcase">
-                  <div class="hs-grid">
-                    <div class="hs-copy">
-                      <h3>Mostre o produto trabalhando na primeira dobra.</h3>
-                      <p>Combine promessa objetiva à esquerda com uma prévia navegável à direita para reduzir dúvidas antes do clique.</p>
-                      <div class="hs-ctas">
-                        <a class="hs-btn hs-btn--primary" href="#hero-split">Criar conta grátis</a>
-                        <a class="hs-btn" href="#hero-split">Agendar demo</a>
-                      </div>
-                    </div>
-                    <div class="hs-media" aria-label="Vitrine interativa do produto">
-                      <div class="hs-mock-head">
-                        <span class="hs-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                        <span>Painel · Prévia ao vivo</span>
-                      </div>
-                      <div class="hs-views" role="group" aria-label="Trocar vista do produto">
-                        <button type="button" class="hs-view-btn" data-hs-view="resumo" aria-pressed="true">Resumo</button>
-                        <button type="button" class="hs-view-btn" data-hs-view="fluxo" aria-pressed="false">Fluxo</button>
-                        <button type="button" class="hs-view-btn" data-hs-view="offline" aria-pressed="false">Offline</button>
-                      </div>
-                      <div class="hs-card-metric">
-                        <span data-hs-metric-title>Visão executiva</span>
-                        <strong data-hs-metric-val>99,4% entregues no prazo</strong>
-                        <span data-hs-metric-desc>Linha do tempo consolidada por etapa sem sair da tela inicial.</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div data-variant-panel="hs-reversed" hidden>
-                  <div class="hs-grid hs-grid--reversed">
-                    <div class="hs-copy">
-                      <h3>Mídia à esquerda quando a forma explica o valor.</h3>
-                      <p>No desktop a vitrine assume o primeiro olhar; em telas abaixo de 720px o layout empilha mantendo a leitura natural.</p>
-                      <div class="hs-ctas">
-                        <a class="hs-btn hs-btn--primary" href="#hero-split">Ver especificações</a>
-                      </div>
-                    </div>
-                    <div class="hs-media" aria-label="Ilustração do produto">
-                      <div class="hs-card-metric">
-                        <span>Arquitetura modular</span>
-                        <strong>100% escopado</strong>
-                        <span>CSS isolado por <code>[data-pattern]</code>, pronto para tema claro e escuro.</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="cue" data-hs-status role="status" aria-live="polite">Clique nos botões Resumo, Fluxo ou Offline para alternar a vista do mockup.</p>
-              </div>
-            </div>
-            <aside class="notes">
-              <p class="notes__files">
-                <code>website/styles/w1-hero.css</code>
-                <code>website/scripts/w1-hero.js</code>
-              </p>
-              <h3>Quando</h3>
-              <p>Produtos SaaS, ferramentas técnicas ou hardware onde mostrar a interface real vale mais que uma foto abstrata.</p>
-              <h3>Contrato</h3>
-              <dl>
-                <dt>Escopo</dt>
-                <dd><code>[data-pattern="hero-split"]</code></dd>
-                <dt>Estados</dt>
-                <dd><code>aria-pressed</code> nos botões de vista + <code>.hs-grid--reversed</code></dd>
-                <dt>Responsivo</dt>
-                <dd>2 colunas → 1 coluna em <code>&lt;= 720px</code></dd>
-              </dl>
-              <details class="contract">
-                <summary>Contrato de reprodução</summary>
-                <div class="contract__body">
-                  <p>Grid 50/50 com inversão via <code>order: -1</code> em desktop e seletor de vistas <code>[data-hs-view]</code> atualizando o painel sem <code>innerHTML</code>.</p>
-                  <ul>
-                    <li><strong>Escopo:</strong> <code>[data-pattern="hero-split"]</code></li>
-                    <li><strong>Tokens:</strong> <code>--hs-bg</code>, <code>--hs-surface</code>, <code>--hs-ink</code>, <code>--hs-accent</code></li>
-                    <li><strong>Extração:</strong> <code>website/styles/w1-hero.css</code> + <code>website/scripts/w1-hero.js</code></li>
-                  </ul>
-                  <p><a href="../docs/website/hero/hero-split.md">Abrir contrato completo (hero-split.md)</a></p>
-                </div>
-              </details>
-              <div class="related-chips" aria-label="Componentes relacionados">
-                <a class="related-chip" href="#hero-editorial">W1-06 · Hero editorial</a>
-                <a class="related-chip" href="banners.html#banner-cta">W1-10 · Banner CTA</a>
-              </div>
-            </aside>
+          <div class="pattern__head">
+            <h2>Hero split</h2>
+            <p>Proposta de valor à esquerda e mockup vivo em camadas à direita: passe o ponteiro para sentir o tilt 3D com paralaxe e alterne as vistas com crossfade suave. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/w1-hero.css</code> · <code>website/scripts/w1-hero.js</code></span></p>
           </div>
+          <div class="pattern__stage hs-stage">
+          <div class="hs-grid">
+            <div class="hs-copy">
+              <span class="hs-kicker">Plataforma de Ateliê · v4</span>
+              <h3>Controle cada fornada sem sair do ritmo da criação.</h3>
+              <p class="hs-lead">Agenda de queimas, pedidos sob medida e rastreio de acabamento em uma mesa limpa, rápida e agradável de operar o dia inteiro.</p>
+
+              <div class="hs-switcher" role="tablist" aria-label="Vistas do produto">
+                <button type="button" class="hs-sw-btn is-active" role="tab" aria-selected="true" data-hs-view="estudio">Estúdio</button>
+                <button type="button" class="hs-sw-btn" role="tab" aria-selected="false" data-hs-view="pedidos">Pedidos</button>
+                <button type="button" class="hs-sw-btn" role="tab" aria-selected="false" data-hs-view="fluxo">Fluxo</button>
+              </div>
+
+              <div class="hs-ctas">
+                <a href="#hero-split" class="hs-cta"><span>Começar agora</span><span class="hs-arrow" aria-hidden="true">→</span></a>
+                <a href="#hero-split" class="hs-ghost">Ver demonstração</a>
+              </div>
+            </div>
+
+            <div class="hs-visual-wrap" data-hs-tilt-zone>
+              <div class="hs-card-3d" data-hs-card>
+                <div class="hs-glare" aria-hidden="true"></div>
+
+                <div class="hs-mock-top">
+                  <span class="hs-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="hs-mock-url" data-hs-url>atelier.local/estudio</span>
+                  <span class="hs-live-pill"><i aria-hidden="true"></i>Ao vivo</span>
+                </div>
+
+                <div class="hs-view-stack" data-hs-views>
+                  <!-- Vista 1: Estúdio -->
+                  <div class="hs-view is-active" data-hs-panel="estudio">
+                    <div class="hs-metric-row">
+                      <div class="hs-metric">
+                        <span>Fornada atual</span>
+                        <strong>#14 · 1280°C</strong>
+                      </div>
+                      <div class="hs-metric">
+                        <span>Peças prontas</span>
+                        <strong>148 / 160</strong>
+                      </div>
+                    </div>
+                    <div class="hs-chart-box">
+                      <div class="hs-chart-head">
+                        <span>Curva térmica (últimas 8h)</span>
+                        <em>+4,2% eficiência</em>
+                      </div>
+                      <svg viewBox="0 0 320 96" width="100%" height="88" fill="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="hsArea1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#e08a74" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#e08a74" stop-opacity="0"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M0 78 C48 70, 74 36, 128 42 C180 48, 212 18, 266 24 C290 27, 306 16, 320 12 L320 96 L0 96 Z" fill="url(#hsArea1)"/>
+                        <path d="M0 78 C48 70, 74 36, 128 42 C180 48, 212 18, 266 24 C290 27, 306 16, 320 12" stroke="#f0a794" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="266" cy="24" r="4.5" fill="#fffcf7" stroke="#e08a74" stroke-width="2"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Vista 2: Pedidos -->
+                  <div class="hs-view" data-hs-panel="pedidos">
+                    <div class="hs-metric-row">
+                      <div class="hs-metric">
+                        <span>Encomendas ativas</span>
+                        <strong>24 mesas</strong>
+                      </div>
+                      <div class="hs-metric">
+                        <span>No prazo</span>
+                        <strong>96,8%</strong>
+                      </div>
+                    </div>
+                    <ul class="hs-mini-list">
+                      <li><span>Restaurante Maré · 36 pratos</span><em class="is-ok">Embalagem</em></li>
+                      <li><span>Casa Leme · 12 luminárias</span><em class="is-warm">Esmalte</em></li>
+                      <li><span>Galeria Norte · Série 09</span><em class="is-ok">Pronto</em></li>
+                    </ul>
+                  </div>
+
+                  <!-- Vista 3: Fluxo -->
+                  <div class="hs-view" data-hs-panel="fluxo">
+                    <div class="hs-metric-row">
+                      <div class="hs-metric">
+                        <span>Tempo médio</span>
+                        <strong>18 min</strong>
+                      </div>
+                      <div class="hs-metric">
+                        <span>Fila limpa</span>
+                        <strong>0 atrasos</strong>
+                      </div>
+                    </div>
+                    <div class="hs-bars">
+                      <div class="hs-bar-row"><span>Modelagem</span><div><i style="width:86%"></i></div><strong>86%</strong></div>
+                      <div class="hs-bar-row"><span>Secagem</span><div><i style="width:72%"></i></div><strong>72%</strong></div>
+                      <div class="hs-bar-row"><span>Alta queima</span><div><i style="width:94%"></i></div><strong>94%</strong></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Camadas flutuantes com paralaxe -->
+                <div class="hs-float hs-float--top" aria-hidden="true">
+                  <span class="hs-float-dot"></span>
+                  <div>
+                    <small>Qualidade</small>
+                    <strong>99,2% sem trinca</strong>
+                  </div>
+                </div>
+                <div class="hs-float hs-float--bottom" aria-hidden="true">
+                  <small>Próximo envio</small>
+                  <strong>Hoje · 16h30</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="hs-status" data-hs-status aria-live="polite">Vista ativa: Estúdio — mova o ponteiro sobre o mockup para sentir o tilt 3D com paralaxe.</p>
+        </div>
         </div>
       </section>
 
       <!-- ============================================================
            W1-08 · HERO MOTION
            ============================================================ -->
-      <section class="pattern" id="hero-motion" data-category="hero" data-pattern="hero-motion">
-        <p class="pattern__index">W1-08</p>
+      <section class="pattern" id="hero-motion" data-pattern="hero-motion">
+        <p class="pattern__index">08</p>
         <div class="pattern__main">
-          <header class="pattern__head">
-            <div class="pattern__head-top">
-              <h2>Video Hero &amp; Animated Hero</h2>
-              <div class="pattern__actions">
-                <span class="pattern__cat-tag">Hero</span>
-                <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
-              </div>
-            </div>
-            <p>Fundo fluido em <code>&lt;canvas&gt;</code> offline simulando vídeo ambiente com botão obrigatório Pausar/Reproduzir, além de variação de entrada coreografada.</p>
-          </header>
-          <div class="pattern__body">
-            <div class="pattern__stage">
-              <p class="stage__tag">Ao vivo</p>
-              <div class="hm-stage">
-                <div class="variant-tabs" role="tablist" aria-label="Variações de Hero Motion" data-variant-tabs>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="true" tabindex="0" data-variant-target="hm-video">Fundo em movimento</button>
-                  <button type="button" class="variant-tab" role="tab" aria-selected="false" tabindex="-1" data-variant-target="hm-choreo">Entrada coreografada</button>
-                </div>
-
-                <div data-variant-panel="hm-video">
-                  <div class="hm-frame">
-                    <canvas class="hm-canvas" data-hm-canvas width="640" height="320" aria-hidden="true"></canvas>
-                    <div class="hm-scrim" aria-hidden="true"></div>
-                    <div class="hm-top">
-                      <span class="hm-badge">Ambiente fluido offline</span>
-                      <button type="button" class="hm-ctrl" data-hm-toggle aria-pressed="false">Pausar fundo</button>
-                    </div>
-                    <div class="hm-content">
-                      <h3>Movimento atmosférico que respeita quem prefere calma.</h3>
-                      <p>O botão de pausa é sempre acessível por teclado e o loop nasce parado quando <code>prefers-reduced-motion</code> está ativo.</p>
-                      <a class="hm-cta" href="#hero-motion">Conhecer estúdio</a>
-                    </div>
-                  </div>
-                </div>
-
-                <div data-variant-panel="hm-choreo" hidden>
-                  <div class="hm-frame hm-choreo" data-hm-choreo style="background:linear-gradient(135deg,#1d1917,#2c221d)">
-                    <div class="hm-top">
-                      <span class="hm-badge" data-hm-step="1">Coreografia de entrada</span>
-                      <button type="button" class="hm-ctrl" data-hm-replay>Reproduzir entrada</button>
-                    </div>
-                    <div class="hm-content">
-                      <h3 data-hm-step="2">Título, resumo e chamada entram em cadência curta.</h3>
-                      <p data-hm-step="3">Apenas <code>opacity</code> e <code>transform</code> em 420ms escalonados (0 / 110 / 220ms), desligados em movimento reduzido.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="cue" data-hm-status role="status" aria-live="polite">Teste pausar o fundo animado ou reproduzir a entrada coreografada.</p>
-              </div>
-            </div>
-            <aside class="notes">
-              <p class="notes__files">
-                <code>website/styles/w1-hero.css</code>
-                <code>website/scripts/w1-hero.js</code>
-              </p>
-              <h3>Quando</h3>
-              <p>Campanhas de marca e aberturas imersivas que exigem controle de pausa explícito (WCAG 2.2.2) e custo leve de CPU.</p>
-              <h3>Contrato</h3>
-              <dl>
-                <dt>Escopo</dt>
-                <dd><code>[data-pattern="hero-motion"]</code></dd>
-                <dt>Controle</dt>
-                <dd>Botão <code>[data-hm-toggle]</code> com <code>aria-pressed</code></dd>
-                <dt>Reduced motion</dt>
-                <dd>Canvas fica no frame estático inicial; coreografia mostra tudo de imediato</dd>
-              </dl>
-              <details class="contract">
-                <summary>Contrato de reprodução</summary>
-                <div class="contract__body">
-                  <p>Animação <code>requestAnimationFrame</code> em <code>&lt;canvas&gt;</code> 100% offline cancelada via <code>cancelAnimationFrame</code> ao pausar, mais entrada <code>.is-entered</code> em 3 degraus.</p>
-                  <ul>
-                    <li><strong>Escopo:</strong> <code>[data-pattern="hero-motion"]</code></li>
-                    <li><strong>Tokens:</strong> <code>--hm-bg</code>, <code>--hm-ink</code>, <code>--hm-accent</code></li>
-                    <li><strong>Extração:</strong> <code>website/styles/w1-hero.css</code> + <code>website/scripts/w1-hero.js</code></li>
-                  </ul>
-                  <p><a href="../docs/website/hero/hero-motion.md">Abrir contrato completo (hero-motion.md)</a></p>
-                </div>
-              </details>
-              <div class="related-chips" aria-label="Componentes relacionados">
-                <a class="related-chip" href="#hero-editorial">W1-06 · Hero editorial</a>
-                <a class="related-chip" href="navegacao.html#announcement-bar">W1-04 · Announcement bar</a>
-              </div>
-            </aside>
+          <div class="pattern__head">
+            <h2>Hero motion</h2>
+            <p>Aurora fluida e partículas de luz em canvas 60fps com paleta editorial quente, controle Pausar/Reproduzir em vidro fosco, coreografia «Rever entrada» e respeito integral a prefers-reduced-motion. <span style="display:block;margin-top:6px;font-size:0.82rem;opacity:0.8;"><code>website/styles/w1-hero.css</code> · <code>website/scripts/w1-hero.js</code></span></p>
           </div>
+          <div class="pattern__stage hm-stage">
+          <div class="hm-box is-entered" data-hm-box>
+            <canvas class="hm-canvas" data-hm-canvas aria-hidden="true"></canvas>
+            <div class="hm-vignette" aria-hidden="true"></div>
+
+            <div class="hm-topbar">
+              <span class="hm-badge"><i aria-hidden="true"></i>Canvas 60fps · Aurora editorial</span>
+              <div class="hm-controls">
+                <button type="button" class="hm-glass-btn" data-hm-replay>↻ Rever entrada</button>
+                <button type="button" class="hm-glass-btn" data-hm-toggle aria-pressed="false">❚❚ Pausar</button>
+              </div>
+            </div>
+
+            <div class="hm-content">
+              <p class="hm-kicker hm-stagger" style="--st:0">Movimento com propósito</p>
+              <h3 class="hm-title hm-stagger" style="--st:1">Luz sedosa que respira em <em>tempo real.</em></h3>
+              <p class="hm-sub hm-stagger" style="--st:2">Ondas orgânicas desenhadas localmente em canvas 2D, sem vídeo pesado e sem rede externa — com pausa imediata e frame estático elegante para movimento reduzido.</p>
+              <div class="hm-actions hm-stagger" style="--st:3">
+                <a href="#hero-motion" class="hm-cta"><span>Explorar exposição</span><span class="hm-arrow" aria-hidden="true">→</span></a>
+                <a href="#hero-motion" class="hm-secondary">Ficha técnica</a>
+              </div>
+            </div>
+          </div>
+
+          <p class="hm-status" data-hm-status aria-live="polite">Aurora em movimento (60fps). Use «Pausar» ou «Rever entrada» para testar os controles.</p>
+        </div>
         </div>
       </section>
 
       <footer class="colophon">
-        <h2>Navegação da Sprint W1</h2>
-        <p>Volte para <a href="navegacao.html">01 · Navegação (5)</a> ou avance para <a href="banners.html">03 · Banners (2)</a>.</p>
+        <h2>Continue a Sprint W1</h2>
+        <p>Volte para <a href="navegacao.html">01 · Navegação (5 componentes)</a>, avance para <a href="banners.html">03 · Banners (2 componentes)</a> ou abra o <a href="../website/index.html" data-root-href="website/index.html">Mapa de Website</a>.</p>
       </footer>
     </main>
   </div>

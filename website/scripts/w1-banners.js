@@ -1,64 +1,53 @@
 /* ============================================================
-   ATELIER · WEBSITE · W1 — Banners (2 componentes independentes)
-   Cada IIFE respeita estritamente sua cerca [data-pattern="<id>"].
+   W1 · Banners — Scripts independentes (Craft P2)
+   100% file:// offline, sem chamadas de rede, sem módulos ES.
    ============================================================ */
 
-/* --- 09. Banner Promo (Countdown + Cupom copiável 100% file://) --- */
+/* --- 09. Banner Promo (odômetro + micro-squash + visto SVG) --- */
 (function () {
   "use strict";
   var root = document.querySelector('[data-pattern="banner-promo"]');
   if (!root) return;
 
-  var timerEl = root.querySelector("[data-bp-timer]");
-  var pauseBtn = root.querySelector("[data-bp-pause]");
+  var hEl = root.querySelector("[data-bp-h]");
+  var mEl = root.querySelector("[data-bp-m]");
+  var sEl = root.querySelector("[data-bp-s]");
   var couponBtn = root.querySelector("[data-bp-coupon]");
   var couponLabel = root.querySelector("[data-bp-coupon-label]");
   var status = root.querySelector("[data-bp-status]");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  var remaining = 3 * 3600 + 42 * 60 + 18;
-  var paused = reduce.matches;
-  var intervalId = null;
+  var remaining = 4 * 3600 + 28 * 60 + 45;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function pad(n) {
     return n < 10 ? "0" + n : String(n);
   }
 
-  function renderTime() {
-    if (!timerEl) return;
+  function setDigit(el, value) {
+    if (!el) return;
+    if (el.textContent !== value) {
+      el.textContent = value;
+      if (!reduced) {
+        el.classList.remove("is-tick");
+        void el.offsetWidth;
+        el.classList.add("is-tick");
+      }
+    }
+  }
+
+  function tick() {
+    if (remaining <= 0) remaining = 4 * 3600 + 28 * 60 + 45;
     var h = Math.floor(remaining / 3600);
     var m = Math.floor((remaining % 3600) / 60);
     var s = remaining % 60;
-    timerEl.textContent = pad(h) + ":" + pad(m) + ":" + pad(s);
+    setDigit(hEl, pad(h));
+    setDigit(mEl, pad(m));
+    setDigit(sEl, pad(s));
+    remaining -= 1;
   }
 
-  function syncPause() {
-    if (!pauseBtn) return;
-    pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
-    pauseBtn.textContent = paused ? "Retomar contador" : "Pausar contador";
-  }
-
-  function startTimer() {
-    if (intervalId) clearInterval(intervalId);
-    if (paused) return;
-    intervalId = setInterval(function () {
-      remaining = remaining > 0 ? remaining - 1 : 3 * 3600;
-      renderTime();
-    }, 1000);
-  }
-
-  if (pauseBtn) {
-    pauseBtn.addEventListener("click", function () {
-      paused = !paused;
-      syncPause();
-      startTimer();
-      if (status) status.textContent = paused ? "Contador regressivo pausado." : "Contador regressivo em andamento.";
-    });
-  }
-
-  renderTime();
-  syncPause();
-  startTimer();
+  tick();
+  setInterval(tick, 1000);
 
   function copyFallback(text) {
     try {
@@ -78,18 +67,19 @@
   if (couponBtn) {
     couponBtn.addEventListener("click", function () {
       var code = couponBtn.getAttribute("data-bp-coupon") || "ATELIER20";
-      var done = function () {
-        couponBtn.classList.add("is-copied");
-        if (couponLabel) couponLabel.textContent = "Copiado: " + code;
-        if (status) status.textContent = "Cupom " + code + " copiado para a área de transferência.";
-        if (copyReset) clearTimeout(copyReset);
-        copyReset = setTimeout(function () {
-          couponBtn.classList.remove("is-copied");
-          if (couponLabel) couponLabel.textContent = "Copiar cupom: " + code;
-        }, 2200);
-      };
+      couponBtn.classList.remove("is-squashing");
+      void couponBtn.offsetWidth;
+      couponBtn.classList.add("is-squashing");
+      couponBtn.classList.add("is-copied");
+      if (couponLabel) couponLabel.textContent = "Copiado! " + code;
+      if (status) status.textContent = "Cupom " + code + " copiado com visto animado.";
 
-      done();
+      if (copyReset) clearTimeout(copyReset);
+      copyReset = setTimeout(function () {
+        couponBtn.classList.remove("is-copied", "is-squashing");
+        if (couponLabel) couponLabel.textContent = "Copiar cupom: " + code;
+      }, 2400);
+
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(code).catch(function () {
           copyFallback(code);
@@ -108,13 +98,26 @@
   });
 })();
 
-/* --- 10. Banner CTA --- */
+/* --- 10. Banner CTA (luz radial acompanhando o ponteiro) --- */
 (function () {
   "use strict";
   var root = document.querySelector('[data-pattern="banner-cta"]');
   if (!root) return;
 
+  var glowBanner = root.querySelector("[data-bc-glow]");
   var status = root.querySelector("[data-bc-status]");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (glowBanner && !reduced) {
+    glowBanner.addEventListener("pointermove", function (event) {
+      var rect = glowBanner.getBoundingClientRect();
+      var mx = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+      var my = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+      glowBanner.style.setProperty("--mx", mx.toFixed(1) + "%");
+      glowBanner.style.setProperty("--my", my.toFixed(1) + "%");
+    });
+  }
+
   Array.prototype.slice.call(root.querySelectorAll(".bc-stage a")).forEach(function (a) {
     a.addEventListener("click", function (event) {
       event.preventDefault();

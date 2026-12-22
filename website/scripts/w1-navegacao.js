@@ -1,6 +1,6 @@
 /* ============================================================
-   ATELIER · WEBSITE · W1 — Navegação (5 componentes independentes)
-   Cada IIFE respeita estritamente sua cerca [data-pattern="<id>"].
+   W1 · Navegação — Scripts independentes (Craft P2)
+   100% file:// offline, sem chamadas de rede, sem módulos ES.
    ============================================================ */
 
 /* --- 01. Site Header --- */
@@ -9,63 +9,100 @@
   var root = document.querySelector('[data-pattern="site-header"]');
   if (!root) return;
 
+  var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-sh-variant]"));
+  var panels = Array.prototype.slice.call(root.querySelectorAll("[data-sh-panel]"));
   var status = root.querySelector("[data-sh-status]");
-  function announce(msg) {
-    if (status) status.textContent = msg;
+
+  var variantNotes = {
+    default: "Variação ativa: Padrão — links com sublinhado elástico e CTA tátil.",
+    sticky: "Variação ativa: Sticky — role a prévia para ver vidro fosco, retração e progresso de leitura.",
+    transparent: "Variação ativa: Transparente — flutua sobre cena arquitetônica e ganha vidro fosco ao rolar.",
+    mobile: "Variação ativa: Mobile — toque no ícone de menu para ver o drawer elástico com stagger."
+  };
+
+  function setVariant(name) {
+    tabs.forEach(function (tab) {
+      var active = tab.getAttribute("data-sh-variant") === name;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    panels.forEach(function (panel) {
+      var active = panel.getAttribute("data-sh-panel") === name;
+      panel.hidden = !active;
+      panel.classList.toggle("is-active", active);
+    });
+    if (status) status.textContent = variantNotes[name] || "";
   }
 
-  /* Sticky scroll */
-  var stickyBox = root.querySelector("[data-sh-scroll-sticky]");
-  var stickyBar = root.querySelector("[data-sh-bar-sticky]");
-  if (stickyBox && stickyBar) {
-    stickyBox.addEventListener("scroll", function () {
-      var scrolled = stickyBox.scrollTop > 24;
-      stickyBar.classList.toggle("is-scrolled", scrolled);
-      announce(scrolled ? "Header sticky compacto com sombra." : "Header sticky no topo em altura padrão.");
-    }, { passive: true });
-  }
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      setVariant(tab.getAttribute("data-sh-variant") || "default");
+    });
+  });
 
-  /* Transparente -> sólido no scroll */
-  var overBox = root.querySelector("[data-sh-scroll-over]");
-  var overBar = root.querySelector("[data-sh-bar-over]");
-  if (overBox && overBar) {
-    overBox.addEventListener("scroll", function () {
-      var solid = overBox.scrollTop > 36;
-      overBar.classList.toggle("is-solid", solid);
-      announce(solid ? "Header sobre imagem ficou sólido para manter contraste." : "Header transparente sobre a imagem de abertura.");
-    }, { passive: true });
-  }
+  ["sticky", "transparent"].forEach(function (kind) {
+    var scroller = root.querySelector('[data-sh-scroller="' + kind + '"]');
+    var bar = root.querySelector('[data-sh-bar="' + kind + '"]');
+    var progress = root.querySelector('[data-sh-progress="' + kind + '"]');
+    var simBtn = root.querySelector('[data-sh-scroll-toggle="' + kind + '"]');
+    if (!scroller || !bar) return;
 
-  /* Menu mobile expansível */
+    function updateScroll() {
+      var top = scroller.scrollTop;
+      var max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+      bar.classList.toggle("is-scrolled", top > 28);
+      if (progress) {
+        progress.style.transform = "scaleX(" + Math.min(1, top / max).toFixed(3) + ")";
+      }
+      if (simBtn) {
+        simBtn.textContent = top > 28 ? "Voltar ao topo" : "Simular rolagem";
+      }
+    }
+
+    scroller.addEventListener("scroll", updateScroll, { passive: true });
+    if (simBtn) {
+      simBtn.addEventListener("click", function () {
+        var target = scroller.scrollTop > 28 ? 0 : 210;
+        scroller.scrollTo({ top: target, behavior: "smooth" });
+      });
+    }
+    updateScroll();
+  });
+
   var burger = root.querySelector("[data-sh-burger]");
   var drawer = root.querySelector("[data-sh-drawer]");
   if (burger && drawer) {
+    var drawerLinks = Array.prototype.slice.call(drawer.querySelectorAll("a"));
     function setDrawer(open) {
+      burger.classList.toggle("is-open", open);
       burger.setAttribute("aria-expanded", open ? "true" : "false");
-      drawer.hidden = !open;
-      announce(open ? "Menu mobile expandido." : "Menu mobile recolhido.");
-      if (open) {
-        var first = drawer.querySelector("a");
-        if (first) first.focus();
+      burger.setAttribute("aria-label", open ? "Fechar menu mobile" : "Abrir menu mobile");
+      drawer.classList.toggle("is-open", open);
+      drawer.setAttribute("aria-hidden", open ? "false" : "true");
+      drawerLinks.forEach(function (a) {
+        a.setAttribute("tabindex", open ? "0" : "-1");
+      });
+      if (status) {
+        status.textContent = open
+          ? "Drawer mobile aberto com entrada elástica e stagger nos itens."
+          : "Drawer mobile recolhido.";
       }
     }
     burger.addEventListener("click", function () {
-      var isOpen = burger.getAttribute("aria-expanded") === "true";
-      setDrawer(!isOpen);
-    });
-    root.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && burger.getAttribute("aria-expanded") === "true") {
-        setDrawer(false);
-        burger.focus();
-      }
+      setDrawer(!drawer.classList.contains("is-open"));
     });
   }
 
-  /* Previne navegação real nos links de demonstração */
-  Array.prototype.slice.call(root.querySelectorAll(".sh-frame a")).forEach(function (a) {
+  Array.prototype.slice.call(root.querySelectorAll("a")).forEach(function (a) {
     a.addEventListener("click", function (event) {
       event.preventDefault();
-      announce("Destino simulado: " + (a.textContent || "").trim() + ".");
+      var nav = a.closest(".sh-nav");
+      if (nav) {
+        Array.prototype.slice.call(nav.querySelectorAll(".sh-link")).forEach(function (l) {
+          l.classList.toggle("is-current", l === a);
+        });
+      }
+      if (status) status.textContent = "Ação selecionada: " + (a.textContent || "").trim() + ".";
     });
   });
 })();
@@ -76,198 +113,276 @@
   var root = document.querySelector('[data-pattern="mega-menu"]');
   if (!root) return;
 
-  var status = root.querySelector("[data-mm-status]");
-  function announce(msg) {
-    if (status) status.textContent = msg;
-  }
-
+  var shell = root.querySelector("[data-mm-shell]");
+  var panel = root.querySelector("[data-mm-panel]");
   var triggers = Array.prototype.slice.call(root.querySelectorAll("[data-mm-trigger]"));
-  var panels = Array.prototype.slice.call(root.querySelectorAll("[data-mm-panel]"));
-  var placeholders = Array.prototype.slice.call(root.querySelectorAll("[data-mm-placeholder]"));
+  var col1Title = root.querySelector("[data-mm-col1-title]");
+  var col2Title = root.querySelector("[data-mm-col2-title]");
+  var col1 = root.querySelector("[data-mm-col1]");
+  var col2 = root.querySelector("[data-mm-col2]");
+  var art = root.querySelector("[data-mm-art]");
+  var tag = root.querySelector("[data-mm-tag]");
+  var ftitle = root.querySelector("[data-mm-ftitle]");
+  var fdesc = root.querySelector("[data-mm-fdesc]");
+  var flink = root.querySelector("[data-mm-flink]");
+  var status = root.querySelector("[data-mm-status]");
 
-  function closeAll(restoreTrigger) {
+  var icons = {
+    vase: '<svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M7 3h6l-1 4c2 1.8 3 4 2.5 7-.4 2-1.8 3-4.5 3s-4.1-1-4.5-3C5 11 6 8.8 8 7L7 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    lamp: '<svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M6 10l2-6h4l2 6H6zM10 10v6M7 16h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    book: '<svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H16v14H6.5A2.5 2.5 0 0 0 4 18V4.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    spark: '<svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M10 2.5l1.8 5.2L17 9.5l-5.2 1.8L10 16.5l-1.8-5.2L3 9.5l5.2-1.8L10 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    grid: '<svg viewBox="0 0 20 20" width="16" height="16" fill="none"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>'
+  };
+
+  var data = {
+    colecoes: {
+      c1Title: "Séries de mesa",
+      c1: [
+        { ico: "vase", title: "Cerâmica Mineral", desc: "Argila terracota e esmalte acetinado em pequenas fornadas." },
+        { ico: "lamp", title: "Luminárias de Linho", desc: "Luz quente filtrada em tramas naturais tecidas à mão." },
+        { ico: "spark", title: "Edições Numeradas", desc: "Peças assinadas em tiragem máxima de 40 unidades." }
+      ],
+      c2Title: "Por ambiente",
+      c2: [
+        { ico: "grid", title: "Sala de jantar", desc: "Tigelas, jarras e travessas para mesas longas." },
+        { ico: "book", title: "Estúdio & leitura", desc: "Bandejas, apoios de livro e abajures de bancada." }
+      ],
+      feature: {
+        tag: "Série Outono · 2026",
+        title: "Caderno de Luz & Barro",
+        desc: "Fotografias em luz natural das 18 peças criadas nesta temporada.",
+        cta: "Explorar série",
+        svg: '<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="mmG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#29211d"/><stop offset="55%" stop-color="#6e3626"/><stop offset="100%" stop-color="#c9724e"/></linearGradient></defs><rect width="320" height="140" fill="url(#mmG1)"/><circle cx="240" cy="48" r="34" fill="#ffe0bc" opacity="0.82"/><path d="M0 112 Q95 72 195 96 T320 82 L320 140 L0 140 Z" fill="#1c1714" opacity="0.68"/><path d="M56 140 L56 76 A36 36 0 0 1 128 76 L128 140 Z" fill="#f3eee6" opacity="0.16"/></svg>'
+      }
+    },
+    oficina: {
+      c1Title: "Processos vivos",
+      c1: [
+        { ico: "spark", title: "Forno a gás 1280°C", desc: "Curvas longas de redução que revelam manchas orgânicas." },
+        { ico: "grid", title: "Biblioteca de esmaltes", desc: "Mais de 90 receitas minerais testadas com cinza de madeira." },
+        { ico: "vase", title: "Torno & modelagem", desc: "Espessuras equilibradas para uso diário sem perder leveza." }
+      ],
+      c2Title: "Visitas & cursos",
+      c2: [
+        { ico: "book", title: "Visitas guiadas", desc: "Sextas e sábados com café passado na bancada do ateliê." },
+        { ico: "lamp", title: "Projetos sob medida", desc: "Encomendas para restaurantes, hotéis e arquitetos." }
+      ],
+      feature: {
+        tag: "Ateliê Aberto",
+        title: "Um sábado dentro do forno",
+        desc: "Acompanhe a abertura da fornada e leve uma amostra de argila.",
+        cta: "Reservar vaga",
+        svg: '<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="mmG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#173832"/><stop offset="60%" stop-color="#28594f"/><stop offset="100%" stop-color="#87b2a3"/></linearGradient></defs><rect width="320" height="140" fill="url(#mmG2)"/><circle cx="88" cy="52" r="28" fill="#f5e6cf" opacity="0.72"/><rect x="150" y="28" width="128" height="84" rx="14" fill="#102521" opacity="0.45"/><path d="M170 92 Q214 48 258 92" stroke="#f5e6cf" stroke-width="2" fill="none" opacity="0.65"/></svg>'
+      }
+    },
+    revista: {
+      c1Title: "Ensaios recentes",
+      c1: [
+        { ico: "book", title: "Proporção & silêncio", desc: "Como espaços vazios amplificam a leitura em tela e papel." },
+        { ico: "spark", title: "Matéria que envelhece bem", desc: "Linho cru, cobre sem verniz e cerâmica de uso cotidiano." },
+        { ico: "lamp", title: "Luz quente às 17h", desc: "Estudo fotográfico da incidência solar nos pátios mineiros." }
+      ],
+      c2Title: "Arquivo",
+      c2: [
+        { ico: "grid", title: "Todas as 14 edições", desc: "Índice completo em formato digital e caderno impresso." },
+        { ico: "vase", title: "Entrevistas", desc: "Conversas longas com ceramistas, tipógrafos e marceneiros." }
+      ],
+      feature: {
+        tag: "Edição 14 · Impressa",
+        title: "Caderno de Tipografia Tátil",
+        desc: "96 páginas em papel algodão 120g com costura aparente.",
+        cta: "Folhear edição",
+        svg: '<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="mmG3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2c2420"/><stop offset="55%" stop-color="#4e3d35"/><stop offset="100%" stop-color="#a86a4c"/></linearGradient></defs><rect width="320" height="140" fill="url(#mmG3)"/><rect x="34" y="22" width="110" height="96" rx="8" fill="#f3eee6" opacity="0.9"/><rect x="150" y="22" width="110" height="96" rx="8" fill="#e6ded2" opacity="0.82"/><line x1="52" y1="48" x2="124" y2="48" stroke="#c24b32" stroke-width="3"/><line x1="52" y1="64" x2="112" y2="64" stroke="#1c1714" stroke-width="2" opacity="0.4"/><circle cx="205" cy="70" r="24" fill="#c24b32" opacity="0.72"/></svg>'
+      }
+    }
+  };
+
+  var currentKey = null;
+  var swapTimer = null;
+
+  function renderItems(container, list) {
+    container.innerHTML = list.map(function (item) {
+      return (
+        '<a href="#mega-menu" class="mm-item">' +
+          '<span class="mm-item-ico" aria-hidden="true">' + (icons[item.ico] || icons.spark) + '</span>' +
+          '<span class="mm-item-copy">' +
+            '<span class="mm-item-top"><strong>' + item.title + '</strong><span class="mm-item-arrow" aria-hidden="true">→</span></span>' +
+            '<small>' + item.desc + '</small>' +
+          '</span>' +
+        '</a>'
+      );
+    }).join("");
+  }
+
+  function populate(key) {
+    var d = data[key];
+    if (!d) return;
+    col1Title.textContent = d.c1Title;
+    col2Title.textContent = d.c2Title;
+    renderItems(col1, d.c1);
+    renderItems(col2, d.c2);
+    art.innerHTML = d.feature.svg;
+    tag.textContent = d.feature.tag;
+    ftitle.textContent = d.feature.title;
+    fdesc.textContent = d.feature.desc;
+    flink.querySelector("span").textContent = d.feature.cta;
+  }
+
+  function setOriginFromTrigger(btn) {
+    if (!shell || !btn) return;
+    var sRect = shell.getBoundingClientRect();
+    var bRect = btn.getBoundingClientRect();
+    var pct = ((bRect.left + bRect.width / 2 - sRect.left) / Math.max(1, sRect.width)) * 100;
+    root.style.setProperty("--mm-origin-x", Math.max(12, Math.min(88, pct)).toFixed(1) + "%");
+  }
+
+  function openMenu(key, btn) {
+    var wasOpen = panel.classList.contains("is-open");
+    setOriginFromTrigger(btn);
     triggers.forEach(function (t) {
-      t.setAttribute("aria-expanded", "false");
+      var active = t.getAttribute("data-mm-trigger") === key;
+      t.setAttribute("aria-expanded", active ? "true" : "false");
     });
-    panels.forEach(function (p) {
-      p.hidden = true;
-    });
-    placeholders.forEach(function (ph) {
-      ph.hidden = false;
-    });
-    if (restoreTrigger) restoreTrigger.focus();
+
+    if (wasOpen && currentKey !== key) {
+      panel.classList.add("is-swapping");
+      if (swapTimer) clearTimeout(swapTimer);
+      swapTimer = setTimeout(function () {
+        populate(key);
+        panel.classList.remove("is-swapping");
+      }, 110);
+    } else {
+      populate(key);
+      panel.classList.add("is-open");
+      panel.setAttribute("aria-hidden", "false");
+    }
+
+    currentKey = key;
+    if (status) status.textContent = "Mega menu aberto em: " + (btn.textContent || "").trim() + ".";
   }
 
-  function openFor(trigger, focusFirstItem) {
-    var targetId = trigger.getAttribute("aria-controls");
-    var wasOpen = trigger.getAttribute("aria-expanded") === "true";
-    closeAll(null);
-    if (wasOpen) {
-      announce("Painel fechado.");
-      return;
-    }
-    var panel = root.querySelector("#" + targetId);
-    if (!panel) return;
-    trigger.setAttribute("aria-expanded", "true");
-    panel.hidden = false;
-    var shell = panel.closest(".mm-shell");
-    var ph = shell ? shell.querySelector("[data-mm-placeholder]") : null;
-    if (ph) ph.hidden = true;
-    announce("Painel aberto: " + (trigger.textContent || "").trim() + ".");
-    if (focusFirstItem) {
-      var firstLink = panel.querySelector("a");
-      if (firstLink) firstLink.focus();
-    }
+  function closeMenu() {
+    currentKey = null;
+    triggers.forEach(function (t) { t.setAttribute("aria-expanded", "false"); });
+    panel.classList.remove("is-open", "is-swapping");
+    panel.setAttribute("aria-hidden", "true");
+    if (status) status.textContent = "Mega menu recolhido.";
   }
 
-  triggers.forEach(function (trigger) {
-    trigger.addEventListener("click", function () {
-      openFor(trigger, false);
+  triggers.forEach(function (btn, idx) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-mm-trigger");
+      if (currentKey === key) {
+        closeMenu();
+      } else {
+        openMenu(key, btn);
+      }
     });
-    trigger.addEventListener("keydown", function (event) {
-      var group = trigger.closest(".mm-triggers");
-      var siblings = group ? Array.prototype.slice.call(group.querySelectorAll("[data-mm-trigger]")) : triggers;
-      var idx = siblings.indexOf(trigger);
-      if (event.key === "ArrowDown") {
+    btn.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") {
         event.preventDefault();
-        if (trigger.getAttribute("aria-expanded") !== "true") openFor(trigger, true);
-        else {
-          var p = root.querySelector("#" + trigger.getAttribute("aria-controls"));
-          var first = p ? p.querySelector("a") : null;
-          if (first) first.focus();
-        }
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        siblings[(idx + 1) % siblings.length].focus();
+        var next = triggers[(idx + 1) % triggers.length];
+        next.focus();
+        if (currentKey) openMenu(next.getAttribute("data-mm-trigger"), next);
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
-        siblings[(idx - 1 + siblings.length) % siblings.length].focus();
+        var prev = triggers[(idx - 1 + triggers.length) % triggers.length];
+        prev.focus();
+        if (currentKey) openMenu(prev.getAttribute("data-mm-trigger"), prev);
       } else if (event.key === "Escape") {
-        closeAll(trigger);
+        closeMenu();
       }
     });
   });
 
-  panels.forEach(function (panel) {
-    panel.addEventListener("keydown", function (event) {
-      var items = Array.prototype.slice.call(panel.querySelectorAll("a"));
-      var idx = items.indexOf(document.activeElement);
-      if (event.key === "Escape") {
-        event.preventDefault();
-        var opener = root.querySelector('[data-mm-trigger][aria-controls="' + panel.id + '"]');
-        closeAll(opener);
-        announce("Painel fechado com Escape.");
-      } else if (event.key === "ArrowDown" && items.length) {
-        event.preventDefault();
-        items[(idx + 1) % items.length].focus();
-      } else if (event.key === "ArrowUp" && items.length) {
-        event.preventDefault();
-        items[(idx - 1 + items.length) % items.length].focus();
-      }
-    });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && currentKey) closeMenu();
   });
 
-  document.addEventListener("click", function (event) {
-    if (!root.contains(event.target)) closeAll(null);
-  });
-
-  Array.prototype.slice.call(root.querySelectorAll(".mm-shell a")).forEach(function (a) {
-    a.addEventListener("click", function (event) {
+  root.addEventListener("click", function (event) {
+    var link = event.target.closest("a");
+    if (link) {
       event.preventDefault();
-      var title = a.querySelector("strong") ? a.querySelector("strong").textContent : a.textContent;
-      announce("Item selecionado: " + (title || "").trim() + ".");
-      closeAll(null);
-    });
+      if (status) status.textContent = "Item selecionado no mega menu: " + (link.textContent || "").trim().replace(/→/g, "").trim() + ".";
+    }
   });
 })();
 
-/* --- 03. Floating Navigation --- */
+/* --- 03. Floating Nav (glide elástico real) --- */
 (function () {
   "use strict";
   var root = document.querySelector('[data-pattern="floating-nav"]');
   if (!root) return;
 
-  var bar = root.querySelector("[data-fn-bar]");
+  var scrollBox = root.querySelector("[data-fn-scroll]");
+  var pill = root.querySelector("[data-fn-pill]");
   var indicator = root.querySelector("[data-fn-indicator]");
-  var buttons = Array.prototype.slice.call(root.querySelectorAll("[data-fn-item]"));
-  var titleEl = root.querySelector("[data-fn-title]");
-  var descEl = root.querySelector("[data-fn-desc]");
-  var viewport = root.querySelector("[data-fn-viewport]");
-  var posBtn = root.querySelector("[data-fn-pos]");
+  var items = Array.prototype.slice.call(root.querySelectorAll("[data-fn-target]"));
+  var sections = Array.prototype.slice.call(root.querySelectorAll("[data-fn-section]"));
   var status = root.querySelector("[data-fn-status]");
 
-  if (!bar || !indicator || !buttons.length) return;
+  var activeId = "manifesto";
 
-  var sections = {
-    visao: {
-      title: "Visão geral do produto",
-      desc: "A pílula flutuante acompanha a leitura sem ocupar a largura inteira da tela."
-    },
-    recursos: {
-      title: "Recursos principais",
-      desc: "O indicador mede o botão ativo com offsetLeft e offsetWidth e desliza por transform."
-    },
-    casos: {
-      title: "Casos de uso",
-      desc: "Funciona no topo em desktop ou ancorada na base para alcance de polegar no celular."
-    },
-    precos: {
-      title: "Planos e transparência",
-      desc: "Troca instantânea quando prefers-reduced-motion está ativo, sem perder o contraste."
-    }
-  };
-
-  function placeIndicator(btn) {
+  function positionIndicator(btn) {
+    if (!indicator || !btn) return;
     indicator.style.width = btn.offsetWidth + "px";
     indicator.style.transform = "translateX(" + btn.offsetLeft + "px)";
   }
 
-  function select(btn, announceChange) {
-    var key = btn.getAttribute("data-fn-item");
-    buttons.forEach(function (b) {
-      b.setAttribute("aria-current", b === btn ? "true" : "false");
+  function setActive(id, shouldScroll) {
+    activeId = id;
+    var activeBtn = null;
+    items.forEach(function (btn) {
+      var on = btn.getAttribute("data-fn-target") === id;
+      btn.classList.toggle("is-active", on);
+      if (on) {
+        btn.setAttribute("aria-current", "true");
+        activeBtn = btn;
+      } else {
+        btn.removeAttribute("aria-current");
+      }
     });
-    placeIndicator(btn);
-    if (sections[key]) {
-      if (titleEl) titleEl.textContent = sections[key].title;
-      if (descEl) descEl.textContent = sections[key].desc;
-    }
-    if (announceChange && status) {
-      status.textContent = "Seção ativa: " + (btn.textContent || "").trim() + ".";
+    sections.forEach(function (sec) {
+      var on = sec.getAttribute("data-fn-section") === id;
+      sec.classList.toggle("is-active", on);
+      if (on && shouldScroll && scrollBox) {
+        scrollBox.scrollTo({ top: sec.offsetTop - 22, behavior: "smooth" });
+      }
+    });
+    if (activeBtn) positionIndicator(activeBtn);
+    if (status && activeBtn) {
+      status.textContent = "Seção ativa: " + activeBtn.textContent.trim() + " — indicador alinhado com mola.";
     }
   }
 
-  buttons.forEach(function (btn, idx) {
-    btn.addEventListener("click", function () { select(btn, true); });
-    btn.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        var next = buttons[(idx + 1) % buttons.length];
-        next.focus();
-        select(next, true);
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        var prev = buttons[(idx - 1 + buttons.length) % buttons.length];
-        prev.focus();
-        select(prev, true);
-      }
+  items.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setActive(btn.getAttribute("data-fn-target") || "manifesto", true);
     });
   });
 
-  if (posBtn && viewport) {
-    posBtn.addEventListener("click", function () {
-      var bottom = viewport.classList.toggle("is-bottom");
-      posBtn.setAttribute("aria-pressed", bottom ? "true" : "false");
-      posBtn.textContent = bottom ? "Posição: Base" : "Posição: Topo";
-      if (status) status.textContent = bottom ? "Barra ancorada na base do viewport simulado." : "Barra ancorada no topo do viewport simulado.";
-    });
+  if (scrollBox) {
+    scrollBox.addEventListener("scroll", function () {
+      var pos = scrollBox.scrollTop + 90;
+      var found = sections[0];
+      sections.forEach(function (sec) {
+        if (sec.offsetTop <= pos) found = sec;
+      });
+      if (found) {
+        var id = found.getAttribute("data-fn-section");
+        if (id && id !== activeId) setActive(id, false);
+      }
+    }, { passive: true });
   }
 
-  var initial = buttons[0];
-  requestAnimationFrame(function () { placeIndicator(initial); });
   window.addEventListener("resize", function () {
-    var current = root.querySelector('[data-fn-item][aria-current="true"]') || buttons[0];
-    placeIndicator(current);
+    var current = root.querySelector(".fn-item.is-active");
+    if (current) positionIndicator(current);
+  });
+
+  requestAnimationFrame(function () {
+    setActive("manifesto", false);
   });
 })();
 
@@ -277,133 +392,168 @@
   var root = document.querySelector('[data-pattern="announcement-bar"]');
   if (!root) return;
 
-  var status = root.querySelector("[data-ab-status]");
-  function announce(msg) {
-    if (status) status.textContent = msg;
-  }
-
-  /* Dispensável: fechar + reabrir */
-  var dismissBar = root.querySelector("[data-ab-dismissible]");
-  var closeBtn = root.querySelector("[data-ab-close]");
+  var collapse = root.querySelector("[data-ab-collapse]");
+  var reopenRow = root.querySelector("[data-ab-reopen-row]");
   var reopenBtn = root.querySelector("[data-ab-reopen]");
-  if (dismissBar && closeBtn && reopenBtn) {
-    closeBtn.addEventListener("click", function () {
-      dismissBar.hidden = true;
-      reopenBtn.hidden = false;
-      reopenBtn.focus();
-      announce("Faixa de aviso dispensada.");
-    });
-    reopenBtn.addEventListener("click", function () {
-      dismissBar.hidden = false;
-      reopenBtn.hidden = true;
-      closeBtn.focus();
-      announce("Faixa de aviso reaberta.");
-    });
-  }
-
-  /* Ticker / alternância de recados com pausa e reduced-motion */
-  var tickerText = root.querySelector("[data-ab-ticker-text]");
+  var closeBtn = root.querySelector("[data-ab-close]");
   var prevBtn = root.querySelector("[data-ab-prev]");
   var nextBtn = root.querySelector("[data-ab-next]");
   var pauseBtn = root.querySelector("[data-ab-pause]");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var badge = root.querySelector("[data-ab-badge]");
+  var msg = root.querySelector("[data-ab-msg]");
+  var link = root.querySelector("[data-ab-link]");
+  var status = root.querySelector("[data-ab-status]");
 
   var messages = [
-    "Entrega expressa ativa para pedidos confirmados até 17h.",
-    "Nova coleção editorial 2026 disponível no catálogo offline.",
-    "Suporte técnico estendido de segunda a sábado sem custo extra."
+    { badge: "Novo", text: "Coleção Outono 2026 aberta para encomendas com envio em 48h.", cta: "Ver coleção" },
+    { badge: "Visita", text: "Ateliê aberto neste sábado das 10h às 16h — café e fornada recém-aberta.", cta: "Agendar horário" },
+    { badge: "Frete", text: "Embalagem reforçada e frete cortesia em pedidos acima de R$ 380.", cta: "Ver condições" }
   ];
-  var index = 0;
-  var paused = reduce.matches;
-  var timer = null;
 
-  function renderTicker() {
-    if (tickerText) tickerText.textContent = messages[index];
-    if (pauseBtn) {
-      pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
-      pauseBtn.textContent = paused ? "Retomar" : "Pausar";
+  var idx = 0;
+  var paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timer = null;
+  var swapTimeout = null;
+
+  function renderSlide(nextIdx) {
+    idx = (nextIdx + messages.length) % messages.length;
+    var item = messages[idx];
+    if (msg) {
+      msg.classList.remove("is-entering");
+      msg.classList.add("is-leaving");
+      if (swapTimeout) clearTimeout(swapTimeout);
+      swapTimeout = setTimeout(function () {
+        if (badge) badge.textContent = item.badge;
+        msg.textContent = item.text;
+        if (link) link.querySelector("span").textContent = item.cta;
+        msg.classList.remove("is-leaving");
+        void msg.offsetWidth;
+        msg.classList.add("is-entering");
+      }, 170);
     }
+    if (status) status.textContent = "Recado " + (idx + 1) + " de " + messages.length + ": " + item.text;
   }
 
   function startTimer() {
-    if (timer) clearInterval(timer);
+    stopTimer();
     if (paused) return;
     timer = setInterval(function () {
-      index = (index + 1) % messages.length;
-      renderTicker();
-    }, 3800);
+      if (!collapse.classList.contains("is-closed")) renderSlide(idx + 1);
+    }, 4800);
   }
 
-  if (prevBtn) {
-    prevBtn.addEventListener("click", function () {
-      index = (index - 1 + messages.length) % messages.length;
-      renderTicker();
-      announce("Recado anterior exibido.");
-    });
+  function stopTimer() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
   }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", function () {
-      index = (index + 1) % messages.length;
-      renderTicker();
-      announce("Próximo recado exibido.");
-    });
-  }
+
+  if (prevBtn) prevBtn.addEventListener("click", function () { renderSlide(idx - 1); startTimer(); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { renderSlide(idx + 1); startTimer(); });
+
   if (pauseBtn) {
+    pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+    pauseBtn.textContent = paused ? "▶" : "❚❚";
     pauseBtn.addEventListener("click", function () {
       paused = !paused;
-      renderTicker();
-      startTimer();
-      announce(paused ? "Alternância de recados pausada." : "Alternância de recados retomada.");
+      pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      pauseBtn.setAttribute("aria-label", paused ? "Retomar rotação" : "Pausar rotação");
+      pauseBtn.textContent = paused ? "▶" : "❚❚";
+      if (paused) stopTimer(); else startTimer();
+      if (status) status.textContent = paused ? "Rotação automática pausada." : "Rotação automática retomada.";
     });
   }
 
-  renderTicker();
-  startTimer();
-
-  Array.prototype.slice.call(root.querySelectorAll(".ab-link")).forEach(function (a) {
-    a.addEventListener("click", function (event) {
-      event.preventDefault();
-      announce("CTA do anúncio acionado: " + (a.textContent || "").trim() + ".");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function () {
+      collapse.classList.add("is-closed");
+      if (reopenRow) reopenRow.classList.add("is-visible");
+      if (status) status.textContent = "Faixa fechada com colapso suave de altura.";
     });
-  });
+  }
+
+  if (reopenBtn) {
+    reopenBtn.addEventListener("click", function () {
+      collapse.classList.remove("is-closed");
+      if (reopenRow) reopenRow.classList.remove("is-visible");
+      if (status) status.textContent = "Faixa reaberta com transição suave.";
+    });
+  }
+
+  if (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (status) status.textContent = "CTA da faixa acionado: " + link.textContent.trim() + ".";
+    });
+  }
+
+  startTimer();
 })();
 
-/* --- 05. Site Footer --- */
+/* --- 05. Site Footer (newsletter com visto SVG desenhado) --- */
 (function () {
   "use strict";
   var root = document.querySelector('[data-pattern="site-footer"]');
   if (!root) return;
 
   var form = root.querySelector("[data-sf-form]");
-  var input = root.querySelector("[data-sf-email]");
-  var feedback = root.querySelector("[data-sf-feedback]");
+  var input = root.querySelector("[data-sf-input]");
+  var confirmBox = root.querySelector("[data-sf-confirm]");
+  var confirmEmail = root.querySelector("[data-sf-confirm-email]");
+  var resetBtn = root.querySelector("[data-sf-reset]");
+  var msg = root.querySelector("[data-sf-msg]");
+  var status = root.querySelector("[data-sf-status]");
 
-  if (form && input && feedback) {
+  if (form && input && confirmBox) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var value = (input.value || "").trim();
-      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-      feedback.classList.remove("is-ok", "is-err");
-      if (!ok) {
-        feedback.classList.add("is-err");
-        feedback.textContent = "Informe um e-mail válido (ex.: nome@dominio.com).";
+      var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if (!valid) {
+        form.classList.remove("is-shake");
+        void form.offsetWidth;
+        form.classList.add("is-shake");
+        if (msg) {
+          msg.textContent = "Informe um e-mail válido (ex.: nome@estudio.com.br).";
+          msg.classList.add("is-error");
+        }
         input.focus();
         return;
       }
-      feedback.classList.add("is-ok");
-      feedback.textContent = "Inscrição confirmada para " + value + " (simulação offline).";
-      input.value = "";
+
+      if (msg) {
+        msg.textContent = "Carta mensal confirmada. Você pode cancelar quando quiser.";
+        msg.classList.remove("is-error");
+      }
+      if (confirmEmail) confirmEmail.textContent = "Confirmado para " + value + ".";
+      form.hidden = true;
+      confirmBox.hidden = false;
+      confirmBox.classList.remove("is-drawn");
+      void confirmBox.offsetWidth;
+      confirmBox.classList.add("is-drawn");
+      if (status) status.textContent = "Newsletter confirmada com animação de visto SVG desenhado.";
     });
   }
 
-  Array.prototype.slice.call(root.querySelectorAll(".sf-foot a")).forEach(function (a) {
+  if (resetBtn && form && confirmBox && input) {
+    resetBtn.addEventListener("click", function () {
+      confirmBox.hidden = true;
+      confirmBox.classList.remove("is-drawn");
+      form.hidden = false;
+      input.value = "";
+      input.focus();
+      if (msg) {
+        msg.textContent = "Sem spam. Uma carta editorial por mês.";
+        msg.classList.remove("is-error");
+      }
+    });
+  }
+
+  Array.prototype.slice.call(root.querySelectorAll("a")).forEach(function (a) {
     a.addEventListener("click", function (event) {
       event.preventDefault();
-      if (feedback) {
-        feedback.classList.remove("is-err");
-        feedback.classList.add("is-ok");
-        feedback.textContent = "Link do rodapé: " + (a.textContent || "").trim() + ".";
-      }
+      if (status) status.textContent = "Link do rodapé acionado: " + (a.textContent || "").trim() + ".";
     });
   });
 })();
