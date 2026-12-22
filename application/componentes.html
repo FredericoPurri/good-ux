@@ -10,8 +10,18 @@
   <script>
     (function () {
       try {
-        if (localStorage.getItem("atelier-theme") === "dark") {
+        var theme = null;
+        var carried = /(?:^|\|)atelier-theme=(dark|light)(?:\||$)/.exec(window.name || "");
+        if (carried) {
+          theme = carried[1];
+        } else {
+          theme = localStorage.getItem("atelier-theme");
+        }
+        if (theme === "dark") {
           document.documentElement.classList.add("is-dark");
+        }
+        if (carried) {
+          try { localStorage.setItem("atelier-theme", theme); } catch (err) {}
         }
       } catch (err) {}
       if (window.matchMedia("(max-width: 980px)").matches) {

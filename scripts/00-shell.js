@@ -284,8 +284,20 @@
   }
 
   function rememberTheme() {
+    var theme = themeDark() ? "dark" : "light";
     try {
-      localStorage.setItem(THEME_KEY, themeDark() ? "dark" : "light");
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (err) {}
+    /* window.name acompanha a aba ao trocar de página, mesmo quando o
+       navegador separa o localStorage de cada arquivo aberto por file://. */
+    try {
+      var name = window.name || "";
+      var entry = THEME_KEY + "=" + theme;
+      if (/(?:^|\|)atelier-theme=(?:dark|light)(?:\||$)/.test(name)) {
+        window.name = name.replace(/atelier-theme=(?:dark|light)/, entry);
+      } else {
+        window.name = name ? name + "|" + entry : entry;
+      }
     } catch (err) {}
   }
 
@@ -323,6 +335,18 @@
     rememberTheme();
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
   syncThemeButton();
+  rememberTheme();
+
+  /* Ao voltar para uma página guardada pelo navegador, reaplica a preferência
+     que veio com a aba. */
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) return;
+    try {
+      var carried = /(?:^|\|)atelier-theme=(dark|light)(?:\||$)/.exec(window.name || "");
+      if (carried) root.classList.toggle("is-dark", carried[1] === "dark");
+    } catch (err) {}
+    syncThemeButton();
+  });
 
   /* --- 4. Botão voltar ao topo --- */
   function syncTop() {
