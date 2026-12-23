@@ -28,6 +28,7 @@
    - change em [data-cc-all] propaga o booleano para todos [data-cc-child] e sincroniza.
    - change em [data-cc-child] recalcula a contagem e define indeterminate + aria-checked="mixed" quando parcial.
    - input em [data-cc-min] e [data-cc-max] aplica trava min <= max - 50, atualiza CSS vars, aria-valuetext e <output>.
+   - change em [data-cc-shape] anuncia a forma. O traço é CSS: contorno (.cc-shape__ring, 560ms) e só então o V (.cc-shape__tick, 300ms, atraso de 560ms). Ao desmarcar, o V sai (220ms) e o contorno apaga depois (480ms, atraso de 240ms).
 
    MOVIMENTO E PREFERS-REDUCED-MOTION
    - Movimento padrão: Transição suave de 150ms apenas em border-color e background-color dos cartões de radio; trilha do range acompanha imediatamente o ponteiro sem atraso.
@@ -142,4 +143,13 @@
     maxInput.addEventListener("input", function () { syncRange("max"); });
     syncRange("");
   }
+
+  Array.prototype.slice.call(root.querySelectorAll("[data-cc-shape]")).forEach(function (input) {
+    input.addEventListener("change", function () {
+      var name = input.getAttribute("data-cc-shape") || "Forma";
+      announce(input.checked
+        ? name + " marcado. O contorno se traça e o V entra em seguida."
+        : name + " desmarcado. O V sai e o contorno se apaga.");
+    });
+  });
 })();

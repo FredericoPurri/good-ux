@@ -19,6 +19,7 @@
      - Grupo de checkboxes em <fieldset> com pai [data-cc-all] e filhos [data-cc-child].
      - Grupo de radio buttons .cc-radio com input[name="cc-plan"], .cc-radio__title e .cc-radio__desc.
      - Slider duplo .cc-slider[data-cc-slider] com .cc-slider__track, .cc-slider__fill, [data-cc-min], [data-cc-max] e <output data-cc-range-out>.
+     - Variações de forma [data-cc-shape]: .cc-shape com guia, .cc-shape__ring (contorno) e .cc-shape__tick (V), ambos com pathLength="1". Quadrado, triângulo, retângulo, círculo e losango.
    - Hierarquia: Tudo vive encapsulado dentro do container raiz [data-pattern="choice-controls"], garantindo isolamento total de seletores CSS e consultas DOM (root.querySelector).
    - Relação: Atributos data-* e ARIA (data-pattern="choice-controls", data-cc-all, data-cc-child, data-cc-slider, data-cc-min, data-cc-max, data-cc-range-out, data-cc-cue, aria-checked, aria-valuetext) conectam o script aos nós sem acoplar lógica a classes puramente estéticas.
    - Obrigatórios: Container [data-pattern="choice-controls"] e os ganchos data-* consultados pelo módulo em scripts/A2-02-choice-controls.js.
@@ -65,6 +66,7 @@
   --cc-pine: var(--pine, #1e4a42);
   --cc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --cc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cc-draw: cubic-bezier(0.45, 0.04, 0.22, 1);
 }
 
 [data-pattern="choice-controls"] .cc-grid {
@@ -205,9 +207,109 @@ html.is-dark [data-pattern="choice-controls"] .cc-box {
 }
 
 [data-pattern="choice-controls"] .cc-native:focus-visible + .cc-box,
-[data-pattern="choice-controls"] .cc-native:focus-visible + .cc-dot-ring {
+[data-pattern="choice-controls"] .cc-native:focus-visible + .cc-dot-ring,
+[data-pattern="choice-controls"] .cc-native:focus-visible + .cc-shape {
   outline: 2px solid var(--cc-accent);
   outline-offset: 3px;
+}
+
+/* Variações de forma: o contorno se traça e o V entra depois.
+   Na volta, o V sai primeiro e o contorno se apaga em seguida. */
+[data-pattern="choice-controls"] .cc-shapes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px 6px;
+  margin-top: 12px;
+}
+
+[data-pattern="choice-controls"] .cc-shape-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 68px;
+  margin: 0;
+  padding: 6px 4px 8px;
+  border-radius: 14px;
+  cursor: pointer;
+  color: var(--cc-ink);
+}
+
+[data-pattern="choice-controls"] .cc-shape-opt:hover {
+  background: rgba(194, 75, 50, 0.06);
+}
+
+[data-pattern="choice-controls"] .cc-shape {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  color: var(--cc-ink);
+}
+
+[data-pattern="choice-controls"] .cc-shape--rect {
+  width: 74px;
+}
+
+[data-pattern="choice-controls"] .cc-shape svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+[data-pattern="choice-controls"] .cc-shape__guide,
+[data-pattern="choice-controls"] .cc-shape__ring,
+[data-pattern="choice-controls"] .cc-shape__tick {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+
+[data-pattern="choice-controls"] .cc-shape__guide,
+[data-pattern="choice-controls"] .cc-shape__ring,
+[data-pattern="choice-controls"] .cc-shape__tick {
+  stroke-linecap: butt;
+}
+
+[data-pattern="choice-controls"] .cc-shape__guide {
+  stroke-width: 1.7;
+  opacity: 0.34;
+}
+
+[data-pattern="choice-controls"] .cc-shape__ring,
+[data-pattern="choice-controls"] .cc-shape__tick {
+  stroke-width: 1.85;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+[data-pattern="choice-controls"] .cc-shape__ring {
+  transition: stroke-dashoffset 480ms var(--cc-draw) 240ms;
+}
+
+[data-pattern="choice-controls"] .cc-shape__tick {
+  transition: stroke-dashoffset 220ms var(--cc-draw) 0ms;
+}
+
+[data-pattern="choice-controls"] .cc-native:checked + .cc-shape .cc-shape__ring {
+  stroke-dashoffset: 0;
+  transition-delay: 0ms;
+  transition-duration: 560ms;
+}
+
+[data-pattern="choice-controls"] .cc-native:checked + .cc-shape .cc-shape__tick {
+  stroke-dashoffset: 0;
+  transition-delay: 560ms;
+  transition-duration: 300ms;
+}
+
+[data-pattern="choice-controls"] .cc-shape-opt__name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cc-soft);
+  text-align: center;
 }
 
 /* Radio choice cards with luminous border + spring dot */

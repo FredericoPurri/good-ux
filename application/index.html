@@ -3551,7 +3551,7 @@
                 <button type="button" class="pattern__focus-btn" data-pattern-focus aria-pressed="false">Focar</button>
               </div>
             </div>
-            <p>Checkbox pai com estado indeterminado real, grupo de radio buttons descritivos e slider duplo mínimo/máximo sem cruzamento.</p>
+            <p>Checkbox pai com estado indeterminado real, grupo de radio buttons descritivos, slider duplo mínimo/máximo sem cruzamento e variações de forma que traçam o contorno e o V.</p>
           </header>
           <div class="pattern__body">
             <div class="pattern__stage">
@@ -3620,6 +3620,66 @@
                   </div>
                   <div class="cc-range-scale"><span>R$ 0</span><span>R$ 500</span><span>R$ 1.000</span></div>
                 </div>
+                <div class="cc-card cc-card--full">
+                  <p class="cc-range-title">Variações de forma</p>
+                  <div class="cc-shapes" role="group" aria-label="Variações de forma do checkbox">
+                    <label class="cc-shape-opt">
+                      <input type="checkbox" class="cc-native" data-cc-shape="Quadrado">
+                      <span class="cc-shape" aria-hidden="true">
+                        <svg viewBox="0 0 40 40">
+                          <path class="cc-shape__guide" d="M9 8H31A2.5 2.5 0 0 1 33.5 10.5V29.5A2.5 2.5 0 0 1 31 32H9A2.5 2.5 0 0 1 6.5 29.5V10.5A2.5 2.5 0 0 1 9 8Z"></path>
+                          <path class="cc-shape__ring" pathLength="1" d="M9 8H31A2.5 2.5 0 0 1 33.5 10.5V29.5A2.5 2.5 0 0 1 31 32H9A2.5 2.5 0 0 1 6.5 29.5V10.5A2.5 2.5 0 0 1 9 8Z"></path>
+                          <path class="cc-shape__tick" pathLength="1" d="M13.2 20.4L17.8 25.6L27.2 14.8"></path>
+                        </svg>
+                      </span>
+                      <span class="cc-shape-opt__name">Quadrado</span>
+                    </label>
+                    <label class="cc-shape-opt">
+                      <input type="checkbox" class="cc-native" data-cc-shape="Triângulo">
+                      <span class="cc-shape" aria-hidden="true">
+                        <svg viewBox="0 0 40 40">
+                          <path class="cc-shape__guide" d="M20 6L34 33H6Z"></path>
+                          <path class="cc-shape__ring" pathLength="1" d="M20 6L34 33H6Z"></path>
+                          <path class="cc-shape__tick" pathLength="1" d="M15.5 23L19.2 27.4L25 19"></path>
+                        </svg>
+                      </span>
+                      <span class="cc-shape-opt__name">Triângulo</span>
+                    </label>
+                    <label class="cc-shape-opt">
+                      <input type="checkbox" class="cc-native" data-cc-shape="Retângulo">
+                      <span class="cc-shape cc-shape--rect" aria-hidden="true">
+                        <svg viewBox="0 0 64 40">
+                          <path class="cc-shape__guide" d="M8 8H56A3 3 0 0 1 59 11V27A3 3 0 0 1 56 30H8A3 3 0 0 1 5 27V11A3 3 0 0 1 8 8Z"></path>
+                          <path class="cc-shape__ring" pathLength="1" d="M8 8H56A3 3 0 0 1 59 11V27A3 3 0 0 1 56 30H8A3 3 0 0 1 5 27V11A3 3 0 0 1 8 8Z"></path>
+                          <path class="cc-shape__tick" pathLength="1" d="M24 20.4L29.2 26L41 14.6"></path>
+                        </svg>
+                      </span>
+                      <span class="cc-shape-opt__name">Retângulo</span>
+                    </label>
+                    <label class="cc-shape-opt">
+                      <input type="checkbox" class="cc-native" data-cc-shape="Círculo">
+                      <span class="cc-shape" aria-hidden="true">
+                        <svg viewBox="0 0 40 40">
+                          <circle class="cc-shape__guide" cx="20" cy="20" r="13"></circle>
+                          <circle class="cc-shape__ring" cx="20" cy="20" r="13" pathLength="1"></circle>
+                          <path class="cc-shape__tick" pathLength="1" d="M13.6 20.6L18 25.4L26.6 15"></path>
+                        </svg>
+                      </span>
+                      <span class="cc-shape-opt__name">Círculo</span>
+                    </label>
+                    <label class="cc-shape-opt">
+                      <input type="checkbox" class="cc-native" data-cc-shape="Losango">
+                      <span class="cc-shape" aria-hidden="true">
+                        <svg viewBox="0 0 40 40">
+                          <path class="cc-shape__guide" d="M20 6L34 20L20 34L6 20Z"></path>
+                          <path class="cc-shape__ring" pathLength="1" d="M20 6L34 20L20 34L6 20Z"></path>
+                          <path class="cc-shape__tick" pathLength="1" d="M15 21L18.5 25L26 15.5"></path>
+                        </svg>
+                      </span>
+                      <span class="cc-shape-opt__name">Losango</span>
+                    </label>
+                  </div>
+                </div>
               </div>
               <p class="cue" data-cc-cue role="status" aria-live="polite">Checkbox pai inicia em estado indeterminado (2 de 3).</p>
             </div>
@@ -3635,11 +3695,12 @@
                 <dt>Escopo</dt><dd><code>[data-pattern="choice-controls"]</code></dd>
                 <dt>Indeterminado</dt><dd><code>parent.indeterminate = true</code> + <code>aria-checked="mixed"</code></dd>
                 <dt>Dual Range</dt><dd>Trava mínima de distância (50) impedindo <code>min &gt; max</code></dd>
+                <dt>Formas</dt><dd><code>[data-cc-shape]</code> traça o contorno e depois o V. Quadrado, triângulo, retângulo, círculo e losango</dd>
               </dl>
               <details class="contract">
                 <summary>Contrato de reprodução</summary>
                 <div class="contract__body">
-                  <p><code>[data-cc-all]</code> sincronizado com <code>[data-cc-child]</code>, radios nativos em <code>&lt;fieldset&gt;</code> e par <code>[data-cc-min]</code>/<code>[data-cc-max]</code> controlando <code>--cc-min-pct</code> e <code>--cc-max-pct</code>.</p>
+                  <p><code>[data-cc-all]</code> sincronizado com <code>[data-cc-child]</code>, radios nativos em <code>&lt;fieldset&gt;</code>, par <code>[data-cc-min]</code>/<code>[data-cc-max]</code> controlando <code>--cc-min-pct</code> e <code>--cc-max-pct</code>, e <code>[data-cc-shape]</code> com contorno em <code>.cc-shape__ring</code> e V em <code>.cc-shape__tick</code> (<code>pathLength="1"</code>).</p>
                   <ul>
                     <li><strong>Escopo:</strong> <code>[data-pattern="choice-controls"]</code></li>
                     <li><strong>Tokens trocáveis:</strong> <code>--cc-surface</code>, <code>--cc-accent</code>, <code>--cc-accent-soft</code>, <code>--cc-line</code></li>
