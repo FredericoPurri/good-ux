@@ -44,7 +44,7 @@ Cada referência é uma peça de interface funcionando ao vivo, cercada no próp
     <td width="33%" valign="top">
       <a href="foundation/index.html"><img src="docs/assets/foundation.webp" alt="Configurador Foundation: formulário em sete etapas e prévia ao vivo"></a>
       <p><strong>Foundation · 7 referências</strong><br>
-      Configurador: formulário em sete etapas (cores, tipografia, espaçamento, layouts, superfícies, técnico e identidade), prévia ao vivo e geração de um arquivo <code>.md</code> para um agente seguir.<br>
+      Configurador: formulário em sete etapas (cores, tipografia, espaçamento, layouts, superfícies, técnico e identidade), prévia ao vivo e um botão flutuante que copia a foundation em <code>.md</code>, pronta para colar no prompt do agente.<br>
       <a href="foundation/index.html"><code>foundation/index.html</code></a></p>
     </td>
   </tr>

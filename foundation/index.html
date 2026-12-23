@@ -155,7 +155,7 @@
         <ul class="how">
           <li><span>01</span> O formulário abre com a paleta do Ateliê. Ajuste cada etapa e use «Restaurar esta etapa» para voltar.</li>
           <li><span>02</span> Guarde várias foundations com nome, uma por projeto, e reabra para editar.</li>
-          <li><span>03</span> Na última etapa, copie ou baixe o arquivo gerado. Ele traz tokens, CSS, componentes e regras, e basta sozinho.</li>
+          <li><span>03</span> Copie a foundation pelo botão flutuante, no canto da tela, e cole no prompt do agente. O texto copiado traz tokens, CSS, componentes e regras, e basta sozinho.</li>
         </ul>
       </header>
 
@@ -439,5 +439,13 @@
   <button type="button" class="to-top" data-to-top aria-label="Voltar ao topo" aria-hidden="true" tabindex="-1">
     <span class="to-top__chev" aria-hidden="true"></span>
   </button>
+
+  <!-- Copiar foundation: fica abaixo do botão de subir. Visual em styles/00-configurator.css, ação em scripts/F07-visual-identity.js. -->
+  <button type="button" class="fd-copy-float" data-fd-copy-float aria-label="Copiar foundation">
+    <svg class="fd-copy-float__copy" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4V6a2 2 0 0 1 2-2h9v1"></path></svg>
+    <svg class="fd-copy-float__check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+    <span class="fd-copy-float__label" aria-hidden="true">Copiar foundation</span>
+  </button>
+  <p class="fd-copy-toast" data-fd-copy-toast role="status" aria-live="polite"></p>
 </body>
 </html>

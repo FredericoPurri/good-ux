@@ -9,11 +9,13 @@
    O QUE FAZ
    - Nome do projeto, descrição curta, tom/estilo, densidade e regras do que fazer e do que evitar.
    - Fecha o configurador com o arquivo .md gerado por 00-export: pré-visualização do texto,
-     botão Copiar e botão Baixar. Os dois entregam exatamente o mesmo texto.
+     botão Copiar e botão Baixar.
+   - Liga o botão flutuante «Copiar foundation» (.fd-copy-float, abaixo do botão de subir).
+     Os três entregam exatamente o mesmo texto.
 
    CUIDADOS
    - Nome e descrição aparecem na prévia por textContent.
-   - Cópia: navigator.clipboard quando existe; senão textarea + execCommand("copy").
+   - Cópia: F.exporter.copy (00-export.js), a mesma para o botão da etapa e o flutuante.
    - Download: Blob + link com download; se falhar, o texto continua disponível para copiar.
    ============================================================ */
 (function () {
@@ -33,31 +35,37 @@
 
   function say(msg) { if (status) status.textContent = msg; }
 
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-
   function copy() {
     refreshFile();
-    var text = currentText;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { say("Arquivo copiado."); }, function () {
-        say(fallbackCopy(text) ? "Arquivo copiado." : "Não foi possível copiar. Selecione o texto e copie.");
-      });
-    } else {
-      say(fallbackCopy(text) ? "Arquivo copiado." : "Não foi possível copiar. Selecione o texto e copie.");
-    }
+    F.exporter.copy(F.active(), function (ok) {
+      say(ok ? "Arquivo copiado." : "Não foi possível copiar. Selecione o texto e copie.");
+    });
   }
+
+  /* Botão flutuante: copia a foundation aberta de qualquer ponto da página. */
+  function bindFloat() {
+    var btn = document.querySelector("[data-fd-copy-float]");
+    var toast = document.querySelector("[data-fd-copy-toast]");
+    if (!btn || !toast) return;
+    var timer = 0;
+    btn.addEventListener("click", function () {
+      var f = F.active();
+      F.exporter.copy(f, function (ok) {
+        toast.textContent = ok
+          ? "Foundation «" + f.name + "» copiada. Agora é só colar no prompt do agente."
+          : "Não foi possível copiar. Use «Baixar .md» na etapa F07.";
+        btn.classList.toggle("is-done", ok);
+        toast.classList.add("is-on");
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove("is-done");
+          toast.classList.remove("is-on");
+          toast.textContent = "";
+        }, 5000);
+      });
+    });
+  }
+  bindFloat();
 
   function download() {
     refreshFile();

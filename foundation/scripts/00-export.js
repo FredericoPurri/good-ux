@@ -5,11 +5,13 @@
 
    O QUE FAZ
    - Monta um único Markdown, autossuficiente, para um agente construir site ou aplicação
-     exatamente com esta foundation: instruções, identidade, papéis de cor, contraste,
+     exatamente com esta foundation: apresentação pronta para colar no prompt, instruções, identidade, papéis de cor, contraste,
      bloco CSS com tokens (:root, modo escuro) e o CSS das peças, tipografia e fontes,
      espaçamento, grid e breakpoints, superfícies, movimento, camadas, foco,
      especificação dos componentes com estados, comportamento por breakpoint,
      marcação HTML das peças e lista de conferência.
+   - copy(f, done): copia esse mesmo texto; é a única cópia do configurador (botão flutuante e etapa F07).
+     Usa navigator.clipboard quando existe; senão textarea + execCommand("copy").
    - Usa os mesmos tokens (00-kit tokens) e o mesmo CSS das peças (00-kit componentCss) da prévia.
 
    CUIDADOS
@@ -79,6 +81,10 @@
     var L = [];
     var p = function (s) { L.push(s == null ? "" : s); };
 
+    p("Olá! Esta é a foundation do projeto **" + project + "**, a base visual que o Fred escolheu para montar o site ou a aplicação. Aqui estão a paleta de cores no claro e no escuro, o sistema tipográfico, os espaçamentos e dimensões, os grids, as superfícies, o movimento e a identidade.");
+    p("");
+    p("Siga este documento em tudo o que construir neste projeto. Se o pedido do que construir não vier junto desta mensagem, leia o documento e pergunte ao Fred por onde começar.");
+    p("");
     p("# Foundation · " + project);
     p("");
     p("Arquivo gerado pelo configurador Foundation do Ateliê. Ele basta sozinho: traz os tokens, o CSS, a marcação e as regras para construir o site ou a aplicação **exatamente** como esta foundation define.");
@@ -344,5 +350,28 @@
     return "foundation-" + F.slug(f.data.identity.project || f.name) + ".md";
   }
 
-  F.exporter = { build: build, fileName: fileName, tokenCss: tokenCss, googleFontsUrl: googleFontsUrl };
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copy(f, done) {
+    var text = build(f);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  F.exporter = { build: build, copy: copy, fileName: fileName, tokenCss: tokenCss, googleFontsUrl: googleFontsUrl };
 })();

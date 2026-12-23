@@ -8,6 +8,7 @@
      abre por um botão, dentro do fluxo, sem cobrir o formulário.
    - Barra de foundations salvas, campos comuns (.fdc-*), botões e "Mais ajustes".
    - Moldura da prévia e etiquetas de ID das peças.
+   - Botão flutuante «Copiar foundation», abaixo do botão de subir.
    ============================================================ */
 
 .fd-layout {
@@ -220,3 +221,58 @@ body[data-segment="foundation"] .fd-form .f1-title-group h2 { max-width: 100%; }
    em vez de sair da coluna. O título pode encolher até a sua palavra mais longa, sem ser espremido. */
 body[data-segment="foundation"] .fd-form [data-pattern] .f1-title-group { flex-wrap: wrap; }
 body[data-segment="foundation"] .fd-form [data-pattern] .f1-title-group h2 { min-width: min-content; flex: 0 1 auto; }
+
+/* ---------- Botão flutuante «Copiar foundation» ----------
+   Sempre visível no canto; o botão de subir (casca) fica logo acima dele.
+   O nome aparece ao passar o mouse ou focar; o aviso de copiado ocupa o mesmo lugar. */
+body[data-segment="foundation"] .to-top { bottom: 80px; }
+.fd-copy-float {
+  position: fixed;
+  z-index: 9;
+  right: 22px;
+  bottom: 22px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: var(--paper);
+  box-shadow: 0 14px 30px rgba(28, 23, 20, 0.18);
+  cursor: pointer;
+}
+.fd-copy-float:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.fd-copy-float svg { grid-area: 1 / 1; }
+.fd-copy-float__check { visibility: hidden; }
+.fd-copy-float.is-done .fd-copy-float__check { visibility: visible; }
+.fd-copy-float.is-done .fd-copy-float__copy { visibility: hidden; }
+.fd-copy-float__label,
+.fd-copy-toast {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.fd-copy-float__label { position: absolute; right: 58px; white-space: nowrap; }
+.fd-copy-float:hover .fd-copy-float__label,
+.fd-copy-float:focus-visible .fd-copy-float__label { opacity: 1; }
+.fd-copy-float.is-done .fd-copy-float__label { opacity: 0; }
+.fd-copy-toast {
+  position: fixed;
+  z-index: 10;
+  right: 80px;
+  bottom: 24px;
+  margin: 0;
+  width: max-content;
+  max-width: min(360px, calc(100vw - 104px));
+}
+.fd-copy-toast.is-on { opacity: 1; }
+@media (hover: none) { .fd-copy-float__label { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fd-copy-float__label, .fd-copy-toast { transition: none; } }

@@ -210,6 +210,8 @@ Com as tags `<script defer>` de `data/` carregadas, os seguintes objetos globais
 
 O Foundation é um configurador: cada referência abaixo é uma etapa do formulário. O estado, os tokens, a prévia, o formulário e o arquivo gerado ficam nos arquivos comuns `foundation/scripts/00-state.js`, `00-kit.js`, `00-preview.js`, `00-form.js`, `00-export.js` e `foundation/styles/00-configurator.css`.
 
+O botão flutuante **Copiar foundation**, abaixo do botão de subir, copia a foundation aberta em Markdown, já com a apresentação para colar no prompt do agente. É o mesmo texto dos botões da etapa F07.
+
 | ID | `data-pattern` | Nome | Categoria | Página ao vivo | CSS | JS |
 |---|---|---|---|---|---|---|
 | F01 | `color-palettes` | Paletas & Escalas | `cores` | `foundation/index.html#color-palettes` | `foundation/styles/F01-color-palettes.css` | `foundation/scripts/F01-color-palettes.js` |
