@@ -13,7 +13,7 @@
 
    MODELO DE UMA FOUNDATION
    - colors.light / colors.dark: papéis de cor em #rrggbb. colors.darkLocked[papel] = true quando o
-     escuro foi editado à mão (ou veio da paleta inicial) e não deve ser sobrescrito pela sugestão.
+     escuro foi editado à mão ou ainda é o da paleta inicial (este destrava quando o claro do papel muda).
      colors.darkManual[papel] = true só quando alguém mudou o escuro à mão (mostra o selo discreto).
    - Demais grupos: type, space, grid, surface, tech, identity.
 
@@ -65,7 +65,7 @@
         success: "#8fd3ab", warning: "#ecc27a", error: "#f0a193", info: "#9cc3e6",
         onPrimary: "#1c1714", onSecondary: "#161311", onTertiary: "#1c1714"
       },
-      /* O escuro inicial é o escuro real do Ateliê: fica travado até alguém pedir a sugestão. */
+      /* O escuro inicial é o escuro real do Ateliê: fica travado até alguém mudar o claro do papel ou pedir a sugestão. */
       darkLocked: {
         primary: true, secondary: true, tertiary: true, bg: true, surface: true, surface2: true,
         text: true, textSoft: true, line: true, success: true, warning: true, error: true, info: true,

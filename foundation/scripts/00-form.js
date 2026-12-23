@@ -288,13 +288,18 @@
       if (!name) { nameInput.focus(); say("Digite um nome."); return; }
       if (mode === "new") {
         var f = F.newFoundation(name);
+        f.data.identity.project = name;
+        f.data.identity.description = "";
         F.store.list.push(f);
         F.store.activeId = f.id;
         closePanels();
         F.commit("new");
         say("Foundation «" + name + "» criada com a paleta do Ateliê.");
       } else if (mode === "rename") {
-        F.active().name = name;
+        var cur = F.active();
+        /* O nome do projeto acompanha enquanto for igual ao da foundation. */
+        if (cur.data.identity.project === cur.name) cur.data.identity.project = name;
+        cur.name = name;
         closePanels();
         F.commit("rename");
         say("Foundation renomeada para «" + name + "».");

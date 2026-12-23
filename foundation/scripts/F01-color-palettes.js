@@ -8,8 +8,8 @@
 
    O QUE FAZ
    - Um campo por papel de cor, com valor no claro e no escuro: seletor de cor + hexadecimal validado.
-   - O escuro é sugerido a partir do claro. O valor escuro editado à mão (ou o escuro inicial do Ateliê)
-     fica travado e não é sobrescrito; "Voltar à sugestão" destrava e recalcula.
+   - O escuro é sugerido a partir do claro. O escuro inicial do Ateliê vale até você mudar o claro daquele
+     papel. O escuro editado à mão não é sobrescrito; "Voltar à sugestão" destrava e recalcula.
    - Contraste WCAG dos pares principais nos dois modos, com aviso quando algum reprova.
 
    ESTADOS
@@ -51,7 +51,7 @@
     pick.addEventListener("input", function () {
       F.data().colors[mode][role] = pick.value.toLowerCase();
       if (mode === "dark") { F.data().colors.darkLocked[role] = true; manual(role, true); }
-      else F.refreshDarkSuggestion(F.data());
+      else lightChanged(role);
       showError(false);
       F.commit("color");
     });
@@ -64,7 +64,7 @@
       showError(false);
       F.data().colors[mode][role] = v;
       if (mode === "dark") { F.data().colors.darkLocked[role] = true; manual(role, true); }
-      else F.refreshDarkSuggestion(F.data());
+      else lightChanged(role);
       F.commit("color");
     });
     hex.addEventListener("blur", function () {
@@ -83,6 +83,13 @@
         }
       }
     };
+  }
+
+  /* Mudou o claro: o escuro do mesmo papel volta a seguir a sugestão, salvo se foi ajustado à mão. */
+  function lightChanged(role) {
+    var c = F.data().colors;
+    if (!(c.darkManual && c.darkManual[role])) c.darkLocked[role] = false;
+    F.refreshDarkSuggestion(F.data());
   }
 
   function manual(role, on) {
