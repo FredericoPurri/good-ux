@@ -1,149 +1,57 @@
 /* ============================================================
-   F05 · Superfícies, Bordas & Elevação (surface-appearance)
-   Não copiar: paleta terracota, serifa, caixa alta e cores do demo são exemplo do Ateliê; adapte aos tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
+   F05 · Superfícies, Bordas & Elevação (surface-appearance) — etapa 5 do configurador: Superfícies
+   Não copiar: os raios e sombras iniciais são os do Ateliê; ajuste para o seu projeto.
    HTML: foundation/index.html#surface-appearance (trecho INÍCIO/FIM F05)
    CSS:  foundation/styles/F05-surface-appearance.css
    Escopo: [data-pattern="surface-appearance"] · 100% file:// (sem módulos, sem fetch)
+   Comum: foundation/scripts/00-state.js, 00-kit.js, 00-form.js, 00-preview.js
 
    O QUE FAZ
-   - Painel interativo que combina nível de elevação (0 a 4), estilo de superfície,
-     raio de borda e opacidade em tempo real, atualizando os tokens exibidos e a prova visual.
-
-   ESTRUTURA OBRIGATÓRIA (data-*)
-   - Raiz [data-pattern="surface-appearance"]; botões [data-sf-elev], [data-sf-style],
-     [data-sf-radius], painel de prova [data-sf-panel], cartões de elevação e [data-sf-status].
-   - Botão copiar ID: .copy-id[data-copy-text="F05 Superfícies, Bordas & Elevação"], do item A2-14 (styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js).
-
-   ESTADOS
-   - Elevação, estilo e raio ativos: aria-pressed="true" nos botões [data-sf-elev],
-     [data-sf-style] e [data-sf-radius]; painel com data-elev / data-style / data-radius.
-   - Mudanças anunciadas em [data-sf-status].
-   COMPORTAMENTO E CUIDADOS
-   - Escreve atributos data-elev / data-style / data-radius no painel sem trocar DOM.
-   - Mantém contraste de borda no tema escuro (onde sombras somem) e anuncia mudanças em [data-sf-status].
+   - Raio por família: controle (botão e campo), card, modal e pílula.
+   - Espessura de borda e nível de elevação (sombra 0 a 4, valores do antigo palco F05).
+   - Amostras de raio, borda e sombra na própria etapa, com os tokens da prévia.
    ============================================================ */
 (function () {
   "use strict";
+  var F = window.AtelierFoundation;
+  if (!F || !F.form) return;
+  var C = F.form, E = C.el;
+  var samples = null;
 
-  function all(scope, sel) {
-    return Array.prototype.slice.call(scope.querySelectorAll(sel));
+  function renderSamples() {
+    if (!samples) return;
+    var d = F.data();
+    var s = d.surface;
+    F.preview && F.preview.applyTokens(samples, d, document.documentElement.classList.contains("is-dark") ? "dark" : "light");
+    var map = { control: s.radiusControl, card: s.radiusCard, modal: s.radiusModal, pill: s.radiusPill };
+    Object.keys(map).forEach(function (k) {
+      var n = samples.querySelector('[data-f05-sample="' + k + '"]');
+      if (n) n.style.borderRadius = Math.min(map[k], 60) + "px";
+    });
+    Array.prototype.forEach.call(samples.querySelectorAll("[data-f05-sample]"), function (n) {
+      n.style.borderWidth = s.border + "px";
+    });
+    var card = samples.querySelector('[data-f05-sample="card"]');
+    if (card) card.style.boxShadow = F.kit.shadowSet("light")[Math.max(0, Math.min(4, s.elevation))];
   }
 
-  function eachRoot(id, init) {
-    var nodes = document.querySelectorAll('[data-pattern="' + id + '"]');
-    for (var i = 0; i < nodes.length; i += 1) {
-      if (nodes[i].getAttribute("data-f1-ready") === "1") continue;
-      nodes[i].setAttribute("data-f1-ready", "1");
-      init(nodes[i]);
-    }
-  }
-
-  function pressGroup(root, selector, attr, onPick) {
-    var btns = all(root, selector);
-    function activate(btn) {
-      var val = btn.getAttribute(attr);
-      btns.forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+  C.register("surface-appearance", {
+    paths: ["surface"],
+    build: function (mount) {
+      mount.appendChild(C.grid([
+        C.number({ label: "Raio de botões e campos", path: "surface.radiusControl", min: 0, max: 32, step: 1, unit: "px", digits: 0 }),
+        C.number({ label: "Raio de cards", path: "surface.radiusCard", min: 0, max: 48, step: 1, unit: "px", digits: 0 }),
+        C.number({ label: "Raio de modais", path: "surface.radiusModal", min: 0, max: 48, step: 1, unit: "px", digits: 0 }),
+        C.number({ label: "Raio de pílulas e selos", path: "surface.radiusPill", min: 0, max: 999, step: 1, unit: "px", digits: 0 }),
+        C.number({ label: "Espessura da borda", path: "surface.border", min: 0, max: 4, step: 1, unit: "px", digits: 0 }),
+        C.segmented({ label: "Elevação (sombra)", path: "surface.elevation", options: [0, 1, 2, 3, 4].map(function (v) { return { value: v, label: String(v) }; }) })
+      ]));
+      samples = E("div", { class: "f05-samples fd-root" });
+      [["control", "Botão / campo"], ["card", "Card"], ["modal", "Modal"], ["pill", "Pílula"]].forEach(function (r) {
+        samples.appendChild(E("span", { class: "f05-sample", "data-f05-sample": r[0], text: r[1] }));
       });
-      onPick(val, btn);
-    }
-    btns.forEach(function (btn) {
-      btn.addEventListener("click", function () { activate(btn); });
-    });
-    return {
-      btns: btns,
-      pick: function (val) {
-        var target = btns.find(function (b) { return b.getAttribute(attr) === val; }) || btns[0];
-        if (target) activate(target);
-      }
-    };
-  }
-
-  function say(el, text) {
-    if (!el) return;
-    el.textContent = text;
-  }
-
-  /* Ajusta a largura do título à linha mais longa quando ele quebra (desktop),
-     para o botão de copiar ficar logo depois do texto. */
-  function fitTitleWidth(id) {
-    var mq = window.matchMedia("(min-width: 721px)");
-    function fit() {
-      var heads = document.querySelectorAll('[data-pattern="' + id + '"] .f1-title-group h2');
-      for (var i = 0; i < heads.length; i += 1) {
-        var h = heads[i];
-        h.style.width = "";
-        if (!mq.matches) continue;
-        var range = document.createRange();
-        range.selectNodeContents(h);
-        var rects = Array.prototype.slice.call(range.getClientRects());
-        if (rects.length < 2) continue;
-        var w = 0;
-        for (var j = 0; j < rects.length; j += 1) w = Math.max(w, rects[j].width);
-        h.style.width = Math.ceil(w) + "px";
-      }
-    }
-    var pending = false;
-    function schedule() {
-      if (pending) return;
-      pending = true;
-      window.requestAnimationFrame(function () { pending = false; fit(); });
-    }
-    fit();
-    window.addEventListener("resize", schedule);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-  }
-
-  fitTitleWidth("surface-appearance");
-
-  /* ============================================================
-     05 · surface-appearance
-     ============================================================ */
-  eachRoot("surface-appearance", function (root) {
-    var panel = root.querySelector("[data-sf-panel]");
-    var radius = root.querySelector("[data-sf-radius]");
-    var border = root.querySelector("[data-sf-border]");
-    var style = root.querySelector("[data-sf-style]");
-    var opacity = root.querySelector("[data-sf-opacity]");
-    var code = root.querySelector("[data-sf-code]");
-    var status = root.querySelector("[data-sf-status]");
-    var elev = "2";
-
-    function render(announce) {
-      panel.setAttribute("data-elev", elev);
-      panel.setAttribute("data-border", border.value);
-      panel.setAttribute("data-style", style.value);
-      panel.style.setProperty("--sf-radius", radius.value + "px");
-      panel.style.setProperty("--sf-opacity", String(parseInt(opacity.value, 10) / 100));
-      root.querySelector("[data-sf-radius-out]").textContent = radius.value + " px";
-      root.querySelector("[data-sf-opacity-out]").textContent = opacity.value + "%";
-      code.textContent = "elevation-" + elev + " · radius " + radius.value + "px · border " + border.value + " · " + style.value + " · opacity " + opacity.value + "%";
-      all(root, "[data-sf-elevs] li").forEach(function (li) {
-        li.classList.toggle("is-current", li.getAttribute("data-level") === elev);
-      });
-      if (announce) say(status, "Elevação " + elev + ", raio " + radius.value + " px, borda " + border.value + ", superfície " + style.value + ".");
-    }
-
-    var pickElev = pressGroup(root, "[data-sf-elev]", "data-sf-elev", function (v) { elev = v; render(true); });
-    all(root, "[data-sf-elevs] li").forEach(function (li) {
-      li.addEventListener("click", function () {
-        var lvl = li.getAttribute("data-level");
-        if (lvl != null) {
-          elev = lvl;
-          pickElev(lvl);
-          render(true);
-        }
-      });
-    });
-    [radius, opacity].forEach(function (el) {
-      el.addEventListener("input", function () { render(false); });
-      el.addEventListener("change", function () { render(true); });
-    });
-    [border, style].forEach(function (el) {
-      el.addEventListener("change", function () { render(true); });
-    });
-    render(false);
-    say(status, "Elevação 2, raio 16 px. Use Tab para ver o contorno de foco.");
+      mount.appendChild(samples);
+    },
+    refresh: renderSamples
   });
-
 })();

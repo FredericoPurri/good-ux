@@ -1,0 +1,222 @@
+/* ============================================================
+   00 · Foundation · Visual comum do configurador (00-configurator)
+   Arquivos comuns: foundation/styles/00-configurator.css + foundation/scripts/00-form.js e 00-preview.js.
+   Escopo: foundation/index.html · usa os tokens da casca (--ink, --paper, --terracotta...) e acompanha html.is-dark.
+
+   O QUE FAZ
+   - Layout: formulário à esquerda e prévia fixa à direita no desktop; em tela estreita a prévia
+     abre por um botão, dentro do fluxo, sem cobrir o formulário.
+   - Barra de foundations salvas, campos comuns (.fdc-*), botões e "Mais ajustes".
+   - Moldura da prévia e etiquetas de ID das peças.
+   ============================================================ */
+
+.fd-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 44%);
+  gap: 28px;
+  align-items: start;
+  margin-top: 28px;
+}
+.fd-form { min-width: 0; display: grid; gap: 0; container: fd-form / inline-size; }
+.fd-form .pattern:first-of-type { border-top: 0; padding-top: 24px; }
+
+/* ---------- barra de foundations ---------- */
+.fd-manager {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+}
+.fd-manager__row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.fd-manager__pick { display: grid; gap: 4px; flex: 1 1 220px; min-width: 0; }
+.fd-manager__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fd-manager__status { margin: 0; min-height: 1.2em; color: var(--ink-soft); font-size: 0.88rem; }
+.fd-manager__panel { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.fd-manager__panel[hidden] { display: none; }
+.fd-manager__panel label { display: grid; gap: 4px; flex: 1 1 220px; font-size: 0.86rem; color: var(--ink-soft); }
+.fd-manager__confirm { border-top-color: var(--terracotta); }
+.fd-manager__confirm p { margin: 0; flex: 1 1 100%; }
+.fd-storage-warning {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--terracotta);
+  border-radius: 12px;
+  color: var(--ink);
+  background: rgba(194, 75, 50, 0.1);
+}
+.fd-storage-warning[hidden] { display: none; }
+
+/* ---------- controles comuns ---------- */
+.fdc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px 18px; }
+.fdc-field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.fdc-field--wide { grid-column: 1 / -1; }
+.fdc-field__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.fdc-label { font-size: 0.88rem; font-weight: 500; color: var(--ink); }
+.fdc-value { font-family: var(--mono); font-size: 0.8rem; color: var(--terracotta); white-space: nowrap; }
+.fdc-field__row { display: grid; grid-template-columns: minmax(0, 1fr) 68px auto; align-items: center; gap: 8px; }
+.fdc-field__row input[type="range"] { width: 100%; min-width: 0; accent-color: var(--terracotta); height: 28px; }
+.fdc-num, .fdc-input, .fdc-select, .fd-manager select, .fd-manager input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+}
+.fdc-num { font-family: var(--mono); font-size: 0.82rem; padding: 4px 6px; }
+.fdc-input--area { resize: vertical; line-height: 1.4; }
+.fdc-unit { font-size: 0.8rem; color: var(--ink-soft); min-width: 1.4em; }
+.fdc-unit:empty { display: none; }
+.fdc-hint { margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
+.fdc-subtitle { margin: 0 0 8px; font-family: var(--sans); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; }
+
+.fdc-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-deep); justify-self: start; max-width: 100%; }
+.fdc-seg__btn { min-height: 32px; padding: 4px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-soft); font-size: 0.86rem; }
+.fdc-seg__btn[aria-pressed="true"] { background: var(--white); color: var(--ink); box-shadow: 0 1px 3px rgba(28, 23, 20, 0.14); }
+
+.fdc-btn {
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.fdc-btn:hover { border-color: var(--terracotta); }
+.fdc-btn--primary { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+html.is-dark .fdc-btn--primary { color: #1c1714; }
+.fdc-btn--danger { border-color: var(--terracotta); color: var(--terracotta); }
+
+.fdc-more { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.fdc-more > summary { cursor: pointer; color: var(--terracotta); font-weight: 500; font-size: 0.92rem; padding: 4px 0; }
+.fdc-more > .fdc-grid { margin-top: 12px; }
+.fdc-more .f01-rows { margin-top: 12px; }
+
+.fd-step { display: grid; gap: 4px; }
+.fd-step__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.fd-step__reset-status { font-size: 0.82rem; color: var(--ink-soft); }
+.fd-step-form {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  min-width: 0;
+}
+
+/* ---------- prévia ---------- */
+.fd-preview { position: sticky; top: 16px; min-width: 0; display: grid; gap: 10px; }
+.fd-preview__bar { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.fd-preview__title { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin: 0; font-size: 0.9rem; font-weight: 600; }
+.fd-preview__title span { font-weight: 400; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fd-preview__toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+.fd-preview__frame-wrap { overflow: auto; max-height: calc(100vh - 190px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper-deep); padding: 0; }
+.fd-preview__frame { margin: 0 auto; overflow: hidden; }
+.fd-preview__toggle { display: none; }
+
+@media (max-width: 1180px) {
+  .fd-layout { grid-template-columns: minmax(0, 1fr); }
+  .fd-preview { position: static; order: -1; }
+  .fd-preview__toggle { display: inline-flex; justify-self: start; }
+  .fd-preview__body { display: none; }
+  .fd-preview.is-open .fd-preview__body { display: grid; gap: 10px; }
+  .fd-preview__frame-wrap { max-height: 70vh; }
+}
+@media (max-width: 720px) {
+  .fd-step-form { padding: 14px; border-radius: 16px; }
+  .fd-manager { padding: 14px; }
+}
+
+/* ---------- Página mais larga no desktop ----------
+   A casca limita .main a 1040 px; o configurador usa a largura disponível para a prévia crescer. */
+body[data-segment="foundation"] .main { width: min(1760px, calc(100% - 64px)); }
+@media (min-width: 1181px) {
+  .fd-layout { grid-template-columns: minmax(470px, 1fr) minmax(420px, 1.1fr); }
+}
+
+/* ---------- Cabeçalho da etapa: título + botão Copiar ID (A2-14) ----------
+   Recuperado de foundation/styles/F01-color-palettes.css (HEAD) e aplicado às sete etapas.
+   O grupo do título é flex: o botão fica logo depois do texto, na mesma linha, no desktop.
+   Em tela estreita, se não couber, o botão pode descer para baixo do título. */
+body[data-segment="foundation"] [data-pattern] .f1-title-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  body[data-segment="foundation"] [data-pattern] .f1-title-group { flex-wrap: wrap; }
+}
+@media (min-width: 721px) {
+  body[data-segment="foundation"] [data-pattern] .pattern__head-top {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  body[data-segment="foundation"] [data-pattern] .f1-title-group {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  body[data-segment="foundation"] [data-pattern] .f1-title-group h2 {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  body[data-segment="foundation"] [data-pattern] .f1-title-group .copy-id {
+    flex: 0 0 auto;
+    margin-left: 0;
+    position: static;
+    top: auto;
+  }
+  body[data-segment="foundation"] [data-pattern] .pattern__actions {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+}
+
+/* ---------- Prévia em escala ----------
+   Celular, Tablet e Desktop dão à moldura a largura do breakpoint; se a coluna for menor,
+   a moldura é reduzida com transform (a largura de layout continua a do breakpoint,
+   então as container queries respondem certo). 00-preview.js calcula a escala. */
+.fd-preview__frame-wrap { position: relative; }
+.fd-preview__scaler { position: relative; width: 100%; overflow: hidden; }
+.fd-preview__frame { transform-origin: top left; margin: 0 auto; }
+.fd-preview__frame.is-scaled { position: absolute; top: 0; left: 0; }
+.fd-preview__frame.is-scaled { margin: 0; }
+.fd-preview__scale { margin: 0; font-size: 0.78rem; color: var(--ink-soft); }
+.fd-preview__scale[hidden] { display: none; }
+
+/* Coluna do formulário estreita: a etiqueta e o Focar descem para baixo do título
+   em vez de espremer o título (o script do A2-14 mede a linha mais longa do título). */
+@container fd-form (max-width: 560px) {
+  body[data-segment="foundation"] [data-pattern] .pattern__head-top { flex-wrap: wrap; }
+  body[data-segment="foundation"] [data-pattern] .pattern__actions { margin-left: 0; }
+}
+
+/* Título longo (F03, F07...): o grupo do título não encolhe abaixo do seu conteúdo;
+   se a etiqueta + Focar não couberem ao lado, descem para a linha de baixo. */
+body[data-segment="foundation"] [data-pattern] .pattern__head-top { flex-wrap: wrap; }
+body[data-segment="foundation"] [data-pattern] .f1-title-group { flex: 0 0 auto; max-width: 100%; }
+body[data-segment="foundation"] [data-pattern] .f1-title-group h2 { flex: 0 0 auto; }
+
+/* A coluna única de .pattern__main não pode crescer além da coluna do formulário:
+   o título com largura fixada pelo script do A2-14 + o botão Copiar ID alargavam a etapa (F03 em 1366). */
+body[data-segment="foundation"] .fd-form .pattern__main { grid-template-columns: minmax(0, 1fr); }
+body[data-segment="foundation"] .fd-form .pattern__main > * { min-width: 0; max-width: 100%; }
+body[data-segment="foundation"] .fd-form .pattern__head { min-width: 0; max-width: 100%; }
+body[data-segment="foundation"] .fd-form .f1-title-group { max-width: 100%; }
+body[data-segment="foundation"] .fd-form .f1-title-group h2 { max-width: 100%; }
+/* Se o título (na largura da linha mais longa) + o botão não cabem na coluna, o botão desce,
+   em vez de sair da coluna. O título pode encolher até a sua palavra mais longa, sem ser espremido. */
+body[data-segment="foundation"] .fd-form [data-pattern] .f1-title-group { flex-wrap: wrap; }
+body[data-segment="foundation"] .fd-form [data-pattern] .f1-title-group h2 { min-width: min-content; flex: 0 1 auto; }

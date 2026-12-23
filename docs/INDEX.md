@@ -56,7 +56,7 @@ Com as tags `<script defer>` de `data/` carregadas, os seguintes objetos globais
 | Website | `website/conversao.html` | Conversão & Comunicação | 4 |
 | Website | `website/visuais.html` | Visuais Complementares | 4 |
 | Application | `application/index.html` | 45 referências juntas: 31 gestos (A1-01 a A1-31, `styles/A1-*` + `scripts/A1-*`) e 14 componentes (A2-01 a A2-14, `styles/A2-*` + `scripts/A2-*`) | 45 |
-| Foundation | `foundation/index.html` | 7 sistemas de design vivos (cores, tipografia, espaço, layouts, superfícies, técnico, identidade) | 7 |
+| Foundation | `foundation/index.html` | Configurador: as 7 referências são etapas de um formulário (cores, tipografia, espaço, layouts, superfícies, técnico, identidade) que gera um `.md` | 7 |
 
 ## 4. WEBSITE — 29 Referências
 
@@ -207,6 +207,8 @@ Com as tags `<script defer>` de `data/` carregadas, os seguintes objetos globais
 | A2-13 | `resizable-panels` | Resizable Panels & Keyboard Shortcuts | `application/index.html#resizable-panels` | `styles/A2-13-resizable-panels.css` | `scripts/A2-13-resizable-panels.js` |
 
 ## 6. FOUNDATION — 7 Referências (`foundation/index.html`)
+
+O Foundation é um configurador: cada referência abaixo é uma etapa do formulário. O estado, os tokens, a prévia, o formulário e o arquivo gerado ficam nos arquivos comuns `foundation/scripts/00-state.js`, `00-kit.js`, `00-preview.js`, `00-form.js`, `00-export.js` e `foundation/styles/00-configurator.css`.
 
 | ID | `data-pattern` | Nome | Categoria | Página ao vivo | CSS | JS |
 |---|---|---|---|---|---|---|

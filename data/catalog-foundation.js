@@ -1,6 +1,6 @@
 /* ============================================================
    ATELIER · Catalog — Foundation
-   Sete referências do sistema de design vivo.
+   Sete referências, etapas do configurador Foundation.
    Categorias: cores, tipografia, espacamento, layouts,
    aparencia, tecnico, identidade.
    ============================================================ */
@@ -17,7 +17,7 @@
       segment: "foundation",
       category: "cores",
       categoryLabel: "Cores",
-      summary: "Primária, secundária e neutra de 50 a 950, semânticas, superfícies, gradientes e contraste WCAG ao vivo.",
+      summary: "Etapa 1 do configurador: cores de cada papel no claro e no escuro, com escuro sugerido a partir do claro e contraste WCAG.",
       tags: ["cores", "paleta", "escala", "tokens", "semanticas", "gradiente", "contraste", "wcag", "aa", "aaa", "tema", "claro", "escuro"],
       css: "foundation/styles/F01-color-palettes.css",
       js: "foundation/scripts/F01-color-palettes.js",
@@ -35,7 +35,7 @@
       segment: "foundation",
       category: "tipografia",
       categoryLabel: "Tipografia",
-      summary: "Pareamento display, corpo e mono, hierarquia H1–H6 e escala modular fluida com clamp() em viewport simulada.",
+      summary: "Etapa 2 do configurador: fontes de título, texto e mono, tamanho base, escala, pesos, altura de linha e espaçamento entre letras.",
       tags: ["tipografia", "fonte", "pareamento", "hierarquia", "escala modular", "clamp", "peso", "line-height", "letter-spacing", "responsivo"],
       css: "foundation/styles/F02-typography-system.css",
       js: "foundation/scripts/F02-typography-system.js",
@@ -53,7 +53,7 @@
       segment: "foundation",
       category: "espacamento",
       categoryLabel: "Espaçamento",
-      summary: "Escala de 4/8 px, padding, margin, gap, min-width e max-width, com densidade compacta, padrão ou ampla e medidas reais.",
+      summary: "Etapa 3 do configurador: unidade base, escala de espaçamento, padding de cards e seções, altura de botões e campos e área de toque.",
       tags: ["espacamento", "spacing", "escala", "padding", "margin", "gap", "densidade", "compacto", "amplo", "dimensoes", "max-width"],
       css: "foundation/styles/F03-spacing-dimensions.css",
       js: "foundation/scripts/F03-spacing-dimensions.js",
@@ -71,7 +71,7 @@
       segment: "foundation",
       category: "layouts",
       categoryLabel: "Layouts",
-      summary: "Container, grade de 12 colunas, flex e auto-fit com breakpoints simulados e sobreposição de colunas.",
+      summary: "Etapa 4 do configurador: container, colunas, espaço entre colunas, margem lateral e breakpoints de celular, tablet e desktop.",
       tags: ["layout", "grid", "grade", "flex", "container", "colunas", "auto-fit", "minmax", "breakpoint", "responsivo", "alinhamento"],
       css: "foundation/styles/F04-layout-systems.css",
       js: "foundation/scripts/F04-layout-systems.js",
@@ -89,7 +89,7 @@
       segment: "foundation",
       category: "aparencia",
       categoryLabel: "Aparência",
-      summary: "Bordas, raios, elevação de 0 a 4, estilos de superfície, fundos, opacidade, divisórias e contorno de foco.",
+      summary: "Etapa 5 do configurador: raios de botões, cards, modais e pílulas, espessura de borda e elevação de 0 a 4.",
       tags: ["superficie", "borda", "raio", "radius", "sombra", "elevacao", "elevation", "opacidade", "divisoria", "foco", "vidro"],
       css: "foundation/styles/F05-surface-appearance.css",
       js: "foundation/scripts/F05-surface-appearance.js",
@@ -107,7 +107,7 @@
       segment: "foundation",
       category: "tecnico",
       categoryLabel: "Técnico",
-      summary: "Camadas de tokens, pilha de z-index, durações e curvas com movimento reduzido, ícones e mínimos de acessibilidade.",
+      summary: "Etapa 6 do configurador: durações e curva de movimento, ícones, camadas z-index, anel de foco e movimento reduzido.",
       tags: ["tokens", "variaveis", "z-index", "camadas", "motion", "movimento", "easing", "duracao", "reduced motion", "icones", "acessibilidade", "toque"],
       css: "foundation/styles/F06-technical-systems.css",
       js: "foundation/scripts/F06-technical-systems.js",
@@ -125,7 +125,7 @@
       segment: "foundation",
       category: "identidade",
       categoryLabel: "Identidade",
-      summary: "Hierarquia, densidade, respiro e ritmo, com troca ao vivo entre Editorial, SaaS Frio e Marca Quente só por tokens.",
+      summary: "Etapa 7 do configurador: nome, tom, descrição, densidade e regras do projeto, e o arquivo .md final para copiar ou baixar.",
       tags: ["identidade", "marca", "branding", "tema", "tokens", "hierarquia", "ritmo", "densidade", "respiro", "consistencia", "editorial", "saas"],
       css: "foundation/styles/F07-visual-identity.css",
       js: "foundation/scripts/F07-visual-identity.js",

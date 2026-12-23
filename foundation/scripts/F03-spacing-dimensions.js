@@ -1,180 +1,61 @@
 /* ============================================================
-   F03 · Espaçamento & Dimensões (spacing-dimensions)
-   Não copiar: paleta terracota, serifa, caixa alta e cores do demo são exemplo do Ateliê; adapte aos tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
+   F03 · Espaçamento & Dimensões (spacing-dimensions) — etapa 3 do configurador: Espaçamento
+   Não copiar: a escala inicial (base 4 px, densidade padrão) é a do Ateliê; ajuste para o seu projeto.
    HTML: foundation/index.html#spacing-dimensions (trecho INÍCIO/FIM F03)
    CSS:  foundation/styles/F03-spacing-dimensions.css
    Escopo: [data-pattern="spacing-dimensions"] · 100% file:// (sem módulos, sem fetch)
+   Comum: foundation/scripts/00-state.js, 00-kit.js, 00-form.js, 00-preview.js
 
    O QUE FAZ
-   - Demonstra escala de 4/8 px, padding, margin, gap, min-width e max-width com
-     alternância de densidade (compacta, padrão, ampla) e leitura das medidas reais
-     em pixels via getComputedStyle / getBoundingClientRect.
-
-   ESTRUTURA OBRIGATÓRIA (data-*)
-   - Raiz [data-pattern="spacing-dimensions"]; botões [data-sp-density], palco [data-sp-demo],
-     escala [data-sp-scale], leituras [data-sp-read-*] e status [data-sp-status].
-   - Botão copiar ID: .copy-id[data-copy-text="F03 Espaçamento & Dimensões"], do item A2-14 (styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js).
-
-   ESTADOS
-   - Densidade ativa: data-density="compact|default|spacious" em [data-sp-demo] e
-     aria-pressed="true" no botão [data-sp-density] correspondente.
-   - Medidas reais atualizadas nas leituras [data-sp-read-*].
-   COMPORTAMENTO E CUIDADOS
-   - Trocar densidade altera apenas data-density em [data-sp-demo] e relê as dimensões
-     reais após o próximo frame (requestAnimationFrame) para refletir o CSS aplicado.
-   - Evitar valores fora da grade de 4/8 px; atualizar aria-pressed e [data-sp-status].
+   - Unidade base e quantidade de passos da escala; altura de botão e de campo (P, M, G).
+   - Padding de card e de seção; área mínima de toque.
+   - Mostra a escala resultante em barras, já multiplicada pela densidade escolhida em F07.
    ============================================================ */
 (function () {
   "use strict";
+  var F = window.AtelierFoundation;
+  if (!F || !F.form) return;
+  var C = F.form, E = C.el;
+  var scaleBox = null;
 
-  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  function all(scope, sel) {
-    return Array.prototype.slice.call(scope.querySelectorAll(sel));
-  }
-
-  function eachRoot(id, init) {
-    var nodes = document.querySelectorAll('[data-pattern="' + id + '"]');
-    for (var i = 0; i < nodes.length; i += 1) {
-      if (nodes[i].getAttribute("data-f1-ready") === "1") continue;
-      nodes[i].setAttribute("data-f1-ready", "1");
-      init(nodes[i]);
-    }
-  }
-
-  function pressGroup(root, selector, attr, onPick) {
-    var btns = all(root, selector);
-    function activate(btn) {
-      var val = btn.getAttribute(attr);
-      btns.forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      onPick(val, btn);
-    }
-    btns.forEach(function (btn) {
-      btn.addEventListener("click", function () { activate(btn); });
-    });
-    return {
-      btns: btns,
-      pick: function (val) {
-        var target = btns.find(function (b) { return b.getAttribute(attr) === val; }) || btns[0];
-        if (target) activate(target);
-      }
-    };
-  }
-
-  function say(el, text) {
-    if (!el) return;
-    el.textContent = text;
-  }
-
-  function fmt(n, digits) {
-    return n.toFixed(digits).replace(".", ",");
-  }
-
-  /* Ajusta a largura do título à linha mais longa quando ele quebra (desktop),
-     para o botão de copiar ficar logo depois do texto. */
-  function fitTitleWidth(id) {
-    var mq = window.matchMedia("(min-width: 721px)");
-    function fit() {
-      var heads = document.querySelectorAll('[data-pattern="' + id + '"] .f1-title-group h2');
-      for (var i = 0; i < heads.length; i += 1) {
-        var h = heads[i];
-        h.style.width = "";
-        if (!mq.matches) continue;
-        var range = document.createRange();
-        range.selectNodeContents(h);
-        var rects = Array.prototype.slice.call(range.getClientRects());
-        if (rects.length < 2) continue;
-        var w = 0;
-        for (var j = 0; j < rects.length; j += 1) w = Math.max(w, rects[j].width);
-        h.style.width = Math.ceil(w) + "px";
-      }
-    }
-    var pending = false;
-    function schedule() {
-      if (pending) return;
-      pending = true;
-      window.requestAnimationFrame(function () { pending = false; fit(); });
-    }
-    fit();
-    window.addEventListener("resize", schedule);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-  }
-
-  fitTitleWidth("spacing-dimensions");
-
-  /* ============================================================
-     03 · spacing-dimensions
-     ============================================================ */
-  var DENSITY_LABEL = { compact: "Compacto", default: "Padrão", roomy: "Amplo" };
-
-  eachRoot("spacing-dimensions", function (root) {
-    var wrap = root.querySelector(".f1-space");
-    var scale = root.querySelector("[data-sp-scale]");
-    var demo = root.querySelector("[data-sp-demo]");
-    var card = root.querySelector("[data-sp-card]");
-    var marginBox = root.querySelector(".f1-demo__margin");
-    var status = root.querySelector("[data-sp-status]");
-    var density = "default";
-    var base = 4;
-
-    for (var i = 1; i <= 8; i++) {
-      var li = document.createElement("li");
-      var bar = document.createElement("i");
-      var b = document.createElement("b");
-      var small = document.createElement("small");
-      bar.setAttribute("aria-hidden", "true");
+  function renderScale() {
+    if (!scaleBox) return;
+    while (scaleBox.firstChild) scaleBox.removeChild(scaleBox.firstChild);
+    F.kit.spaceScale(F.data()).forEach(function (v, i) {
+      var li = E("li", { class: "f03-scale__item" });
+      var bar = E("span", { class: "f03-scale__bar", "aria-hidden": "true" });
+      bar.style.width = Math.min(v, 160) + "px";
+      li.appendChild(E("code", { text: "space-" + (i + 1) }));
       li.appendChild(bar);
-      li.appendChild(b);
-      li.appendChild(small);
-      scale.appendChild(li);
-    }
+      li.appendChild(E("span", { text: F.fmt(v, 1) + " px" }));
+      scaleBox.appendChild(li);
+    });
+  }
 
-    function px(n) { return fmt(Math.round(n * 10) / 10, n % 1 ? 1 : 0) + " px"; }
-
-    function paintScale() {
-      var mult = density === "compact" ? 0.75 : density === "roomy" ? 1.35 : 1;
-      all(scale, "li").forEach(function (li, idx) {
-        var value = base * (idx + 1) * mult;
-        li.querySelector("i").style.setProperty("--w", value + "px");
-        li.querySelector("b").textContent = px(value);
-        li.querySelector("small").textContent = "space-" + (idx + 1);
-      });
-    }
-
-    function measure() {
-      var cs = window.getComputedStyle(card);
-      var ms = window.getComputedStyle(marginBox);
-      var rect = card.getBoundingClientRect();
-      var btn = card.querySelector(".f1-btn");
-      var pad = cs.paddingTop;
-      var mar = ms.marginTop;
-      root.querySelector("[data-sp-m-pad]").textContent = Math.round(parseFloat(pad));
-      root.querySelector("[data-sp-m-pad2]").textContent = pad;
-      root.querySelector("[data-sp-m-margin]").textContent = Math.round(parseFloat(mar));
-      root.querySelector("[data-sp-m-margin2]").textContent = mar;
-      root.querySelector("[data-sp-m-gap]").textContent = cs.rowGap;
-      root.querySelector("[data-sp-m-w]").textContent = Math.round(rect.width) + " px";
-      root.querySelector("[data-sp-m-h]").textContent = Math.round(rect.height) + " px";
-      root.querySelector("[data-sp-m-btn]").textContent = Math.round(btn.getBoundingClientRect().height) + " px";
-    }
-
-    function apply(announce) {
-      wrap.setAttribute("data-density", density);
-      wrap.setAttribute("data-base", String(base));
-      demo.setAttribute("data-density", density);
-      paintScale();
-      window.setTimeout(measure, reduceMQ.matches ? 0 : 280);
-      measure();
-      if (announce) say(status, "Densidade " + DENSITY_LABEL[density] + " · base " + base + " px.");
-    }
-
-    pressGroup(root, "[data-sp-density]", "data-sp-density", function (v) { density = v; apply(true); });
-    pressGroup(root, "[data-sp-base]", "data-sp-base", function (v) { base = parseInt(v, 10); apply(true); });
-    window.addEventListener("resize", measure);
-    apply(false);
-    say(status, "Densidade Padrão · base 4 px.");
+  C.register("spacing-dimensions", {
+    paths: ["space"],
+    build: function (mount) {
+      mount.appendChild(C.grid([
+        C.segmented({ label: "Unidade base", path: "space.unit", options: [{ value: 4, label: "4 px" }, { value: 8, label: "8 px" }] }),
+        C.number({ label: "Passos da escala", path: "space.scaleSteps", min: 4, max: 12, step: 1, digits: 0 }),
+        C.number({ label: "Padding do card", path: "space.padCard", min: 8, max: 64, step: 2, unit: "px", digits: 0 }),
+        C.number({ label: "Padding vertical da seção", path: "space.padSection", min: 16, max: 160, step: 4, unit: "px", digits: 0 })
+      ]));
+      var scale = E("div", { class: "f03-scale" });
+      scale.appendChild(E("h3", { class: "fdc-subtitle", text: "Escala de espaçamento" }));
+      scaleBox = E("ul", { class: "f03-scale__list" });
+      scale.appendChild(scaleBox);
+      mount.appendChild(scale);
+      mount.appendChild(C.more([
+        C.number({ label: "Altura do botão pequeno", path: "space.btnS", min: 24, max: 64, step: 2, unit: "px", digits: 0 }),
+        C.number({ label: "Altura do botão médio", path: "space.btnM", min: 28, max: 72, step: 2, unit: "px", digits: 0 }),
+        C.number({ label: "Altura do botão grande", path: "space.btnL", min: 32, max: 80, step: 2, unit: "px", digits: 0 }),
+        C.number({ label: "Altura do campo pequeno", path: "space.fieldS", min: 24, max: 64, step: 2, unit: "px", digits: 0 }),
+        C.number({ label: "Altura do campo médio", path: "space.fieldM", min: 28, max: 72, step: 2, unit: "px", digits: 0 }),
+        C.number({ label: "Altura do campo grande", path: "space.fieldL", min: 32, max: 80, step: 2, unit: "px", digits: 0 }),
+        C.number({ label: "Área mínima de toque", path: "space.touch", min: 24, max: 64, step: 2, unit: "px", digits: 0, hint: "Botões e campos nunca ficam menores que este valor." })
+      ], "Mais ajustes: altura de botões e campos e área de toque"));
+    },
+    refresh: renderScale
   });
-
 })();

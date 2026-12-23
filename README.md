@@ -42,9 +42,9 @@ Cada referência é uma peça de interface funcionando ao vivo, cercada no próp
       <a href="application/index.html"><code>application/index.html</code></a></p>
     </td>
     <td width="33%" valign="top">
-      <a href="foundation/index.html"><img src="docs/assets/foundation.webp" alt="Página do segmento Foundation com os sete sistemas de design, começando por Paletas e Escalas"></a>
+      <a href="foundation/index.html"><img src="docs/assets/foundation.webp" alt="Configurador Foundation: formulário em sete etapas e prévia ao vivo"></a>
       <p><strong>Foundation · 7 referências</strong><br>
-      Sistemas de design vivos: cores, tipografia, espaçamento, layouts, superfícies, tokens técnicos e identidade visual.<br>
+      Configurador: formulário em sete etapas (cores, tipografia, espaçamento, layouts, superfícies, técnico e identidade), prévia ao vivo e geração de um arquivo <code>.md</code> para um agente seguir.<br>
       <a href="foundation/index.html"><code>foundation/index.html</code></a></p>
     </td>
   </tr>
@@ -85,14 +85,14 @@ Cada referência é uma peça de interface funcionando ao vivo, cercada no próp
 | **Hub geral** | [`index.html`](index.html) | Entrada principal, busca global e mapa dos 3 segmentos | 81 (índice) |
 | **Website** | [`website/index.html`](website/index.html) + 7 páginas (`navegacao`, `hero`, `banners`, `galerias`, `conteudo`, `conversao`, `visuais`) | Cabeçalhos, hero, banners, carrosséis, galerias, conteúdo editorial, conversão e visuais complementares | **29** |
 | **Application** | [`application/index.html`](application/index.html) | **31 gestos originais preservados** + **14 componentes funcionais** | **45** |
-| **Foundation** | [`foundation/index.html`](foundation/index.html) | 7 sistemas de design vivos | **7** |
+| **Foundation** | [`foundation/index.html`](foundation/index.html) | Configurador em 7 etapas que gera a foundation de um projeto | **7** |
 
 ```text
 good-ux/
 |-- index.html            capa e busca global
 |-- website/              29 referências em 7 categorias
 |-- application/          31 gestos originais + 14 componentes
-|-- foundation/           7 sistemas de design
+|-- foundation/           configurador em 7 etapas (+ styles/scripts 00-*, comuns)
 |-- styles/  scripts/     casca (00) e os 45 itens de Application (A1-01..A1-31 e A2-01..A2-14)
 |-- data/                 catálogo usado pela busca
 `-- docs/

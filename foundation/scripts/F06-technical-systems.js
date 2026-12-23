@@ -1,249 +1,103 @@
 /* ============================================================
-   F06 · Tokens, Z-index, Motion & Acessibilidade (technical-systems)
-   Não copiar: paleta terracota, serifa, caixa alta e cores do demo são exemplo do Ateliê; adapte aos tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
+   F06 · Tokens, Z-index, Motion & Acessibilidade (technical-systems) — etapa 6: Técnico
+   Não copiar: durações, camadas e foco iniciais são os do Ateliê; ajuste para o seu projeto.
    HTML: foundation/index.html#technical-systems (trecho INÍCIO/FIM F06)
    CSS:  foundation/styles/F06-technical-systems.css
    Escopo: [data-pattern="technical-systems"] · 100% file:// (sem módulos, sem fetch)
+   Comum: foundation/scripts/00-state.js, 00-kit.js, 00-form.js, 00-preview.js
 
    O QUE FAZ
-   - Permite selecionar camadas na pilha de z-index (destacando a camada ativa e seu valor),
-     disparar animação comparativa simultânea nos 4 trilhos de easing/duração via Web Animations API
-     (respeitando prefers-reduced-motion e o alternador local de movimento reduzido).
-
-   ESTRUTURA OBRIGATÓRIA (data-*)
-   - Raiz [data-pattern="technical-systems"]; botões [data-tc-z], pilha [data-tc-stack],
-     trilhos [data-tc-lane] com .f1-motion__dot, controles [data-tc-dur], [data-tc-play],
-     [data-tc-reduce] e status [data-tc-status].
-   - Botão copiar ID: .copy-id[data-copy-text="F06 Tokens, Z-index, Motion & Acessibilidade"], do item A2-14 (styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js).
-
-   ESTADOS
-   - Camada selecionada: aria-pressed="true" no botão [data-tc-z] e .is-front na camada.
-   - Movimento reduzido: preferência do sistema (reduceMQ) ou alternador [data-tc-reduce].
-   - Estado anunciado em [data-tc-status].
-
-   COMPORTAMENTO E CUIDADOS
-   - Cancela animações anteriores antes de disparar novas para não acumular timers/WAAPI órfãos.
-   - Com movimento reduzido (SO ou botão local), reduz duração para salto quase instantâneo
-     e anuncia o estado em [data-tc-status].
+   - Durações (rápida, padrão, lenta) e curva de movimento; tamanho e traço de ícone.
+   - Em "Mais ajustes": camadas z-index, anel de foco e movimento reduzido.
+   - Exemplos na própria etapa: botão "Ver movimento" anima com a duração e a curva escolhidas;
+     pilha de camadas mostra os z-index; amostra de foco mostra o anel; ícone mostra tamanho e traço.
    ============================================================ */
 (function () {
   "use strict";
+  var F = window.AtelierFoundation;
+  if (!F || !F.form) return;
+  var C = F.form, E = C.el;
+  var demo = null;
 
-  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  function all(scope, sel) {
-    return Array.prototype.slice.call(scope.querySelectorAll(sel));
+  function renderDemo() {
+    if (!demo) return;
+    var t = F.data().tech;
+    var dot = demo.querySelector("[data-f06-dot]");
+    dot.style.transitionDuration = t.durBase + "ms";
+    dot.style.transitionTimingFunction = t.ease;
+    demo.querySelector("[data-f06-motion-info]").textContent = "rápida " + t.durFast + " ms · padrão " + t.durBase + " ms · lenta " + t.durSlow + " ms";
+    var icon = demo.querySelector("[data-f06-icon]");
+    icon.style.width = t.iconSize + "px";
+    icon.style.height = t.iconSize + "px";
+    icon.style.strokeWidth = t.iconStroke;
+    demo.querySelector("[data-f06-icon-info]").textContent = t.iconSize + " px · traço " + F.fmt(t.iconStroke, 2);
+    var focus = demo.querySelector("[data-f06-focus]");
+    focus.style.outline = t.focusWidth + "px solid var(--terracotta)";
+    focus.style.outlineOffset = t.focusOffset + "px";
+    demo.querySelector("[data-f06-focus-info]").textContent = t.focusWidth + " px, afastado " + t.focusOffset + " px";
+    var layers = [["base", t.zBase], ["cabeçalho", t.zSticky], ["menu", t.zDropdown], ["véu", t.zOverlay], ["modal", t.zModal], ["aviso", t.zToast]];
+    var ul = demo.querySelector("[data-f06-layers]");
+    while (ul.firstChild) ul.removeChild(ul.firstChild);
+    layers.forEach(function (l, i) {
+      var li = E("li", { class: "f06-layer" });
+      li.style.marginLeft = i * 10 + "px";
+      li.appendChild(E("span", { text: l[0] }));
+      li.appendChild(E("code", { text: String(l[1]) }));
+      ul.appendChild(li);
+    });
+    demo.querySelector("[data-f06-reduce-info]").textContent = t.reducedMotion === "desligar" ? "Movimento sempre desligado." : "Movimento desligado quando o sistema pede.";
   }
 
-  function eachRoot(id, init) {
-    var nodes = document.querySelectorAll('[data-pattern="' + id + '"]');
-    for (var i = 0; i < nodes.length; i += 1) {
-      if (nodes[i].getAttribute("data-f1-ready") === "1") continue;
-      nodes[i].setAttribute("data-f1-ready", "1");
-      init(nodes[i]);
-    }
-  }
-
-  function pressGroup(root, selector, attr, onPick) {
-    var btns = all(root, selector);
-    function activate(btn) {
-      var val = btn.getAttribute(attr);
-      btns.forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      onPick(val, btn);
-    }
-    btns.forEach(function (btn) {
-      btn.addEventListener("click", function () { activate(btn); });
-    });
-    return {
-      btns: btns,
-      pick: function (val) {
-        var target = btns.find(function (b) { return b.getAttribute(attr) === val; }) || btns[0];
-        if (target) activate(target);
-      }
-    };
-  }
-
-  function say(el, text) {
-    if (!el) return;
-    el.textContent = text;
-  }
-
-  function fmt(n, digits) {
-    return n.toFixed(digits).replace(".", ",");
-  }
-
-  /* Ajusta a largura do título à linha mais longa quando ele quebra (desktop),
-     para o botão de copiar ficar logo depois do texto. */
-  function fitTitleWidth(id) {
-    var mq = window.matchMedia("(min-width: 721px)");
-    function fit() {
-      var heads = document.querySelectorAll('[data-pattern="' + id + '"] .f1-title-group h2');
-      for (var i = 0; i < heads.length; i += 1) {
-        var h = heads[i];
-        h.style.width = "";
-        if (!mq.matches) continue;
-        var range = document.createRange();
-        range.selectNodeContents(h);
-        var rects = Array.prototype.slice.call(range.getClientRects());
-        if (rects.length < 2) continue;
-        var w = 0;
-        for (var j = 0; j < rects.length; j += 1) w = Math.max(w, rects[j].width);
-        h.style.width = Math.ceil(w) + "px";
-      }
-    }
-    var pending = false;
-    function schedule() {
-      if (pending) return;
-      pending = true;
-      window.requestAnimationFrame(function () { pending = false; fit(); });
-    }
-    fit();
-    window.addEventListener("resize", schedule);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-  }
-
-  fitTitleWidth("technical-systems");
-
-  /* ============================================================
-     06 · technical-systems
-     ============================================================ */
-  var EASES = {
-    standard: "cubic-bezier(0.2, 0.7, 0.2, 1)",
-    enter: "cubic-bezier(0, 0, 0.2, 1)",
-    exit: "cubic-bezier(0.4, 0, 1, 1)",
-    spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
-    linear: "linear"
-  };
-  var Z = { base: 0, sticky: 100, dropdown: 200, overlay: 300, modal: 400, toast: 500 };
-
-  eachRoot("technical-systems", function (root) {
-    var wrap = root.querySelector(".f1-tech");
-    var stack = root.querySelector("[data-tc-stack]");
-    var dur = root.querySelector("[data-tc-dur]");
-    var ease = root.querySelector("[data-tc-ease]");
-    var track = root.querySelector("[data-tc-motion]");
-    var dot = root.querySelector("[data-tc-dot]");
-    var play = root.querySelector("[data-tc-play]");
-    var sim = root.querySelector("[data-tc-reduce]");
-    var note = root.querySelector("[data-tc-motion-note]");
-    var isize = root.querySelector("[data-tc-isize]");
-    var stroke = root.querySelector("[data-tc-stroke]");
-    var status = root.querySelector("[data-tc-status]");
-    var current = null;
-
-    function focusLayer(v, announce) {
-      stack.setAttribute("data-front", v);
-      all(stack, "[data-tc-layer]").forEach(function (layer) {
-        var on = layer.getAttribute("data-tc-layer") === v;
-        layer.classList.toggle("is-front", on);
-        layer.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      all(root, "[data-tc-front]").forEach(function (btn) {
-        btn.setAttribute("aria-pressed", btn.getAttribute("data-tc-front") === v ? "true" : "false");
-      });
-      if (announce) {
-        say(status, "Camada " + v + " (z-index " + Z[v] + ") destacada na pilha isométrica.");
-      }
-    }
-    pressGroup(root, "[data-tc-front]", "data-tc-front", function (v) {
-      focusLayer(v, true);
-    });
-    all(stack, "[data-tc-layer]").forEach(function (layer) {
-      layer.addEventListener("click", function () {
-        focusLayer(layer.getAttribute("data-tc-layer"), true);
-      });
-    });
-    focusLayer(stack.getAttribute("data-front") || "modal", false);
-
-    function reduced() {
-      return reduceMQ.matches || sim.checked;
-    }
-    function syncReduced() {
-      wrap.classList.toggle("is-reduced", reduced());
-      note.textContent = reduceMQ.matches
-        ? "Sistema: prefers-reduced-motion ativo. O ponto troca de lado sem animar."
-        : (sim.checked ? "Simulação: movimento reduzido. O ponto troca de lado sem animar." : "Sistema: movimento normal.");
-    }
-    if (typeof reduceMQ.addEventListener === "function") reduceMQ.addEventListener("change", syncReduced);
-    sim.addEventListener("change", function () {
-      syncReduced();
-      say(status, sim.checked ? "Movimento reduzido simulado." : "Simulação de movimento reduzido desligada.");
-    });
-    syncReduced();
-
-    var LANE_EASES = {
-      linear: "linear",
-      "ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
-      spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
-      bounce: "cubic-bezier(0.34, 1.85, 0.64, 1)"
-    };
-    var lanes = all(root, "[data-tc-lane]");
-    var activeAnims = [];
-
-    function laneDistance(laneEl, dotEl) {
-      return Math.max(0, laneEl.clientWidth - dotEl.offsetWidth - 12);
-    }
-
-    play.addEventListener("click", function () {
-      var goingEnd = !dot.classList.contains("is-end");
-      activeAnims.forEach(function (a) { try { a.cancel(); } catch (err) {} });
-      activeAnims = [];
-      var ms = parseInt(dur.value, 10) || 240;
-
-      lanes.forEach(function (laneEl) {
-        var dEl = laneEl.querySelector(".f1-motion__dot");
-        if (!dEl) return;
-        var kind = laneEl.getAttribute("data-tc-lane") || "linear";
-        var dist = laneDistance(laneEl, dEl);
-        var from = dEl.classList.contains("is-end") ? dist : 0;
-        var to = goingEnd ? dist : 0;
-        dEl.classList.toggle("is-end", goingEnd);
-
-        if (reduced() || typeof dEl.animate !== "function") {
-          if (typeof dEl.getAnimations === "function") {
-            dEl.getAnimations().forEach(function (a) { a.cancel(); });
-          }
-          dEl.style.transform = "translateX(" + to + "px)";
-          return;
-        }
-        var easing = kind === "linear" ? "linear" : (LANE_EASES[kind] || EASES[ease.value] || "linear");
-        var anim = dEl.animate(
-          [{ transform: "translateX(" + from + "px)" }, { transform: "translateX(" + to + "px)" }],
-          { duration: Math.max(ms, 280), easing: easing, fill: "forwards" }
-        );
-        anim.onfinish = function () {
-          dEl.style.transform = "translateX(" + to + "px)";
-        };
-        activeAnims.push(anim);
-      });
-
-      if (reduced()) {
-        say(status, "Movimento reduzido: 4 trilhos movidos para " + (goingEnd ? "o fim" : "o início") + " sem animação.");
-      } else {
-        say(status, "Disparo comparado em 4 trilhos (linear · ease-out · spring · bounce) em " + Math.max(ms, 280) + " ms.");
-      }
-    });
-    window.addEventListener("resize", function () {
-      lanes.forEach(function (laneEl) {
-        var dEl = laneEl.querySelector(".f1-motion__dot");
-        if (dEl && dEl.classList.contains("is-end")) {
-          dEl.style.transform = "translateX(" + laneDistance(laneEl, dEl) + "px)";
-        }
-      });
-    });
-
-    function paintIcons() {
-      wrap.style.setProperty("--tc-icon", isize.value + "px");
-      wrap.style.setProperty("--tc-stroke", stroke.value);
-      root.querySelector("[data-tc-isize-out]").textContent = isize.value + " px";
-      root.querySelector("[data-tc-stroke-out]").textContent = fmt(parseFloat(stroke.value), 2);
-    }
-    isize.addEventListener("input", paintIcons);
-    stroke.addEventListener("input", paintIcons);
-    paintIcons();
-    say(status, "Escala de z-index: base 0 · sticky 100 · dropdown 200 · overlay 300 · modal 400 · toast 500.");
+  C.register("technical-systems", {
+    paths: ["tech"],
+    build: function (mount) {
+      mount.appendChild(C.grid([
+        C.number({ label: "Duração rápida (hover)", path: "tech.durFast", min: 0, max: 600, step: 20, unit: "ms", digits: 0 }),
+        C.number({ label: "Duração padrão", path: "tech.durBase", min: 0, max: 1200, step: 20, unit: "ms", digits: 0 }),
+        C.number({ label: "Duração lenta", path: "tech.durSlow", min: 0, max: 2000, step: 20, unit: "ms", digits: 0 }),
+        C.select({ label: "Curva de movimento", path: "tech.ease", options: F.EASES }),
+        C.number({ label: "Tamanho do ícone", path: "tech.iconSize", min: 12, max: 48, step: 2, unit: "px", digits: 0 }),
+        C.number({ label: "Traço do ícone", path: "tech.iconStroke", min: 0.5, max: 4, step: 0.25, unit: "px" })
+      ]));
+      demo = E("div", { class: "f06-demo" });
+      var motion = E("div", { class: "f06-demo__block" }, [E("h3", { class: "fdc-subtitle", text: "Movimento" })]);
+      var track = E("div", { class: "f06-track" }, [E("span", { class: "f06-dot", "data-f06-dot": "" })]);
+      var play = E("button", { type: "button", class: "fdc-btn", text: "Ver movimento" });
+      play.addEventListener("click", function () { track.classList.toggle("is-end"); });
+      motion.appendChild(track);
+      motion.appendChild(play);
+      motion.appendChild(E("p", { class: "fdc-hint", "data-f06-motion-info": "" }));
+      var iconB = E("div", { class: "f06-demo__block" }, [E("h3", { class: "fdc-subtitle", text: "Ícone" })]);
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("data-f06-icon", "");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("class", "f06-icon");
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z");
+      svg.appendChild(path);
+      iconB.appendChild(svg);
+      iconB.appendChild(E("p", { class: "fdc-hint", "data-f06-icon-info": "" }));
+      var focusB = E("div", { class: "f06-demo__block" }, [E("h3", { class: "fdc-subtitle", text: "Anel de foco" })]);
+      focusB.appendChild(E("span", { class: "f06-focus", "data-f06-focus": "", text: "Botão em foco" }));
+      focusB.appendChild(E("p", { class: "fdc-hint", "data-f06-focus-info": "" }));
+      focusB.appendChild(E("p", { class: "fdc-hint", "data-f06-reduce-info": "" }));
+      var layersB = E("div", { class: "f06-demo__block" }, [E("h3", { class: "fdc-subtitle", text: "Camadas (z-index)" })]);
+      layersB.appendChild(E("ul", { class: "f06-layers", "data-f06-layers": "" }));
+      [motion, iconB, focusB, layersB].forEach(function (b) { demo.appendChild(b); });
+      mount.appendChild(demo);
+      mount.appendChild(C.more([
+        C.number({ label: "Camada base", path: "tech.zBase", min: 0, max: 10, step: 1, digits: 0 }),
+        C.number({ label: "Cabeçalho fixo", path: "tech.zSticky", min: 1, max: 2000, step: 10, digits: 0 }),
+        C.number({ label: "Menu suspenso", path: "tech.zDropdown", min: 1, max: 2000, step: 10, digits: 0 }),
+        C.number({ label: "Véu", path: "tech.zOverlay", min: 1, max: 2000, step: 10, digits: 0 }),
+        C.number({ label: "Modal", path: "tech.zModal", min: 1, max: 2000, step: 10, digits: 0 }),
+        C.number({ label: "Aviso flutuante", path: "tech.zToast", min: 1, max: 2000, step: 10, digits: 0 }),
+        C.number({ label: "Espessura do anel de foco", path: "tech.focusWidth", min: 1, max: 6, step: 1, unit: "px", digits: 0 }),
+        C.number({ label: "Afastamento do anel de foco", path: "tech.focusOffset", min: 0, max: 10, step: 1, unit: "px", digits: 0 }),
+        C.segmented({ label: "Movimento reduzido", path: "tech.reducedMotion", options: [{ value: "respeitar", label: "Seguir o sistema" }, { value: "desligar", label: "Sempre sem movimento" }] })
+      ], "Mais ajustes: camadas, foco e movimento reduzido"));
+    },
+    refresh: renderDemo
   });
-
 })();

@@ -1,171 +1,55 @@
 /* ============================================================
-   F04 · Grids, Flex & Containers (layout-systems)
-   Não copiar: paleta terracota, serifa, caixa alta e cores do demo são exemplo do Ateliê; adapte aos tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
+   F04 · Grids, Flex & Containers (layout-systems) — etapa 4 do configurador: Grids
+   Não copiar: os breakpoints iniciais (390, 768, 1200) são os do Ateliê; ajuste para o seu projeto.
    HTML: foundation/index.html#layout-systems (trecho INÍCIO/FIM F04)
    CSS:  foundation/styles/F04-layout-systems.css
    Escopo: [data-pattern="layout-systems"] · 100% file:// (sem módulos, sem fetch)
+   Comum: foundation/scripts/00-state.js, 00-kit.js, 00-form.js, 00-preview.js
 
    O QUE FAZ
-   - Simula breakpoints em moldura redimensionada por escala (sem overflow na página),
-     alterna modos de layout (container, 12 colunas, flex, auto-fit) e liga/desliga
-     a sobreposição visual das 12 colunas.
-
-   ESTRUTURA OBRIGATÓRIA (data-*)
-   - Raiz [data-pattern="layout-systems"]; botões [data-ly-bp], alternador [data-ly-overlay],
-     moldura [data-ly-viewport], sizer [data-ly-sizer] e status [data-ly-status].
-   - Botão copiar ID: .copy-id[data-copy-text="F04 Grids, Flex & Containers"], do item A2-14 (styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js).
-
-   ESTADOS
-   - Breakpoint ativo em aria-pressed="true" no botão [data-ly-bp].
-   - Sobreposição de colunas: aria-pressed no alternador [data-ly-overlay].
-   - Estado anunciado em [data-ly-status].
-   COMPORTAMENTO E CUIDADOS
-   - Calcula fator de escala = min(1, larguraDisponivel / larguraSimulada) no load e resize
-     para que a moldura nunca estoure viewports de 390 px ou 320 px.
-   - Atualiza aria-pressed nos controles e anuncia estado em [data-ly-status].
+   - Largura máxima do container, colunas, espaço entre colunas e margem lateral.
+   - Breakpoints pequeno, médio e grande, que decidem quando a prévia empilha hero e cards.
+   - Desenha a grade de colunas com o espaço entre elas.
    ============================================================ */
 (function () {
   "use strict";
+  var F = window.AtelierFoundation;
+  if (!F || !F.form) return;
+  var C = F.form, E = C.el;
+  var gridBox = null;
 
-  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  function all(scope, sel) {
-    return Array.prototype.slice.call(scope.querySelectorAll(sel));
+  function renderGrid() {
+    if (!gridBox) return;
+    var g = F.data().grid;
+    while (gridBox.firstChild) gridBox.removeChild(gridBox.firstChild);
+    gridBox.style.gap = Math.max(1, Math.min(g.gutter / 2, 20)) + "px";
+    gridBox.style.padding = "8px " + Math.min(g.margin, 48) + "px";
+    for (var i = 0; i < g.columns; i += 1) gridBox.appendChild(E("span", { class: "f04-grid__col" }));
+    var info = document.querySelector("[data-f04-info]");
+    if (info) info.textContent = g.columns + " colunas · espaço " + g.gutter + " px · margem " + g.margin + " px · container até " + g.container + " px";
   }
 
-  function eachRoot(id, init) {
-    var nodes = document.querySelectorAll('[data-pattern="' + id + '"]');
-    for (var i = 0; i < nodes.length; i += 1) {
-      if (nodes[i].getAttribute("data-f1-ready") === "1") continue;
-      nodes[i].setAttribute("data-f1-ready", "1");
-      init(nodes[i]);
-    }
-  }
-
-  function pressGroup(root, selector, attr, onPick) {
-    var btns = all(root, selector);
-    function activate(btn) {
-      var val = btn.getAttribute(attr);
-      btns.forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      onPick(val, btn);
-    }
-    btns.forEach(function (btn) {
-      btn.addEventListener("click", function () { activate(btn); });
-    });
-    return {
-      btns: btns,
-      pick: function (val) {
-        var target = btns.find(function (b) { return b.getAttribute(attr) === val; }) || btns[0];
-        if (target) activate(target);
-      }
-    };
-  }
-
-  function say(el, text) {
-    if (!el) return;
-    el.textContent = text;
-  }
-
-  /* Ajusta a largura do título à linha mais longa quando ele quebra (desktop),
-     para o botão de copiar ficar logo depois do texto. */
-  function fitTitleWidth(id) {
-    var mq = window.matchMedia("(min-width: 721px)");
-    function fit() {
-      var heads = document.querySelectorAll('[data-pattern="' + id + '"] .f1-title-group h2');
-      for (var i = 0; i < heads.length; i += 1) {
-        var h = heads[i];
-        h.style.width = "";
-        if (!mq.matches) continue;
-        var range = document.createRange();
-        range.selectNodeContents(h);
-        var rects = Array.prototype.slice.call(range.getClientRects());
-        if (rects.length < 2) continue;
-        var w = 0;
-        for (var j = 0; j < rects.length; j += 1) w = Math.max(w, rects[j].width);
-        h.style.width = Math.ceil(w) + "px";
-      }
-    }
-    var pending = false;
-    function schedule() {
-      if (pending) return;
-      pending = true;
-      window.requestAnimationFrame(function () { pending = false; fit(); });
-    }
-    fit();
-    window.addEventListener("resize", schedule);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-  }
-
-  fitTitleWidth("layout-systems");
-
-  /* ============================================================
-     04 · layout-systems
-     ============================================================ */
-  var BP_LABEL = { mobile: "Mobile · 390 px", tablet: "Tablet · 768 px", desktop: "Desktop · 1200 px" };
-  var MODE_LABEL = { grid: "Grid 12 colunas", flex: "Flex", auto: "Auto-fit / minmax" };
-
-  eachRoot("layout-systems", function (root) {
-    var canvas = root.querySelector("[data-ly-canvas]");
-    var wrap = canvas.parentNode;
-    var TARGET = { mobile: 390, tablet: 768, desktop: 1200 };
-    var sizer = document.createElement("div");
-    sizer.className = "f1-canvas-sizer";
-    wrap.insertBefore(sizer, canvas);
-    sizer.appendChild(canvas);
-
-    function fit() {
-      var bp = canvas.getAttribute("data-bp");
-      var target = TARGET[bp] || 1200;
-      var avail = sizer.clientWidth;
-      var scale = avail > 0 ? Math.min(1, avail / target) : 1;
-      canvas.style.width = target + "px";
-      canvas.style.transform = "scale(" + scale.toFixed(4) + ")";
-      sizer.style.height = Math.ceil(canvas.offsetHeight * scale) + "px";
-      canvas.setAttribute("data-scale", scale.toFixed(2));
-    }
-    var alignRow = root.querySelector("[data-ly-align-row]");
-    var status = root.querySelector("[data-ly-status]");
-    var label = root.querySelector("[data-ly-canvas-label]");
-    var overlay = root.querySelector("[data-ly-overlay]");
-
-    function report(announce) {
-      var bp = canvas.getAttribute("data-bp");
-      var mode = canvas.getAttribute("data-mode");
-      fit();
-      var width = canvas.offsetWidth;
-      var cols = width < 600 ? 4 : width < 900 ? 8 : 12;
-      var scale = parseFloat(canvas.getAttribute("data-scale") || "1");
-      label.textContent = width + " px · " + cols + " col" + (scale < 0.999 ? " · escala " + Math.round(scale * 100) + "%" : "");
-      alignRow.hidden = mode !== "flex";
-      if (announce) {
-        say(status, BP_LABEL[bp] + " · " + MODE_LABEL[mode] + " · moldura com " + width + " px, grade de " + cols + " colunas.");
-      } else {
-        say(status, BP_LABEL[bp] + " · " + MODE_LABEL[mode] + ".");
-      }
-    }
-
-    pressGroup(root, "[data-ly-bp]", "data-ly-bp", function (v) {
-      canvas.setAttribute("data-bp", v);
-      window.setTimeout(function () { report(true); }, reduceMQ.matches ? 0 : 360);
-      report(false);
-    });
-    pressGroup(root, "[data-ly-mode]", "data-ly-mode", function (v) {
-      canvas.setAttribute("data-mode", v);
-      report(true);
-    });
-    pressGroup(root, "[data-ly-justify]", "data-ly-justify", function (v) {
-      canvas.setAttribute("data-justify", v);
-      say(status, "justify-content: " + (v === "between" ? "space-between" : "flex-" + v) + ".");
-    });
-    overlay.addEventListener("change", function () {
-      canvas.setAttribute("data-overlay", overlay.checked ? "on" : "off");
-      say(status, overlay.checked ? "Sobreposição de colunas ligada." : "Sobreposição de colunas desligada.");
-    });
-    window.addEventListener("resize", function () { report(false); });
-    if (typeof ResizeObserver === "function") new ResizeObserver(function () { fit(); }).observe(sizer);
-    report(false);
+  C.register("layout-systems", {
+    paths: ["grid"],
+    build: function (mount) {
+      mount.appendChild(C.grid([
+        C.number({ label: "Largura máxima do container", path: "grid.container", min: 720, max: 1920, step: 20, unit: "px", digits: 0 }),
+        C.number({ label: "Colunas", path: "grid.columns", min: 2, max: 16, step: 1, digits: 0 }),
+        C.number({ label: "Espaço entre colunas", path: "grid.gutter", min: 0, max: 64, step: 2, unit: "px", digits: 0 }),
+        C.number({ label: "Margem lateral", path: "grid.margin", min: 0, max: 96, step: 2, unit: "px", digits: 0 })
+      ]));
+      var demo = E("div", { class: "f04-grid" });
+      demo.appendChild(E("h3", { class: "fdc-subtitle", text: "Grade" }));
+      demo.appendChild(E("p", { class: "fdc-hint", "data-f04-info": "" }));
+      gridBox = E("div", { class: "f04-grid__box", "aria-hidden": "true" });
+      demo.appendChild(gridBox);
+      mount.appendChild(demo);
+      mount.appendChild(C.more([
+        C.number({ label: "Breakpoint pequeno (celular)", path: "grid.bpSm", min: 320, max: 600, step: 10, unit: "px", digits: 0 }),
+        C.number({ label: "Breakpoint médio (tablet)", path: "grid.bpMd", min: 600, max: 1100, step: 8, unit: "px", digits: 0 }),
+        C.number({ label: "Breakpoint grande (desktop)", path: "grid.bpLg", min: 960, max: 1920, step: 20, unit: "px", digits: 0 })
+      ], "Mais ajustes: breakpoints"));
+    },
+    refresh: renderGrid
   });
-
 })();

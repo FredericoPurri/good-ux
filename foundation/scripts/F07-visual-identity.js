@@ -1,167 +1,117 @@
 /* ============================================================
-   F07 · Hierarquia, Ritmo & Troca de Marca (visual-identity)
-   Não copiar: paleta terracota, serifa, caixa alta e cores do demo são exemplo do Ateliê; adapte aos tokens do projeto destino e zere estilos globais de botão (caixa alta, cor primária) dentro da raiz do padrão.
+   F07 · Hierarquia, Ritmo & Troca de Marca (visual-identity) — etapa 7: Identidade e arquivo final
+   Não copiar: a identidade inicial é a do Ateliê; descreva aqui a do seu projeto.
    HTML: foundation/index.html#visual-identity (trecho INÍCIO/FIM F07)
    CSS:  foundation/styles/F07-visual-identity.css
    Escopo: [data-pattern="visual-identity"] · 100% file:// (sem módulos, sem fetch)
+   Comum: foundation/scripts/00-state.js, 00-kit.js, 00-export.js, 00-form.js, 00-preview.js
 
    O QUE FAZ
-   - Alterna um mini-produto inteiro entre 3 identidades (Editorial, SaaS Frio, Marca Quente)
-     trocando apenas data-brand no palco e exibindo os tokens ativos, provando que o DOM
-     e os ouvintes de clique permanecem intactos (contador de cliques preservado).
+   - Nome do projeto, descrição curta, tom/estilo, densidade e regras do que fazer e do que evitar.
+   - Fecha o configurador com o arquivo .md gerado por 00-export: pré-visualização do texto,
+     botão Copiar e botão Baixar. Os dois entregam exatamente o mesmo texto.
 
-   ESTRUTURA OBRIGATÓRIA (data-*)
-   - Raiz [data-pattern="visual-identity"]; palco [data-vi-stage], botões [data-vi-brand],
-     ações [data-vi-action], lista de tokens [data-vi-tokens] e status [data-vi-status].
-   - Botão copiar ID: .copy-id[data-copy-text="F07 Hierarquia, Ritmo & Troca de Marca"], do item A2-14 (styles/A2-14-copy-id.css + scripts/A2-14-copy-id.js).
-
-   ESTADOS
-   - Marca ativa: data-brand no palco e aria-pressed="true" no botão [data-vi-brand].
-   - data-structure="intact" indica que o DOM não foi recriado; contador em [data-vi-status].
-   COMPORTAMENTO E CUIDADOS
-   - Nunca recria nem troca elementos do DOM ao mudar a marca (marca data-structure="intact");
-     atualiza apenas data-brand, textos do logotipo/kicker e a tabela de tokens.
+   CUIDADOS
+   - Nome e descrição aparecem na prévia por textContent.
+   - Cópia: navigator.clipboard quando existe; senão textarea + execCommand("copy").
+   - Download: Blob + link com download; se falhar, o texto continua disponível para copiar.
    ============================================================ */
 (function () {
   "use strict";
+  var F = window.AtelierFoundation;
+  if (!F || !F.form || !F.exporter) return;
+  var C = F.form, E = C.el;
+  var out = null, nameOut = null, status = null, currentText = "";
 
-  function all(scope, sel) {
-    return Array.prototype.slice.call(scope.querySelectorAll(sel));
+  function refreshFile() {
+    if (!out) return;
+    var f = F.active();
+    currentText = F.exporter.build(f);
+    out.textContent = currentText;
+    if (nameOut) nameOut.textContent = F.exporter.fileName(f);
   }
 
-  function eachRoot(id, init) {
-    var nodes = document.querySelectorAll('[data-pattern="' + id + '"]');
-    for (var i = 0; i < nodes.length; i += 1) {
-      if (nodes[i].getAttribute("data-f1-ready") === "1") continue;
-      nodes[i].setAttribute("data-f1-ready", "1");
-      init(nodes[i]);
-    }
+  function say(msg) { if (status) status.textContent = msg; }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
   }
 
-  function pressGroup(root, selector, attr, onPick) {
-    var btns = all(root, selector);
-    function activate(btn) {
-      var val = btn.getAttribute(attr);
-      btns.forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+  function copy() {
+    refreshFile();
+    var text = currentText;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { say("Arquivo copiado."); }, function () {
+        say(fallbackCopy(text) ? "Arquivo copiado." : "Não foi possível copiar. Selecione o texto e copie.");
       });
-      onPick(val, btn);
+    } else {
+      say(fallbackCopy(text) ? "Arquivo copiado." : "Não foi possível copiar. Selecione o texto e copie.");
     }
-    btns.forEach(function (btn) {
-      btn.addEventListener("click", function () { activate(btn); });
-    });
-    return {
-      btns: btns,
-      pick: function (val) {
-        var target = btns.find(function (b) { return b.getAttribute(attr) === val; }) || btns[0];
-        if (target) activate(target);
-      }
-    };
   }
 
-  function say(el, text) {
-    if (!el) return;
-    el.textContent = text;
+  function download() {
+    refreshFile();
+    try {
+      var blob = new Blob([currentText], { type: "text/markdown;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = F.exporter.fileName(F.active());
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      say("Arquivo " + a.download + " baixado.");
+    } catch (err) {
+      say("Não foi possível baixar. Use o botão Copiar.");
+    }
   }
 
-  /* Ajusta a largura do título à linha mais longa quando ele quebra (desktop),
-     para o botão de copiar ficar logo depois do texto. */
-  function fitTitleWidth(id) {
-    var mq = window.matchMedia("(min-width: 721px)");
-    function fit() {
-      var heads = document.querySelectorAll('[data-pattern="' + id + '"] .f1-title-group h2');
-      for (var i = 0; i < heads.length; i += 1) {
-        var h = heads[i];
-        h.style.width = "";
-        if (!mq.matches) continue;
-        var range = document.createRange();
-        range.selectNodeContents(h);
-        var rects = Array.prototype.slice.call(range.getClientRects());
-        if (rects.length < 2) continue;
-        var w = 0;
-        for (var j = 0; j < rects.length; j += 1) w = Math.max(w, rects[j].width);
-        h.style.width = Math.ceil(w) + "px";
-      }
-    }
-    var pending = false;
-    function schedule() {
-      if (pending) return;
-      pending = true;
-      window.requestAnimationFrame(function () { pending = false; fit(); });
-    }
-    fit();
-    window.addEventListener("resize", schedule);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
-  }
+  C.register("visual-identity", {
+    paths: ["identity"],
+    build: function (mount) {
+      mount.appendChild(C.grid([
+        C.text({ label: "Nome do projeto", path: "identity.project", max: 80 }),
+        C.text({ label: "Tom e estilo", path: "identity.tone", max: 120, placeholder: "Ex.: editorial, quente e sóbrio" }),
+        C.text({ label: "Descrição curta", path: "identity.description", multiline: true, rows: 2, max: 300, wide: true }),
+        C.segmented({ label: "Densidade", path: "identity.density", options: [
+          { value: "compacta", label: "Compacta" }, { value: "padrao", label: "Padrão" }, { value: "ampla", label: "Ampla" }
+        ] })
+      ]));
+      mount.appendChild(C.more([
+        C.text({ label: "O que fazer (uma regra por linha)", path: "identity.dos", multiline: true, rows: 4, wide: true }),
+        C.text({ label: "O que evitar (uma regra por linha)", path: "identity.donts", multiline: true, rows: 4, wide: true })
+      ], "Mais ajustes: regras do que fazer e do que evitar"));
 
-  fitTitleWidth("visual-identity");
-
-  /* ============================================================
-     07 · visual-identity
-     ============================================================ */
-  var BRANDS = {
-    editorial: { logo: "E", name: "Ateliê Editorial", kicker: "Edição 07 · Identidade", label: "Editorial" },
-    saas: { logo: "S", name: "Northwind Cloud", kicker: "Plataforma · Painel", label: "SaaS Frio" },
-    quente: { logo: "Q", name: "Brasa Studio", kicker: "Coleção verão", label: "Marca Quente" }
-  };
-  var TOKEN_LIST = ["--vi-bg", "--vi-surface", "--vi-ink", "--vi-accent", "--vi-radius", "--vi-radius-btn", "--vi-pad", "--vi-gap"];
-
-  eachRoot("visual-identity", function (root) {
-    var stage = root.querySelector("[data-vi-stage]");
-    var tokens = root.querySelector("[data-vi-tokens]");
-    var status = root.querySelector("[data-vi-status]");
-    var clicks = 0;
-
-    function signature() {
-      return all(stage, "*").map(function (el) { return el.tagName; }).join(",");
-    }
-    var baseSignature = signature();
-
-    function paintTokens() {
-      var cs = window.getComputedStyle(stage);
-      tokens.textContent = "";
-      TOKEN_LIST.forEach(function (name) {
-        var value = cs.getPropertyValue(name).trim();
-        var div = document.createElement("div");
-        var dt = document.createElement("dt");
-        var dd = document.createElement("dd");
-        dt.textContent = name;
-        if (/^#|^rgb/.test(value)) {
-          var i = document.createElement("i");
-          i.style.setProperty("--c", value);
-          i.setAttribute("aria-hidden", "true");
-          dd.appendChild(i);
-        }
-        dd.appendChild(document.createTextNode(value));
-        div.appendChild(dt);
-        div.appendChild(dd);
-        tokens.appendChild(div);
-      });
-    }
-
-    pressGroup(root, "[data-vi-brand]", "data-vi-brand", function (v) {
-      var b = BRANDS[v];
-      if (!b) return;
-      stage.setAttribute("data-brand", v);
-      root.querySelector("[data-vi-logo]").textContent = b.logo;
-      root.querySelector("[data-vi-name]").textContent = b.name;
-      root.querySelector("[data-vi-kicker]").textContent = b.kicker;
-      requestAnimationFrame(function () {
-        paintTokens();
-        var same = signature() === baseSignature;
-        stage.setAttribute("data-structure", same ? "intact" : "changed");
-        say(status, b.label + " aplicada só por tokens. Estrutura " + (same ? "intacta" : "alterada") + " · cliques nos botões da marca: " + clicks + ".");
-      });
-    });
-
-    all(stage, "[data-vi-action]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        clicks += 1;
-        say(status, "Cliques nos botões da marca: " + clicks + " · marca " + BRANDS[stage.getAttribute("data-brand")].label + ".");
-      });
-    });
-
-    paintTokens();
-    stage.setAttribute("data-structure", "intact");
+      var file = E("section", { class: "f07-file", "aria-labelledby": "f07-file-title" });
+      file.appendChild(E("h3", { class: "f07-file__title", id: "f07-file-title", text: "Arquivo para o agente" }));
+      var meta = E("p", { class: "f07-file__meta" }, [document.createTextNode("Nome do arquivo: "), E("code", { "data-f07-filename": "" })]);
+      nameOut = meta.querySelector("[data-f07-filename]");
+      file.appendChild(meta);
+      var actions = E("div", { class: "f07-file__actions" });
+      var copyBtn = E("button", { type: "button", class: "fdc-btn fdc-btn--primary", "data-f07-copy": "", text: "Copiar arquivo" });
+      var downBtn = E("button", { type: "button", class: "fdc-btn", "data-f07-download": "", text: "Baixar .md" });
+      copyBtn.addEventListener("click", copy);
+      downBtn.addEventListener("click", download);
+      actions.appendChild(copyBtn);
+      actions.appendChild(downBtn);
+      status = E("p", { class: "f07-file__status", role: "status", "aria-live": "polite" });
+      actions.appendChild(status);
+      file.appendChild(actions);
+      out = E("pre", { class: "f07-file__text", "data-f07-output": "", tabindex: "0", "aria-label": "Pré-visualização do arquivo gerado" });
+      file.appendChild(out);
+      mount.appendChild(file);
+    },
+    refresh: refreshFile
   });
 })();
